@@ -43,11 +43,12 @@ class StoreUtmStaticTests(unittest.TestCase):
         # Existing Play no-campaign event shape is preserved.
         self.assertIn("store_click/' + id + location.pathname", COUNT)
 
-    def test_baylight_supported_languages_left_unchanged(self):
-        """Hebrew body copy is not complete on this hub; do not add 'he' here."""
+    def test_baylight_hub_offers_hebrew_and_keeps_tracking_hooks(self):
         text = (ROOT / 'baylight/index.html').read_text(encoding='utf-8')
-        self.assertIn("supported: ['en']", text)
-        self.assertNotIn("supported: ['en', 'he']", text)
+        self.assertIn("supported: ['en', 'he']", text)
+        self.assertEqual(len(re.findall(r'class="play-badge"', text)), 1)
+        self.assertEqual(len(re.findall(r'class="appstore-badge"', text)), 1)
+        self.assertIn('/assets/count.js', text)
 
 
 @unittest.skipUnless(shutil.which('node'), 'node is required for the DOM harness')

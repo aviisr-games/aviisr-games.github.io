@@ -15,8 +15,8 @@ HUBS = ['ninely/index.html', 'baylight/index.html', 'paper-route/index.html']
 # Google Play badge and offer the browser preview as a plain text link, with no .btn in the mast.
 PLAY_FIRST = ['ninely/index.html']
 BADGE_FIRST = ['baylight/index.html', 'paper-route/index.html']
-# Languages each hub supports today (Baylight is English only).
-LANGS = {'ninely/index.html': ('en', 'he', 'ar'), 'baylight/index.html': ('en',), 'paper-route/index.html': ('en', 'he', 'ar')}
+# Languages each hub supports today.
+LANGS = {'ninely/index.html': ('en', 'he', 'ar'), 'baylight/index.html': ('en', 'he'), 'paper-route/index.html': ('en', 'he', 'ar')}
 # Play link as written in the page source (byte-identical to the pre-redesign hub, utm_medium=hub).
 EXPECTED_PLAY = {
     'ninely/index.html': 'https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=ninely-hub',

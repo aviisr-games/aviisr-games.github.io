@@ -1101,6 +1101,92 @@ def render_mila(reg):
 '''
 
 
+# Baylight hub: every visible string, English (static HTML) and Hebrew (AviisrI18n page table).
+# Hebrew uses the game's own Hebrew terms (Localization/he.txt): bay = עמדה, dock = רציף, pallet = משטח,
+# parcels = חבילות, Undo = ביטול, Next = הבא, No Ads = בלי פרסומות, Settings = הגדרות.
+BAYLIGHT_META_CAMPAIGN = 'baylight_meta_pilot_001_il'
+BAYLIGHT_STRINGS = [
+    ('w_skip', 'Skip to content', 'דילוג לתוכן'),
+    ('w_games', 'Games', 'משחקים'),
+    ('b_tips', 'Baylight tips', 'טיפים ל-Baylight'),
+    ('w_lang', 'Language', 'שפה'),
+    ('w_tagBay', 'Sorting puzzle', 'פאזל מיון'),
+    ('w_bayH', 'Stack three. Ship the truck.', 'ערמו שלושה. שלחו את המשאית.'),
+    ('b_note', 'Google Play & App Store (IL, US) · Verified {verified}',
+     'חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android (ישראל וארה״ב). נבדק ב-{verified_he}'),
+    ('b_dockCta', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
+    ('b_ben1', 'No timers, no lives, no pressure: a calm puzzle you play with one thumb.',
+     'בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.'),
+    ('b_ben2', 'Every color has its own pattern, so the game is fully playable with colorblindness.',
+     'לכל צבע יש דוגמה משלו, כך שאפשר לשחק בנוחות מלאה גם עם עיוורון צבעים.'),
+    ('b_ben3', 'Plays offline with no account or sign-in, across 100 short levels.',
+     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם 100 שלבים קצרים.'),
+    ('b_link1', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
+    ('w_more', 'More from aviisr games', 'עוד מ-aviisr games'),
+    ('w_ninelyH', '{ninely}', 'סודוקו שמסביר כל צעד.'),
+    ('w_mprH', '{mpr}', 'חלקו את העיתונים לפני הזריחה.'),
+    ('b_helpH', 'Help and contact', 'עזרה ויצירת קשר'),
+    ('b_mail1', 'Email ', 'כתבו אל '),
+    ('b_mail2', '. Tell us your device model, your operating system version and what happened. We reply by email.',
+     '. ספרו לנו מה דגם המכשיר, איזו גרסת מערכת הפעלה מותקנת בו ומה קרה. אנחנו עונים במייל.'),
+    ('b_faqH', 'Common questions', 'שאלות נפוצות'),
+    ('b_q1h', 'A bay jammed.', 'עמדה נתקעה.'),
+    ('b_q1b', 'Nothing is lost. Undo is free twice at first, then once after ads start, or restart the level.',
+     'שום דבר לא אובד. ביטול חינם פעמיים בהתחלה, ואחר כך פעם אחת אחרי שהפרסומות מתחילות, או שאפשר להתחיל את השלב מחדש.'),
+    ('b_q2h', 'Ads.', 'פרסומות.'),
+    ('b_q2b', 'After Bay 5: a small banner at the top, an occasional full-screen ad after Next, and optional videos for bonuses. No Ads in the shop removes ads.',
+     'אחרי עמדה 5: באנר קטן למעלה, מדי פעם פרסומת במסך מלא אחרי הבא, וסרטונים אופציונליים לבונוסים. הרכישה ״בלי פרסומות״ בחנות מסירה את הפרסומות.'),
+    ('b_q3h', 'I want to stop the usage data.', 'אני רוצה להפסיק את שליחת נתוני השימוש.'),
+    ('b_q3a', 'Turn off ', 'כבו את '),
+    ('b_q3s', 'Settings > Share usage data', 'הגדרות > שיתוף נתוני שימוש'),
+    ('b_q3z', '.', '.'),
+    ('b_q4h', 'I want my data deleted.', 'אני רוצה למחוק את הנתונים שלי.'),
+    ('b_q4b', 'Delete the game to remove everything on your device. For data held by Unity, email us and we will help.',
+     'מחקו את המשחק כדי להסיר את כל מה ששמור במכשיר. לנתונים שמוחזקים אצל Unity, כתבו לנו ונעזור.'),
+    ('b_privH', 'Privacy', 'פרטיות'),
+    ('b_priv1', 'Read the ', 'קראו את '),
+    ('b_privLink', 'Privacy Policy', 'מדיניות הפרטיות (באנגלית)'),
+    ('b_priv2', '.', '.'),
+    ('b_aboutH', 'What makes Baylight different', 'מה מייחד את Baylight'),
+    ('b_about1', 'Many sorting puzzles reward speed or punish a single mistake. Baylight was designed to feel like tidying a loading dock at the end of a shift: slow, satisfying and forgiving. There are no timers and no lives, so you can stop mid-level, think, and come back without losing anything.',
+     'הרבה פאזלי מיון מתגמלים מהירות או מענישים על טעות אחת. את Baylight תכננו כך שירגיש כמו לסדר רציף טעינה בסוף משמרת: לאט, מספק ומסלחני. אין טיימרים ואין חיים, אז אפשר לעצור באמצע שלב, לחשוב ולחזור בלי לאבד כלום.'),
+    ('b_about2', 'The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and three matching parcels fill a truck that drives away. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.',
+     'הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, ושלוש חבילות זהות ממלאות משאית שיוצאת לדרך. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.'),
+    ('b_about3', 'A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.',
+     'כמה הרגלים מקלים על השלבים. הסתכלו על תור החבילות הבאות לפני שאתם מקישים, והחליטו לאן תלכנה שתיים או שלוש החבילות הבאות. שמרו עמדה אחת לצבע שאתם רואים הכי הרבה. השתמשו במשטח כדי להחנות חבילה רק כשזה משפר את המהלך הבא, כי הוא משאב מוגבל, ועמדה שנתקעה קשה יותר להחזיר מעמדה שהשארתם פנויה.'),
+    ('b_about4', 'Accessibility shaped the design from the start. Each color carries its own pattern, so players with color blindness can tell parcels apart by shape alone, and nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.',
+     'נגישות עיצבה את המשחק כבר מההתחלה. לכל צבע יש דוגמה משלו, כך ששחקנים עם עיוורון צבעים יכולים להבדיל בין חבילות לפי הצורה בלבד, ושום דבר בשלב לא תלוי במהירות תגובה. הסבבים קצרים והמשחק עובד גם בלי אינטרנט, ולכן הוא מתאים לנסיעה או לחדר המתנה.'),
+    ('b_about5a', 'If you want a taste first, the ', 'אם רוצים לטעום קודם, '),
+    ('b_about5b', 'browser dock', 'הרציף בדפדפן'),
+    ('b_about5c', ' lets you load a puzzle without installing anything. For strategy, read ',
+     ' מאפשר לטעון חידה בלי להתקין כלום. לאסטרטגיה, קראו את '),
+    ('b_about5d', 'Baylight tips: how to clear a dock', 'טיפים ל-Baylight: איך מפנים רציף (באנגלית)'),
+    ('b_about5e', '.', '.'),
+]
+BAYLIGHT_ATTRS = {
+    'en': {
+        'title': None,  # filled from the page title at render time
+        'desc': 'Baylight: Truck Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.',
+        'appStore': 'Download Baylight on the App Store',
+        'shots': 'Baylight screenshots',
+        'qr': 'QR code that opens this page on your phone',
+    },
+    'he': {
+        'title': 'Baylight: Truck Sort Puzzle · פאזל מיון באגודל אחד',
+        'desc': 'Baylight: Truck Sort Puzzle. הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.',
+        'appStore': 'הורדת Baylight מ-App Store',
+        'shots': 'צילומי מסך של Baylight',
+        'qr': 'קוד QR שפותח את הדף הזה בטלפון',
+        'alts': ['עמדה 4: ערמו שלוש חבילות זהות כדי למלא משאית',
+                 'צפו בחבילות הבאות ותכננו לאן כל אחת תלך',
+                 'הקישו על המשטח כדי להחנות חבילה עד שתתפנה עמדה'],
+    },
+}
+# Page-level override: the shared he lead calls a bay "רציף"; the game calls it עמדה.
+BAYLIGHT_HE_LEAD = 'הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד, בסבבים קצרים.'
+BAYLIGHT_HE_QR = 'במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף בטלפון, ואז הקישו על Google Play או על App Store.'
+
+
 def render_baylight(reg):
     games = reg['games']
     by_id = {g['id']: g for g in games}
@@ -1122,7 +1208,54 @@ def render_baylight(reg):
             f'<img src="/{esc(sib["assets"]["icon"])}" alt="" width="{sib["assets"]["iconWidth"]}" height="{sib["assets"]["iconHeight"]}">'
             f'<span><b>{esc(sib["storeTitle"])}</b><span data-i18n="{key}">{esc(sib["copy"]["en"]["headline"])}</span></span></a></li>'
         )
-    store_status = f'{b["copy"]["en"]["storeStatus"]} · Verified {b["verifiedOn"]}'
+    verified = b['verifiedOn']
+    y, m, d = verified.split('-')
+    fill = {'verified': verified, 'verified_he': f'{int(d)}.{int(m)}.{y}', 'ninely': siblings[0]['copy']['en']['headline'], 'mpr': siblings[1]['copy']['en']['headline']}
+    S = {k: (en.format(**fill) if '{' in en else en, he.format(**fill) if '{' in he else he) for k, en, he in BAYLIGHT_STRINGS}
+    assert S['b_note'][0] == f'{b["copy"]["en"]["storeStatus"]} · Verified {verified}'
+
+    def a(key):
+        return f'data-i18n="{key}"'
+
+    def tx(key):
+        return esc(S[key][0])
+
+    page_title = f'{b["storeTitle"]} · One-thumb sorting puzzle'
+    attrs = {lang: dict(v) for lang, v in BAYLIGHT_ATTRS.items()}
+    attrs['en']['title'] = page_title
+    attrs['en']['alts'] = [sh['alt']['en'] for sh in shots]
+    tr_en = {k: v[0] for k, v in S.items()}
+    tr_he = {k: v[1] for k, v in S.items()}
+    tr_he['baylightDesc'] = BAYLIGHT_HE_LEAD
+    tr_he['qrText'] = BAYLIGHT_HE_QR
+
+    def js_table(d):
+        return ',\n'.join(f'      {k}: {json.dumps(v, ensure_ascii=False)}' for k, v in d.items())
+
+    attrs_js = json.dumps(attrs, ensure_ascii=False)
+    early_he = """<script>
+(function () {
+  try {
+    var d = document.documentElement, p = new URLSearchParams(location.search), h = location.hash.replace(/^#/, '');
+    var q = p.get('lang'), ok = /^(en|he)$/;
+    var explicit = (q && ok.test(q)) || ok.test(h);
+    var nav = String(navigator.language || '').toLowerCase();
+    var stored = null;
+    try { stored = localStorage.getItem('aviisr_lang'); } catch (e) {}
+    var campaign = p.get('utm_source') === 'meta' && p.get('utm_campaign') === '%s';
+    if (!explicit && (campaign || (!stored && /^(he|iw)(-|$)/.test(nav)))) {
+      p.set('lang', 'he');
+      try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
+      q = 'he';
+    }
+    var lang = ok.test(q || '') ? q : (ok.test(h) ? h : (ok.test(stored || '') ? stored : (/^(he|iw)(-|$)/.test(nav) ? 'he' : 'en')));
+    if (lang === 'he') {
+      d.lang = 'he'; d.dir = 'rtl'; d.classList.add('i18n-wait');
+      document.addEventListener('DOMContentLoaded', function () { d.classList.remove('i18n-wait'); });
+    }
+  } catch (e) {}
+})();
+</script>""" % BAYLIGHT_META_CAMPAIGN
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1130,7 +1263,8 @@ def render_baylight(reg):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(b["storeTitle"])} · One-thumb sorting puzzle</title>
+{early_he}
+<title>{esc(page_title)}</title>
 <link rel="canonical" href="https://aviisrgames.com/baylight/">
 <meta name="description" content="Baylight: Truck Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -1161,12 +1295,12 @@ def render_baylight(reg):
 </script>
 </head>
 <body class="edition page-game">
-<a class="skip-link" href="#main" data-i18n="w_skip">Skip to content</a>
+<a class="skip-link" href="#main" {a("w_skip")}>{tx("w_skip")}</a>
 <header>
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
-  <nav class="links" aria-label="Main"><a href="/" data-i18n="w_games">Games</a><a href="tips/">Baylight tips</a><a href="/support/" data-i18n="navSupport">Support</a></nav>
-  <div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>
+  <nav class="links" aria-label="Main"><a href="/" {a("w_games")}>{tx("w_games")}</a><a href="tips/" {a("b_tips")}>{tx("b_tips")}</a><a href="/support/" data-i18n="navSupport">Support</a></nav>
+  <div class="langbox"><label for="lang-switcher" {a("w_lang")}>{tx("w_lang")}</label><nav class="lang"></nav></div>
 </div>
 </header>
 <main id="main">
@@ -1174,15 +1308,15 @@ def render_baylight(reg):
   <div class="col wrap">
     <div class="spread">
       <div class="copy">
-        <span class="tag" data-i18n="w_tagBay">{esc(b["copy"]["en"]["tag"])}</span>
+        <span class="tag" {a("w_tagBay")}>{esc(b["copy"]["en"]["tag"])}</span>
         <div class="id"><img src="/{esc(b["assets"]["icon"])}" alt="" width="{b["assets"]["iconWidth"]}" height="{b["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(b["storeTitle"])}</h1></div>
         <p class="hl" data-i18n="w_bayH">{esc(b["copy"]["en"]["headline"])}</p>
         <p class="lead" data-i18n="baylightDesc">{esc(b["copy"]["en"]["lead"])}</p>
-        <p class="note">{esc(store_status)}</p>
+        <p class="note" {a("b_note")}>{tx("b_note")}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(b["hubPlayLink"])}"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="150" height="58"></a>
           <a class="appstore-badge" href="{esc(b["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
-          <a class="link" href="dock/">{esc(b["copy"]["en"]["ctaBrowser"])}</a>
+          <a class="link" href="dock/" {a("b_dockCta")}>{esc(b["copy"]["en"]["ctaBrowser"])}</a>
         </div>
       </div>
       <div class="shots">
@@ -1193,12 +1327,12 @@ def render_baylight(reg):
 </section>
 
 <div class="col hubbody">
-  <ul class="benefits"><li>No timers, no lives, no pressure: a calm puzzle you play with one thumb.</li><li>Every color has its own pattern, so the game is fully playable with colorblindness.</li><li>Plays offline with no account or sign-in, across 100 short levels.</li></ul>
-  <ul class="hublinks"><li><a href="dock/">Load a dock in your browser</a></li><li><a href="tips/">Baylight tips</a></li></ul>
+  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li></ul>
+  <ul class="hublinks"><li><a href="dock/" {a("b_link1")}>{tx("b_link1")}</a></li><li><a href="tips/" {a("b_tips")}>{tx("b_tips")}</a></li></ul>
   <div class="qr-handoff"><img src="/assets/qr/baylight.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
-    <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
+    <h2 id="h-more" {a("w_more")}>{tx("w_more")}</h2>
     <ul class="minis">
 {chr(10).join(more_items)}
     </ul>
@@ -1206,23 +1340,23 @@ def render_baylight(reg):
 
   <section class="help" aria-labelledby="h-help">
     <h2 id="h-help" data-i18n="navSupport">Support</h2>
-    <h2>Help and contact</h2>
-    <p>Email <a href="mailto:aviisr@aviisrgames.com?subject=Baylight%20support">aviisr@aviisrgames.com</a>. Tell us your device model, your operating system version and what happened. We reply by email.</p>
-    <h2>Common questions</h2>
-    <p><b>A bay jammed.</b> Nothing is lost. Undo is free twice at first, then once after ads start, or restart the level.</p>
-    <p><b>Ads.</b> After Bay 5: a small banner at the top, an occasional full-screen ad after Next, and optional videos for bonuses. No Ads in the shop removes ads.</p>
-    <p><b>I want to stop the usage data.</b> Turn off <b>Settings &gt; Share usage data</b>.</p>
-    <p><b>I want my data deleted.</b> Delete the game to remove everything on your device. For data held by Unity, email us and we will help.</p>
-    <h2>Privacy</h2>
-    <p>Read the <a href="privacy.html">Privacy Policy</a>.</p>
+    <h2 {a("b_helpH")}>{tx("b_helpH")}</h2>
+    <p><span {a("b_mail1")}>{tx("b_mail1")}</span><a href="mailto:aviisr@aviisrgames.com?subject=Baylight%20support">aviisr@aviisrgames.com</a><span {a("b_mail2")}>{tx("b_mail2")}</span></p>
+    <h2 {a("b_faqH")}>{tx("b_faqH")}</h2>
+    <p><b {a("b_q1h")}>{tx("b_q1h")}</b> <span {a("b_q1b")}>{tx("b_q1b")}</span></p>
+    <p><b {a("b_q2h")}>{tx("b_q2h")}</b> <span {a("b_q2b")}>{tx("b_q2b")}</span></p>
+    <p><b {a("b_q3h")}>{tx("b_q3h")}</b> <span {a("b_q3a")}>{tx("b_q3a")}</span><b {a("b_q3s")}>{esc(S["b_q3s"][0])}</b><span {a("b_q3z")}>{tx("b_q3z")}</span></p>
+    <p><b {a("b_q4h")}>{tx("b_q4h")}</b> <span {a("b_q4b")}>{tx("b_q4b")}</span></p>
+    <h2 {a("b_privH")}>{tx("b_privH")}</h2>
+    <p><span {a("b_priv1")}>{tx("b_priv1")}</span><a href="privacy.html" {a("b_privLink")}>{tx("b_privLink")}</a><span {a("b_priv2")}>{tx("b_priv2")}</span></p>
   </section>
   <section class="about" aria-labelledby="h-about">
-    <h2 id="h-about">What makes Baylight different</h2>
-    <p>Many sorting puzzles reward speed or punish a single mistake. Baylight was designed to feel like tidying a loading dock at the end of a shift: slow, satisfying and forgiving. There are no timers and no lives, so you can stop mid-level, think, and come back without losing anything.</p>
-    <p>The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and three matching parcels fill a truck that drives away. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.</p>
-    <p>A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.</p>
-    <p>Accessibility shaped the design from the start. Each color carries its own pattern, so players with color blindness can tell parcels apart by shape alone, and nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.</p>
-    <p>If you want a taste first, the <a href="dock/">browser dock</a> lets you load a puzzle without installing anything. For strategy, read <a href="tips/">Baylight tips: how to clear a dock</a>.</p>
+    <h2 id="h-about" {a("b_aboutH")}>{tx("b_aboutH")}</h2>
+    <p {a("b_about1")}>{tx("b_about1")}</p>
+    <p {a("b_about2")}>{tx("b_about2")}</p>
+    <p {a("b_about3")}>{tx("b_about3")}</p>
+    <p {a("b_about4")}>{tx("b_about4")}</p>
+    <p><span {a("b_about5a")}>{tx("b_about5a")}</span><a href="dock/" {a("b_about5b")}>{tx("b_about5b")}</a><span {a("b_about5c")}>{tx("b_about5c")}</span><a href="tips/" {a("b_about5d")}>{tx("b_about5d")}</a><span {a("b_about5e")}>{tx("b_about5e")}</span></p>
   </section>
 </div>
 
@@ -1235,13 +1369,32 @@ def render_baylight(reg):
 </main>
 <script src="../assets/i18n.js"></script>
 <script>
-  AviisrI18n.init({{
-    supported: ['en'],
-    defaultLang: 'en',
-    translations: {{
-      en: {{ w_skip: "Skip to content", w_games: "Games", w_lang: "Language", w_tagBay: "Sorting puzzle", w_bayH: "Stack three. Ship the truck.", w_ninelyH: "Sudoku that explains every move.", w_mprH: "Deliver before sunrise.", w_more: "More from aviisr games" }}
+  (function () {{
+    var A = {attrs_js};
+    function labels(lang) {{
+      var t = A[lang] || A.en, q;
+      document.title = t.title;
+      q = document.querySelector('meta[name="description"]'); if (q) q.setAttribute('content', t.desc);
+      q = document.querySelector('.appstore-badge'); if (q) q.setAttribute('aria-label', t.appStore);
+      q = document.querySelector('.screens'); if (q) q.setAttribute('aria-label', t.shots);
+      q = document.querySelector('.qr-handoff img'); if (q) q.setAttribute('alt', t.qr);
+      var imgs = document.querySelectorAll('.screens img');
+      for (var i = 0; i < imgs.length && t.alts && t.alts[i]; i++) imgs[i].setAttribute('alt', t.alts[i]);
     }}
-  }});
+    AviisrI18n.init({{
+      supported: ['en', 'he'],
+      defaultLang: 'en',
+      onLanguageChange: labels,
+      translations: {{
+        en: {{
+{js_table(tr_en)}
+        }},
+        he: {{
+{js_table(tr_he)}
+        }}
+      }}
+    }});
+  }})();
 </script>
 <script src="/assets/play-badge.js"></script>
 <script src="/assets/count.js" defer></script>

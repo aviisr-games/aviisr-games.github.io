@@ -10,30 +10,24 @@
  * The /mila/ check below is a second guard in case the include is copied
  * there by mistake. Visitors with Do Not Track or Global Privacy Control
  * are not counted.
+ *
+ * Incoming ?utm_source=&utm_medium=&utm_campaign= on a landing page are
+ * forwarded onto .play-badge and .appstore-badge hrefs only. Without a
+ * valid utm_campaign the buttons are left unchanged. This is not counting
+ * and still runs when the counter is off or the visitor has DNT/GPC set.
  */
 (function () {
   'use strict';
 
   var ENDPOINT = 'https://aviisrgames.goatcounter.com/count';
+  var APPLE_PT = '129578315';
+  var UTM_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 
   // Playables call this defensively: if (window.aviisrCount) window.aviisrCount('play_start/ninely');
   // It stays a no-op whenever the counter is disabled (see the guards below).
   window.aviisrCount = function () {};
 
-  if (!ENDPOINT) return;
   if (/^\/mila(\/|$)/.test(location.pathname)) return;
-  if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
-
-  function send(path, isEvent) {
-    var q = 'p=' + encodeURIComponent(path) + (isEvent ? '&e=true' : '');
-    if (!isEvent && document.referrer) {
-      try { q += '&r=' + encodeURIComponent(new URL(document.referrer).origin); } catch (e) { /* ignore */ }
-    }
-    q += '&rnd=' + Math.random().toString(36).slice(2);
-    var img = new Image();
-    img.referrerPolicy = 'no-referrer';
-    img.src = ENDPOINT + '?' + q;
-  }
 
   // Product and destination exclusions (Mila is COPPA-protected and never tracked from any surface).
   var EXCLUDED_PACKAGES = { 'com.aviisr.mila': true };
@@ -51,6 +45,70 @@
       if (u.origin === location.origin && /^\/mila(\/|$)/.test(u.pathname)) return true;
     } catch (e) { /* ignore */ }
     return false;
+  }
+
+  function utmValue(name) {
+    try {
+      var v = new URLSearchParams(location.search).get(name);
+      if (v && UTM_RE.test(v)) return v;
+    } catch (e) { /* ignore */ }
+    return '';
+  }
+
+  function campaign() {
+    return utmValue('utm_campaign');
+  }
+
+  // Forward landing-page UTMs onto store badges. No-ops when utm_campaign is absent or unsafe.
+  function applyIncomingUtm() {
+    try {
+      var source = utmValue('utm_source');
+      var medium = utmValue('utm_medium');
+      var camp = campaign();
+      if (!camp) return;
+      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"]');
+      for (var i = 0; i < playLinks.length; i++) {
+        if (isExcludedLink(playLinks[i])) continue;
+        try {
+          var u = new URL(playLinks[i].href, location.href);
+          if (source) u.searchParams.set('utm_source', source);
+          if (medium) u.searchParams.set('utm_medium', medium);
+          u.searchParams.set('utm_campaign', camp);
+          var refParts = [];
+          if (source) refParts.push('utm_source=' + source);
+          if (medium) refParts.push('utm_medium=' + medium);
+          refParts.push('utm_campaign=' + camp);
+          u.searchParams.set('referrer', refParts.join('&'));
+          playLinks[i].setAttribute('href', u.toString());
+        } catch (err) { /* ignore one link */ }
+      }
+      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"]');
+      for (var j = 0; j < appleLinks.length; j++) {
+        if (isExcludedLink(appleLinks[j])) continue;
+        try {
+          var a = new URL(appleLinks[j].href, location.href);
+          a.searchParams.set('pt', APPLE_PT);
+          a.searchParams.set('ct', camp);
+          a.searchParams.set('mt', '8');
+          appleLinks[j].setAttribute('href', a.toString());
+        } catch (err) { /* ignore one link */ }
+      }
+    } catch (e) { /* never throw into the page */ }
+  }
+  applyIncomingUtm();
+
+  if (!ENDPOINT) return;
+  if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+
+  function send(path, isEvent) {
+    var q = 'p=' + encodeURIComponent(path) + (isEvent ? '&e=true' : '');
+    if (!isEvent && document.referrer) {
+      try { q += '&r=' + encodeURIComponent(new URL(document.referrer).origin); } catch (e) { /* ignore */ }
+    }
+    q += '&rnd=' + Math.random().toString(36).slice(2);
+    var img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.src = ENDPOINT + '?' + q;
   }
 
   // Named events: path-like names only (no ids, no free text), each sent at most once per page view.
@@ -74,19 +132,37 @@
   // yt_land/<page>: the visitor came from a link on the aviisr games YouTube channel (?src=yt).
   if (/[?&]src=yt(&|$)/.test(location.search)) send('yt_land' + location.pathname, true);
 
-  // store_click/<package>/<page>: counted once per link per page view (excluding Mila).
+  // store_click/<package-or-id>/<page>[/<campaign>]: once per link per page view (excluding Mila).
+  // Play ids stay as the Android package; App Store ids are prefixed with "id".
+  // A valid incoming utm_campaign is appended so clicks can be split in GoatCounter.
+  // Without a campaign, the Play event path is unchanged from before this change.
   var clicked = {};
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href*="play.google.com/store/apps/details"], a[href*="apps.apple.com/"]') : null;
     if (!a || isExcludedLink(a)) return;
-    if (a.href.indexOf('play.google.com/store/apps/details') === -1) return;
-    var m = /[?&]id=([\w.]+)/.exec(a.href);
-    var pkg = m ? m[1] : 'unknown';
-    if (EXCLUDED_PACKAGES[pkg]) return;
-    var key = pkg + location.pathname;
+    var href = a.href || a.getAttribute('href') || '';
+    var isPlay = href.indexOf('play.google.com/store/apps/details') !== -1;
+    var apple = /apps\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[\w-]+\/)?id(\d+)/i.exec(href);
+    if (!isPlay && !apple) return;
+    var id;
+    if (isPlay) {
+      var m = /[?&]id=([\w.]+)/.exec(href);
+      id = m ? m[1] : 'unknown';
+      if (EXCLUDED_PACKAGES[id]) return;
+    } else {
+      id = 'id' + apple[1];
+      if (EXCLUDED_APPLE_IDS[apple[1]]) return;
+    }
+    var key = id + location.pathname;
     if (clicked[key]) return;
     clicked[key] = true;
-    send('store_click/' + pkg + location.pathname, true);
+    var path = 'store_click/' + id + location.pathname;
+    var camp = campaign();
+    if (camp) {
+      if (path.charAt(path.length - 1) !== '/') path += '/';
+      path += camp;
+    }
+    send(path, true);
   }, true);
 
   // card_click/<game>/<play|hub>: home page cards, derived from the link target (never /mila/).

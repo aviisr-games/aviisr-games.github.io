@@ -108,6 +108,8 @@ BAYLIGHT_W01_SLUGS = {f'baylight-{t}-w01{sfx}' for t in _W01_TOKENS for sfx in (
 BAYLIGHT_SOCIAL_SLUGS = {f'baylight-{c}-{w}{sfx}' for c in ('ytshorts', 'tiktok', 'reels', 'fbpage')
                          for w in ('w02', 'w03', 'w04') for sfx in ('', '-ios')}
 
+BAYLIGHT_SOCIAL_PPID = '93a75d68-b226-435b-a485-d3694eeb4cb0'
+
 
 class GoLinksGeneratedPagesTests(unittest.TestCase):
 
@@ -125,7 +127,11 @@ class GoLinksGeneratedPagesTests(unittest.TestCase):
             self.assertNotIn('com.aviisr.mila', target.lower(), slug)
             self.assertNotIn('6827490842', target, slug)
             if slug.endswith('-ios'):
-                self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?ct=baylight-[a-z0-9-]+-w0[1-4]&mt=8$', slug)
+                if slug in BAYLIGHT_SOCIAL_SLUGS:
+                    # Social clips land on the approved custom product page "Social video - calm sorting".
+                    self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?ct=baylight-[a-z0-9-]+-w0[2-4]&mt=8&ppid=' + BAYLIGHT_SOCIAL_PPID + '$', slug)
+                else:
+                    self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?ct=baylight-[a-z0-9-]+-w0[1-4]&mt=8$', slug)
                 self.assertLessEqual(len(target.split('ct=')[1].split('&')[0]), 40, slug)
             elif slug.startswith('baylight-') and slug[-4:] in ('-w01', '-w02', '-w03', '-w04'):
                 self.assertIn('referrer=utm_source%3D', target, slug)

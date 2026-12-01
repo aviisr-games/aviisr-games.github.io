@@ -87,7 +87,7 @@
           "hubLead": "Number puzzles with Smart Hints that explain every step.",
           "ctaBrowser": "Play today's puzzle",
           "ctaHub": "Discover Ninely",
-          "storeStatus": "Google Play (IL, US) · Not on iPhone yet",
+          "storeStatus": "Google Play · Not on iPhone yet",
           "caption": "From the app · Smart Hints"
         },
         "he": {
@@ -98,7 +98,7 @@
           "hubLead": "פאזלי מספרים עם רמזים חכמים שמסבירים כל צעד.",
           "ctaBrowser": "לשחק בפאזל של היום",
           "ctaHub": "להכיר את Ninely",
-          "storeStatus": "Google Play (ישראל וארה״ב) · עדיין לא ב-iPhone",
+          "storeStatus": "Google Play · עדיין לא ב-iPhone",
           "caption": "מתוך האפליקציה · רמזים חכמים"
         },
         "ar": {
@@ -188,7 +188,7 @@
           "headline": "2030. Can you hold the region for one term?",
           "lead": "A political strategy sim, set in an invented 2030. Pick one of 8 capitals and read tomorrow's front page. All events are fiction.",
           "ctaBrowser": "Try the 3-month briefing",
-          "storeStatus": "Google Play (IL, US) & App Store · Fiction"
+          "storeStatus": "Google Play & App Store · Fiction"
         },
         "he": {
           "tag": "סימולציה פוליטית",
@@ -196,7 +196,7 @@
           "headline": "2030. תצליחו להחזיק את האזור קדנציה אחת?",
           "lead": "סימולציית אסטרטגיה פוליטית בשנת 2030 בדיונית. בחרו אחת מ-8 בירות וקראו את העיתון של מחר. כל האירועים בדיוניים.",
           "ctaBrowser": "לנסות את התדריך בן 3 החודשים",
-          "storeStatus": "Google Play (ישראל וארה״ב) ו-App Store · בדיוני"
+          "storeStatus": "Google Play ו-App Store · בדיוני"
         },
         "ar": {
           "tag": "محاكاة سياسية",
@@ -282,7 +282,7 @@
           "headline": "Stack three. Ship the truck.",
           "lead": "Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.",
           "ctaBrowser": "Load a dock in your browser",
-          "storeStatus": "Google Play & App Store (IL, US)"
+          "storeStatus": "Google Play & App Store"
         },
         "he": {
           "tag": "פאזל מיון",
@@ -290,7 +290,7 @@
           "headline": "ערמו שלושה. שלחו את המשאית.",
           "lead": "הקישו על רציף, ערמו שלושה זהים ושלחו את המשאית. פאזל מיון באגודל אחת בסבבים קצרים.",
           "ctaBrowser": "לנסות רציף בדפדפן",
-          "storeStatus": "Google Play ו-App Store (ישראל וארה״ב)"
+          "storeStatus": "Google Play ו-App Store"
         },
         "ar": {
           "tag": "لغز فرز",
@@ -370,7 +370,7 @@
           "headline": "Deliver before sunrise.",
           "lead": "Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game with no forced ads during rides.",
           "ctaBrowser": null,
-          "storeStatus": "Google Play (IL, US)"
+          "storeStatus": "Google Play"
         },
         "he": {
           "tag": "ארקייד אופניים",
@@ -378,7 +378,7 @@
           "headline": "חלקו את העיתונים לפני הזריחה.",
           "lead": "רכבו במסלול הבוקר, זרקו את העיתון ומסרו לפני הזריחה. משחק ארקייד באגודל אחת, בלי פרסומות כפויות באמצע רכיבה.",
           "ctaBrowser": null,
-          "storeStatus": "Google Play (ישראל וארה״ב)"
+          "storeStatus": "Google Play"
         },
         "ar": {
           "tag": "أركيد دراجات",
@@ -459,7 +459,7 @@
           "headline": "A little English, at home.",
           "lead": "English practice for Hebrew-speaking children in grades 1–6, through words, sounds and short stories. No ads or accounts.",
           "ctaBrowser": "Printable worksheets (HE/EN)",
-          "storeStatus": "Google Play (IL, US) · App Store (Israel)"
+          "storeStatus": "Google Play · App Store (Israel)"
         },
         "he": {
           "tag": "אנגלית לילדים",
@@ -467,7 +467,7 @@
           "headline": "מתרגלים אנגלית בבית.",
           "lead": "ילדים דוברי עברית בכיתות א׳–ו׳ מתרגלים אנגלית בעזרת מילים, צלילים וסיפורים קצרים. בלי פרסומות ובלי חשבון.",
           "ctaBrowser": "דפי עבודה להדפסה, בחינם",
-          "storeStatus": "Google Play (ישראל וארה״ב) · App Store (ישראל)"
+          "storeStatus": "Google Play · App Store (ישראל)"
         }
       },
       "worksheets": [

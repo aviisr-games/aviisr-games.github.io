@@ -32,13 +32,13 @@ def platform_lines(games):
         mkts = g.get('appStore', {}).get('markets', [])
         if lang == 'en':
             name = g['shortTitle']
-            scope = 'Israel' if mkts == ['IL'] else ', '.join(mkts)
+            scope = 'Israel' if mkts == ['IL'] else ''
         elif lang == 'he':
             name = g['storeTitle'].split(' · ')[0]
-            scope = 'ישראל' if mkts == ['IL'] else 'ישראל וארה״ב'
+            scope = 'ישראל' if mkts == ['IL'] else ''
         else:
             name = g['shortTitle']
-            scope = 'إسرائيل' if mkts == ['IL'] else 'متاح عالمياً'
+            scope = 'إسرائيل' if mkts == ['IL'] else ''
         return f'{name} ({scope})' if scope else name
 
     def join_list(items, sep, last):
@@ -49,11 +49,11 @@ def platform_lines(games):
     ios_ar = join_list([fmt_ios(g, 'ar') for g in ios_apps], '، ', ' و')
 
     en = (
-        f'{gp_live} apps on Google Play (IL, US). '
+        f'{gp_live} apps on Google Play. '
         f'{ios_en} are also on the App Store; the other {android_only} games are Android-only for now, with browser previews below.'
     )
     he = (
-        f'{gp_live} אפליקציות ב-Google Play (ישראל וארה״ב). '
+        f'{gp_live} אפליקציות ב-Google Play. '
         f'{ios_he} זמינות גם ב-App Store; {android_only} המשחקים האחרים זמינים כרגע ל-Android בלבד, עם גרסאות דפדפן להלן.'
     )
     ar = (
@@ -1112,8 +1112,8 @@ BAYLIGHT_STRINGS = [
     ('w_lang', 'Language', 'שפה'),
     ('w_tagBay', 'Sorting puzzle', 'פאזל מיון'),
     ('w_bayH', 'Stack three. Ship the truck.', 'ערמו שלושה. שלחו את המשאית.'),
-    ('b_note', 'Google Play & App Store (IL, US) · Verified {verified}',
-     'חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android (ישראל וארה״ב). נבדק ב-{verified_he}'),
+    ('b_note', 'Google Play & App Store · Verified {verified}',
+     'חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android. נבדק ב-{verified_he}'),
     ('b_dockCta', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
     ('b_ben1', 'No timers, no lives, no pressure: a calm puzzle you play with one thumb.',
      'בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.'),
@@ -1972,7 +1972,7 @@ def render_me2030_en(reg):
         <p class="hl">{esc(me["copy"]["en"]["headline"])}</p>
         <p class="lead">Pick one of eight capitals, take the chair, and govern one month at a time through a term of six to eight months. Each month one decision is enough (a second is optional), then one tap prints the morning paper and tomorrow's front page shows what your choices did.</p>
         <p class="lead">New players get a short guided first term that ends at their first paper, and every finished term builds a career: Rising Leader, Negotiator, Strategist, Veteran, Statesman.</p>
-        <p class="note">Google Play (IL, US) &amp; App Store - Verified {esc(me["verifiedOn"])}</p>
+        <p class="note">Google Play &amp; App Store - Verified {esc(me["verifiedOn"])}</p>
         <div class="acts">
           <a class="btn" href="briefing/">Play the 3-month briefing</a>
           <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
@@ -2169,7 +2169,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all five titles on Google Play (IL, US), with Middle East 2030, Baylight (IL, US) and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2188,7 +2188,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. חמשת הכותרים הפומביים שלנו זמינים ב-Google Play (ישראל וארה״ב), כאשר Middle East 2030, Baylight (ישראל וארה״ב) ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2207,7 +2207,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الخمسة على Google Play، كما تتوفر Middle East 2030 وBaylight (عالمياً وإسرائيل والولايات المتحدة) وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',

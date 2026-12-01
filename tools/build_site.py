@@ -1733,7 +1733,7 @@ def render_rayvane(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(p["storeTitle"])} · Light-reflection puzzle for Android</title>
-<meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.">
+<meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.">
 <link rel="canonical" href="https://aviisrgames.com/rayvane/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(p["storeTitle"])}">
@@ -1750,7 +1750,7 @@ def render_rayvane(reg):
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "RayVane: Light Puzzle",
-  "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.",
+  "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.",
   "url": "https://aviisrgames.com/rayvane/",
   "genre": ["Puzzle"],
   "gamePlatform": ["Android"],
@@ -1796,7 +1796,7 @@ def render_rayvane(reg):
 <div class="col hubbody">
   <div data-lang="en" lang="en" dir="ltr" class="about">
     <h2>About the Game</h2>
-    <p>RayVane is a light-reflection puzzle. Drag to aim a beam that bounces off mirrors, rails and bumpers, and light every numbered lamp.</p>
+    <p>RayVane is a light-reflection puzzle. Drag to aim a beam that bounces off walls, mirrors, rails and bumpers, and light every numbered lamp.</p>
     <ul class="benefits">
       <li>54 free levels across 5 districts, plus the first level of the Prism chapter free (level 55)</li>
       <li>11 more Prism levels in the optional Prism Pack</li>
@@ -1808,7 +1808,7 @@ def render_rayvane(reg):
   </div>
   <div data-lang="he" lang="he" dir="rtl" class="about">
     <h2>על המשחק</h2>
-    <p>RayVane הוא פאזל החזרי אור. גררו כדי לכוון קרן שניתזת ממראות, מסילות ובולמים, והדליקו כל מנורה ממוספרת.</p>
+    <p>RayVane הוא פאזל החזרי אור. גררו כדי לכוון קרן שניתזת מקירות, מראות, מסילות ובולמים, והדליקו כל מנורה ממוספרת.</p>
     <ul class="benefits">
       <li>54 שלבים חינם ב-5 שכונות, ובנוסף השלב הראשון בפרק הפריזמה חינם (שלב 55)</li>
       <li>11 שלבי פריזמה נוספים בחבילת הפריזמה האופציונלית</li>
@@ -1820,7 +1820,7 @@ def render_rayvane(reg):
   </div>
   <div data-lang="ar" lang="ar" dir="rtl" class="about">
     <h2>عن اللعبة</h2>
-    <p>RayVane لغز انعكاس الضوء. اسحب لتوجيه شعاع يرتد عن المرايا والسكك والمصدات، وأضئ كل مصباح مرقّم.</p>
+    <p>RayVane لغز انعكاس الضوء. اسحب لتوجيه شعاع يرتد عن الجدران والمرايا والسكك والمصدات، وأضئ كل مصباح مرقّم.</p>
     <ul class="benefits">
       <li>54 مستوى مجانيًا في 5 أحياء، إضافةً إلى أول مستوى في فصل المنشور مجانًا (المستوى 55)</li>
       <li>11 مستوى إضافيًا من المنشور في حزمة المنشور الاختيارية</li>

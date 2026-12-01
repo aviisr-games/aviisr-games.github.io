@@ -311,7 +311,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight and Mila. Five games on Google Play now; Middle East 2030, Baylight and Mila (Israel) also on iPhone.">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight and Mila (Israel) also on iPhone.">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -1654,6 +1654,237 @@ def render_paper_route(reg):
 '''
 
 
+def render_rayvane(reg):
+    games = reg['games']
+    by_id = {g['id']: g for g in games}
+    p = by_id['rayvane']
+    siblings = [by_id['ninely'], by_id['baylight']]
+    shots = p['assets']['screenshots']
+    imgs = []
+    for idx, s in enumerate(shots):
+        attr = 'fetchpriority="high"' if idx == 0 else 'loading="lazy"'
+        imgs.append(
+            f'<img src="/{esc(s["src"])}" width="{s["width"]}" height="{s["height"]}" '
+            f'{attr} decoding="async" alt="{esc(s["alt"]["en"])}">'
+        )
+    more_items = []
+    for sib in siblings:
+        key = 'w_ninelyH' if sib['id'] == 'ninely' else 'w_bayH'
+        more_items.append(
+            f'      <li><a class="mini" data-world="{esc(sib["id"])}" href="/{esc(sib["hub"])}">'
+            f'<img src="/{esc(sib["assets"]["icon"])}" alt="" width="{sib["assets"]["iconWidth"]}" height="{sib["assets"]["iconHeight"]}">'
+            f'<span><b>{esc(sib["storeTitle"])}</b><span data-i18n="{key}">{esc(sib["copy"]["en"]["headline"])}</span></span></a></li>'
+        )
+    translations = {
+        'en': {
+            'w_skip': 'Skip to content',
+            'w_games': 'Games',
+            'navSupport': 'Support',
+            'w_lang': 'Language',
+            'w_tagRv': p['copy']['en']['tag'],
+            'w_rvH': p['copy']['en']['headline'],
+            'rvDesc': p['copy']['en']['lead'],
+            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Android only for now · Verified {p["verifiedOn"]}',
+            'androidOnly': 'Android only for now',
+            'w_ninelyH': siblings[0]['copy']['en']['headline'],
+            'w_bayH': siblings[1]['copy']['en']['headline'],
+            'w_more': 'More from aviisr games',
+            'navPrivacy': 'Privacy Policy',
+            'navAllGames': 'All Games',
+        },
+        'he': {
+            'w_skip': 'דלגו לתוכן',
+            'w_games': 'משחקים',
+            'navSupport': 'תמיכה',
+            'w_lang': 'שפה',
+            'w_tagRv': p['copy']['he']['tag'],
+            'w_rvH': p['copy']['he']['headline'],
+            'rvDesc': p['copy']['he']['lead'],
+            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · ל-Android בלבד כרגע · אומת {p["verifiedOn"]}',
+            'androidOnly': 'ל-Android בלבד כרגע',
+            'w_ninelyH': siblings[0]['copy']['he']['headline'],
+            'w_bayH': siblings[1]['copy']['he']['headline'],
+            'w_more': 'עוד מ-aviisr games',
+            'navPrivacy': 'מדיניות פרטיות',
+            'navAllGames': 'כל המשחקים',
+        },
+        'ar': {
+            'w_skip': 'تخطَّ إلى المحتوى',
+            'w_games': 'الألعاب',
+            'navSupport': 'الدعم',
+            'w_lang': 'اللغة',
+            'w_tagRv': p['copy']['ar']['tag'],
+            'w_rvH': p['copy']['ar']['headline'],
+            'rvDesc': p['copy']['ar']['lead'],
+            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · لنظام Android فقط حاليًا · {p["verifiedOn"]}',
+            'androidOnly': 'لنظام Android فقط حاليًا',
+            'w_ninelyH': siblings[0]['copy']['ar']['headline'],
+            'w_bayH': siblings[1]['copy']['ar']['headline'],
+            'w_more': 'المزيد من aviisr games',
+            'navPrivacy': 'سياسة الخصوصية',
+            'navAllGames': 'جميع الألعاب',
+        },
+    }
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(p["storeTitle"])} · Light-reflection puzzle for Android</title>
+<meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.">
+<link rel="canonical" href="https://aviisrgames.com/rayvane/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{esc(p["storeTitle"])}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aviisrgames.com/rayvane/">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/rayvane.jpg">
+<meta property="og:description" content="{esc(p["copy"]["en"]["headline"])}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/pilot-2.css">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "RayVane: Light Puzzle",
+  "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.",
+  "url": "https://aviisrgames.com/rayvane/",
+  "genre": ["Puzzle"],
+  "gamePlatform": ["Android"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android",
+  "inLanguage": ["en", "he", "ar"],
+  "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }}
+}}
+</script>
+</head>
+<body class="edition page-game">
+<a class="skip-link" href="#main" data-i18n="w_skip">Skip to content</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="Main"><a href="/" data-i18n="w_games">Games</a><a href="/support/" data-i18n="navSupport">Support</a></nav>
+  <div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>
+</div>
+</header>
+<main id="main">
+<section class="mast" data-world="rayvane" aria-labelledby="h-hub">
+  <div class="col wrap">
+    <div class="spread">
+      <div class="copy">
+        <span class="tag" data-i18n="w_tagRv">{esc(p["copy"]["en"]["tag"])}</span>
+        <div class="id"><img src="/{esc(p["assets"]["icon"])}" alt="" width="{p["assets"]["iconWidth"]}" height="{p["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(p["storeTitle"])}</h1></div>
+        <p class="hl" data-i18n="w_rvH">{esc(p["copy"]["en"]["headline"])}</p>
+        <p class="lead" data-i18n="rvDesc">{esc(p["copy"]["en"]["lead"])}</p>
+        <p class="note" data-i18n="w_storeStatus">{esc(translations["en"]["w_storeStatus"])}</p>
+        <div class="acts">
+          <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="RayVane" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: RayVane" width="150" height="58"></a>
+          <p class="ios-note" data-i18n="androidOnly">Android only for now</p>
+        </div>
+      </div>
+      <div class="shots">
+        <div class="screens" role="region" aria-label="RayVane screenshots" tabindex="0">{''.join(imgs)}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="col hubbody">
+  <div data-lang="en" lang="en" dir="ltr" class="about">
+    <h2>About the Game</h2>
+    <p>RayVane is a light-reflection puzzle. Drag to aim a beam that bounces off mirrors, rails and bumpers, and light every numbered lamp.</p>
+    <ul class="benefits">
+      <li>54 free levels across 5 districts, plus the first level of the Prism chapter free (level 55)</li>
+      <li>11 more Prism levels in the optional Prism Pack</li>
+      <li>Daily Shot: a fresh puzzle every day</li>
+      <li>Night Shift mode</li>
+      <li>14 languages, including Hebrew and Arabic</li>
+      <li>Free to play on Android</li>
+    </ul>
+  </div>
+  <div data-lang="he" lang="he" dir="rtl" class="about">
+    <h2>על המשחק</h2>
+    <p>RayVane הוא פאזל החזרי אור. גררו כדי לכוון קרן שניתזת ממראות, מסילות ובולמים, והדליקו כל מנורה ממוספרת.</p>
+    <ul class="benefits">
+      <li>54 שלבים חינם ב-5 שכונות, ובנוסף השלב הראשון בפרק הפריזמה חינם (שלב 55)</li>
+      <li>11 שלבי פריזמה נוספים בחבילת הפריזמה האופציונלית</li>
+      <li>Daily Shot: חידה חדשה בכל יום</li>
+      <li>מצב Night Shift</li>
+      <li>14 שפות, כולל עברית וערבית</li>
+      <li>חינם לשחק ב-Android</li>
+    </ul>
+  </div>
+  <div data-lang="ar" lang="ar" dir="rtl" class="about">
+    <h2>عن اللعبة</h2>
+    <p>RayVane لغز انعكاس الضوء. اسحب لتوجيه شعاع يرتد عن المرايا والسكك والمصدات، وأضئ كل مصباح مرقّم.</p>
+    <ul class="benefits">
+      <li>54 مستوى مجانيًا في 5 أحياء، إضافةً إلى أول مستوى في فصل المنشور مجانًا (المستوى 55)</li>
+      <li>11 مستوى إضافيًا من المنشور في حزمة المنشور الاختيارية</li>
+      <li>Daily Shot: لغز جديد كل يوم</li>
+      <li>وضع Night Shift</li>
+      <li>14 لغة، منها العبرية والعربية</li>
+      <li>مجانية اللعب على Android</li>
+    </ul>
+  </div>
+  <ul class="hublinks"><li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
+
+  <section class="more" aria-labelledby="h-more">
+    <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
+    <ul class="minis">
+{chr(10).join(more_items)}
+    </ul>
+  </section>
+
+  <section class="help" aria-labelledby="h-help">
+    <h2 id="h-help" data-i18n="navSupport">Support</h2>
+    <div data-lang="en" lang="en" dir="ltr">
+      <h2>Support and Contact</h2>
+      <p>Found a problem or have an idea? Write to us with your device model and what happened:</p>
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <p><a href="privacy.html">Read our Privacy Policy →</a></p>
+    </div>
+    <div data-lang="he" lang="he" dir="rtl">
+      <h2>תמיכה ויצירת קשר</h2>
+      <p>מצאתם בעיה או יש לכם רעיון? כתבו לנו עם דגם המכשיר ומה קרה:</p>
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <p><a href="privacy.html">לקריאת מדיניות הפרטיות שלנו ←</a></p>
+    </div>
+    <div data-lang="ar" lang="ar" dir="rtl">
+      <h2>الدعم والتواصل</h2>
+      <p>وجدت مشكلة أو لديك فكرة؟ راسلنا مع طراز جهازك وما حدث:</p>
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <p><a href="privacy.html">اقرأ سياسة الخصوصية ←</a></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© aviisr games · <a href="/support/" data-i18n="navSupport">Support</a> · <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a> · <a href="/" data-i18n="navAllGames">All Games</a></div>
+  </div>
+</footer>
+</main>
+<script src="../assets/i18n.js"></script>
+<script>
+  AviisrI18n.init({{
+    supported: ['en', 'he', 'ar'],
+    defaultLang: 'en',
+    translations: {json.dumps(translations, ensure_ascii=False, indent=6)}
+  }});
+</script>
+<script src="/assets/play-badge.js"></script>
+<script src="/assets/count.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+
 def render_me2030_en(reg):
     games = reg['games']
     by_id = {g['id']: g for g in games}
@@ -2260,6 +2491,7 @@ TARGETS = [
     ('mila/index.html', render_mila),
     ('baylight/index.html', render_baylight),
     ('paper-route/index.html', render_paper_route),
+    ('rayvane/index.html', render_rayvane),
     ('middle-east-2030/index.html', render_me2030_en),
     ('middle-east-2030/he/index.html', render_me2030_he),
     ('about/index.html', render_about),

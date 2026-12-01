@@ -19,7 +19,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent.parent
 
 # Studio pages plus allowlisted app folders. Non-allowlisted pages are not scanned.
-ALLOWLIST_DIRS = ['ninely', 'middle-east-2030', 'redline-2030', 'paper-route', 'morning-route', 'baylight', 'mila']
+ALLOWLIST_DIRS = ['ninely', 'middle-east-2030', 'redline-2030', 'paper-route', 'morning-route', 'baylight', 'mila', 'rayvane']
 STUDIO_PAGES = ['index.html']
 
 PLAY_RE = re.compile(r'https://play\.google\.com/store/apps/details\?id=([\w.]+)')

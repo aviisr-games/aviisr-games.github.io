@@ -71,7 +71,8 @@ class AllowlistTests(unittest.TestCase):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         pkgs = set(re.findall(r'play\.google\.com/store/apps/details\?id=([\w.]+)', html))
         self.assertEqual(pkgs, {'com.aviisrgames.ninely', 'com.aviisrgames.middleeast2030',
-                                'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila'})
+                                'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
+                                'com.aviisrgames.beamwise'})
         apple_ids = set(re.findall(r'apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[\w-]+/)?id(\d+)', html))
         self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256'})
 
@@ -116,7 +117,7 @@ class LinkNameTests(unittest.TestCase):
     def test_homepage_more_links_carry_a_hidden_app_name(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         mores = re.findall(r'<a class="app-more"[^>]*>(.*?)</a>', html, re.S)
-        self.assertEqual(len(mores), 5)
+        self.assertEqual(len(mores), 6)
         for m in mores:
             self.assertIn('class="sr-only"', m)
 

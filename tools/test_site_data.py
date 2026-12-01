@@ -87,7 +87,8 @@ class SiteDataTests(unittest.TestCase):
         about = (ROOT / 'about/index.html').read_text(encoding='utf-8')
         self.assertIn('App Store in Israel', about)
         self.assertIn('Baylight (IL, US)', about)
-        self.assertNotIn('beamwise', HOME.lower())
+        # The Play package id is still com.aviisrgames.beamwise; the former name must not appear in visible copy.
+        self.assertNotIn('beamwise', HOME.lower().replace('com.aviisrgames.beamwise', ''))
         self.assertNotIn('beamwise', about.lower())
         self.assertTrue((ROOT / 'beamwise/index.html').is_file())
         self.assertTrue((ROOT / 'beamwise/privacy.html').is_file())

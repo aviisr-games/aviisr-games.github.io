@@ -516,6 +516,119 @@
           "enBtn": "🖨️ Print Practice Sheet (Grade 5)"
         }
       ]
+    },
+    {
+      "id": "rayvane",
+      "storeTitle": "RayVane: Light Puzzle",
+      "shortTitle": "RayVane",
+      "publicVisibility": "portfolio",
+      "promote": true,
+      "verifiedOn": "2026-12-01",
+      "hub": "rayvane/",
+      "browser": null,
+      "support": "rayvane/#h-help",
+      "privacy": "rayvane/privacy.html",
+      "playLink": "https://play.google.com/store/apps/details?id=com.aviisrgames.beamwise&utm_source=aviisrgames&utm_medium=home&utm_campaign=rayvane-home",
+      "hubPlayLink": "https://play.google.com/store/apps/details?id=com.aviisrgames.beamwise&utm_source=aviisrgames&utm_medium=hub&utm_campaign=rayvane-hub",
+      "googlePlay": {
+        "package": "com.aviisrgames.beamwise",
+        "status": "live",
+        "markets": [
+          "IL",
+          "US"
+        ]
+      },
+      "appStore": {
+        "status": "none",
+        "markets": []
+      },
+      "analytics": true,
+      "crossPromo": true,
+      "paperColor": "#2ec4b6",
+      "posterLetter": "R",
+      "languages": [
+        "en",
+        "he",
+        "ar"
+      ],
+      "assets": {
+        "icon": "assets/icons/rayvane.webp",
+        "iconWidth": 128,
+        "iconHeight": 128,
+        "iconOrigin": "RayVane app icon (aviisr-games/one-spark, release/1.3)",
+        "screenshots": [
+          {
+            "src": "assets/screens/rayvane-1.webp",
+            "width": 540,
+            "height": 960,
+            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "alt": {
+              "en": "Drag to aim a beam and light every numbered lamp",
+              "he": "\u05d2\u05e8\u05e8\u05d5 \u05db\u05d3\u05d9 \u05dc\u05db\u05d5\u05d5\u05df \u05e7\u05e8\u05df \u05d5\u05dc\u05d4\u05d3\u05dc\u05d9\u05e7 \u05db\u05dc \u05de\u05e0\u05d5\u05e8\u05d4 \u05de\u05de\u05d5\u05e1\u05e4\u05e8\u05ea",
+              "ar": "\u0627\u0633\u062d\u0628 \u0644\u062a\u0648\u062c\u064a\u0647 \u0627\u0644\u0634\u0639\u0627\u0639 \u0648\u0625\u0636\u0627\u0621\u0629 \u0643\u0644 \u0645\u0635\u0628\u0627\u062d \u0645\u0631\u0642\u0651\u0645"
+            }
+          },
+          {
+            "src": "assets/screens/rayvane-2.webp",
+            "width": 540,
+            "height": 960,
+            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "alt": {
+              "en": "Five districts of light puzzles on the sky map",
+              "he": "\u05d7\u05de\u05e9 \u05e9\u05db\u05d5\u05e0\u05d5\u05ea \u05e9\u05dc \u05d7\u05d9\u05d3\u05d5\u05ea \u05d0\u05d5\u05e8 \u05e2\u05dc \u05de\u05e4\u05ea \u05d4\u05e9\u05de\u05d9\u05d9\u05dd",
+              "ar": "\u062e\u0645\u0633\u0629 \u0623\u062d\u064a\u0627\u0621 \u0645\u0646 \u0623\u0644\u063a\u0627\u0632 \u0627\u0644\u0636\u0648\u0621 \u0639\u0644\u0649 \u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u0633\u0645\u0627\u0621"
+            }
+          },
+          {
+            "src": "assets/screens/rayvane-3.webp",
+            "width": 540,
+            "height": 960,
+            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "alt": {
+              "en": "The Prism chapter bends light into new shapes",
+              "he": "\u05e4\u05e8\u05e7 \u05d4\u05e4\u05e8\u05d9\u05d6\u05de\u05d4 \u05de\u05e4\u05e6\u05dc \u05d0\u05ea \u05d4\u05d0\u05d5\u05e8 \u05dc\u05e6\u05d5\u05e8\u05d5\u05ea \u05d7\u05d3\u05e9\u05d5\u05ea",
+              "ar": "\u0641\u0635\u0644 \u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u064a\u0643\u0633\u0631 \u0627\u0644\u0636\u0648\u0621 \u0625\u0644\u0649 \u0623\u0634\u0643\u0627\u0644 \u062c\u062f\u064a\u062f\u0629"
+            }
+          },
+          {
+            "src": "assets/screens/rayvane-4.webp",
+            "width": 540,
+            "height": 960,
+            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "alt": {
+              "en": "A new Daily Shot every day",
+              "he": "Daily Shot \u05d7\u05d3\u05e9 \u05d1\u05db\u05dc \u05d9\u05d5\u05dd",
+              "ar": "Daily Shot \u062c\u062f\u064a\u062f \u0643\u0644 \u064a\u0648\u0645"
+            }
+          }
+        ]
+      },
+      "copy": {
+        "en": {
+          "tag": "Light puzzle",
+          "shortCategory": "Light puzzle",
+          "headline": "Aim the beam. Light every lamp.",
+          "lead": "Drag to aim a beam of light that bounces off mirrors, rails and bumpers to light up numbered lamps. 54 free levels, a daily puzzle and 14 languages.",
+          "ctaBrowser": null,
+          "storeStatus": "Google Play (IL, US)"
+        },
+        "he": {
+          "tag": "\u05e4\u05d0\u05d6\u05dc \u05d0\u05d5\u05e8",
+          "shortCategory": "\u05e4\u05d0\u05d6\u05dc \u05d0\u05d5\u05e8",
+          "headline": "\u05db\u05d5\u05d5\u05e0\u05d5 \u05d0\u05ea \u05d4\u05e7\u05e8\u05df. \u05d4\u05d3\u05dc\u05d9\u05e7\u05d5 \u05db\u05dc \u05de\u05e0\u05d5\u05e8\u05d4.",
+          "lead": "\u05d2\u05e8\u05e8\u05d5 \u05db\u05d3\u05d9 \u05dc\u05db\u05d5\u05d5\u05df \u05e7\u05e8\u05df \u05d0\u05d5\u05e8 \u05e9\u05e0\u05d9\u05ea\u05d6\u05ea \u05de\u05de\u05e8\u05d0\u05d5\u05ea, \u05de\u05e1\u05d9\u05dc\u05d5\u05ea \u05d5\u05d1\u05d5\u05dc\u05de\u05d9\u05dd \u05d5\u05de\u05d3\u05dc\u05d9\u05e7\u05d4 \u05de\u05e0\u05d5\u05e8\u05d5\u05ea \u05de\u05de\u05d5\u05e1\u05e4\u05e8\u05d5\u05ea. 54 \u05e9\u05dc\u05d1\u05d9\u05dd \u05d7\u05d9\u05e0\u05dd, \u05d7\u05d9\u05d3\u05d4 \u05d9\u05d5\u05de\u05d9\u05ea \u05d5-14 \u05e9\u05e4\u05d5\u05ea.",
+          "ctaBrowser": null,
+          "storeStatus": "Google Play (\u05d9\u05e9\u05e8\u05d0\u05dc \u05d5\u05d0\u05e8\u05d4\u05f4\u05d1)"
+        },
+        "ar": {
+          "tag": "\u0644\u063a\u0632 \u0627\u0644\u0636\u0648\u0621",
+          "shortCategory": "\u0644\u063a\u0632 \u0627\u0644\u0636\u0648\u0621",
+          "headline": "\u0648\u062c\u0651\u0647 \u0627\u0644\u0634\u0639\u0627\u0639. \u0623\u0636\u0626 \u0643\u0644 \u0645\u0635\u0628\u0627\u062d.",
+          "lead": "\u0627\u0633\u062d\u0628 \u0644\u062a\u0648\u062c\u064a\u0647 \u0634\u0639\u0627\u0639 \u0636\u0648\u0621 \u064a\u0631\u062a\u062f \u0639\u0646 \u0627\u0644\u0645\u0631\u0627\u064a\u0627 \u0648\u0627\u0644\u0633\u0643\u0643 \u0648\u0627\u0644\u0645\u0635\u062f\u0627\u062a \u0644\u064a\u0636\u064a\u0621 \u0627\u0644\u0645\u0635\u0627\u0628\u064a\u062d \u0627\u0644\u0645\u0631\u0642\u0651\u0645\u0629. 54 \u0645\u0633\u062a\u0648\u0649 \u0645\u062c\u0627\u0646\u064a\u0627\u064b\u060c \u0644\u063a\u0632 \u064a\u0648\u0645\u064a \u064814 \u0644\u063a\u0629.",
+          "ctaBrowser": null,
+          "storeStatus": "Google Play"
+        }
+      }
     }
   ]
 }

@@ -170,7 +170,8 @@
     '/ninely/play/': ['ninely', 'play'], '/ninely/': ['ninely', 'hub'],
     '/middle-east-2030/briefing/': ['me2030', 'play'], '/middle-east-2030/': ['me2030', 'hub'],
     '/baylight/dock/': ['baylight', 'play'], '/baylight/': ['baylight', 'hub'],
-    '/paper-route/': ['paper-route', 'hub']
+    '/paper-route/': ['paper-route', 'hub'],
+    '/rayvane/': ['rayvane', 'hub']
   };
   var onHome = /^\/(index\.html)?$/.test(location.pathname);
 

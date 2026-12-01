@@ -10,20 +10,21 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-HUBS = ['ninely/index.html', 'baylight/index.html', 'paper-route/index.html']
+HUBS = ['ninely/index.html', 'baylight/index.html', 'paper-route/index.html', 'rayvane/index.html']
 # Play-first hubs lead with a .btn (the browser version is the headline); badge-first hubs lead with the
 # Google Play badge and offer the browser preview as a plain text link, with no .btn in the mast.
 PLAY_FIRST = ['ninely/index.html']
-BADGE_FIRST = ['baylight/index.html', 'paper-route/index.html']
+BADGE_FIRST = ['baylight/index.html', 'paper-route/index.html', 'rayvane/index.html']
 # Languages each hub supports today.
-LANGS = {'ninely/index.html': ('en', 'he', 'ar'), 'baylight/index.html': ('en', 'he'), 'paper-route/index.html': ('en', 'he', 'ar')}
+LANGS = {'ninely/index.html': ('en', 'he', 'ar'), 'baylight/index.html': ('en', 'he'), 'paper-route/index.html': ('en', 'he', 'ar'), 'rayvane/index.html': ('en', 'he', 'ar')}
 # Play link as written in the page source (byte-identical to the pre-redesign hub, utm_medium=hub).
 EXPECTED_PLAY = {
     'ninely/index.html': 'https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=ninely-hub',
     'baylight/index.html': 'https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub',
     'paper-route/index.html': 'https://play.google.com/store/apps/details?id=com.aviisr.paperroute&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=paper-route-hub',
+    'rayvane/index.html': 'https://play.google.com/store/apps/details?id=com.aviisrgames.beamwise&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=rayvane-hub',
 }
-SLUG = {'ninely/index.html': 'ninely', 'baylight/index.html': 'baylight', 'paper-route/index.html': 'paper-route'}
+SLUG = {'ninely/index.html': 'ninely', 'baylight/index.html': 'baylight', 'paper-route/index.html': 'paper-route', 'rayvane/index.html': 'rayvane'}
 GAMES = {g['hub'].rstrip('/'): g for g in json.loads((ROOT / 'site/games.json').read_text(encoding='utf-8'))['games']}
 
 
@@ -117,7 +118,7 @@ class HubTemplateTests(unittest.TestCase):
             self.assertEqual(first.group(1), 'a', rel)
             self.assertIn('class="play-badge"', first.group(2), rel)
             self.assertNotRegex(mast, r'class="btn[\s"]', rel)
-            if rel == 'paper-route/index.html':
+            if rel in ('paper-route/index.html', 'rayvane/index.html'):
                 # Browser preview retired: no secondary browser link (needs the paper-route/index.html edit).
                 self.assertNotIn('class="link"', mast, rel)
                 self.assertNotIn('morning-route/preview', read(rel), rel)

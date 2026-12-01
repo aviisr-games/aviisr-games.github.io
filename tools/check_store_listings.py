@@ -24,6 +24,7 @@ APPS = {
     'com.aviisrgames.middleeast2030': ('Middle East 2030: Politics Sim', 'middle-east-2030/index.html'),
     'com.aviisrgames.baylight': ('Baylight: Truck Sort Puzzle', 'baylight/index.html'),
     'com.aviisr.paperroute': ('Morning Paper Route: Bike Game', 'paper-route/index.html'),
+    'com.aviisrgames.beamwise': ('RayVane: Light Puzzle', 'rayvane/index.html'),
 }
 
 

@@ -41,7 +41,7 @@ class SiteCssTests(unittest.TestCase):
 
     def test_five_worlds_define_all_tokens(self):
         w = worlds()
-        self.assertEqual(set(w), {'ninely', 'middle-east-2030', 'baylight', 'paper-route', 'mila'})
+        self.assertEqual(set(w), {'ninely', 'middle-east-2030', 'baylight', 'paper-route', 'mila', 'rayvane'})
         for name, t in w.items():
             for k in ('w-bg', 'w-text', 'w-accent', 'w-on-accent'):
                 self.assertIn(k, t, f'{name} lacks --{k}')
@@ -84,7 +84,7 @@ class SiteCssTests(unittest.TestCase):
 
     def test_home_has_exactly_one_h1_and_a_sane_outline(self):
         self.assertEqual(len(re.findall(r'<h1[\s>]', HOME)), 1)
-        self.assertEqual(len(re.findall(r'<section id="[\w-]+" data-world=', HOME)), 5)
+        self.assertEqual(len(re.findall(r'<section id="[\w-]+" data-world=', HOME)), 6)
         self.assertEqual(len(re.findall(r'<h2[\s>]', HOME)), 3)  # play-now + collection + studio
         for m in re.finditer(r'<img[^>]*>', HOME):
             self.assertIn('width=', m.group(0))

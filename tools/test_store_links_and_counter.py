@@ -82,7 +82,8 @@ class StoreLinksAndCounterTests(unittest.TestCase):
     def test_every_html_file_has_no_app_store_link_and_only_known_play_ids(self):
         """Scans EVERY *.html in the repo, not only allowlisted folders (legacy casino ids bit us)."""
         known = {'com.aviisrgames.ninely', 'com.aviisrgames.middleeast2030',
-                 'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila'}
+                 'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
+                 'com.aviisrgames.beamwise'}
         allowed_apple = {'6826672657', '6827490842', '6820597256'}
         problems = []
         for path in ROOT.rglob('*.html'):

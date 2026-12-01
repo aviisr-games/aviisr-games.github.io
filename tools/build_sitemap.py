@@ -22,10 +22,11 @@ ALLOWLIST = [
     ('Baylight: Truck Sort Puzzle', ['baylight']),
     ('Morning Paper Route: Bike Game', ['paper-route', 'morning-route']),
     ('מילה · Mila', ['mila']),
+    ('RayVane: Light Puzzle', ['rayvane']),
 ]
 STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html']
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.
-UNRELEASED_DIRS = ['beamwise']
+UNRELEASED_DIRS = ['beamwise']  # compatibility URL for the former name; RayVane lives in /rayvane/
 ALLOWED_PREFIXES = [d for _, dirs in ALLOWLIST for d in dirs] + UNRELEASED_DIRS
 
 

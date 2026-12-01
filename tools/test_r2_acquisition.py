@@ -81,7 +81,7 @@ class R2AcquisitionTests(unittest.TestCase):
 
     def test_homepage_counts_mila_as_released(self):
         html = read('index.html')
-        self.assertIn('Five games on Google Play now', html)
+        self.assertIn('Six games on Google Play now', html)
 
     def test_mila_pages_load_no_shared_studio_scripts(self):
         self.assertTrue(MILA_PAGES)

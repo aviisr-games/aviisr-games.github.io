@@ -83,10 +83,12 @@ class SiteDataTests(unittest.TestCase):
     def test_store_availability_claims_consistent_without_blanket_denial(self):
         self.assertNotIn('Our games are not on the App Store yet', HOME)
         self.assertNotIn('המשחקים שלנו עדיין לא ב-App Store', HOME)
-        self.assertIn('Baylight (IL, US) and Mila (Israel)', HOME)
+        self.assertIn('Baylight and Mila (Israel)', HOME)
+        self.assertNotIn('(IL, US)', HOME)
         about = (ROOT / 'about/index.html').read_text(encoding='utf-8')
         self.assertIn('App Store in Israel', about)
-        self.assertIn('Baylight (IL, US)', about)
+        self.assertIn('RayVane (a light-reflection puzzle)', about)
+        self.assertNotIn('(IL, US)', about)
         # The Play package id is still com.aviisrgames.beamwise; the former name must not appear in visible copy.
         self.assertNotIn('beamwise', HOME.lower().replace('com.aviisrgames.beamwise', ''))
         self.assertNotIn('beamwise', about.lower())

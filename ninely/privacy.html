@@ -17,14 +17,14 @@
 
 <section id="en">
 <h1>Privacy Policy</h1>
-<p class="sub">Ninely for Android and iOS · Updated November 28, 2026; effective October 17, 2026 (updated November 26, 2026)</p>
+<p class="sub">Ninely for Android and iOS · Updated December 2, 2026; effective December 2, 2026</p>
 <p>This policy explains what information the Ninely app ("the game", "we") uses and why. Questions: <span class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></span></p>
 
 <h2>Information the game keeps on your device</h2>
 <p>There are no accounts. Your settings, language and number style, statistics, the puzzle in progress, your hint balance and what you bought are stored on your device. The game also keeps a short technical log on your device. Deleting the game deletes them.</p>
 
 <h2>Support messages</h2>
-<p>If you contact us (by email or from <b>Settings &gt; Send feedback</b>), we receive your email address, your message and anything you choose to include. If "Include technical log" is on, the recent technical log (game version, device model, operating system, errors and game events, and the random game player ID used for leaderboards; no name or contact details) is attached to that email as a text file, and you see it before you send. The email itself also lists the game version, device model, language and that player ID. Emails are kept in our Gmail mailbox (Google). We use this only to answer you and fix problems, and delete it when it is no longer needed or when you ask. Crash and install statistics come from Apple and Google (App Store Connect, Google Play Console).</p>
+<p>If you contact us (by email or from <b>Settings &gt; Send feedback</b>), we receive your email address, your message and anything you choose to include. If "Include technical log" is on, the recent technical log (game version, device model, operating system, errors and game events, and the random game player ID used for leaderboards; no name or contact details) is attached to that email as a text file, and you see it before you send. The email itself also lists the game version, device model, language and that player ID. Emails are kept in our Gmail mailbox (Google). We use this only to answer you and fix problems, and delete it when it is no longer needed or when you ask. Crash and install statistics come from Apple and Google (App Store Connect, Google Play Console) and, from version 1.2.9, from Firebase Crashlytics (see "Google Firebase" below).</p>
 
 <h2>Game services</h2>
 <p>For leaderboards, game settings and understanding how the game is played, the game uses Unity Gaming Services, provided by Unity Technologies and its affiliates:</p>
@@ -34,6 +34,21 @@
 <li><b>Remote settings</b>: the game downloads settings (for example how often ads may appear) and which test group you are in.</li>
 <li><b>Analytics</b>: game events (puzzle started, completed or lost, hints used, ads shown and their estimated revenue, store offers shown, purchases) with device and app information (model, operating system, language, app version, country derived from your IP address). In the European Economic Area, the United Kingdom and Switzerland, analytics runs only if you agree. Elsewhere it is on by default. You can turn it off at any time in <b>Settings &gt; Share anonymous usage statistics</b>.</li>
 </ul>
+
+<h2>Google Firebase (from version 1.2.9)</h2>
+<p>From the next version of the game (1.2.9), the game also uses Google Firebase, services of Google LLC, to understand how the game is used and to find and fix crashes. Versions before 1.2.9 do not use Firebase.</p>
+<ul>
+<li><b>Firebase Analytics:</b> receives the same kinds of game events described under "Game services &gt; Analytics" above, plus the events Firebase records by itself (for example first open, session start, app update and app version). It uses a random app instance ID created on your device and receives your device model, operating system version and language, and an approximate location (country or city level) that Google derives from your IP address. We set no user ID and send no name, email, contacts or free text.</li>
+<li><b>Firebase Crashlytics:</b> if the game crashes, it can send a crash report so that we can find and fix the problem. The report contains a technical stack trace, the app version, your device model and operating system version, the memory and storage state at the time, and a random Crashlytics installation ID. It contains no name, email or free text from us.</li>
+<li><b>When it starts:</b> Firebase (Analytics and Crashlytics) follows the same choice as the game analytics above. In the European Economic Area, the United Kingdom and Switzerland it runs only if you agree; elsewhere it is on by default. You can turn it off at any time in <b>Settings &gt; Share anonymous usage statistics</b>; collection then stops and the Firebase analytics ID on your device is reset. Data already sent is not deleted when you turn it off; it expires as described below.</li>
+<li><b>Link to AdMob:</b> our Firebase project for the game is linked to our Google AdMob account, so that ad impressions and ad revenue from the game (which ad was shown, its network and the revenue it earned, not who you are) are combined with the Firebase Analytics events of the same app installation. We use this to see how ads affect play and revenue. It is not used to show you ads or to personalize ads.</li>
+<li><b>Export to BigQuery:</b> Firebase Analytics events and Crashlytics crash reports are exported daily to a Google BigQuery project (Google Cloud) that we control, so that we can analyze them with our own queries. The export contains the same data as above, without advertising identifiers, and is used only by us, only for analysis. It is stored in the United States and kept for 60 days.</li>
+<li><b>Advertising:</b> Firebase does not read your advertising identifier, and we do not use Firebase data to show you ads or to personalize ads.</li>
+<li><b>Children:</b> Ninely is not directed to children under 13 (16 in the EEA), and we do not knowingly collect their data with Firebase.</li>
+<li><b>How long it is kept:</b> in Google Analytics, event data is kept for 2 months and user-level data for up to 14 months. Crashlytics keeps crash data for 90 days. Exported BigQuery tables are kept for 60 days. Google may process Firebase data in the United States and other countries where Google operates.</li>
+<li><b>Access and deletion:</b> to ask for access to, or deletion of, Firebase data, email <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>. Firebase data is stored under a random ID, not your name; if we cannot connect it to you we will tell you, and it expires as described above.</li>
+</ul>
+<p>Google's policies: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> and <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>Advertising</h2>
 <p>From version 1.2.8 the ads are served through Google AdMob mediation (the Google Mobile Ads SDK), which works with these ad networks: Google AdMob, Unity Ads, Meta Audience Network, Liftoff Monetize (formerly Vungle) and Moloco Inc. (Moloco Ads), an advertising network that may receive your advertising identifier, IP address and ad interaction data to deliver and measure ads. OpenX may also bid for ad space through Google's Open Bidding inside AdMob. Versions 1.2.4 to 1.2.7 also worked with InMobi and Chartboost. Versions before 1.2.4 use Unity LevelPlay (ironSource), which works with Google AdMob, Unity Ads, Meta Audience Network, Chartboost, InMobi and Liftoff Monetize, and monitor ad quality with Unity Ad Quality, until you update the game. To show and measure ads, limit how often you see the same ad and prevent fraud, these services may collect: your device's advertising identifier (on iPhone and iPad only if you allow tracking), an app-specific identifier, IP address (and approximate location derived from it), device and app information, and how you interact with ads. Each network's use of this data is governed by its own privacy policy:</p>
@@ -73,14 +88,14 @@
 
 <section id="he" dir="rtl" lang="he">
 <h1>מדיניות פרטיות</h1>
-<p class="sub">Ninely ל-Android ול-iOS · בתוקף מ-17 באוקטובר 2026 (עודכן ב-26 בנובמבר 2026)</p>
+<p class="sub">Ninely ל-Android ול-iOS · בתוקף מ-2 בדצמבר 2026 (עודכן ב-2 בדצמבר 2026)</p>
 <p>מדיניות זו מסבירה באיזה מידע משתמשת האפליקציה Ninely ("המשחק", "אנחנו") ולמה. שאלות: <span class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></span></p>
 
 <h2>מידע שנשמר במכשיר שלך</h2>
 <p>אין חשבונות משתמש. ההגדרות, השפה וסגנון הספרות, הסטטיסטיקה, הפאזל שבאמצע, יתרת הרמזים ומה שקנית נשמרים במכשיר שלך. המשחק שומר גם יומן טכני קצר במכשיר. מחיקת המשחק מוחקת את כל אלה.</p>
 
 <h2>פניות לתמיכה</h2>
-<p>אם פנית אלינו (בדוא"ל או דרך <b>הגדרות &gt; שליחת משוב</b>), נקבל את כתובת הדוא"ל, את ההודעה ואת מה שבחרת לצרף. אם "לצרף יומן טכני" מופעל, היומן הטכני האחרון (גרסת המשחק, דגם המכשיר, מערכת ההפעלה, שגיאות ואירועי משחק, ומזהה השחקן האקראי שמשמש לטבלאות המובילים; בלי שם או פרטי קשר) מצורף לדוא"ל כקובץ טקסט, ואתה רואה אותו לפני השליחה. גם גוף הדוא"ל כולל את גרסת המשחק, דגם המכשיר, השפה ואת מזהה השחקן. הודעות הדוא"ל נשמרות בתיבת Gmail שלנו (Google). נשתמש בזה רק כדי לענות לך ולתקן תקלות, ונמחק כשאין בו עוד צורך או כשתבקש. נתוני קריסות והתקנות מגיעים מ-Apple ומ-Google ‏(App Store Connect,‏ Google Play Console).</p>
+<p>אם פנית אלינו (בדוא"ל או דרך <b>הגדרות &gt; שליחת משוב</b>), נקבל את כתובת הדוא"ל, את ההודעה ואת מה שבחרת לצרף. אם "לצרף יומן טכני" מופעל, היומן הטכני האחרון (גרסת המשחק, דגם המכשיר, מערכת ההפעלה, שגיאות ואירועי משחק, ומזהה השחקן האקראי שמשמש לטבלאות המובילים; בלי שם או פרטי קשר) מצורף לדוא"ל כקובץ טקסט, ואתה רואה אותו לפני השליחה. גם גוף הדוא"ל כולל את גרסת המשחק, דגם המכשיר, השפה ואת מזהה השחקן. הודעות הדוא"ל נשמרות בתיבת Gmail שלנו (Google). נשתמש בזה רק כדי לענות לך ולתקן תקלות, ונמחק כשאין בו עוד צורך או כשתבקש. נתוני קריסות והתקנות מגיעים מ-Apple ומ-Google ‏(App Store Connect,‏ Google Play Console) ומגרסה 1.2.9 גם מ-Firebase Crashlytics (ראה "Google Firebase" בהמשך).</p>
 
 <h2>שירותי המשחק</h2>
 <p>לטבלאות המובילים, להגדרות המשחק ולהבנת אופן המשחק אנחנו משתמשים ב-Unity Gaming Services של Unity Technologies והחברות הקשורות לה:</p>
@@ -90,6 +105,21 @@
 <li><b>הגדרות מרחוק</b>: המשחק מוריד הגדרות (למשל באיזו תדירות מותר להציג פרסומות) ואת קבוצת הניסוי שלך.</li>
 <li><b>סטטיסטיקת שימוש</b>: אירועי משחק (פאזל שהתחיל, הושלם או הופסד, רמזים, פרסומות שהוצגו וההכנסה המשוערת מהן, הצעות חנות ורכישות) עם מידע על המכשיר והאפליקציה (דגם, מערכת הפעלה, שפה, גרסה, מדינה לפי כתובת IP). באזור הכלכלי האירופי, בבריטניה ובשווייץ הסטטיסטיקה פועלת רק בהסכמתך. בשאר העולם היא פועלת כברירת מחדל. אפשר לכבות אותה בכל עת ב<b>הגדרות &gt; שיתוף סטטיסטיקת שימוש אנונימית</b>.</li>
 </ul>
+
+<h2>Google Firebase (מגרסה 1.2.9)</h2>
+<p>מהגרסה הבאה של המשחק (1.2.9) המשחק משתמש גם ב-Google Firebase, שירותים של Google LLC, כדי להבין איך משתמשים במשחק ולמצוא ולתקן קריסות. גרסאות שלפני 1.2.9 אינן משתמשות ב-Firebase.</p>
+<ul>
+<li><b>Firebase Analytics:</b> מקבל את סוגי אירועי המשחק שתוארו למעלה תחת "שירותי המשחק &gt; סטטיסטיקת שימוש", וגם אירועים ש-Firebase רושם בעצמו (למשל פתיחה ראשונה, תחילת מפגש, עדכון אפליקציה וגרסת אפליקציה). הוא משתמש במזהה מופע אפליקציה אקראי שנוצר במכשיר שלך, ומקבל את דגם המכשיר, גרסת מערכת ההפעלה והשפה, ומיקום משוער (ברמת מדינה או עיר) ש-Google מסיקה מכתובת ה-IP. איננו מגדירים מזהה משתמש ואיננו שולחים שם, דוא"ל, אנשי קשר או טקסט חופשי.</li>
+<li><b>Firebase Crashlytics:</b> אם המשחק קורס, הוא יכול לשלוח דוח קריסה כדי שנוכל למצוא ולתקן את התקלה. הדוח כולל עקבת מחסנית טכנית, את גרסת האפליקציה, דגם המכשיר וגרסת מערכת ההפעלה, מצב הזיכרון והאחסון באותו רגע ומזהה התקנה אקראי של Crashlytics. הוא אינו כולל שם, דוא"ל או טקסט חופשי מצדנו.</li>
+<li><b>מתי זה מתחיל:</b> Firebase ‏(Analytics ו-Crashlytics) פועל לפי אותה בחירה של סטטיסטיקת השימוש שלמעלה. באזור הכלכלי האירופי, בבריטניה ובשווייץ הוא פועל רק בהסכמתך; בשאר העולם הוא פועל כברירת מחדל. אפשר לכבות אותו בכל עת ב<b>הגדרות &gt; שיתוף סטטיסטיקת שימוש אנונימית</b>; האיסוף נעצר ומזהה האנליטיקה של Firebase במכשיר שלך מאופס. מידע שכבר נשלח לא נמחק כשמכבים; הוא פג כמתואר בהמשך.</li>
+<li><b>קישור ל-AdMob:</b> פרויקט Firebase שלנו עבור המשחק מקושר לחשבון Google AdMob שלנו, כך שחשיפות פרסומות והכנסות מפרסומות מהמשחק (איזו פרסומת הוצגה, הרשת שלה וההכנסה שהניבה, לא זהותך) משולבות עם אירועי Firebase Analytics של אותה התקנה של האפליקציה. אנו משתמשים בכך כדי לראות כיצד פרסומות משפיעות על המשחק ועל ההכנסות. המידע אינו משמש להצגת פרסומות או להתאמתן אישית.</li>
+<li><b>ייצוא ל-BigQuery:</b> אירועי Firebase Analytics ודוחות קריסה של Crashlytics מיוצאים מדי יום לפרויקט Google BigQuery (Google Cloud) שבשליטתנו, כדי שנוכל לנתח אותם בשאילתות משלנו. הייצוא כולל את אותם נתונים כמתואר למעלה, ללא מזהי פרסום, ומשמש רק אותנו ורק לניתוח. הוא נשמר בארצות הברית למשך 60 יום.</li>
+<li><b>פרסום:</b> Firebase אינו קורא את מזהה הפרסום של המכשיר שלך, ואיננו משתמשים בנתוני Firebase כדי להציג לך פרסומות או כדי להתאים פרסומות אישית.</li>
+<li><b>ילדים:</b> Ninely אינו מיועד לילדים מתחת לגיל 13 (16 באזור הכלכלי האירופי), ואיננו אוספים ביודעין את נתוניהם באמצעות Firebase.</li>
+<li><b>כמה זמן המידע נשמר:</b> ב-Google Analytics נתוני אירועים נשמרים 2 חודשים ונתוני משתמש עד 14 חודשים. Crashlytics שומר נתוני קריסה 90 יום. טבלאות הייצוא ב-BigQuery נשמרות 60 יום. ייתכן ש-Google תעבד נתוני Firebase בארצות הברית ובמדינות נוספות שבהן היא פועלת.</li>
+<li><b>עיון ומחיקה:</b> לבקשת עיון בנתוני Firebase או מחיקתם כתוב ל-<a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>. נתוני Firebase נשמרים תחת מזהה אקראי ולא תחת שמך; אם לא נוכל לקשר אותם אליך נודיע לך על כך, והם פגים כמתואר למעלה.</li>
+</ul>
+<p>מדיניות Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> ו-<a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>פרסומות</h2>
 <p>החל מגרסה 1.2.8 המשחק מציג פרסומות דרך תיווך הפרסומות של Google AdMob ‏(Google Mobile Ads SDK), שפועל עם רשתות הפרסום: Google AdMob,‏ Unity Ads,‏ Meta Audience Network,‏ Liftoff Monetize ‏(לשעבר Vungle) ו-Moloco Inc.‏ (Moloco Ads), רשת פרסום שעשויה לקבל את מזהה הפרסום שלך, כתובת IP ונתוני אינטראקציה עם פרסומות כדי להציג ולמדוד פרסומות. גם OpenX עשויה להציע מחיר על שטח פרסום דרך Open Bidding של Google בתוך AdMob. גרסאות 1.2.4 עד 1.2.7 עבדו גם עם InMobi ו-Chartboost. גרסאות שלפני 1.2.4 משתמשות ב-Unity LevelPlay ‏(ironSource), שפועל עם Google AdMob,‏ Unity Ads,‏ Meta Audience Network,‏ Chartboost,‏ InMobi ו-Liftoff Monetize, ומנטרות את איכות הפרסומות עם Unity Ad Quality, עד שתעדכן את המשחק. כדי להציג ולמדוד פרסומות, להגביל חזרות ולמנוע הונאות, השירותים האלה עשויים לאסוף: את מזהה הפרסום של המכשיר (ב-iPhone וב-iPad רק אם אישרת מעקב), מזהה ייחודי לאפליקציה, כתובת IP (ומיקום משוער לפיה), מידע על המכשיר והאפליקציה, ואת האינטראקציה שלך עם פרסומות. השימוש של כל רשת במידע זה כפוף למדיניות הפרטיות שלה:</p>
@@ -128,14 +158,14 @@
 
 <section id="ar" dir="rtl" lang="ar">
 <h1>سياسة الخصوصية</h1>
-<p class="sub">Ninely لنظامي Android وiOS · سارية من 17 أكتوبر 2026 (تم التحديث في 26 نوفمبر 2026)</p>
+<p class="sub">Ninely لنظامي Android وiOS · سارية من 2 ديسمبر 2026 (تم التحديث في 2 ديسمبر 2026)</p>
 <p>توضح هذه السياسة المعلومات التي يستخدمها تطبيق Ninely ("اللعبة"، "نحن") وسبب استخدامها. للأسئلة: <span class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></span></p>
 
 <h2>المعلومات المحفوظة على جهازك</h2>
 <p>لا توجد حسابات. تُحفظ إعداداتك ولغتك ونمط الأرقام والإحصائيات واللغز الجاري ورصيد التلميحات وما اشتريته على جهازك. وتحتفظ اللعبة أيضًا بسجل تقني قصير على جهازك. حذف اللعبة يحذف كل ذلك.</p>
 
 <h2>رسائل الدعم</h2>
-<p>إذا تواصلت معنا (بالبريد الإلكتروني أو من <b>الإعدادات &gt; إرسال ملاحظات</b>)، نستلم عنوان بريدك الإلكتروني ورسالتك وما تختار إرفاقه. إذا كان خيار "إرفاق السجل التقني" مفعّلًا، يُرفق السجل التقني الأخير (إصدار اللعبة وطراز الجهاز ونظام التشغيل والأخطاء وأحداث اللعب، ومعرّف اللاعب العشوائي المستخدم في لوحات الصدارة؛ دون اسم أو بيانات اتصال) بالرسالة كملف نصي وتراه قبل الإرسال. وتتضمن الرسالة نفسها أيضًا إصدار اللعبة وطراز الجهاز واللغة ومعرّف اللاعب. تُحفظ الرسائل في صندوق Gmail الخاص بنا (Google). نستخدم ذلك فقط للرد عليك وإصلاح المشكلات، ونحذفه عند انتهاء الحاجة إليه أو عند طلبك. تأتي إحصائيات الأعطال والتثبيت من Apple وGoogle ‏(App Store Connect وGoogle Play Console).</p>
+<p>إذا تواصلت معنا (بالبريد الإلكتروني أو من <b>الإعدادات &gt; إرسال ملاحظات</b>)، نستلم عنوان بريدك الإلكتروني ورسالتك وما تختار إرفاقه. إذا كان خيار "إرفاق السجل التقني" مفعّلًا، يُرفق السجل التقني الأخير (إصدار اللعبة وطراز الجهاز ونظام التشغيل والأخطاء وأحداث اللعب، ومعرّف اللاعب العشوائي المستخدم في لوحات الصدارة؛ دون اسم أو بيانات اتصال) بالرسالة كملف نصي وتراه قبل الإرسال. وتتضمن الرسالة نفسها أيضًا إصدار اللعبة وطراز الجهاز واللغة ومعرّف اللاعب. تُحفظ الرسائل في صندوق Gmail الخاص بنا (Google). نستخدم ذلك فقط للرد عليك وإصلاح المشكلات، ونحذفه عند انتهاء الحاجة إليه أو عند طلبك. تأتي إحصائيات الأعطال والتثبيت من Apple وGoogle ‏(App Store Connect وGoogle Play Console) ومن الإصدار 1.2.9 أيضًا من Firebase Crashlytics (انظر "Google Firebase" أدناه).</p>
 
 <h2>خدمات اللعبة</h2>
 <p>لعرض لوحات الصدارة وإعدادات اللعبة وفهم طريقة اللعب، تستخدم اللعبة Unity Gaming Services المقدمة من Unity Technologies والشركات التابعة لها:</p>
@@ -145,6 +175,21 @@
 <li><b>الإعدادات عن بُعد</b>: تنزّل اللعبة إعدادات (مثل عدد مرات ظهور الإعلانات المسموح بها) ومجموعة الاختبار الخاصة بك.</li>
 <li><b>إحصائيات الاستخدام</b>: أحداث اللعب (بدء لغز أو إكماله أو خسارته، التلميحات المستخدمة، الإعلانات المعروضة وإيراداتها التقديرية، عروض المتجر والمشتريات) مع معلومات الجهاز والتطبيق (الطراز ونظام التشغيل واللغة والإصدار والبلد المستنتج من عنوان IP). في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا تعمل الإحصائيات فقط بموافقتك. وفي بقية العالم تعمل افتراضيًا. يمكنك إيقافها في أي وقت من <b>الإعدادات &gt; مشاركة إحصائيات استخدام مجهولة</b>.</li>
 </ul>
+
+<h2>Google Firebase (من الإصدار 1.2.9)</h2>
+<p>اعتبارًا من الإصدار القادم من اللعبة (1.2.9) تستخدم اللعبة أيضًا Google Firebase، وهي خدمات من Google LLC، لفهم كيفية استخدام اللعبة ولاكتشاف الأعطال وإصلاحها. الإصدارات السابقة للإصدار 1.2.9 لا تستخدم Firebase.</p>
+<ul>
+<li><b>Firebase Analytics:</b> يستلم أنواع أحداث اللعب نفسها الموصوفة أعلاه تحت "خدمات اللعبة &gt; إحصائيات الاستخدام"، إضافة إلى الأحداث التي يسجّلها Firebase بنفسه (مثل أول فتح وبدء الجلسة وتحديث التطبيق وإصدار التطبيق). يستخدم معرّف نسخة تطبيق عشوائيًا يُنشأ على جهازك، ويستلم طراز جهازك وإصدار نظام التشغيل واللغة وموقعًا تقريبيًا (على مستوى البلد أو المدينة) تستنتجه Google من عنوان IP الخاص بك. لا نعيّن معرّف مستخدم ولا نرسل اسمًا أو بريدًا إلكترونيًا أو جهات اتصال أو نصًا حرًا.</li>
+<li><b>Firebase Crashlytics:</b> إذا تعطلت اللعبة فقد ترسل تقرير عطل لنتمكن من اكتشاف المشكلة وإصلاحها. يتضمن التقرير تتبّعًا تقنيًا للمكدّس وإصدار التطبيق وطراز الجهاز وإصدار نظام التشغيل وحالة الذاكرة والتخزين وقتها ومعرّف تثبيت عشوائيًا لـ Crashlytics. لا يتضمن اسمًا أو بريدًا إلكترونيًا أو نصًا حرًا من جانبنا.</li>
+<li><b>متى يبدأ:</b> يتبع Firebase ‏(Analytics وCrashlytics) الاختيار نفسه الخاص بإحصائيات الاستخدام أعلاه. في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا يعمل فقط بموافقتك، وفي بقية العالم يعمل افتراضيًا. يمكنك إيقافه في أي وقت من <b>الإعدادات &gt; مشاركة إحصائيات استخدام مجهولة</b>؛ عندها يتوقف الجمع ويُعاد تعيين معرّف تحليلات Firebase على جهازك. لا تُحذف البيانات المرسلة سابقًا عند الإيقاف؛ بل تنتهي صلاحيتها كما هو موضح أدناه.</li>
+<li><b>الربط مع AdMob:</b> مشروع Firebase الخاص بنا للعبة مرتبط بحساب Google AdMob الخاص بنا، بحيث تُدمج مرات ظهور الإعلانات وإيراداتها من اللعبة (أي إعلان عُرض وشبكته والإيراد الذي حققه، وليس هويتك) مع أحداث Firebase Analytics لتثبيت التطبيق نفسه. نستخدم ذلك لمعرفة كيف تؤثر الإعلانات في اللعب والإيرادات. ولا تُستخدم هذه البيانات لعرض إعلانات عليك أو لتخصيصها.</li>
+<li><b>التصدير إلى BigQuery:</b> تُصدَّر أحداث Firebase Analytics وتقارير أعطال Crashlytics يوميًا إلى مشروع Google BigQuery (Google Cloud) نتحكم فيه، لنتمكن من تحليلها باستعلاماتنا الخاصة. يتضمن التصدير البيانات نفسها الموصوفة أعلاه، من دون معرّفات إعلانية، ونستخدمه نحن فقط ولغرض التحليل فقط. يُخزَّن في الولايات المتحدة ويُحفظ لمدة 60 يومًا.</li>
+<li><b>الإعلانات:</b> لا يقرأ Firebase المعرّف الإعلاني لجهازك، ولا نستخدم بيانات Firebase لعرض إعلانات عليك أو لتخصيص الإعلانات.</li>
+<li><b>الأطفال:</b> Ninely ليست موجهة للأطفال دون 13 عامًا (16 عامًا في المنطقة الاقتصادية الأوروبية)، ولا نجمع عن علم بياناتهم عبر Firebase.</li>
+<li><b>مدة الاحتفاظ:</b> في Google Analytics تُحفظ بيانات الأحداث لمدة شهرين وبيانات المستخدم لمدة تصل إلى 14 شهرًا. يحتفظ Crashlytics ببيانات الأعطال لمدة 90 يومًا. تُحفظ جداول التصدير في BigQuery لمدة 60 يومًا. قد تعالج Google بيانات Firebase في الولايات المتحدة وفي دول أخرى تعمل فيها.</li>
+<li><b>الاطلاع والحذف:</b> لطلب الاطلاع على بيانات Firebase أو حذفها، راسل <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>. تُحفظ بيانات Firebase تحت معرّف عشوائي لا باسمك؛ وإذا لم نستطع ربطها بك فسنخبرك بذلك، وتنتهي صلاحيتها كما هو موضح أعلاه.</li>
+</ul>
+<p>سياسات Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> و<a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>الإعلانات</h2>
 <p>اللعبة مجانية. ابتداءً من الإصدار 1.2.8 تعرض إعلانات عبر وساطة الإعلانات من Google AdMob ‏(Google Mobile Ads SDK)، التي تعمل مع شبكات الإعلانات: Google AdMob وUnity Ads وMeta Audience Network وLiftoff Monetize (Vungle سابقًا) وMoloco Inc.‏ (Moloco Ads)، وهي شبكة إعلانات قد تتلقى معرّف الإعلانات الخاص بك وعنوان IP وبيانات التفاعل مع الإعلانات لعرض الإعلانات وقياسها. وقد تقدّم OpenX أيضًا عروضًا على المساحات الإعلانية عبر Open Bidding من Google داخل AdMob. وعملت الإصدارات من 1.2.4 إلى 1.2.7 أيضًا مع InMobi وChartboost. أما الإصدارات السابقة للإصدار 1.2.4 فتستخدم Unity LevelPlay ‏(ironSource)، الذي يعمل مع Google AdMob وUnity Ads وMeta Audience Network وChartboost وInMobi وLiftoff Monetize، وتُراقَب فيها جودة الإعلانات باستخدام Unity Ad Quality، إلى أن تحدّث اللعبة. لعرض الإعلانات وقياسها والحد من تكرارها ومنع الاحتيال، قد تجمع هذه الخدمات: معرّف الإعلانات لجهازك (على iPhone وiPad فقط إذا سمحت بالتتبع)، ومعرّفًا خاصًا بالتطبيق، وعنوان IP (والموقع التقريبي المستنتج منه)، ومعلومات الجهاز والتطبيق، وطريقة تفاعلك مع الإعلانات. يخضع استخدام كل شبكة لهذه البيانات لسياسة الخصوصية الخاصة بها:</p>

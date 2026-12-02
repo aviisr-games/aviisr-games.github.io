@@ -46,5 +46,14 @@ class LegalPagesTests(unittest.TestCase):
         self.assertIn('href="/terms/"', text)
         self.assertIn('href="/accessibility/"', text)
 
+
+    def test_no_tbd_placeholders_in_html(self):
+        for html in ROOT.rglob('*.html'):
+            if '.git' in html.parts:
+                continue
+            text = html.read_text(errors='ignore')
+            self.assertNotIn('VERSION_TBD', text, str(html))
+            self.assertNotIn('DATE_TBD', text, str(html))
+
 if __name__ == '__main__':
     unittest.main()

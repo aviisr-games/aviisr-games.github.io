@@ -2468,9 +2468,9 @@ def render_notes(reg):
   <section class="card">
     <h2>Notes</h2>
     <ul>
-      <li><a href="./ninely-daily-puzzle/"><b>How the Ninely daily puzzle is made</b></a><br>How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</li>
-      <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
-      <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
+      <li><a href="./ninely-daily-puzzle/"><b>How the Ninely daily puzzle is made</b></a> <small>(24 Nov 2026)</small><br>How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</li>
+      <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a> <small>(24 Nov 2026)</small><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
+      <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a> <small>(24 Nov 2026)</small><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
     </ul>
   </section>
 

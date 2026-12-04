@@ -18,7 +18,7 @@ class StoreLinksAndCounterTests(unittest.TestCase):
 
     def test_no_app_store_links_while_no_app_is_live(self):
         """Only verified live App Store IDs may appear across allowlisted pages."""
-        live_app_store_ids = {'6826672657', '6827490842', '6820597256'}
+        live_app_store_ids = {'6826672657', '6827490842', '6820597256', '6821652517'}
         _, apple = links.collect()
         self.assertEqual(set(apple) - live_app_store_ids, set(),
                          f"App Store links to apps that are not live: {apple}")
@@ -84,7 +84,7 @@ class StoreLinksAndCounterTests(unittest.TestCase):
         known = {'com.aviisrgames.ninely', 'com.aviisrgames.middleeast2030',
                  'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
                  'com.aviisrgames.beamwise'}
-        allowed_apple = {'6826672657', '6827490842', '6820597256'}
+        allowed_apple = {'6826672657', '6827490842', '6820597256', '6821652517'}
         problems = []
         for path in ROOT.rglob('*.html'):
             if '.git' in path.relative_to(ROOT).parts:

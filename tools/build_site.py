@@ -311,7 +311,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight and Mila (Israel) also on iPhone.">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight, Morning Paper Route and Mila (Israel) also on iPhone.">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -1434,8 +1434,7 @@ def render_paper_route(reg):
             'w_tagMpr': p['copy']['en']['tag'],
             'w_mprH': p['copy']['en']['headline'],
             'mprDesc': p['copy']['en']['lead'],
-            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Not on iPhone yet · Verified {p["verifiedOn"]}',
-            'iphoneSoon': 'Not on iPhone yet',
+            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Verified {p["verifiedOn"]}',
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_more': 'More from aviisr games',
@@ -1450,8 +1449,7 @@ def render_paper_route(reg):
             'w_tagMpr': p['copy']['he']['tag'],
             'w_mprH': p['copy']['he']['headline'],
             'mprDesc': p['copy']['he']['lead'],
-            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · עדיין לא ב-iPhone · אומת {p["verifiedOn"]}',
-            'iphoneSoon': 'עדיין לא ב-iPhone',
+            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · אומת {p["verifiedOn"]}',
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_more': 'עוד מ-aviisr games',
@@ -1466,8 +1464,7 @@ def render_paper_route(reg):
             'w_tagMpr': p['copy']['ar']['tag'],
             'w_mprH': p['copy']['ar']['headline'],
             'mprDesc': p['copy']['ar']['lead'],
-            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · ليست على iPhone بعد · {p["verifiedOn"]}',
-            'iphoneSoon': 'ليست على iPhone بعد',
+            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · {p["verifiedOn"]}',
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_more': 'المزيد من aviisr games',
@@ -1483,7 +1480,7 @@ def render_paper_route(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(p["storeTitle"])} · One-thumb arcade</title>
-<meta name="description" content="Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game on Google Play.">
+<meta name="description" content="Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game on Google Play and the App Store.">
 <link rel="canonical" href="https://aviisrgames.com/paper-route/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(p["storeTitle"])}">
@@ -1500,15 +1497,19 @@ def render_paper_route(reg):
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Morning Paper Route: Bike Game",
-  "description": "Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game on Google Play.",
+  "description": "Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game on Google Play and the App Store.",
   "url": "https://aviisrgames.com/paper-route/",
   "genre": ["Arcade", "Action"],
-  "gamePlatform": ["Android"],
+  "gamePlatform": ["Android", "iOS"],
   "applicationCategory": "GameApplication",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS",
   "inLanguage": ["en", "he", "ar", "tr", "de", "fr", "es", "ja", "ko", "pt-BR", "ru"],
   "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
-  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }}
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id={esc(p["googlePlay"]["package"])}",
+    "{esc(p["appStore"]["url"])}"
+  ]
 }}
 </script>
 </head>
@@ -1533,7 +1534,7 @@ def render_paper_route(reg):
         <p class="note" data-i18n="w_storeStatus">{esc(translations["en"]["w_storeStatus"])}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="Morning Paper Route" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Morning Paper Route" width="150" height="58"></a>
-          <p class="ios-note" data-i18n="iphoneSoon">Not on iPhone yet</p>
+          <a class="appstore-badge" href="{esc(p["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Morning Paper Route on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
       </div>
       <div class="shots">
@@ -2183,7 +2184,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight, Morning Paper Route and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2202,7 +2203,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight, Morning Paper Route ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2221,7 +2222,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وMorning Paper Route وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',

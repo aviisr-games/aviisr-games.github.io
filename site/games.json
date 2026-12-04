@@ -308,7 +308,7 @@
       "shortTitle": "Morning Paper Route",
       "publicVisibility": "portfolio",
       "promote": true,
-      "verifiedOn": "2026-11-24",
+      "verifiedOn": "2026-12-04",
       "hub": "paper-route/",
       "browser": null,
       "support": "paper-route/#h-help",
@@ -316,7 +316,12 @@
       "playLink": "https://play.google.com/store/apps/details?id=com.aviisr.paperroute&utm_source=aviisrgames&utm_medium=home&utm_campaign=paper-route-home",
       "hubPlayLink": "https://play.google.com/store/apps/details?id=com.aviisr.paperroute&utm_source=aviisrgames&utm_medium=hub&utm_campaign=paper-route-hub",
       "googlePlay": { "package": "com.aviisr.paperroute", "status": "live", "markets": ["IL", "US"] },
-      "appStore": { "status": "none", "markets": [] },
+      "appStore": {
+        "id": "6821652517",
+        "url": "https://apps.apple.com/app/id6821652517",
+        "status": "live",
+        "markets": ["IL", "US"]
+      },
       "analytics": true,
       "crossPromo": true,
       "paperColor": "#ffc383",
@@ -370,7 +375,7 @@
           "headline": "Deliver before sunrise.",
           "lead": "Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game with no forced ads during rides.",
           "ctaBrowser": null,
-          "storeStatus": "Google Play"
+          "storeStatus": "Google Play & App Store"
         },
         "he": {
           "tag": "ארקייד אופניים",
@@ -378,7 +383,7 @@
           "headline": "חלקו את העיתונים לפני הזריחה.",
           "lead": "רכבו במסלול הבוקר, זרקו את העיתון ומסרו לפני הזריחה. משחק ארקייד באגודל אחת, בלי פרסומות כפויות באמצע רכיבה.",
           "ctaBrowser": null,
-          "storeStatus": "Google Play"
+          "storeStatus": "Google Play ו-App Store"
         },
         "ar": {
           "tag": "أركيد دراجات",
@@ -386,7 +391,7 @@
           "headline": "وزّع الصحف قبل شروق الشمس.",
           "lead": "انطلق في جولتك الصباحية، ارمِ الصحيفة وسلّمها قبل شروق الشمس. لعبة أركيد بالدراجة بإبهام واحد، بلا إعلانات إجبارية أثناء الجولة.",
           "ctaBrowser": null,
-          "storeStatus": "Google Play"
+          "storeStatus": "Google Play و App Store"
         }
       }
     },

@@ -68,6 +68,7 @@ class SiteDataTests(unittest.TestCase):
             'baylight': ('6826672657', ['IL', 'US'], 'apps.apple.com/app/id6826672657'),
             'mila': ('6827490842', ['IL'], 'apps.apple.com/il/app/id6827490842'),
             'middle-east-2030': ('6820597256', ['IL', 'US'], 'apps.apple.com/app/middle-east-2030/id6820597256'),
+            'paper-route': ('6821652517', ['IL', 'US'], 'apps.apple.com/app/id6821652517'),
         }
         for g in GAMES:
             self.assertEqual(g['googlePlay'].get('markets'), ['IL', 'US'], g['id'])
@@ -83,7 +84,7 @@ class SiteDataTests(unittest.TestCase):
     def test_store_availability_claims_consistent_without_blanket_denial(self):
         self.assertNotIn('Our games are not on the App Store yet', HOME)
         self.assertNotIn('המשחקים שלנו עדיין לא ב-App Store', HOME)
-        self.assertIn('Baylight and Mila (Israel)', HOME)
+        self.assertIn('Baylight, Morning Paper Route and Mila (Israel)', HOME)
         self.assertNotIn('(IL, US)', HOME)
         about = (ROOT / 'about/index.html').read_text(encoding='utf-8')
         self.assertIn('App Store in Israel', about)

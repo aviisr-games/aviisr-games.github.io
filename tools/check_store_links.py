@@ -66,6 +66,11 @@ def apple_live(app_id):
                     return True
         except (urllib.error.URLError, ValueError):
             pass
+    # The lookup index can lag a new release by hours; the public store page is live
+    # (200) once the app is for sale and 404s before that.
+    for country in ('us', 'il'):
+        if http_status(f'https://apps.apple.com/{country}/app/id{app_id}') == 200:
+            return True
     return False
 
 

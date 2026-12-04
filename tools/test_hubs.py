@@ -61,6 +61,9 @@ class HubTemplateTests(unittest.TestCase):
             elif rel == 'paper-route/index.html':
                 self.assertEqual(page.count('class="appstore-badge" href="https://apps.apple.com/app/id6821652517"'), 1, rel)
                 self.assertNotIn('Not on iPhone yet', page, rel)
+            elif rel == 'rayvane/index.html':
+                self.assertEqual(page.count('class="appstore-badge" href="https://apps.apple.com/app/id6834879632"'), 1, rel)
+                self.assertNotIn('Android only', page, rel)
             else:
                 self.assertNotIn('apps.apple.com', page, rel)
 

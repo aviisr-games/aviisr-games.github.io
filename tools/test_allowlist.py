@@ -74,7 +74,7 @@ class AllowlistTests(unittest.TestCase):
                                 'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
                                 'com.aviisrgames.beamwise'})
         apple_ids = set(re.findall(r'apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[\w-]+/)?id(\d+)', html))
-        self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256', '6821652517'})
+        self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256', '6821652517', '6834879632'})
 
     def test_sitemap_is_generated_from_the_allowlist(self):
         self.assertEqual((ROOT / 'sitemap.xml').read_text(encoding='utf-8'), sm.render(),

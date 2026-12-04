@@ -48,17 +48,25 @@ def platform_lines(games):
     ios_he = join_list([fmt_ios(g, 'he') for g in ios_apps], ', ', ' ו-')
     ios_ar = join_list([fmt_ios(g, 'ar') for g in ios_apps], '، ', ' و')
 
+    if android_only == 1:
+        rest_en = 'the other game is Android-only for now'
+        rest_he = 'המשחק האחר זמין כרגע ל-Android בלבד'
+        rest_ar = 'واللعبة الأخرى لنظام Android حالياً'
+    else:
+        rest_en = f'the other {android_only} games are Android-only for now'
+        rest_he = f'{android_only} המשחקים האחרים זמינים כרגע ל-Android בלבד'
+        rest_ar = f'والألعاب الـ{android_only} الأخرى لنظام Android حالياً'
     en = (
         f'{gp_live} apps on Google Play. '
-        f'{ios_en} are also on the App Store; the other {android_only} games are Android-only for now, with browser previews below.'
+        f'{ios_en} are also on the App Store; {rest_en}, with browser previews below.'
     )
     he = (
         f'{gp_live} אפליקציות ב-Google Play. '
-        f'{ios_he} זמינות גם ב-App Store; {android_only} המשחקים האחרים זמינים כרגע ל-Android בלבד, עם גרסאות דפדפן להלן.'
+        f'{ios_he} זמינות גם ב-App Store; {rest_he}, עם גרסאות דפדפן להלן.'
     )
     ar = (
         f'{gp_live} تطبيقات على Google Play. '
-        f'{ios_ar} متوفرة أيضاً على App Store؛ والألعاب الـ{android_only} الأخرى لنظام Android حالياً مع نسخ متصفح أدناه.'
+        f'{ios_ar} متوفرة أيضاً على App Store؛ {rest_ar} مع نسخ متصفح أدناه.'
     )
     return {'en': en, 'he': he, 'ar': ar}
 
@@ -311,7 +319,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight, Morning Paper Route and Mila (Israel) also on iPhone.">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight, Morning Paper Route, RayVane and Mila (Israel) also on iPhone.">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -1685,8 +1693,7 @@ def render_rayvane(reg):
             'w_tagRv': p['copy']['en']['tag'],
             'w_rvH': p['copy']['en']['headline'],
             'rvDesc': p['copy']['en']['lead'],
-            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Android only for now · Verified {p["verifiedOn"]}',
-            'androidOnly': 'Android only for now',
+            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Verified {p["verifiedOn"]}',
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_more': 'More from aviisr games',
@@ -1701,8 +1708,7 @@ def render_rayvane(reg):
             'w_tagRv': p['copy']['he']['tag'],
             'w_rvH': p['copy']['he']['headline'],
             'rvDesc': p['copy']['he']['lead'],
-            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · ל-Android בלבד כרגע · אומת {p["verifiedOn"]}',
-            'androidOnly': 'ל-Android בלבד כרגע',
+            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · אומת {p["verifiedOn"]}',
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_more': 'עוד מ-aviisr games',
@@ -1717,8 +1723,7 @@ def render_rayvane(reg):
             'w_tagRv': p['copy']['ar']['tag'],
             'w_rvH': p['copy']['ar']['headline'],
             'rvDesc': p['copy']['ar']['lead'],
-            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · لنظام Android فقط حاليًا · {p["verifiedOn"]}',
-            'androidOnly': 'لنظام Android فقط حاليًا',
+            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · {p["verifiedOn"]}',
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_more': 'المزيد من aviisr games',
@@ -1733,8 +1738,8 @@ def render_rayvane(reg):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(p["storeTitle"])} · Light-reflection puzzle for Android</title>
-<meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.">
+<title>{esc(p["storeTitle"])} · Light-reflection puzzle for Android and iPhone</title>
+<meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.">
 <link rel="canonical" href="https://aviisrgames.com/rayvane/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(p["storeTitle"])}">
@@ -1751,15 +1756,19 @@ def render_rayvane(reg):
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "RayVane: Light Puzzle",
-  "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. Android only, on Google Play.",
+  "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.",
   "url": "https://aviisrgames.com/rayvane/",
   "genre": ["Puzzle"],
-  "gamePlatform": ["Android"],
+  "gamePlatform": ["Android", "iOS"],
   "applicationCategory": "GameApplication",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS",
   "inLanguage": ["en", "he", "ar"],
   "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
-  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }}
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id={esc(p["googlePlay"]["package"])}",
+    "{esc(p["appStore"]["url"])}"
+  ]
 }}
 </script>
 </head>
@@ -1784,7 +1793,7 @@ def render_rayvane(reg):
         <p class="note" data-i18n="w_storeStatus">{esc(translations["en"]["w_storeStatus"])}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="RayVane" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: RayVane" width="150" height="58"></a>
-          <p class="ios-note" data-i18n="androidOnly">Android only for now</p>
+          <a class="appstore-badge" href="{esc(p["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download RayVane on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
       </div>
       <div class="shots">
@@ -1804,7 +1813,7 @@ def render_rayvane(reg):
       <li>Daily Shot: a fresh puzzle every day</li>
       <li>Night Shift mode</li>
       <li>14 languages, including Hebrew and Arabic</li>
-      <li>Free to play on Android</li>
+      <li>Free to play on Android and iPhone</li>
     </ul>
   </div>
   <div data-lang="he" lang="he" dir="rtl" class="about">
@@ -1816,7 +1825,7 @@ def render_rayvane(reg):
       <li>Daily Shot: חידה חדשה בכל יום</li>
       <li>מצב Night Shift</li>
       <li>14 שפות, כולל עברית וערבית</li>
-      <li>חינם לשחק ב-Android</li>
+      <li>חינם לשחק ב-Android וב-iPhone</li>
     </ul>
   </div>
   <div data-lang="ar" lang="ar" dir="rtl" class="about">
@@ -1828,7 +1837,7 @@ def render_rayvane(reg):
       <li>Daily Shot: لغز جديد كل يوم</li>
       <li>وضع Night Shift</li>
       <li>14 لغة، منها العبرية والعربية</li>
-      <li>مجانية اللعب على Android</li>
+      <li>مجانية اللعب على Android وiPhone</li>
     </ul>
   </div>
   <ul class="hublinks"><li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
@@ -2184,7 +2193,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight, Morning Paper Route and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight, Morning Paper Route, RayVane and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2203,7 +2212,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight, Morning Paper Route ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight, Morning Paper Route, RayVane ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2222,7 +2231,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وMorning Paper Route وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وMorning Paper Route وRayVane وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',

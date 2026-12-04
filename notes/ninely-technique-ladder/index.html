@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninely technique ladder: how difficulty is graded | aviisr games</title>
+<meta name="description" content="A devlog on how Ninely grades a sudoku by the hardest human technique it needs, which technique belongs to which of the five levels, and how clue counts fit in.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<link rel="canonical" href="https://aviisrgames.com/notes/ninely-technique-ladder/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+<nav class="lang"><a href="../../">All Games</a> · <a href="../">Notes</a> · <a href="../../ninely/strategy/">Sudoku Guides</a></nav>
+
+<h1>The Ninely technique ladder: how difficulty is graded</h1>
+<p class="note-meta"><time datetime="2026-12-04">Published 4 December 2026</time> · by aviisr games</p>
+<p class="sub">Devlog · December 2026</p>
+
+<div class="card">
+<h2 style="margin-top:0">Why we do not grade by clue count</h2>
+<p>Most people judge a sudoku by how empty it looks. Fewer printed digits, harder puzzle. That is a rough rule at best. Two boards with the same number of clues can feel completely different, because what matters is the reasoning you need in order to move forward, not the number of blank cells. One board may fall apart to simple scanning. Another may stall until you spot a pattern that spans three rows.</p>
+<p>Ninely grades a puzzle by the hardest human technique that a solver has to use to finish it. The solver never guesses. It only makes moves that a person could explain out loud. If the hardest move it ever needs is a hidden single, the board is Easy. If it needs an X-Wing, the board is Master. This note explains the ladder, shows which technique sits on which rung, and says how the grade is checked.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">How the grader solves a board</h2>
+<p>The grader is a human-logic solver. At each step it looks for a placement first. It checks for a full house, then a hidden single, then a naked single, and if one exists it places the digit. When no single is available it looks for a candidate elimination instead, such as a pair, a pointing pair, a triple or a fish. It applies that elimination, which removes some pencil marks without placing anything, and then returns to look for singles again. It repeats until the grid is full or nothing more can be found.</p>
+<p>While it works, it records the hardest technique it has used. Every technique has a fixed rank from 0 (easiest) to 8 (hardest), and the grade is simply the tier that the highest rank falls into. If the solver finishes the board, the board has a logical path with no guessing, and the grade is meaningful. If it gets stuck, the board is not graded as one of our levels at all.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">The ladder, rung by rung</h2>
+<p>The engine ranks nine techniques and groups them into five levels. Here is the real mapping, with a link to the guide for each technique.</p>
+<p><b>Easy</b> covers the full house and the <a href="../../ninely/strategy/hidden-singles/">hidden single</a>. A full house is the last empty cell in a row, column or box, so only one digit is missing. A hidden single is a digit that fits in only one cell of a row, column or box, even if that cell still shows other candidates. The full house has no guide of its own, but it is explained in <a href="../../ninely/strategy/how-to-solve-sudoku/">how to solve a sudoku</a> and in the <a href="../../ninely/strategy/glossary/">glossary</a>.</p>
+<p><b>Medium</b> is the <a href="../../ninely/strategy/naked-singles/">naked single</a>: a cell where every digit but one has been ruled out by its row, column and box. It sounds easier than a hidden single, but it asks you to cross-reference more carefully, which is why it sits one rung higher.</p>
+<p><b>Hard</b> brings in pairs. A <a href="../../ninely/strategy/naked-pairs/">naked pair</a> is two cells in one unit that share the same two candidates, which locks those digits into the pair. A <a href="../../ninely/strategy/hidden-pairs/">hidden pair</a> is two digits that can only go in the same two cells of a unit, which lets you clear every other candidate from those cells.</p>
+<p><b>Expert</b> has two techniques. The pointing pair is part of <a href="../../ninely/strategy/locked-candidates/">locked candidates</a>, together with its mirror image, the box-line reduction. When every spot for a digit inside a box lies on one line, the digit can be removed from the rest of that line. The other Expert technique is the <a href="../../ninely/strategy/naked-triples/">naked triple</a>, three cells in a unit that between them hold only three candidates.</p>
+<p><b>Master</b> is the fish family. The <a href="../../ninely/strategy/x-wing/">X-Wing</a> uses a digit confined to two cells in each of two rows, sitting in the same two columns. The <a href="../../ninely/strategy/swordfish/">Swordfish</a> stretches the same idea across three lines. These are the top of the ladder.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">What the ladder leaves out</h2>
+<p>Our guides also cover <a href="../../ninely/strategy/hidden-triples/">hidden triples</a> and the <a href="../../ninely/strategy/y-wing/">Y-Wing</a>. They are real and useful techniques, and they are worth learning, but they are not part of how Ninely grades puzzles. The grader stops at the Swordfish. A board that needs something beyond it is not one of our levels.</p>
+<p>The summary on the strategy hub lists the headline technique for each level, so you may notice that its Expert line mentions pointing pairs and box-line reductions without the naked triple. The engine counts both as Expert.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">How clue counts fit in</h2>
+<p>Clue counts still matter, but as a second check and not as the definition of difficulty. When the generator digs holes in a finished grid, it only accepts a board whose number of clues falls inside a range for the requested level. Easy boards have 36 to 42 clues, Medium 32 to 35, Hard 28 to 31, Expert 24 to 27 and Master 22 to 24.</p>
+<p>Notice that the ranges only overlap by one value, at 24. A Master board can have the same number of clues as an Expert board. What separates them is what the solver needs. The generator therefore requires both conditions at once: the clue count must be inside the range, and the solver must finish the board with a hardest technique that lands in exactly the requested level. If a board is too easy for its level, or needs a harder technique than the level allows, it is thrown away and another attempt is made. This is the same rule that the daily puzzle uses. For the full story of how a daily board is generated and checked for a single solution, read <a href="../ninely-daily-puzzle/">how the Ninely daily puzzle is made</a>.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Why a ladder helps you learn</h2>
+<p>The practical result is that moving up a level always means learning one new idea. Easy boards can be finished with singles alone. Medium boards still use only singles, but they make you look harder for them. At Hard you meet pairs for the first time, at Expert you meet pointing pairs and triples, and at Master you meet fish. A player who is stuck on a Hard board is almost always missing one specific pair, and one pair is a small thing to learn.</p>
+<p>That is also why the Smart Hint in Ninely names the technique and not only the cell. If the hint says naked pair, you know the name of what you did not see, and the matching guide shows a worked board for it. The five levels in the app follow the same ladder. The free <a href="../../ninely/play/">browser warmup</a> uses the first three levels, Easy, Medium and Hard, in a weekly rhythm.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">What we would like to improve</h2>
+<p>A single hardest technique is a blunt summary. A Hard board that needs one hidden pair feels very different from a Hard board that needs six of them, and the grade does not tell you which one you have. The solver already counts how often it uses each technique, so a finer score is possible, but we have not built it. If a puzzle feels mislabelled to you, or a guide is unclear, write to <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>.</p>
+</div>
+
+
+<footer>© aviisr games · <a href="../../">All Games</a> · <a href="../../support/">Support</a> · <a href="../../privacy/">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></footer>
+</main>
+</body>
+</html>

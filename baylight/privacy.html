@@ -70,7 +70,7 @@
 <ul>
 <li><b>Under 13:</b> no ads are requested, and no usage data is sent: no Unity Analytics, no Firebase, no Meta install attribution, whatever the Settings switch says.</li>
 <li><b>13 to 17, or age still to be verified:</b> ads are non-personalized only, and Meta install attribution is never sent. Unity Analytics and Firebase run only if the player turns <b>Settings &gt; Share usage data</b> on themselves; for these players the switch shows off until they do.</li>
-<li><b>Adult, age not shared, or no answer from Google Play:</b> as described in the rest of this page.</li>
+<li><b>Adult, or age not shared:</b> as described in the rest of this page.</li>
 </ul>
 <p>Meta install attribution waits for Google Play's answer, so it is not sent before the game knows the category; if Google Play does not answer, it is not sent for that session. Unity Analytics and Firebase wait a few seconds for the answer and then start. If the answer arrives later and the rules above do not allow them, the game stops them at once; for a player under 13 it also clears the usage data kept on the device, and for a player under 13, or 13 to 17, it asks Unity to delete the Unity Analytics data already received. Data Firebase or Meta already received cannot be removed by the game; to ask for its deletion, email <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>. On iPhone and iPad the game does not receive an age from the device, so the rest of this page applies.</p>
 

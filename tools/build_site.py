@@ -643,7 +643,7 @@ def render_ninely(reg):
 <p>اشتريت إزالة الإعلانات أو VIP على جهاز آخر أو قبل إعادة التثبيت؟ <b>الإعدادات &gt; استعادة المشتريات</b>.</p>
     </div>
   </section>
-  <section class="about" lang="en" dir="ltr" aria-labelledby="h-about">
+  <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-about">
     <h2 id="h-about">Why Ninely teaches instead of just checking</h2>
     <p>Most sudoku apps tell you a number is wrong and stop there. We built Ninely around a different question: when you are stuck, what is the next piece of reasoning you are missing? A Smart Hint names the technique, points at the cells involved and explains why the move is safe, so each hint is a small lesson you can reuse on the next puzzle.</p>
     <p>The five levels, from Easy to Master, are tied to the techniques a puzzle needs rather than to how few clues it shows. An Easy board can be finished with singles alone. Hard boards ask for pairs, and the top levels expect triples or fish patterns such as X-Wing and Swordfish. Moving up therefore means learning something new, not just playing faster.</p>
@@ -1350,7 +1350,7 @@ def render_baylight(reg):
     <h2 {a("b_privH")}>{tx("b_privH")}</h2>
     <p><span {a("b_priv1")}>{tx("b_priv1")}</span><a href="privacy.html" {a("b_privLink")}>{tx("b_privLink")}</a><span {a("b_priv2")}>{tx("b_priv2")}</span></p>
   </section>
-  <section class="about" aria-labelledby="h-about">
+  <section class="about" style="margin-top:32px" aria-labelledby="h-about">
     <h2 id="h-about" {a("b_aboutH")}>{tx("b_aboutH")}</h2>
     <p {a("b_about1")}>{tx("b_about1")}</p>
     <p {a("b_about2")}>{tx("b_about2")}</p>
@@ -2002,7 +2002,7 @@ def render_me2030_en(reg):
 {chr(10).join(more_items)}
     </ul>
   </section>
-  <section class="about" lang="en" dir="ltr" aria-labelledby="h-about">
+  <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-about">
     <h2 id="h-about">About the game and how to play it well</h2>
     <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about, and its tone fits an Everyone 10+ rating: the consequences are shown through newspaper headlines and numbers, not through graphic scenes.</p>
     <p>We chose a morning newspaper as the main screen because it makes cause and effect easy to see. You act in the evening, and the next front page tells you what happened. That loop teaches the central lesson of the game: a choice that helps one group can cost you trust with another, and the bill often arrives a month later.</p>
@@ -2124,9 +2124,9 @@ def render_me2030_he(reg):
 {chr(10).join(more_items)}
     </ul>
   </section>
-  <section class="about" lang="he" dir="rtl" aria-labelledby="h-about">
+  <section class="about" style="margin-top:32px" lang="he" dir="rtl" aria-labelledby="h-about">
     <h2 id="h-about">על המשחק ואיך משחקים אותו היטב</h2>
-    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג Everyone 10+: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
+    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג <bdi>Everyone 10+</bdi>: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
     <p>בחרנו בעיתון בוקר כמסך המרכזי כי הוא הופך את הקשר בין פעולה לתוצאה לברור. אתם מחליטים בערב, והשער של למחרת מספר לכם מה קרה. הלולאה הזו מלמדת את הלקח המרכזי של המשחק: בחירה שמסייעת לקבוצה אחת עלולה לעלות לכם באמון של קבוצה אחרת, והחשבון מגיע לא פעם רק חודש אחר כך.</p>
     <h3>איך נראית קדנציה</h3>
     <p>קדנציה נמשכת שישה עד שמונה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>

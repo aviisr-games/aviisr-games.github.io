@@ -1166,14 +1166,14 @@ BAYLIGHT_STRINGS = [
 BAYLIGHT_ATTRS = {
     'en': {
         'title': None,  # filled from the page title at render time
-        'desc': 'Baylight: Truck Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.',
+        'desc': 'Baylight: Parcel Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.',
         'appStore': 'Download Baylight on the App Store',
         'shots': 'Baylight screenshots',
         'qr': 'QR code that opens this page on your phone',
     },
     'he': {
-        'title': 'Baylight: Truck Sort Puzzle · פאזל מיון באגודל אחד',
-        'desc': 'Baylight: Truck Sort Puzzle. הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.',
+        'title': 'Baylight: Parcel Sort Puzzle · פאזל מיון באגודל אחד',
+        'desc': 'Baylight: Parcel Sort Puzzle. הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.',
         'appStore': 'הורדת Baylight מ-App Store',
         'shots': 'צילומי מסך של Baylight',
         'qr': 'קוד QR שפותח את הדף הזה בטלפון',
@@ -1266,7 +1266,7 @@ def render_baylight(reg):
 {early_he}
 <title>{esc(page_title)}</title>
 <link rel="canonical" href="https://aviisrgames.com/baylight/">
-<meta name="description" content="Baylight: Truck Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
+<meta name="description" content="Baylight: Parcel Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(b["storeTitle"])}">
 <meta property="og:type" content="website">
@@ -1281,7 +1281,7 @@ def render_baylight(reg):
 {{
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  "name": "Baylight: Truck Sort Puzzle",
+  "name": "Baylight: Parcel Sort Puzzle",
   "description": "Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.",
   "url": "https://aviisrgames.com/baylight/",
   "genre": ["Puzzle", "Casual"],
@@ -2347,7 +2347,7 @@ def render_support(reg):
       <li><a href="../ninely/">Ninely: Sudoku &amp; Logic Puzzle</a></li>
       <li><a href="../middle-east-2030/support/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/">Morning Paper Route: Bike Game</a></li>
-      <li><a href="../baylight/">Baylight: Truck Sort Puzzle</a></li>
+      <li><a href="../baylight/">Baylight: Parcel Sort Puzzle</a></li>
       <li><a href="../mila/support/" lang="he" dir="rtl">מילה · Mila (תמיכה בעברית)</a></li>
     </ul>
   </section>
@@ -2402,7 +2402,7 @@ def render_privacy(reg):
       <li><a href="../ninely/privacy.html">Ninely: Sudoku &amp; Logic Puzzle</a></li>
       <li><a href="../middle-east-2030/privacy/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/privacy/">Morning Paper Route: Bike Game</a></li>
-      <li><a href="../baylight/privacy.html">Baylight: Truck Sort Puzzle</a></li>
+      <li><a href="../baylight/privacy.html">Baylight: Parcel Sort Puzzle</a></li>
       <li><a href="../beamwise/privacy.html">RayVane (formerly Beamwise)</a></li>
       <li><a href="../mila/privacy/" lang="he" dir="rtl">מילה · Mila (מדיניות פרטיות בעברית)</a></li>
     </ul>

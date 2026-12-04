@@ -58,6 +58,8 @@ class HubTemplateTests(unittest.TestCase):
             self.assertEqual(len(re.findall(r'class="play-badge"', page)), 1, rel)
             if rel == 'baylight/index.html':
                 self.assertIn('https://apps.apple.com/app/id6826672657', page, rel)
+            elif rel == 'rayvane/index.html':
+                self.assertEqual(page.count('https://apps.apple.com/app/rayvane-light-puzzle/id6834879632'), 1, rel)
             else:
                 self.assertNotIn('apps.apple.com', page, rel)
 

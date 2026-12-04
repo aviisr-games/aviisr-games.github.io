@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing Morning Paper Route: one thumb to steer, one to throw | aviisr games</title>
+<meta name="description" content="A devlog on the design of Morning Paper Route: the bike-and-throw loop, the controls, the seven days that speed up, hazards, stars and the week that loops.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<link rel="canonical" href="https://aviisrgames.com/notes/morning-paper-route-design/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+<nav class="lang"><a href="../../">All Games</a> · <a href="../">Notes</a> · <a href="../../paper-route/">Morning Paper Route</a></nav>
+
+<h1>Designing Morning Paper Route: one thumb to steer, one to throw</h1>
+<p class="note-meta"><time datetime="2026-12-04">Published 4 December 2026</time> · by aviisr games</p>
+<p class="sub">Devlog · December 2026</p>
+
+<div class="card">
+<h2 style="margin-top:0">A short ride with one job</h2>
+<p>Morning Paper Route is a bike arcade game about a neighbourhood newspaper courier. You ride a street before sunrise and land the paper in every subscriber's mailbox. The bike moves forward by itself. You steer with one thumb and throw with the other, and you do both at the same time. A ride takes a minute or two, which is deliberate: the game is meant for a short train ride or one more quick round.</p>
+<p>This note describes how that loop is built and why. It covers the controls, the seven days, how the speed rises, what the hazards do, and how stars and a repeating week keep a short game worth returning to. The game is on Google Play and is not on iPhone yet.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">The core loop: ride, aim, throw</h2>
+<p>On every street some houses are subscribers and some are not. Subscribers are the ones you are paid to deliver to. A paper that lands in the mailbox is a Perfect delivery, and a paper that lands on the porch is a Good one. Perfect deliveries score more, and a streak of them builds a combo multiplier, so accuracy is rewarded over spraying papers.</p>
+<p>Not every house wants a paper. The windows of non-subscribers are a bonus target: a clean hit scores extra. A throw that comes too late can break a subscriber's window, which costs points, resets your combo and puts a star at risk. Papers are limited, and bundles on the road refill them, so you cannot throw at everything. You choose what is worth a paper.</p>
+<p>To make the throw readable, the game shows a preview arc of where the paper will land, coloured green, amber or red. You can see the result of a throw before you commit to it, and a miss feels like your own timing and not a mystery.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Controls first</h2>
+<p>Controls were the first thing we worked on. In our own look at older mobile versions of bike-and-paper arcade games, the complaint we saw most often was that steering and aiming at the same time on a small screen felt imprecise. So the game is built around portrait play, large touch targets and a throw that works while you are steering.</p>
+<p>There are options for how you hold the phone. There is a left-handed layout and a one-handed mode where a tap throws. There is steering sensitivity, haptics you can adjust and a Reduced Motion setting that turns off camera shake and some effects. The game is available in 11 languages, including Hebrew and Arabic, which read right to left.</p>
+<p>A flick upward pops a wheelie. A paper thrown during a wheelie counts double, which gives a skilled player a reason to take a small risk with the bike for a bigger reward. Close calls with hazards also earn a small bonus, so riding near danger is sometimes a choice and not only a mistake.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Seven days that get faster</h2>
+<p>The week has seven authored days, not randomly generated ones. Each day is a hand-built street with its own mix of houses and hazards, and the difficulty rises on three things at once: base speed, the number of hazards and the kinds of hazard. Day 1 starts at a gentle 6.5 units per second and rises toward 8.0 as you ride. Day 7 starts at 9.5 and rises toward 12.2. Within a ride, speed climbs quickly at first and then levels off toward the cap for that day.</p>
+<p>The same seven days then repeat as a new week at a higher speed. Each extra week adds half a unit per second, up to a hard cap of 13 units per second. We set the cap so that there is always some time to react to what is ahead, since the camera is angled to show the houses and a stretch of road in front of you. This is how a game with seven streets can keep going: the streets are the same, but they are faster and more demanding each time.</p>
+<p>The next day unlocks when you meet the delivery goal for the current day. You can replay any finished day, which is the main reason to chase more stars.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Hazards that warn you first</h2>
+<p>The hazards are bins, pedestrians, dogs, cars that reverse out of driveways, drones and skaters. They arrive gradually, with only a few on the early days. Dogs start to chase you from the third day, drones that block the throw line appear later in the week, and skaters roll toward you near its end.</p>
+<p>Each hazard gives a warning before it matters, with a sound and a lead-in, because a fall should feel like the player's mistake and not a cheap shot. Some hazards can be answered with a paper: a paper stops a pedestrian and knocks a skater off their board. A dog cannot be stopped that way. A short Turbo burst is how you outrun a chasing dog.</p>
+<p>If a ride goes wrong, restarting is always free. A player who wants to carry on after a fall can watch an optional video to revive, but it is never required. The game has no forced ads during a ride. A short ad may appear between days, and the optional reward videos are always the player's choice.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Stars, missions and the front page</h2>
+<p>Each day awards up to three stars, and the goals are shown on the results screen. One star is for meeting the delivery goal. Two stars need deliveries to at least 80 percent of the subscribers, with fewer than two damaged homes. Three stars need every subscriber delivered, at least three bonus moves such as wheelie throws or close calls, and no damage at all.</p>
+<p>Around the stars sit smaller reasons to play: personal bests for each day, daily missions, and cosmetics that you buy with coins earned in the game.</p>
+<p>Every day ends on the front page of the town paper, with a headline about how your ride went. It is a small touch, and it gives each ride a result you can read.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">What we would like to improve</h2>
+<p>A game built on timing depends on how it feels in the hand, and that cannot be proven with a table of numbers. We tune the controls on real phones and not only in an editor, and some days are still harder than they should be for a first-time player. If something feels unfair, a control is awkward or a hazard is unreadable, write to <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a> with your device and the day. The game page, with its store link and help section, is at <a href="../../paper-route/">Morning Paper Route</a>.</p>
+</div>
+
+
+<footer>© aviisr games · <a href="../../">All Games</a> · <a href="../../support/">Support</a> · <a href="../../privacy/">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></footer>
+</main>
+</body>
+</html>

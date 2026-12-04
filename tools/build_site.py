@@ -2108,7 +2108,7 @@ def render_me2030_he(reg):
     </div>
     <div class="cols">
       <div><span class="k">בכל חודש</span><h2>החלטה אחת מספיקה</h2><p>השנייה רשות. ואז הקשה אחת מדפיסה את עיתון הבוקר.</p></div>
-      <div><span class="k">בבוקר שאחרי</span><h2>קראו מה עשיתם</h2><p>הכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p></div>
+      <div><span class="k">בבוקר שאחרי</span><h2>קראו את ההשפעה של הבחירות שלכם</h2><p>הכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p></div>
       <div><span class="k">קדנציה אחר קדנציה</span><h2>בנו קריירה</h2><p>כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p></div>
     </div>
   </div>
@@ -2123,6 +2123,20 @@ def render_me2030_he(reg):
     <ul class="minis">
 {chr(10).join(more_items)}
     </ul>
+  </section>
+  <section class="about" lang="he" dir="rtl" aria-labelledby="h-about">
+    <h2 id="h-about">על המשחק ואיך משחקים אותו היטב</h2>
+    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג Everyone 10+: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
+    <p>בחרנו בעיתון בוקר כמסך המרכזי כי הוא הופך את הקשר בין פעולה לתוצאה לברור. אתם מחליטים בערב, והשער של למחרת מספר לכם מה קרה. הלולאה הזו מלמדת את הלקח המרכזי של המשחק: בחירה שמסייעת לקבוצה אחת עלולה לעלות לכם באמון של קבוצה אחרת, והחשבון מגיע לא פעם רק חודש אחר כך.</p>
+    <h3>איך נראית קדנציה</h3>
+    <p>קדנציה נמשכת שישה עד שמונה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
+    <p>הקדנציה הראשונה מודרכת. סיור קצר עם כפתור "הבא" ומונה שלבים מלווה אתכם עד לעיתון הראשון, ואפשר לדלג עליו בכל רגע. אחרי זה המשחק משאיר אתכם לבד, פרט לכמה טיפים חד-פעמיים.</p>
+    <h3>שמונה בירות וקריירה</h3>
+    <p>אתם בוחרים אחת משמונה בירות. לכולן אותם כללי ליבה, אבל לכל אחת מערכת פוליטית אחרת, מדדי פתיחה אחרים ולחצים אחרים. לכן אותה החלטה יכולה לעבוד היטב בכיסא אחד ולהיכשל בכיסא אחר.</p>
+    <p>כל קדנציה שמסתיימת בונה קריירה בת חמש דרגות, השמורות בארכיון שלכם: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי. את הדרגה הראשונה מקבלים על סיום קדנציה ראשונה, בין שניצחתם ובין שהפסדתם, כך שגם הפסד נחשב.</p>
+    <h3>טיפים למשחק טוב</h3>
+    <p>אל תרדפו אחרי מדד אחד. בדקו את כל המדדים לפני שאתם מחליטים, שימו לב לבעיה שגדלה הכי מהר וטפלו בה מוקדם, ושמרו את ההחלטה השנייה לחודש שבו אתם יכולים להרשות אותה לעצמכם. הפסד של קדנציה הוא שימושי, כי העיתון מסביר למה זה קרה.</p>
+    <p>אפשר לנסות קודם את <a href="/middle-east-2030/briefing/">תדרוך המשברים של שלושה חודשים</a> בדפדפן. בו שלוש החלטות חודשיות, שתי אפשרויות בכל אחת, ושמונה מסלולים אפשריים. <a href="/middle-east-2030/guide/">מדריך הכיסאות</a> (באנגלית) מתאר כל נקודת פתיחה. שאלות? כתבו אלינו דרך עמוד <a href="/middle-east-2030/support/#he">התמיכה</a>.</p>
   </section>
 </div>
 
@@ -2358,6 +2372,54 @@ def render_support(reg):
     <p data-i18n="write1">{esc(translations["en"]["write1"])}</p>
     <p data-i18n="write2">{esc(translations["en"]["write2"])}</p>
   </section>
+
+  <div lang="en" dir="ltr">
+  <section class="card">
+    <h2>What to include in a report</h2>
+    <p>A good report lets us reproduce the problem without a long exchange of emails. When you write to <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>, please tell us:</p>
+    <ul>
+      <li>The name of the app, and the page address if the problem is on this website.</li>
+      <li>Your device model and the operating system version.</li>
+      <li>What you did, what you expected to happen and what happened instead.</li>
+      <li>Whether it happens every time or only sometimes, and whether it started after a reinstall or a change of device.</li>
+      <li>A screenshot, if you can attach one. Please do not send passwords or payment details: we never need them.</li>
+    </ul>
+    <p>Some apps help you write the message. In Ninely and Morning Paper Route, Settings has a Send feedback option that writes the email for you. In Ninely it can also attach a technical log, which helps us fix problems faster. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
+  </section>
+
+  <section class="card">
+    <h2>Help for each game</h2>
+    <p>Each game has its own page with store links, and most have a short help section. These are the questions people ask most often, and where the answers are.</p>
+    <ul>
+      <li><a href="../ninely/"><b>Ninely</b></a>: purchases, ads and usage statistics are explained on the game page. If you bought Remove Ads or VIP on another device or before a reinstall, open Settings and tap Restore purchases. New to sudoku? The <a href="../ninely/strategy/">strategy guides</a> and the <a href="../ninely/play/">browser warmup</a> are free to read and play.</li>
+      <li><a href="../middle-east-2030/support/"><b>Middle East 2030</b></a>: its own support page covers restoring purchases and offline play. The <a href="../middle-east-2030/guide/">strategy guide</a> explains the monthly decisions, and the <a href="../middle-east-2030/briefing/">3-month briefing</a> is a short sample you can play in your browser.</li>
+      <li><a href="../paper-route/"><b>Morning Paper Route</b></a>: the game page answers questions about ads, Remove ads, restoring purchases, personalized ads and offline play, and shows where to use Report an ad in Settings.</li>
+      <li><a href="../baylight/"><b>Baylight</b></a>: the game page covers jammed bays, ads, turning off usage data and deleting your data. The <a href="../baylight/tips/">Baylight tips</a> page has strategy help.</li>
+      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): an Android game for now. For a problem, write to us with your device model and what happened.</li>
+      <li><a href="../mila/support/" lang="he" dir="rtl"><b>מילה · Mila</b></a>: the Mila support page is in Hebrew and covers the full version, restoring purchases and moving progress to a new phone.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Privacy and your data</h2>
+    <p>Every app has its own privacy policy, and the <a href="../privacy/">studio privacy page</a> links to all of them and explains what this website collects. In short, the website has no accounts and no forms, and it loads no third-party fonts or cross-site trackers.</p>
+    <p>If you want to see, correct or delete personal data we hold about you, write to <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>. The studio privacy page describes these rights in the section on Israeli privacy law. For a game, say which app you mean, because each app handles its data as set out in its own policy.</p>
+  </section>
+
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <h3>Where can I get your games?</h3>
+    <p>All six titles are on Google Play, and several are also on the App Store. Each game page shows its current store links, so check there for your device.</p>
+    <h3>Do I need an account to play?</h3>
+    <p>No account is needed on this website, and the browser games and guides work without signing in. Purchases in the apps are made through your Google Play or App Store account, so restoring them means signing in to the same store account.</p>
+    <h3>Can I play without an internet connection?</h3>
+    <p>Middle East 2030, Morning Paper Route, Baylight and Mila can be played offline, according to their own pages. Ads and purchases need a connection where a game has them.</p>
+    <h3>Which pages on this website show ads?</h3>
+    <p>Only the twelve Sudoku strategy guide pages and the Middle East 2030 strategy guide can load advertising. Game pages, browser games, notes, About, support and privacy pages, and every Mila page do not. See the <a href="../about/">About page</a> and the <a href="../privacy/">privacy page</a> for details.</p>
+    <h3>I found a mistake in a guide or a note. What should I do?</h3>
+    <p>Please write to us with the page and what looks wrong. The worked boards in our <a href="../ninely/strategy/">sudoku guides</a> are checked with a solver, and we want to correct errors in the guides and <a href="../notes/">notes</a> quickly.</p>
+  </section>
+  </div>
 </main>
 {footer}
 <script src="../assets/i18n.js"></script>
@@ -2461,22 +2523,26 @@ def render_notes(reg):
 
   <section class="card">
     <h2>About these notes</h2>
-    <p>We make small mobile games, and we like to explain how they work. These notes cover real engineering and design decisions in more detail than a store listing allows.</p>
-    <p>They are written in plain language about what our puzzle generators, browser solvers and game rules actually do. Spot an error or want a note on a topic? Write to <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>.</p>
+    <p>We make small mobile games, and we like to explain how they work. These notes cover real engineering and design decisions in more detail than a store listing allows. Each one picks a single question, such as how a daily puzzle is generated, how a solver proves a level can be won, or why a game is built around one decision a month, and answers it in plain language.</p>
+    <p>The notes are written by aviisr games, a small independent studio, and they describe what our generators, solvers and game rules actually do. We try to say what the games do rather than what we hope they do, and where we know of a limit, we say so. Three themes come up again and again: puzzles that are checked by a program before a player sees them, difficulty that is measured instead of guessed, and short sessions that respect your time.</p>
+    <p>Spot an error or want a note on a topic? Write to <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>.</p>
   </section>
 
   <section class="card">
     <h2>Notes</h2>
     <ul>
-      <li><a href="./ninely-daily-puzzle/"><b>How the Ninely daily puzzle is made</b></a><br>How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</li>
-      <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
-      <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
+      <li><a href="./ninely-technique-ladder/"><b>The Ninely technique ladder: how difficulty is graded</b></a> <small>(4 Dec 2026)</small><br>Why Ninely grades a sudoku by the hardest technique it needs, and which technique belongs to which of the five levels, from Easy to Master.</li>
+      <li><a href="./rayvane-light-puzzles/"><b>How RayVane's light puzzles are designed and checked</b></a> <small>(4 Dec 2026)</small><br>How a beam, mirrors and numbered lamps become a level, and how a solver sweeps every aim angle to prove each level can be won.</li>
+      <li><a href="./morning-paper-route-design/"><b>Designing Morning Paper Route: one thumb to steer, one to throw</b></a> <small>(4 Dec 2026)</small><br>The ride-and-throw loop, the controls, the seven days that speed up, and how stars and a looping week keep a short game going.</li>
+      <li><a href="./ninely-daily-puzzle/"><b>How the Ninely daily puzzle is made</b></a> <small>(24 Nov 2026)</small><br>How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</li>
+      <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a> <small>(24 Nov 2026)</small><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
+      <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a> <small>(24 Nov 2026)</small><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
     </ul>
   </section>
 
   <section class="card">
     <h2>More to read</h2>
-    <p>Explore the <a href="../ninely/strategy/">Sudoku guides hub</a> and the <a href="../ninely/strategy/glossary/">Sudoku glossary</a>, or read the <a href="../middle-east-2030/guide/">Middle East 2030 strategy guide</a>.</p>
+    <p>Explore the <a href="../ninely/strategy/">Sudoku guides hub</a> and the <a href="../ninely/strategy/glossary/">Sudoku glossary</a>, read the <a href="../middle-east-2030/guide/">Middle East 2030 strategy guide</a>, or see all of our games on the <a href="../">home page</a>. New notes are added from time to time and appear at the top of the list, newest first.</p>
   </section>
 </main>
 {footer}

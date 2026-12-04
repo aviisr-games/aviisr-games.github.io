@@ -68,7 +68,7 @@ class SiteDataTests(unittest.TestCase):
             'baylight': ('6826672657', ['IL', 'US'], 'apps.apple.com/app/id6826672657'),
             'mila': ('6827490842', ['IL'], 'apps.apple.com/il/app/id6827490842'),
             'middle-east-2030': ('6820597256', ['IL', 'US'], 'apps.apple.com/app/middle-east-2030/id6820597256'),
-            'rayvane': ('6834879632', [], 'apps.apple.com/app/rayvane-light-puzzle/id6834879632'),
+            'rayvane': ('6834879632', ['IL', 'US'], 'apps.apple.com/app/rayvane-light-puzzle/id6834879632'),
         }
         for g in GAMES:
             self.assertEqual(g['googlePlay'].get('markets'), ['IL', 'US'], g['id'])

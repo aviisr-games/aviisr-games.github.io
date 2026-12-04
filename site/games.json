@@ -523,7 +523,7 @@
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",
       "promote": true,
-      "verifiedOn": "2026-12-01",
+      "verifiedOn": "2026-12-04",
       "hub": "rayvane/",
       "browser": null,
       "support": "rayvane/#h-help",
@@ -542,7 +542,8 @@
         "id": "6834879632",
         "url": "https://apps.apple.com/app/rayvane-light-puzzle/id6834879632",
         "status": "live",
-        "markets": []
+        "markets": ["IL", "US"],
+        "territoriesCount": 173
       },
       "analytics": true,
       "crossPromo": true,

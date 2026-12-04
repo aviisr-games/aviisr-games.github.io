@@ -46,7 +46,7 @@ An earlier report said every item was done. A check on 2026-11-10 found only the
 
 - **Public studio name:** "Aviisr Games" (standardized across the site, schema.org, footers, and app projects).
 
-- **Baylight public name:** "Baylight: Truck Sort Puzzle", matching the store.
+- **Baylight public name:** "Baylight: Parcel Sort Puzzle", matching the store.
 - **Mila pages:** no analytics, no ads, no cross-promotion, ever.
 - **No 14-day baseline before the badge release (T2).** The founder chose speed. The before/after read of T2 is therefore descriptive only.
 - **Visit counter:** on since 2026-11-09 (GoatCounter, cookieless; never on Mila, privacy or support pages).

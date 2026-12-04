@@ -19,7 +19,7 @@ BASE = 'https://aviisrgames.com/'
 ALLOWLIST = [
     ('Ninely: Sudoku & Logic Puzzle', ['ninely']),
     ('Middle East 2030: Politics Sim', ['middle-east-2030', 'redline-2030']),
-    ('Baylight: Truck Sort Puzzle', ['baylight']),
+    ('Baylight: Parcel Sort Puzzle', ['baylight']),
     ('Morning Paper Route: Bike Game', ['paper-route', 'morning-route']),
     ('מילה · Mila', ['mila']),
     ('RayVane: Light Puzzle', ['rayvane']),

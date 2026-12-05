@@ -16,6 +16,60 @@
       "note": "No public store result in IL or US; keep service URLs alive and unpromoted."
     }
   ],
+  "studioAssets": [
+    {
+      "path": "assets/og/studio.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Site-authored share image (1200x630); no store master",
+      "sha256": "91a24efd54ad33317fc9d998c527415a9876e0f192722dca185c516482ed568a"
+    },
+    {
+      "path": "assets/icons/mila.webp",
+      "kind": "icon",
+      "sourceType": "site",
+      "source": "Legacy Mila icon used by /mila/ pages; the current store icon is mila/assets/icon-apple-il.jpg",
+      "sha256": "e1c73acd8d34f3a46889411a53e734a66c0a69aef5d575653d554540a9f1d4a0"
+    }
+  ],
+  "extraStoreApps": [
+    {
+      "id": "pagetease",
+      "storeTitle": "PageTease",
+      "note": "Not on the site allowlist; listed only so the weekly store check can watch its App Store listing.",
+      "inAppLanguages": [
+        "en"
+      ],
+      "storeLanguages": {
+        "appStore": [
+          "en"
+        ]
+      },
+      "reviewStatus": "not-documented",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/pagetease",
+        "repoSha": "8de61b93f7a1761f7872dd0d5736c7faf875c1e1",
+        "checkedOn": "2026-12-05",
+        "note": "English only; app/lib/l10n/app_strings.dart is ready for localisation but not localised."
+      },
+      "appleLookup": {
+        "bundleId": "com.aviisrgames.pagetease",
+        "countries": [
+          "us",
+          "il"
+        ],
+        "expectedTitle": "PageTease",
+        "acceptedTitles": [
+          {
+            "title": "Pagetease",
+            "reason": "The App Store record spells the name with a lowercase t; the brand is PageTease."
+          }
+        ]
+      }
+    }
+  ],
+  "languageNote": "inAppLanguages and storeLanguages.play use BCP 47 style codes; storeLanguages.appStore uses the lowercase languageCodesISO2A values the iTunes lookup returns (deduplicated). reviewStatus is one of machine-draft, ai-reviewed, native-reviewed, not-documented.",
   "games": [
     {
       "id": "ninely",
@@ -77,6 +131,90 @@
             }
           }
         ]
+      },
+      "assetManifest": [
+        {
+          "path": "assets/icons/ninely.webp",
+          "kind": "icon",
+          "sourceType": "store",
+          "source": "Public Google Play listing (com.aviisrgames.ninely)",
+          "sha256": "825fa57fa7265bc5a00c7450b373f6ca24961e17357c298e0041f679565dc1f3"
+        },
+        {
+          "path": "assets/og/ninely.jpg",
+          "kind": "og",
+          "sourceType": "site",
+          "source": "Site-authored share image (1200x630); no store master",
+          "sha256": "988948e7347c94a817f94062e887c324bd638586c3fce35be90f26cd9224a0a0"
+        },
+        {
+          "path": "assets/screens/ninely-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 1 (com.aviisrgames.ninely)",
+          "sha256": "8acb2944b48969af6741bb35044eb9ecc11e0ba7e4af88b31bac939b81ffd9b8"
+        },
+        {
+          "path": "assets/screens/ninely-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 2 (com.aviisrgames.ninely)",
+          "sha256": "7fbeb53cfc33132502f00b31c74117bd550c767f968d3e2e9297b94aa67ca63c"
+        },
+        {
+          "path": "assets/screens/ninely-3.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 3 (com.aviisrgames.ninely)",
+          "sha256": "a26b77708365df0e350f8acd407e62d96c3d826a7fee930933c0062444c07523"
+        }
+      ],
+      "inAppLanguages": [
+        "en",
+        "he",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt-BR",
+        "ru",
+        "ja",
+        "ko",
+        "zh-TW",
+        "zh-CN",
+        "sv",
+        "da",
+        "nb",
+        "fi",
+        "en-GB"
+      ],
+      "storeLanguages": {
+        "play": [
+          "en",
+          "he",
+          "ar",
+          "de",
+          "fr",
+          "es",
+          "ru",
+          "ja",
+          "ko",
+          "pt-BR",
+          "it",
+          "nl",
+          "zh-TW"
+        ]
+      },
+      "reviewStatus": "machine-draft",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/Ninely",
+        "repoSha": "d31679760d7ea53a855e61ea8aea0029a399354e",
+        "checkedOn": "2026-12-05",
+        "localeFile": "Assets/_Project/Scripts/Localization/Locales.cs",
+        "note": "19 locales (18 plus en-GB); tr is not a locale. Non-English tables are agent drafts, not native-reviewed (docs/LOCALIZATION.md)."
       },
       "copy": {
         "en": {
@@ -181,6 +319,117 @@
           }
         ]
       },
+      "assetManifest": [
+        {
+          "path": "assets/icons/middle-east-2030.webp",
+          "kind": "icon",
+          "sourceType": "store",
+          "source": "Public Google Play listing (com.aviisrgames.middleeast2030)",
+          "sha256": "9451323abab77f06db2d3c584af7cfc8912cd154e493bc51d47782e86a4557d8"
+        },
+        {
+          "path": "assets/og/middle-east-2030.jpg",
+          "kind": "og",
+          "sourceType": "site",
+          "source": "Site-authored share image (1200x630); no store master",
+          "sha256": "6975fcf1b033bc709fe6e332d495d74f63f5de42aef6946e6ec00efa948cc1a1"
+        },
+        {
+          "path": "assets/screens/middle-east-2030-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 1 (com.aviisrgames.middleeast2030)",
+          "sha256": "be6d73f278e69a3526592ef9961dce9031855a2b9a0282e5794f73aaa26bb02a"
+        },
+        {
+          "path": "assets/screens/middle-east-2030-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 2 (com.aviisrgames.middleeast2030)",
+          "sha256": "e705d5d10ad175f37f0d365e0b05cf97836c8ebdc7ee4b441b5e998c5c23f6e7"
+        },
+        {
+          "path": "assets/screens/middle-east-2030-3.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 3 (com.aviisrgames.middleeast2030)",
+          "sha256": "4a9c62b5f828abad276a4663eeb1fda9ef3f8624a635962af98ef9e09901079e"
+        }
+      ],
+      "inAppLanguages": [
+        "en",
+        "he",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt-BR",
+        "tr",
+        "ru",
+        "ja",
+        "ko",
+        "zh-TW"
+      ],
+      "storeLanguages": {
+        "play": [
+          "en",
+          "he",
+          "ar",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt-BR",
+          "tr",
+          "ru",
+          "ja",
+          "ko",
+          "zh-TW"
+        ],
+        "appStore": [
+          "ar",
+          "de",
+          "en",
+          "es",
+          "fr",
+          "he",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pt",
+          "ru",
+          "tr",
+          "zh"
+        ]
+      },
+      "reviewStatus": "machine-draft",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/middle-east-2030",
+        "repoSha": "6bd6d3e7d3fcd46b269c21cbe722185c501c7b24",
+        "checkedOn": "2026-12-05",
+        "localePath": "content/localization",
+        "localeExt": ".json",
+        "note": "14 languages; docs call tr, de, fr, es, ja, ko, pt, ru, nl, it, zh-TW machine-quality drafts."
+      },
+      "appleLookup": {
+        "bundleId": "com.aviisrgames.middleeast2030",
+        "countries": [
+          "us",
+          "il"
+        ],
+        "expectedTitle": "Middle East 2030: Politics Sim",
+        "acceptedTitles": [
+          {
+            "title": "Middle East 2030",
+            "reason": "The App Store name omits the ': Politics Sim' subtitle that Google Play shows in the title."
+          }
+        ]
+      },
       "copy": {
         "en": {
           "tag": "Politics sim",
@@ -275,6 +524,126 @@
           }
         ]
       },
+      "assetManifest": [
+        {
+          "path": "assets/icons/baylight.webp",
+          "kind": "icon",
+          "sourceType": "store",
+          "source": "Public Google Play and App Store listing (com.aviisrgames.baylight / id6826672657)",
+          "sha256": "64d2e4407a8bd63684c698cc1fb746f4e2c5ecee9da48db9c17b8fea62a15090"
+        },
+        {
+          "path": "assets/og/baylight.jpg",
+          "kind": "og",
+          "sourceType": "site",
+          "source": "Site-authored share image (1200x630); no store master",
+          "sha256": "7726bfeaba3642b85e17a148dc8034ac68ad1af63841a3e663967e80677d4f93"
+        },
+        {
+          "path": "assets/screens/baylight-1.webp",
+          "kind": "screenshot",
+          "sourceType": "site",
+          "source": "Website gameplay capture (baylight-1)",
+          "sha256": "cd907063462cc9098b3f631b77e815717d10116e8a7aa8b9a630f36a666110da"
+        },
+        {
+          "path": "assets/screens/baylight-2.webp",
+          "kind": "screenshot",
+          "sourceType": "site",
+          "source": "Website gameplay capture (baylight-2)",
+          "sha256": "ee07c41bf5ae9c31320d641cd3aac3ec2edced17e4470a91b2b05265fe73b082"
+        },
+        {
+          "path": "assets/screens/baylight-3.webp",
+          "kind": "screenshot",
+          "sourceType": "site",
+          "source": "Website gameplay capture (baylight-3)",
+          "sha256": "88a9d0dd2f15bfc5fec3f75cf2e39e40c25dd13a3c0518207f0450fb7ef7472f"
+        }
+      ],
+      "inAppLanguages": [
+        "en",
+        "he",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt-BR",
+        "tr",
+        "ru",
+        "ja",
+        "ko",
+        "zh-TW",
+        "zh-CN",
+        "sv",
+        "da",
+        "nb",
+        "fi"
+      ],
+      "storeLanguages": {
+        "play": [
+          "en",
+          "he",
+          "ar",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt-BR",
+          "tr",
+          "ru",
+          "ja",
+          "ko",
+          "zh-TW",
+          "zh-CN",
+          "sv",
+          "da",
+          "nb",
+          "fi"
+        ],
+        "appStore": [
+          "ar",
+          "da",
+          "de",
+          "en",
+          "es",
+          "fi",
+          "fr",
+          "he",
+          "it",
+          "ja",
+          "ko",
+          "nb",
+          "nl",
+          "pt",
+          "ru",
+          "sv",
+          "tr",
+          "zh"
+        ]
+      },
+      "reviewStatus": "machine-draft",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/baylight",
+        "repoSha": "a5f84bfbdb8e7de7c047b392ab93185e5b24f5ec",
+        "checkedOn": "2026-12-05",
+        "localePath": "Assets/_Project/Resources/Localization",
+        "localeExt": ".txt",
+        "note": "19 languages; agent drafts, not native-reviewed. App Store lists zh twice (Hans and Hant); recorded once."
+      },
+      "appleLookup": {
+        "bundleId": "com.aviisrgames.baylight",
+        "countries": [
+          "us",
+          "il"
+        ],
+        "expectedTitle": "Baylight: Parcel Sort Puzzle",
+        "acceptedTitles": []
+      },
       "copy": {
         "en": {
           "tag": "Sorting puzzle",
@@ -368,6 +737,109 @@
           }
         ]
       },
+      "assetManifest": [
+        {
+          "path": "assets/icons/paper-route.webp",
+          "kind": "icon",
+          "sourceType": "store",
+          "source": "Public Google Play listing (com.aviisr.paperroute)",
+          "sha256": "d371c6456481074a8594465f78f46f5fd6588db8db0eb4105aa880ac8e045168"
+        },
+        {
+          "path": "assets/og/paper-route.jpg",
+          "kind": "og",
+          "sourceType": "site",
+          "source": "Site-authored share image (1200x630); no store master",
+          "sha256": "1c32869461039ca4affd8959ad25b6bf73d555b63b81f9281d3b6dd4fda27c7a"
+        },
+        {
+          "path": "assets/screens/paper-route-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 1 (com.aviisr.paperroute)",
+          "sha256": "3ae7c92d9ff31abafd20562c24aea46e9e3fa5c263fcfc64c4528c1db24b2ed8"
+        },
+        {
+          "path": "assets/screens/paper-route-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 2 (com.aviisr.paperroute)",
+          "sha256": "8256aebd54ea4645180f1d7e6a1e803fe6d79a4adaf0ca657a3ffd8cde6b98db"
+        },
+        {
+          "path": "assets/screens/paper-route-3.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "Google Play frame 3 (com.aviisr.paperroute)",
+          "sha256": "582e560afb3813dfca1862909e497bbef1248d38820eb0c30f5a3c42bee9267d"
+        }
+      ],
+      "inAppLanguages": [
+        "en",
+        "he",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt-BR",
+        "tr",
+        "ru",
+        "ja",
+        "ko",
+        "zh-TW"
+      ],
+      "storeLanguages": {
+        "play": [
+          "en",
+          "he",
+          "ar",
+          "de",
+          "fr",
+          "es",
+          "ru",
+          "ja",
+          "ko",
+          "tr",
+          "pt-BR"
+        ],
+        "appStore": [
+          "ar",
+          "de",
+          "en",
+          "es",
+          "fr",
+          "he",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pt",
+          "ru",
+          "tr",
+          "zh"
+        ]
+      },
+      "reviewStatus": "ai-reviewed",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/morning-paper-route",
+        "repoSha": "ff658af0e91708b7dea734e9e33af24841639170",
+        "checkedOn": "2026-12-05",
+        "localePath": "Assets/MorningRoute/Resources/Localization",
+        "localeExt": ".txt",
+        "note": "14 languages; reviewed by an AI only (docs/release/L10N_QA_1.1.0.md), 9 items left for a native speaker. Play titles drop the ': Bike Game' suffix in 10 locales."
+      },
+      "appleLookup": {
+        "bundleId": "com.aviisr.paperroute",
+        "countries": [
+          "us",
+          "il"
+        ],
+        "expectedTitle": "Morning Paper Route: Bike Game",
+        "acceptedTitles": []
+      },
       "copy": {
         "en": {
           "tag": "Bike arcade",
@@ -457,6 +929,85 @@
           }
         ]
       },
+      "assetManifest": [
+        {
+          "path": "mila/assets/icon-apple-il.jpg",
+          "kind": "icon",
+          "sourceType": "store",
+          "source": "Apple App Store Israel (id6827490842) — owner-approved reading-children artwork",
+          "sha256": "fcbd34084473a8e2f928983d44d9deb0e0cd4c93ed6560e37879255a97fe635e"
+        },
+        {
+          "path": "mila/assets/icon-apple-il-128.webp",
+          "kind": "icon",
+          "sourceType": "store",
+          "source": "Apple App Store Israel (id6827490842), 128 px derivative of icon-apple-il.jpg",
+          "sha256": "e1c73acd8d34f3a46889411a53e734a66c0a69aef5d575653d554540a9f1d4a0"
+        },
+        {
+          "path": "mila/assets/screen-story.webp",
+          "kind": "screenshot",
+          "sourceType": "site",
+          "source": "Apple App Store Israel frame 7 (matches mila/assets/screen-story.webp)",
+          "sha256": "134d3c425fb71b5a40721d60a0777e48de6335cb6ead953731cd46cafc95d9d6"
+        },
+        {
+          "path": "mila/assets/screen-home.webp",
+          "kind": "screenshot",
+          "sourceType": "site",
+          "source": "Apple App Store Israel frame 1 (matches mila/assets/screen-home.webp)",
+          "sha256": "28864e87d422899fc3e9bf3234b0cf9be9a39d7005f44690857f44b8d35e58f3"
+        },
+        {
+          "path": "mila/assets/screen-words.webp",
+          "kind": "screenshot",
+          "sourceType": "site",
+          "source": "Apple App Store Israel frame 9 (matches mila/assets/screen-words.webp)",
+          "sha256": "2a03ec5fe4e1e5dedf18db204eef64cb1eef04bc032017cfb103d4a9690cbd8f"
+        },
+        {
+          "path": "mila/assets/og-mila.png",
+          "kind": "og",
+          "sourceType": "site",
+          "source": "Site-authored share image (1200x630); no store master",
+          "sha256": "761e3099ba2daa7db028adc5e55eb20d5e180c8c23ccfd90ee8c3879963bf334"
+        }
+      ],
+      "inAppLanguages": [
+        "he",
+        "en"
+      ],
+      "storeLanguages": {
+        "play": [
+          "he",
+          "en"
+        ],
+        "appStore": [
+          "en",
+          "he"
+        ]
+      },
+      "reviewStatus": "not-documented",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/english-learning",
+        "repoSha": "b437298b67dd78db4932d7593265986e02ee4a07",
+        "checkedOn": "2026-12-05",
+        "note": "Hebrew-first interface, English learning content. Apple lists EN and HE in the Israel storefront only; no separate English UI table, so en completeness is unverified."
+      },
+      "appleLookup": {
+        "bundleId": "com.aviisr.mila",
+        "countries": [
+          "il"
+        ],
+        "expectedTitle": "מילה · Mila",
+        "acceptedTitles": [
+          {
+            "title": "Mila - English for Kids",
+            "reason": "Israel storefront only; the site name is the bilingual brand title and the store title is English."
+          }
+        ]
+      },
       "copy": {
         "en": {
           "tag": "English for kids",
@@ -524,6 +1075,7 @@
     },
     {
       "id": "rayvane",
+      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Light Puzzle", "acceptedTitles": []},
       "storeTitle": "RayVane: Light Puzzle",
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",
@@ -609,6 +1161,95 @@
             }
           }
         ]
+      },
+      "assetManifest": [
+        {
+          "path": "assets/icons/rayvane.webp",
+          "kind": "icon",
+          "sourceType": "repo",
+          "source": "RayVane app icon (aviisr-games/one-spark, release/1.3)",
+          "sha256": "5d91eca89decfd52e600a37bca8d27ef445b44f1d2b1caa2273f28bda35786ae"
+        },
+        {
+          "path": "assets/og/rayvane.jpg",
+          "kind": "og",
+          "sourceType": "site",
+          "source": "Site-authored share image (1200x630); no store master",
+          "sha256": "392d84416917997eede6e6d7ba814072f74a0ca52481ef8c87aea16fb4adcbee"
+        },
+        {
+          "path": "assets/screens/rayvane-1.webp",
+          "kind": "screenshot",
+          "sourceType": "repo",
+          "source": "RayVane Play listing screenshot (release 1.3)",
+          "sha256": "f35fd1ab93330e314b87cd29a725273663eef87ac83c82e155f7d8e8ee70cf05"
+        },
+        {
+          "path": "assets/screens/rayvane-2.webp",
+          "kind": "screenshot",
+          "sourceType": "repo",
+          "source": "RayVane Play listing screenshot (release 1.3)",
+          "sha256": "0e07a16d43e56db6eca38a1db8baca1d321c0aedbd44d7e72426d5e6d5d92a0f"
+        },
+        {
+          "path": "assets/screens/rayvane-3.webp",
+          "kind": "screenshot",
+          "sourceType": "repo",
+          "source": "RayVane Play listing screenshot (release 1.3)",
+          "sha256": "e8b2df149522ae400b95f301b81c371ec5a7be4bf5452d83d3ff4e6d7be03f95"
+        },
+        {
+          "path": "assets/screens/rayvane-4.webp",
+          "kind": "screenshot",
+          "sourceType": "repo",
+          "source": "RayVane Play listing screenshot (release 1.3)",
+          "sha256": "11b7ba4de60ad9a82c88518f631fd31f3f07efe3b111cceca55f702eadc76fc6"
+        }
+      ],
+      "inAppLanguages": [
+        "en",
+        "he",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "nl",
+        "pt-BR",
+        "tr",
+        "ru",
+        "ja",
+        "ko",
+        "zh-TW"
+      ],
+      "storeLanguages": {
+        "play": [
+          "en",
+          "he",
+          "ar",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt-BR",
+          "tr",
+          "ru",
+          "ja",
+          "ko",
+          "zh-TW"
+        ],
+        "appStore": ["en"]
+      },
+      "reviewStatus": "not-documented",
+      "languageSource": {
+        "matrix": "PORTFOLIO_LANGUAGE_MATRIX.md (website excellence audit 2026-12-05)",
+        "repo": "aviisr-games/one-spark",
+        "repoSha": "2967b611e1fd1182ad7f0a1c68b53371bc873569",
+        "checkedOn": "2026-12-05",
+        "localePath": "Assets/OneSpark/Resources/Localization",
+        "localeExt": ".json",
+        "note": "14 languages. iTunes lookup returned no result for id6834879632 or bundle com.aviisrgames.beamwise on 2026-12-05 (audit matrix recorded EN only), so appStore is empty until the lookup finds the app."
       },
       "copy": {
         "en": {

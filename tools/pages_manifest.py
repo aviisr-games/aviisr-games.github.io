@@ -26,8 +26,11 @@ PUBLISHED = {
     # pages and page folders
     'index.html', '404.html', 'about', 'accessibility', 'notes', 'privacy', 'support', 'terms',
     'ninely', 'middle-east-2030', 'baylight', 'paper-route', 'mila', 'rayvane',
+    # static Hebrew and Arabic versions of the Tier-1 pages (tools/tier1_localize.py)
+    'he', 'ar',
     # legacy and compatibility URLs (keep /beamwise/ live until store consoles move to /rayvane/)
     'beamwise', 'redline-2030', 'morning-route',
+    'press',
     # PageTease privacy page and its app's remote config
     'pagetease',
     # campaign redirect pages, media hosted for social scheduling

@@ -8,6 +8,8 @@ on:
       - '**.html'
       - 'tools/check_store_links.py'
       - 'tools/check_store_listings.py'
+      - 'tools/fetch_store_ratings.py'
+      - 'site/games.json'
       - 'tools/check_pack_runway.py'
       - 'ninely/play/daily-pack.json'
 permissions:
@@ -24,3 +26,15 @@ jobs:
       - run: python3 tools/check_store_links.py
       - run: python3 tools/check_store_listings.py
       - run: python3 tools/check_pack_runway.py
+      - name: Fetch store ratings (data only, not shown on pages)
+        if: github.event_name != 'pull_request'
+        run: |
+          cp site/store-ratings.json "$RUNNER_TEMP/store-ratings.json"
+          python3 tools/fetch_store_ratings.py --out "$RUNNER_TEMP/store-ratings.json"
+      - name: Upload store ratings
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-ratings
+          path: ${{ runner.temp }}/store-ratings.json
+          retention-days: 90

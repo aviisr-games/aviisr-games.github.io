@@ -2405,7 +2405,7 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/"><b>Middle East 2030</b></a>: its own support page covers restoring purchases and offline play. The <a href="../middle-east-2030/guide/">strategy guide</a> explains the monthly decisions, and the <a href="../middle-east-2030/briefing/">3-month briefing</a> is a short sample you can play in your browser.</li>
       <li><a href="../paper-route/"><b>Morning Paper Route</b></a>: the game page answers questions about ads, Remove ads, restoring purchases, personalized ads and offline play, and shows where to use Report an ad in Settings.</li>
       <li><a href="../baylight/"><b>Baylight</b></a>: the game page covers jammed bays, ads, turning off usage data and deleting your data. The <a href="../baylight/tips/">Baylight tips</a> page has strategy help.</li>
-      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): an Android game for now. For a problem, write to us with your device model and what happened.</li>
+      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): on Google Play, and on the App Store in some countries. For a problem, write to us with your device model and what happened.</li>
       <li><a href="../mila/support/" lang="he" dir="rtl"><b>מילה · Mila</b></a>: the Mila support page is in Hebrew and covers the full version, restoring purchases and moving progress to a new phone.</li>
     </ul>
   </section>
@@ -2579,17 +2579,22 @@ TARGETS = [
 
 
 def main():
+    import tier1_localize
     reg = load_registry()
     check_mode = '--check' in sys.argv
     stale = []
-    for rel, fn in TARGETS:
+    renderers = dict(TARGETS)
+    # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
+    outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
+    outputs += tier1_localize.targets(renderers, reg)
+    for rel, rendered in outputs:
         path = ROOT / rel
-        rendered = fn(reg)
         if check_mode:
             current = path.read_text(encoding='utf-8') if path.exists() else ''
             if current != rendered:
                 stale.append(rel)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(rendered, encoding='utf-8')
             print(f'Wrote {rel}')
     if check_mode:

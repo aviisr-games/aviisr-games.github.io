@@ -8,10 +8,15 @@
 <title>Morning Paper Route: Bike Game · One-thumb arcade</title>
 <meta name="description" content="Ride your morning route, throw the paper and deliver before sunrise. A one-thumb bike arcade game on Google Play and the App Store.">
 <link rel="canonical" href="https://aviisrgames.com/paper-route/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/paper-route/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/paper-route/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/paper-route/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/paper-route/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Morning Paper Route: Bike Game">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/paper-route/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/paper-route.jpg">
 <meta property="og:description" content="Deliver before sunrise.">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +50,7 @@
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="Main"><a href="/" data-i18n="w_games">Games</a><a href="/support/" data-i18n="navSupport">Support</a></nav>
-  <div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>
+  <nav class="langbox" aria-label="Language"><a href="/paper-route/" hreflang="en" lang="en" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">English</a><a href="/he/paper-route/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">עברית</a><a href="/ar/paper-route/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -171,6 +176,8 @@
   AviisrI18n.init({
     supported: ['en', 'he', 'ar'],
     defaultLang: 'en',
+    storageKey: 'aviisr_lang_en_page',
+    useBrowserLanguage: false,
     translations: {
       "en": {
             "w_skip": "Skip to content",

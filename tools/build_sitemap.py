@@ -12,6 +12,8 @@ from pathlib import Path
 import re
 import sys
 
+import tier1_localize
+
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://aviisrgames.com/'
 
@@ -27,7 +29,9 @@ ALLOWLIST = [
 STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html']
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.
 UNRELEASED_DIRS = ['beamwise']  # compatibility URL for the former name; RayVane lives in /rayvane/
-ALLOWED_PREFIXES = [d for _, dirs in ALLOWLIST for d in dirs] + UNRELEASED_DIRS
+# Static Hebrew and Arabic versions of the Tier-1 pages (tools/tier1_localize.py): /he/... and /ar/...
+LOCALIZED_DIRS = ['he', 'ar']
+ALLOWED_PREFIXES = [d for _, dirs in ALLOWLIST for d in dirs] + UNRELEASED_DIRS + LOCALIZED_DIRS
 
 
 def url_for(rel):
@@ -68,10 +72,37 @@ def pages():
     return urls
 
 
+def alternates_for(url):
+    """hreflang alternates (en, he, ar, x-default) for a Tier-1 URL in any of its three languages."""
+    path = url[len(BASE) - 1:]
+    for lang in tier1_localize.LANGS:
+        if path.startswith('/' + lang + '/'):
+            path = path[len(lang) + 1:]
+            break
+    if path not in tier1_localize.tier1_paths():
+        return []
+    rel = tier1_localize.tier1_paths()[path]
+    en = BASE.rstrip('/') + tier1_localize.localized_path(rel, 'en')
+    return [
+        ('en', en),
+        ('he', BASE.rstrip('/') + tier1_localize.localized_path(rel, 'he')),
+        ('ar', BASE.rstrip('/') + tier1_localize.localized_path(rel, 'ar')),
+        ('x-default', en),
+    ]
+
+
 def render():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    lines += [f'  <url><loc>{u}</loc></url>' for u in pages()]
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for u in pages():
+        alts = alternates_for(u)
+        if not alts:
+            lines.append(f'  <url><loc>{u}</loc></url>')
+            continue
+        lines.append('  <url>')
+        lines.append(f'    <loc>{u}</loc>')
+        lines += [f'    <xhtml:link rel="alternate" hreflang="{h}" href="{href}"/>' for h, href in alts]
+        lines.append('  </url>')
     lines.append('</urlset>')
     return '\n'.join(lines) + '\n'
 

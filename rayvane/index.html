@@ -8,10 +8,15 @@
 <title>RayVane: Light Puzzle · Light-reflection puzzle for Android and iPhone</title>
 <meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.">
 <link rel="canonical" href="https://aviisrgames.com/rayvane/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/rayvane/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/rayvane/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/rayvane/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/rayvane/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="RayVane: Light Puzzle">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/rayvane/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/rayvane.jpg">
 <meta property="og:description" content="Aim the beam. Light every lamp.">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +50,7 @@
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="Main"><a href="/" data-i18n="w_games">Games</a><a href="/support/" data-i18n="navSupport">Support</a></nav>
-  <div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>
+  <nav class="langbox" aria-label="Language"><a href="/rayvane/" hreflang="en" lang="en" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">English</a><a href="/he/rayvane/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">עברית</a><a href="/ar/rayvane/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -152,6 +157,8 @@
   AviisrI18n.init({
     supported: ['en', 'he', 'ar'],
     defaultLang: 'en',
+    storageKey: 'aviisr_lang_en_page',
+    useBrowserLanguage: false,
     translations: {
       "en": {
             "w_skip": "Skip to content",

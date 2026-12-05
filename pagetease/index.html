@@ -10,6 +10,14 @@
 <meta name="description" content="PageTease is an illustrated romance reading app for readers 17 and over.">
 <script src="/pagetease/assets/age-gate.js"></script>
 <link rel="stylesheet" href="../style.css">
+<style>
+main{max-width:560px;margin:0 auto;padding:48px 20px}
+.age-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.age-actions button{min-height:48px;padding:0 20px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+#age-yes{background:#f3e4e2;color:#101426;border:2px solid #f3e4e2}
+#age-no{background:transparent;color:inherit;border:2px solid currentColor}
+.age-actions button:focus-visible{outline:3px solid #facc15;outline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +25,7 @@
 <h1>PageTease <span class="age-label">17+</span></h1>
 <p>PageTease is an illustrated romance reading app for adults. Its App Store rating is 17+ for mature and suggestive themes.</p>
 <p><strong>Are you 17 or older?</strong></p>
-<p>
+<p class="age-actions">
   <button type="button" id="age-yes">Yes, I am 17 or older</button>
   <button type="button" id="age-no">No, take me back</button>
 </p>

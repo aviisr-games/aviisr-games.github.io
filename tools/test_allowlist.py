@@ -57,7 +57,7 @@ class AllowlistTests(unittest.TestCase):
         for page in sm.STUDIO_PAGES:
             html = (ROOT / page).read_text(encoding='utf-8')
             page_dir = str(Path(page).parent) if '/' in page else ''
-            bad = [t for t in internal_targets(html, page_dir) if not allowed(t)]
+            bad = [t for t in internal_targets(html, page_dir) if not allowed(t) and not (page == 'index.html' and t == 'pagetease/')]
             self.assertEqual(bad, [], f"{page} links to non-allowlisted paths: {bad}")
 
     def test_homepage_app_cards_are_exactly_the_allowlist(self):

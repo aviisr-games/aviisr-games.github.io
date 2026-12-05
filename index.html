@@ -12,9 +12,14 @@
 <meta name="google-adsense-account" content="ca-pub-2451365263828795">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/">
 <meta property="og:title" content="aviisr games · Small mobile games, made with care">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
 <meta property="og:description" content="Ninely, Middle East 2030, Morning Paper Route, Baylight and Mila.">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +49,7 @@
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="Main"><a href="#games" data-i18n="w_games">Games</a><a href="ninely/strategy/" data-i18n="w_guides">Guides</a><a href="notes/" data-i18n="w_notes">Notes</a><a href="about/" data-i18n="w_about">About</a><a href="support/" data-i18n="navSupport">Support</a></nav>
-  <div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>
+  <nav class="langbox" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">English</a><a href="/he/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">עברית</a><a href="/ar/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -179,7 +184,7 @@
 <footer>
   <div class="col">
     <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
-    <div>© aviisr games · <a href="about/" data-i18n="w_about">About</a> · <a href="notes/" data-i18n="w_notes">Notes</a> · <a href="support/" data-i18n="navSupport">Support</a> · <a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a> · <a href="terms/">Terms</a> · <a href="accessibility/">Accessibility</a> · <a href="app-ads.txt">app-ads.txt</a> · <a href="ads.txt">ads.txt</a> · <a href=".well-known/security.txt" data-i18n="w_security">Security</a></div>
+    <div>© aviisr games · <a href="about/" data-i18n="w_about">About</a> · <a href="notes/" data-i18n="w_notes">Notes</a> · <a href="support/" data-i18n="navSupport">Support</a> · <a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a> · <a href="terms/">Terms</a> · <a href="accessibility/">Accessibility</a> · <a href="app-ads.txt">app-ads.txt</a> · <a href="ads.txt">ads.txt</a> · <a href=".well-known/security.txt" data-i18n="w_security">Security</a> · <a href="/pagetease/">PageTease (18+)</a></div>
   </div>
 </footer>
 </main>
@@ -362,6 +367,8 @@
     supported: ['en', 'he', 'ar'],
     translations: translations,
     defaultLang: 'en',
+    storageKey: 'aviisr_lang_en_page',
+    useBrowserLanguage: false,
     onLanguageChange: function (lang) {
       document.title = TITLES[lang] || TITLES.en;
     }

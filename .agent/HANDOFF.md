@@ -1,3 +1,11 @@
+## Publishing model and audit fixes - 2026-12-05
+
+- **Pages now deploys from GitHub Actions** (`.github/workflows/pages.yml`, Pages source = Actions). Only files listed in `tools/pages_manifest.py` PUBLISHED are served; `.md`/`.py` never are. A new top-level folder must be added to PUBLISHED or INTERNAL, or the build fails (`tools/test_pages_manifest.py`). Rollback: Pages source back to `main` / root.
+- Casino strings removed from `assets/i18n.js`; `tools/test_no_casino_content.py` scans every served file.
+- Ad pages allow `*.adtrafficquality.google` (script, frame, connect) only on the 13 AdSense pages (owner decision D-06).
+- `/pagetease/` is a noindex age gate (owner decision D-02); `tools/test_pagetease_isolation.py` keeps the 17+ section away from Mila, games, ads and the sitemap. Its privacy page stays ungated. Launch still needs owner-approved privacy/terms wording.
+- PRs #133-#136. Full audit, decisions D-01..D-10 and the issues register live in the private research repo (`research/website-audit/2026-12-05/`).
+
 ## PR #77 integration review — 2026-11-28
 
 - Integrated current main; preserved the Ninely group invitation in `tools/build_site.py` and added it to the newer glossary.

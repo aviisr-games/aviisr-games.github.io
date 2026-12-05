@@ -10,12 +10,14 @@ from pathlib import Path
 import re
 import unittest
 
+import tier1_localize
+
 ROOT = Path(__file__).resolve().parent.parent
 SECTION = ROOT / 'pagetease'
 GATE = 'pagetease/index.html'
 PRIVACY = 'pagetease/privacy.html'  # reachable without the gate: stores and reviewers need it
 GATE_SCRIPT = '/pagetease/assets/age-gate.js'
-ALLOWED_ENTRY_PAGES = {'index.html', 'he/index.html', 'ar/index.html'}  # homepage footers only (en/he/ar)
+ALLOWED_ENTRY_PAGES = {'index.html'} | {f'{lang}/index.html' for lang in tier1_localize.LANGS}  # homepage footers only
 EXCLUDED = {'.git', 'tools', '.agent', '.claude', '.codex', '.github'}
 AD_AND_TRACKING = ['adsbygoogle', 'googlesyndication', 'pagead', 'doubleclick', 'assets/ads.js',
                    'count.js', 'goatcounter', 'google-adsense-account']

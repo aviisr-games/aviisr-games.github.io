@@ -842,7 +842,7 @@ def render_mila(reg):
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <link rel="icon" href="../assets/icons/mila.webp" type="image/webp">
+  <link rel="icon" href="assets/icon-apple-il-128.webp" type="image/webp">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>מילה - אנגלית לילדים (כיתות א׳–ו׳) | תרגול מותאם אישית בבית</title>
   <meta name="description" content="מילה היא אפליקציה לתרגול אנגלית לילדים דוברי עברית בכיתות א׳–ו׳. בלי פרסומות או מנוי. התרגול עובד גם בלי אינטרנט.">

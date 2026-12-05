@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Middle East 2030 hub: one page per language (English and Hebrew), both clearly fiction.
+"""Middle East 2030 hub: one page per language (English, Hebrew and Arabic), all clearly fiction.
 
 The game is fiction about a real region, so the fiction notice must be in the first screen of
 each page and must not be replaceable by a shared translation string, and no page copy may
@@ -13,8 +13,11 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 EN = 'middle-east-2030/index.html'
 HE = 'middle-east-2030/he/index.html'
-PAGES = {EN: 'Middle East 2030: Politics Sim', HE: 'המזרח התיכון 2030: משחק פוליטי'}
-CANON = {EN: 'https://aviisrgames.com/middle-east-2030/', HE: 'https://aviisrgames.com/middle-east-2030/he/'}
+AR = 'middle-east-2030/ar/index.html'
+# H1 = the Google Play listing title in that language (en-US, iw-IL, ar; read from the Play API 2026-12-05).
+PAGES = {EN: 'Middle East 2030: Politics Sim', HE: 'המזרח התיכון 2030: משחק פוליטי', AR: 'الشرق الأوسط 2030: محاكي سياسي'}
+CANON = {EN: 'https://aviisrgames.com/middle-east-2030/', HE: 'https://aviisrgames.com/middle-east-2030/he/',
+         AR: 'https://aviisrgames.com/middle-east-2030/ar/'}
 PLAY = ('https://play.google.com/store/apps/details?id=com.aviisrgames.middleeast2030'
         '&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=middle-east-2030-hub')
 
@@ -26,6 +29,8 @@ PLAY = ('https://play.google.com/store/apps/details?id=com.aviisrgames.middleeas
 DENY_EN = ['netanyahu', 'khamenei', 'erdogan', 'assad', 'trump', 'hamas', 'hezbollah', 'likud', 'gaza', 'idf',
            'west bank', 'israel', 'iran', 'saudi', 'tehran', 'jerusalem']
 DENY_HE = ['נתניהו', 'חמאס', 'חיזבאללה', 'ליכוד', 'עזה', 'צה"ל', 'צה״ל', 'ישראל', 'איראן', 'ירושלים']
+DENY_AR = ['نتنياهو', 'خامنئي', 'أردوغان', 'الأسد', 'ترامب', 'حماس', 'حزب الله', 'الليكود', 'غزة', 'إسرائيل',
+           'اسرائيل', 'إيران', 'ايران', 'السعودية', 'طهران', 'القدس', 'الضفة الغربية']
 FLAG_EMOJI = re.compile('[\U0001F1E6-\U0001F1FF]')
 
 
@@ -42,7 +47,7 @@ class MiddleEastHubTests(unittest.TestCase):
             self.assertEqual(h1s, [title], rel)
 
     def test_fiction_notice_is_in_the_first_screen_and_not_translatable(self):
-        for rel, word in ((EN, 'no event, headline or leader in it is real'), (HE, 'יצירת בדיון')):
+        for rel, word in ((EN, 'no event, headline or leader in it is real'), (HE, 'יצירת בדיון'), (AR, 'عمل خيالي')):
             html = read(rel)
             m = re.search(r'<p class="fiction"[^>]*>(.*?)</p>', html, re.S)
             self.assertIsNotNone(m, rel)
@@ -66,12 +71,16 @@ class MiddleEastHubTests(unittest.TestCase):
             html = read(rel)
             self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"', html), [CANON[rel]], rel)
             alts = dict(re.findall(r'<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"', html))
-            self.assertEqual(alts, {'en': CANON[EN], 'he': CANON[HE], 'x-default': CANON[EN]}, rel)
+            self.assertEqual(alts, {'en': CANON[EN], 'he': CANON[HE], 'ar': CANON[AR], 'x-default': CANON[EN]}, rel)
             self.assertIn(f'<meta property="og:url" content="{CANON[rel]}">', html, rel)
 
     def test_pages_link_to_each_other_without_script(self):
         self.assertRegex(read(EN), r'<a id="he" href="he/" hreflang="he" lang="he">')
-        self.assertIn('href="/middle-east-2030/" hreflang="en"', read(HE))
+        self.assertRegex(read(EN), r'<a id="ar" href="ar/" hreflang="ar" lang="ar" dir="rtl">')
+        for rel in (HE, AR):
+            self.assertIn('href="/middle-east-2030/" hreflang="en"', read(rel))
+        self.assertIn('href="/middle-east-2030/ar/" hreflang="ar"', read(HE))
+        self.assertIn('href="/middle-east-2030/he/" hreflang="he"', read(AR))
 
     def test_play_link_is_unchanged_and_app_store_link_is_the_registry_url(self):
         for rel in PAGES:
@@ -83,6 +92,8 @@ class MiddleEastHubTests(unittest.TestCase):
             self.assertNotIn('class="store-note"', html, rel)
         self.assertIn('src="/assets/badges/google-play-iw.png"', read(HE))
         self.assertIn('<script src="/assets/play-badge.js"></script>', read(HE))
+        self.assertIn('src="/assets/badges/google-play-ar.png"', read(AR))
+        self.assertIn('<script src="/assets/play-badge.js"></script>', read(AR))
 
     def test_english_page_has_no_hebrew_section_and_hebrew_page_is_rtl(self):
         en = read(EN)
@@ -91,6 +102,8 @@ class MiddleEastHubTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'\slang="he"', en)), 1)  # only the language link
         self.assertEqual(en.count('<html'), 1)
         self.assertIn('<html lang="he" dir="rtl">', read(HE))
+        self.assertIn('<html lang="ar" dir="rtl">', read(AR))
+        self.assertEqual(len(re.findall(r'\slang="ar"', en)), 1)  # only the language link
 
     def test_screenshots_first_eager_rest_lazy(self):
         for rel in PAGES:
@@ -110,7 +123,7 @@ class MiddleEastHubTests(unittest.TestCase):
             low = html.lower()
             for term in DENY_EN:
                 self.assertIsNone(re.search(r'\b' + re.escape(term) + r'\b', low), f'{rel}: {term}')
-            for term in DENY_HE:
+            for term in DENY_HE + DENY_AR:
                 self.assertNotIn(term, html, f'{rel}: {term}')
             self.assertIsNone(FLAG_EMOJI.search(html), rel)
 

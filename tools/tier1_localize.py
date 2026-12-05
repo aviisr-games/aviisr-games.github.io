@@ -67,12 +67,11 @@ TIER1 = [
 # Tier-1 pages that wait for a decision (reason shown in tests and in the PR).
 DEFERRED = {
     'middle-east-2030/index.html':
-        'tools/test_me2030_hub.py pins the page to exactly one Hebrew twin at /middle-east-2030/he/ '
-        '(hreflang set {en, he, x-default}, a single lang="he" attribute); an Arabic twin and a /he/ twin '
-        'need that test updated first.',
+        'hand-written en/he/ar pages (tools/test_me2030_hub.py); a fiction page about a real region gets '
+        'a human read per language, so no other language is generated.',
 }
 # Links to pages outside Tier-1 that already have a better twin in the same language.
-LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {}}
+LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {'/middle-east-2030/': '/middle-east-2030/ar/'}}
 
 # Latin names that stay Latin inside Hebrew and Arabic text; the build wraps them in <bdi>.
 WRAPPED = [

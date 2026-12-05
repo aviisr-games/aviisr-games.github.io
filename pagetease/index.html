@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PageTease (17+) · aviisr games</title>
+<meta name="description" content="PageTease is an illustrated romance reading app for readers 17 and over.">
+<script src="/pagetease/assets/age-gate.js"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main">
+<h1>PageTease <span class="age-label">17+</span></h1>
+<p>PageTease is an illustrated romance reading app for adults. Its App Store rating is 17+ for mature and suggestive themes.</p>
+<p><strong>Are you 17 or older?</strong></p>
+<p>
+  <button type="button" id="age-yes">Yes, I am 17 or older</button>
+  <button type="button" id="age-no">No, take me back</button>
+</p>
+<p class="sub">Your answer is remembered only in this browser. Nothing is sent to us or anyone else. <a href="/pagetease/privacy.html">PageTease privacy policy</a> · <a href="/">aviisr games</a></p>
+<noscript><p>This page needs JavaScript to confirm your age. <a href="/">Back to aviisr games</a>.</p></noscript>
+</main>
+<script>
+(function () {
+  var next = new URLSearchParams(window.location.search).get('next');
+  document.getElementById('age-yes').addEventListener('click', function () { window.PageTeaseAgeGate.confirm(next); });
+  document.getElementById('age-no').addEventListener('click', function () { window.PageTeaseAgeGate.decline(); });
+})();
+</script>
+</body>
+</html>

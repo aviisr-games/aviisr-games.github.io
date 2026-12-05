@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Build /press/ (page and per-game press kits) from site/games.json.
+
+Deterministic: zip entries use a fixed timestamp, fixed order, stored (no compression),
+so re-running gives identical bytes. tools/test_press_kits.py fails when output is stale.
+
+Usage: python3 tools/build_press_kits.py
+"""
+from html import escape
+from pathlib import Path
+import json
+import zipfile
+
+ROOT = Path(__file__).resolve().parent.parent
+GAMES = json.loads((ROOT / 'site/games.json').read_text(encoding='utf-8'))['games']
+# Promotable games only. Mila (children's app) and PageTease (17+) never appear here.
+PRESS_IDS = ['ninely', 'middle-east-2030', 'baylight', 'paper-route', 'rayvane']
+ZIP_DATE = (2026, 12, 5, 0, 0, 0)
+LOGOS = [
+    ('wordmark-dark.svg', 'Wordmark, for dark backgrounds'),
+    ('wordmark-light.svg', 'Wordmark, for light backgrounds'),
+    ('wordmark-short-dark.svg', 'Short wordmark "aviisr", for dark backgrounds'),
+    ('wordmark-short-light.svg', 'Short wordmark "aviisr", for light backgrounds'),
+]
+MAIL = 'aviisr@aviisrgames.com'
+SITE = 'https://aviisrgames.com/'
+
+
+def games():
+    by_id = {g['id']: g for g in GAMES}
+    return [by_id[i] for i in PRESS_IDS]
+
+
+def play_url(g):
+    return 'https://play.google.com/store/apps/details?id=' + g['googlePlay']['package']
+
+
+def apple_url(g):
+    a = g.get('appStore') or {}
+    return a.get('url') if a.get('status') == 'live' else None
+
+
+def description(g):
+    c = g['copy']['en']
+    return f"{c['headline']} {c['lead']}"
+
+
+def facts(g):
+    lines = [g['storeTitle'], '', f"By aviisr games, {SITE}", f"Press contact: {MAIL}", '',
+             'Description', description(g), '', 'Store links', f"Google Play: {play_url(g)}"]
+    if apple_url(g):
+        lines.append(f"App Store: {apple_url(g)}")
+    lines += ['', f"Game page: {SITE}{g['hub']}", '',
+              'Files: icon.webp, screenshots/, og-image.jpg. Free to use for coverage of the game.']
+    return ('\n'.join(lines) + '\n').encode('utf-8')
+
+
+def kit_entries(g):
+    a = g['assets']
+    out = [('facts.txt', facts(g)), ('icon.webp', (ROOT / a['icon']).read_bytes())]
+    for i, s in enumerate(a['screenshots'], 1):
+        out.append((f"screenshots/{g['id']}-{i}.webp", (ROOT / s['src']).read_bytes()))
+    out.append(('og-image.jpg', (ROOT / f"assets/og/{g['id']}.jpg").read_bytes()))
+    return out
+
+
+def kit_path(g):
+    return ROOT / 'press/kits' / f"{g['id']}.zip"
+
+
+def kit_bytes(g, tmp):
+    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_STORED) as z:
+        for name, data in kit_entries(g):
+            zi = zipfile.ZipInfo(name, ZIP_DATE)
+            zi.compress_type = zipfile.ZIP_STORED
+            zi.external_attr = 0o644 << 16
+            zi.create_system = 3
+            z.writestr(zi, data)
+
+
+def build_kit(g):
+    import io
+    buf = io.BytesIO()
+    kit_bytes(g, buf)
+    return buf.getvalue()
+
+
+def section(g):
+    a = g['assets']
+    links = [f'<a class="btn" style="background:#101426;color:#FFF4E4" href="{escape(play_url(g))}" rel="noopener">Google Play</a>']
+    if apple_url(g):
+        links.append(f'<a class="btn" style="background:#101426;color:#FFF4E4" href="{escape(apple_url(g))}" rel="noopener">App Store</a>')
+    shots = ''.join(
+        f'<img src="../{escape(s["src"])}" width="{s["width"]}" height="{s["height"]}" loading="lazy" '
+        f'alt="{escape(s["alt"]["en"])}" style="height:240px;width:auto;border-radius:12px">'
+        for s in a['screenshots'][:2])
+    return f'''  <section class="card" id="{g['id']}">
+    <div style="display:flex;gap:16px;align-items:center;margin-bottom:8px">
+      <img src="../{escape(a['icon'])}" width="72" height="72" alt="" style="border-radius:16px">
+      <h2 style="margin:0">{escape(g['storeTitle'])}</h2>
+    </div>
+    <p>{escape(description(g))}</p>
+    <p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">{''.join(links)}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px">{shots}</div>
+    <p><a href="kits/{g['id']}.zip" download>Download press kit (zip)</a> - icon, screenshots, share image and a facts sheet.</p>
+  </section>
+'''
+
+
+def page():
+    sections = '\n'.join(section(g) for g in games())
+    logos = ''.join(
+        f'<li><a href="../assets/logo/{f}" download>{escape(label)}</a> (SVG)</li>' for f, label in LOGOS)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press kit · aviisr games</title>
+<meta name="description" content="Fact sheet, store links, icons, screenshots and downloadable press kits for the aviisr games mobile games.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<link rel="canonical" href="https://aviisrgames.com/press/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pilot-2.css">
+</head>
+<body class="edition page-studio">
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="../" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="Main"><a href="../">Games</a><a href="../ninely/strategy/">Guides</a><a href="../notes/">Notes</a><a href="../about/">About</a><a href="../support/">Support</a></nav>
+</div>
+</header>
+<main id="main" class="col studio" style="max-width:920px;padding-block:32px 48px">
+  <h1 style="font-size:clamp(2rem,4.5vw,3.1rem)">Press kit</h1>
+  <p class="lead" style="margin-bottom:24px">Facts, store links and downloadable assets for the aviisr games mobile games.</p>
+
+  <section class="card" id="facts">
+    <h2>Fact sheet</h2>
+    <ul>
+      <li>Studio: aviisr games</li>
+      <li>Founder: Avi Israeli</li>
+      <li>Founded: 2026</li>
+      <li>Based in: Israel</li>
+      <li>One-person studio</li>
+      <li>Website: <a href="{SITE}">{SITE}</a></li>
+      <li>Press contact: <a href="mailto:{MAIL}">{MAIL}</a></li>
+    </ul>
+  </section>
+
+{sections}
+  <section class="card" id="logo">
+    <h2>Studio logo</h2>
+    <p>The name is always written in lower case: aviisr games. Do not recolour or stretch the logo.</p>
+    <ul>{logos}</ul>
+  </section>
+
+  <section class="card" id="usage">
+    <h2>Usage</h2>
+    <p>These assets may be used for coverage of the games. For anything else, or if you need other sizes or a review build, write to <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+  </section>
+</main>
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© aviisr games · <a href="../">Games</a> · <a href="../about/">About</a> · <a href="../notes/">Notes</a> · <a href="../support/">Support</a> · <a href="../privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/accessibility/">Accessibility</a> · <a href="mailto:{MAIL}">{MAIL}</a></div>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
+def build():
+    (ROOT / 'press/kits').mkdir(parents=True, exist_ok=True)
+    (ROOT / 'press/index.html').write_text(page(), encoding='utf-8')
+    for g in games():
+        kit_path(g).write_bytes(build_kit(g))
+
+
+if __name__ == '__main__':
+    build()
+    for g in games():
+        print(kit_path(g).relative_to(ROOT), kit_path(g).stat().st_size)

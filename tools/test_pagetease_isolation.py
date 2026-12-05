@@ -15,7 +15,7 @@ SECTION = ROOT / 'pagetease'
 GATE = 'pagetease/index.html'
 PRIVACY = 'pagetease/privacy.html'  # reachable without the gate: stores and reviewers need it
 GATE_SCRIPT = '/pagetease/assets/age-gate.js'
-ALLOWED_ENTRY_PAGES = {'index.html'}  # homepage footer only
+ALLOWED_ENTRY_PAGES = {'index.html', 'he/index.html', 'ar/index.html'}  # homepage footers only (en/he/ar)
 EXCLUDED = {'.git', 'tools', '.agent', '.claude', '.codex', '.github'}
 AD_AND_TRACKING = ['adsbygoogle', 'googlesyndication', 'pagead', 'doubleclick', 'assets/ads.js',
                    'count.js', 'goatcounter', 'google-adsense-account']
@@ -76,7 +76,7 @@ class PageTeaseIsolationTests(unittest.TestCase):
                 self.assertNotRegex(href, r'(^|/)(mila|ninely|baylight|paper-route|rayvane|middle-east-2030|'
                                           r'morning-route|redline-2030|beamwise|go)(/|$)', f'{rel} -> {href}')
 
-    def test_only_the_homepage_footer_links_into_the_section_with_17_plus_label(self):
+    def test_only_the_homepage_footer_links_into_the_section_with_18_plus_label(self):
         for rel, text in site_html():
             if rel.startswith('pagetease/'):
                 continue

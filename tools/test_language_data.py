@@ -72,7 +72,7 @@ class LanguageDataTests(unittest.TestCase):
             for a in cfg['acceptedTitles']:
                 self.assertTrue(a['title'] and a['reason'], g['id'])
         ids = {g['id'] for g in PRODUCTS if g.get('appleLookup')}
-        self.assertEqual(ids, {'middle-east-2030', 'baylight', 'paper-route', 'mila', 'pagetease'})
+        self.assertEqual(ids, {'middle-east-2030', 'baylight', 'paper-route', 'mila', 'pagetease', 'rayvane'})
 
     def test_apple_lookup_bundle_ids_match_the_known_apps(self):
         by_id = {g['id']: g for g in PRODUCTS}

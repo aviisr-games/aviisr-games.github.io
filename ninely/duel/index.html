@@ -24,7 +24,7 @@
   .sudoku-board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; background: #334155; border: 3px solid #0f172a; border-radius: 8px; margin: 16px auto; max-width: 360px; aspect-ratio: 1; padding: 2px; direction: ltr; }
   .sudoku-cell { background: #1e293b; color: #f8fafc; font-size: 1.25rem; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: background 0.15s; }
   .sudoku-cell:hover { background: #334155; }
-  .sudoku-cell.selected { background: #0284c7; color: #fff; }
+  .sudoku-cell.selected { background: #0369a1; color: #fff; }
   .sudoku-cell.fixed { background: #0f172a; color: #94a3b8; cursor: default; }
   .sudoku-cell.hinted { background: #f59e0b; color: #000; }
   .sudoku-cell.conflict { background: #dc2626; color: #fff; }
@@ -34,7 +34,7 @@
   .sudoku-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #64748b; }
   .numpad { display: flex; justify-content: center; gap: 6px; margin: 14px auto; flex-wrap: wrap; max-width: 360px; direction: ltr; }
   .num-btn { background: #334155; color: #fff; border: 1px solid #475569; border-radius: 6px; font-size: 1.15rem; font-weight: bold; padding: 10px 14px; cursor: pointer; min-width: 34px; }
-  .num-btn:hover { background: #0284c7; }
+  .num-btn:hover { background: #0369a1; }
   .action-btn { background: #f59e0b; color: #0f172a; border: none; border-radius: 8px; font-weight: bold; padding: 10px 18px; cursor: pointer; margin: 6px 4px; }
   .action-btn:hover { opacity: 0.9; }
   .hint-box { background: rgba(15, 23, 42, 0.7); border: 1px solid #38bdf8; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.95rem; text-align: left; display: none; }
@@ -48,7 +48,7 @@
   .action-btn.aux-btn:hover { background: #334155; opacity: 1; }
 </style>
 </head>
-<body>
+<body data-game="ninely">
 <a class="skip-link" href="#main">Skip to content</a>
 <main id="main">
 <nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
@@ -63,7 +63,7 @@
   <div class="duel-callout">
     <span data-i18n="duelNote">This challenge link was shared from the Ninely mobile game. Tap below to launch Ninely on your phone with the exact challenge seed and target time:</span>
     <div class="duel-actions">
-      <a id="open" class="store-btn" style="background: #0284c7; border-color: #38bdf8;" href="#">⚡ <span data-i18n="openApp">Open Challenge in Ninely App</span></a>
+      <a id="open" class="store-btn" style="background: #0369a1; border-color: #38bdf8;" href="#">⚡ <span data-i18n="openApp">Open Challenge in Ninely App</span></a>
       <button type="button" id="btn-copy-duel-link" class="action-btn aux-btn" data-i18n="copyLink">🔗 Copy Challenge Link</button>
     </div>
   </div>
@@ -92,7 +92,7 @@
     </div>
 
     <div id="hint-box" class="hint-box"></div>
-    <div id="win-box" style="display: none; margin-top: 14px; padding: 14px; background: #065f46; color: #fff; border-radius: 8px; font-weight: bold;">
+    <div id="win-box" style="display: none; margin-top: 14px; padding: 14px; background: rgba(242, 201, 76, 0.14); border: 1px solid #F2C94C; color: #fff; border-radius: 8px; font-weight: bold;">
       🎉 <span data-i18n="won">Board Cleared!</span> <span id="win-time"></span>
     </div>
   </div>

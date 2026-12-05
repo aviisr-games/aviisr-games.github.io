@@ -1,13 +1,64 @@
 :root {
-  --felt: #0E6B43;
-  --dark: #07402A;
-  --darker: #042719;
+  --felt: #232A52;
+  --dark: #1B2142;
+  --darker: #101426;
   --gold: #F2C94C;
   --gold-hover: #ffd86b;
   --text: #F4F7F5;
-  --dim: #B9CFC3;
+  --dim: #B4BBD6;
   --card-bg: rgba(0, 0, 0, 0.35);
   --border-color: rgba(242, 201, 76, 0.2);
+  /* Helper tokens (kept in every game block so a game can flip to a light page). */
+  --on-accent: #101426;            /* text on a solid accent button */
+  --head: #FFFFFF;                 /* h3 and strong headings */
+  --line: rgba(255, 255, 255, 0.15);
+  --accent-soft: rgba(242, 201, 76, 0.15);
+  --accent-line: rgba(242, 201, 76, 0.4);
+  --option-text: #FFFFFF;
+  --focus-ring: #FFFFFF;
+  color-scheme: dark;
+}
+
+/* Per-game palettes. Each block overrides the studio navy above; set body data-game to the game id.
+   Values and contrast ratios are checked by tools/check_palette_contrast.py. */
+body[data-game="ninely"] { /* icon: navy grid, gold 9 - same as the studio default */
+  --felt: #232A52; --dark: #1B2142; --darker: #101426; --gold: #F2C94C; --gold-hover: #FFD86B;
+}
+body[data-game="baylight"] { /* icon: navy dock, red / yellow / blue crates */
+  --felt: #1E2F52; --dark: #16233D; --darker: #0A1222; --gold: #FFD23F; --gold-hover: #FFE17A;
+  --text: #EAF0FF; --dim: #A9B8D6; --border-color: rgba(255, 210, 63, 0.22);
+  --accent-soft: rgba(255, 210, 63, 0.14); --accent-line: rgba(255, 210, 63, 0.4); --on-accent: #101A33;
+}
+body[data-game="middle-east-2030"] { /* icon: sepia newspaper, red jacket (light page, like its world) */
+  --felt: #EFE6D2; --dark: #F7F1E4; --darker: #E9DFC9; --gold: #8F1D17; --gold-hover: #6B120E;
+  --text: #1B1A17; --dim: #544C3E; --card-bg: rgba(255, 255, 255, 0.62); --border-color: rgba(27, 26, 23, 0.25);
+  --on-accent: #FFFFFF; --head: #1B1A17; --line: rgba(27, 26, 23, 0.2);
+  --accent-soft: rgba(143, 29, 23, 0.10); --accent-line: rgba(143, 29, 23, 0.45); --option-text: #1B1A17; --focus-ring: #1B1A17;
+  color-scheme: light;
+}
+body[data-game="paper-route"] { /* icon: sunrise, orange sky, red mailbox (light orange page) */
+  --felt: #FFD9A6; --dark: #FFB45E; --darker: #F7894A; --gold: #6E0B09; --gold-hover: #4D0806;
+  --text: #231712; --dim: #4A2A18; --card-bg: rgba(255, 244, 228, 0.7); --border-color: rgba(110, 11, 9, 0.35);
+  --on-accent: #FFFFFF; --head: #231712; --line: rgba(35, 23, 18, 0.25);
+  --accent-soft: rgba(110, 11, 9, 0.10); --accent-line: rgba(110, 11, 9, 0.5); --option-text: #231712; --focus-ring: #231712;
+  color-scheme: light;
+}
+body[data-game="rayvane"] { /* icon: dark navy, gold diamond, teal beam */
+  --felt: #162B46; --dark: #12233B; --darker: #0A1322; --gold: #2EC4B6; --gold-hover: #7BE3D8;
+  --text: #EAF6F4; --dim: #A6BCCB; --border-color: rgba(46, 196, 182, 0.25);
+  --accent-soft: rgba(46, 196, 182, 0.14); --accent-line: rgba(46, 196, 182, 0.45); --on-accent: #0F1B2D;
+}
+body[data-game="mila"] { /* icon: bright blue, kids; world: lavender (light page) */
+  --felt: #E3F2FD; --dark: #F7F2FF; --darker: #DDEFFE; --gold: #5B2BC4; --gold-hover: #43199F;
+  --text: #2B1559; --dim: #54457E; --card-bg: rgba(255, 255, 255, 0.75); --border-color: rgba(91, 43, 196, 0.28);
+  --on-accent: #FFFFFF; --head: #2B1559; --line: rgba(43, 21, 89, 0.18);
+  --accent-soft: rgba(91, 43, 196, 0.10); --accent-line: rgba(91, 43, 196, 0.45); --option-text: #2B1559; --focus-ring: #2B1559;
+  color-scheme: light;
+}
+body[data-game="pagetease"] { /* plum purple romance, rose accent */
+  --felt: #3A1B4A; --dark: #2B1236; --darker: #150920; --gold: #F4A6C8; --gold-hover: #FFC6DD;
+  --text: #FBEFF5; --dim: #D2B9CC; --border-color: rgba(244, 166, 200, 0.28);
+  --accent-soft: rgba(244, 166, 200, 0.14); --accent-line: rgba(244, 166, 200, 0.45); --on-accent: #2B1236;
 }
 * { box-sizing: border-box; }
 body {
@@ -25,7 +76,7 @@ main {
 }
 h1 { color: var(--gold); margin: 0 0 6px; font-size: 2.2rem; }
 h2 { color: var(--gold); margin-top: 1.8rem; font-size: 1.4rem; }
-h3 { margin-bottom: 0.3rem; font-size: 1.15rem; color: #fff; }
+h3 { margin-bottom: 0.3rem; font-size: 1.15rem; color: var(--head); }
 a { color: var(--gold); text-decoration: none; }
 a:hover { color: var(--gold-hover); text-decoration: underline; }
 .sub { color: var(--dim); margin-top: 0; font-size: 1.05rem; }
@@ -63,7 +114,7 @@ nav.lang {
 }
 .lang-switcher option {
   background: var(--darker);
-  color: #fff;
+  color: var(--option-text);
 }
 
 /* Games Grid */
@@ -92,17 +143,17 @@ nav.lang {
 .game-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; align-items: center; }
 .pill-btn {
   display: inline-block;
-  background: rgba(242, 201, 76, 0.15);
+  background: var(--accent-soft);
   color: var(--gold);
   padding: 4px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(242, 201, 76, 0.4);
+  border: 1px solid var(--accent-line);
   font-weight: 600;
   text-decoration: none;
 }
 .pill-btn:hover {
   background: var(--gold);
-  color: #000;
+  color: var(--on-accent);
   text-decoration: none;
 }
 .pill-btn.accent {
@@ -116,7 +167,7 @@ nav.lang {
 
 /* Playables Showcase */
 .playables-banner {
-  background: linear-gradient(135deg, rgba(242, 201, 76, 0.1) 0%, rgba(14, 107, 67, 0.3) 100%);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card-bg) 100%);
   border: 2px solid var(--gold);
   border-radius: 14px;
   padding: 24px;
@@ -138,22 +189,22 @@ nav.lang {
 .playable-item h3, .playable-item h4 { margin: 0 0 6px; color: var(--gold); font-size: 1.05rem; }
 .playable-item p { font-size: 0.85rem; color: var(--dim); margin: 0 0 12px; }
 
-section + section { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2.5rem; padding-top: 1rem; }
+section + section { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; }
 footer a { display: inline-block; padding-block: 4px; }
-footer { color: var(--dim); font-size: .9rem; margin-top: 3rem; text-align: center; border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; }
+footer { color: var(--dim); font-size: .9rem; margin-top: 3rem; text-align: center; border-top: 1px solid var(--line); padding-top: 20px; }
 
 /* Honest platform fallback next to store links (e.g. "Not on iPhone yet"). */
 .store-note {
   display: inline-block;
   align-self: center;
   padding: 6px 4px;
-  color: var(--dim, #a9b5ad);
+  color: var(--dim, #B4BBD6);
   font-size: 0.9rem;
 }
 
 /* Keyboard focus: a ring that stays visible on gold buttons and dark backgrounds (WCAG 2.4.7, 1.4.11). */
 :focus-visible {
-  outline: 3px solid #ffffff;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -167,7 +218,7 @@ footer { color: var(--dim); font-size: .9rem; margin-top: 3rem; text-align: cent
   padding: 8px 14px;
   border-radius: 6px;
   background: #ffffff;
-  color: #042719;
+  color: #101426;
   font-weight: 700;
 }
 .skip-link:focus { top: 8px; }

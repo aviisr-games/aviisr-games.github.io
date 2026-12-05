@@ -67,7 +67,7 @@ class LanguageDataTests(unittest.TestCase):
             if not cfg:
                 continue
             self.assertRegex(cfg['bundleId'], r'^[\w.]+$')
-            self.assertTrue(set(cfg['countries']) <= {'us', 'il'} and cfg['countries'], g['id'])
+            self.assertTrue(cfg['countries'] and all(len(c) == 2 and c.isalpha() and c.islower() for c in cfg['countries']), g['id'])
             self.assertTrue(cfg['expectedTitle'])
             for a in cfg['acceptedTitles']:
                 self.assertTrue(a['title'] and a['reason'], g['id'])

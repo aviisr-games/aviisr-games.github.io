@@ -1075,6 +1075,7 @@
     },
     {
       "id": "rayvane",
+      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Light Puzzle", "acceptedTitles": []},
       "storeTitle": "RayVane: Light Puzzle",
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",
@@ -1238,7 +1239,7 @@
           "ko",
           "zh-TW"
         ],
-        "appStore": []
+        "appStore": ["en"]
       },
       "reviewStatus": "not-documented",
       "languageSource": {

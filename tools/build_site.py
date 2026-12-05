@@ -2578,17 +2578,22 @@ TARGETS = [
 
 
 def main():
+    import tier1_localize
     reg = load_registry()
     check_mode = '--check' in sys.argv
     stale = []
-    for rel, fn in TARGETS:
+    renderers = dict(TARGETS)
+    # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
+    outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
+    outputs += tier1_localize.targets(renderers, reg)
+    for rel, rendered in outputs:
         path = ROOT / rel
-        rendered = fn(reg)
         if check_mode:
             current = path.read_text(encoding='utf-8') if path.exists() else ''
             if current != rendered:
                 stale.append(rel)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(rendered, encoding='utf-8')
             print(f'Wrote {rel}')
     if check_mode:

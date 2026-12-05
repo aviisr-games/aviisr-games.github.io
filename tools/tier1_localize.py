@@ -527,6 +527,29 @@ def shared_table(en_tables, lang):
     return out
 
 
+DATE_RE = re.compile(r'\d{4}-\d{2}-\d{2}')
+
+
+def hub_store_status(rel, lang, reg):
+    """The hub's store line for this game, from games.json: platforms from the English storeStatus and
+    the game's own verifiedOn date. The translated wording comes from the two shared strings
+    (w_storeStatus = Google Play only, b_note = Google Play and App Store); only their date is replaced."""
+    game_id = rel.split('/', 1)[0]
+    game = next((g for g in reg['games'] if g['id'] == game_id), None)
+    keys = L10N[lang]['keys']
+    if game is None or 'w_storeStatus' not in keys or 'b_note' not in keys:
+        return {}
+    en = game['copy']['en']['storeStatus']
+    if en == 'Google Play & App Store':
+        template = keys['b_note']
+    elif en == 'Google Play · Not on iPhone yet':
+        template = keys['w_storeStatus']
+    else:
+        raise ValueError(f'{game_id}: no translated store line for {en!r}')
+    line = DATE_RE.sub(game['verifiedOn'], template)
+    return {'w_storeStatus': line, 'b_note': line}
+
+
 def localize(rel, en_html, lang, missing, reg, common=None):
     """The static page for `lang`, from the rendered English source."""
     own = page_translations(en_html)
@@ -540,10 +563,15 @@ def localize(rel, en_html, lang, missing, reg, common=None):
             table[k] = v.format(**fill)
     else:
         table.update(L10N[lang]['keys'])
+        table.update(hub_store_status(rel, lang, reg))
     html = keep_language_blocks(en_html, lang)
     html = apply_i18n(html, table, rel, lang, missing)
     html = apply_fragments(html, rel, lang)
     html = drop_english_wrappers(html)
+    if lang not in RTL_LANGS:
+        # English blocks were translated in place: drop their lang="en" so the page's own lang applies
+        # (the <html> tag and links are set later; the English switcher link keeps hreflang/lang="en").
+        html = re.sub(r'(<(?!html\b|a\b|link\b)[a-z][a-z0-9]*\b[^>]*?)\slang="en"', r'\1', html)
     # drop the language engine: the URL is the language
     html = re.sub(r'<script src="[^"]*assets/i18n\.js"></script>\n', '', html)
     html = re.sub(r'<script>\n(?:(?!</script>).)*?AviisrI18n\.init\((?:(?!</script>).)*?</script>\n', '', html, flags=re.S)

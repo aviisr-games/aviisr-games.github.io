@@ -43,6 +43,36 @@ class AllLanguagesTests(unittest.TestCase):
                 else:
                     self.assertFalse(p.exists(), f'Unsupported hub should not exist: {lang}/{rel}')
 
+    def test_hub_store_line_matches_the_game(self):
+        """Each localized hub states that game's own platforms and verifiedOn date (games.json),
+        never another game's: Paper Route and RayVane are on the App Store, Ninely is not."""
+        reg = build_site.load_registry()
+        games = {g['id']: g for g in reg['games']}
+        for rel in HUBS:
+            game = games[rel.split('/', 1)[0]]
+            on_app_store = 'App Store' in game['copy']['en']['storeStatus']
+            for lang in T.langs_for(rel, reg):
+                if lang in ('en', 'he', 'ar'):
+                    continue
+                page = (ROOT / lang / rel).read_text(encoding='utf-8')
+                m = re.search(r'<p class="note">([^<]*Google Play[^<]*)</p>', page)
+                self.assertIsNotNone(m, f'{lang}/{rel}: store line')
+                line = htmllib.unescape(m.group(1))
+                self.assertIn(game['verifiedOn'], line, f'{lang}/{rel}: {line}')
+                self.assertEqual('App Store' in line, on_app_store, f'{lang}/{rel}: {line}')
+
+    def test_translated_text_is_not_marked_english(self):
+        """Only the English language-switcher link may carry lang="en"; translated prose must not,
+        or screen readers read it with an English voice."""
+        reg = build_site.load_registry()
+        for rel in T.TIER1:
+            for lang in T.langs_for(rel, reg):
+                if lang in ('en', 'he', 'ar'):
+                    continue
+                page = (ROOT / lang / rel).read_text(encoding='utf-8')
+                for tag in re.findall(r'<[a-z]+\s[^>]*\blang="en"[^>]*>', page):
+                    self.assertIn('hreflang="en"', tag, f'{lang}/{rel}: {tag[:80]}')
+
     def test_lang_dir_and_meta(self):
         reg = build_site.load_registry()
         for rel in T.TIER1:

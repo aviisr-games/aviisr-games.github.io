@@ -26,7 +26,7 @@ ALLOWLIST = [
     ('מילה · Mila', ['mila']),
     ('RayVane: Light Puzzle', ['rayvane']),
 ]
-STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html']
+STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html', 'press/index.html']
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.
 UNRELEASED_DIRS = ['beamwise']  # compatibility URL for the former name; RayVane lives in /rayvane/
 # Static Hebrew and Arabic versions of the Tier-1 pages (tools/tier1_localize.py): /he/... and /ar/...

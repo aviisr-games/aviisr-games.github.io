@@ -1,3 +1,11 @@
+## Owner confirmations and press link - 2026-12-05
+
+- **Languages approved.** The owner approved the Hebrew and Arabic copy and all 16 more languages (de fr es it nl pt-br tr ru ja ko zh-tw zh-cn sv da nb fi) on 2026-12-05. Shipped in PRs #145-#148.
+- **Screen-reader pass done.** The owner ran the VoiceOver/TalkBack pass on 2026-12-05 and reported it passed. This closes the open item under "Open (not code)" below.
+- **Social accounts.** The studio has Facebook, TikTok and Reddit accounts (owner, 2026-12-05). No handles are recorded here. Do not link or embed any of them until the owner gives the exact profile URL; do not create, post to or change any account.
+- **Press.** `/press/` is now in the sitemap (`STUDIO_PAGES` in `tools/build_sitemap.py`) and linked from every homepage footer (`render_home` in `tools/build_site.py`). The press page is English only, so the localized footers show "Press" marked `lang="en" hreflang="en"`. `tools/test_allowlist.py` lists `press/` as a studio page.
+- **PageTease.** The age gate and wording say 18 and over (App Store rating stays 17+). Version 1.0.4 (name casing PageTease) is with App Review on iOS and on internal/closed testing on Google Play; Play production waits on the 14-day closed test and the production-access application.
+
 ## Publishing model and audit fixes - 2026-12-05
 
 - **Pages now deploys from GitHub Actions** (`.github/workflows/pages.yml`, Pages source = Actions). Only files listed in `tools/pages_manifest.py` PUBLISHED are served; `.md`/`.py` never are. A new top-level folder must be added to PUBLISHED or INTERNAL, or the build fails (`tools/test_pages_manifest.py`). Rollback: Pages source back to `main` / root.

@@ -26,8 +26,8 @@ PUBLISHED = {
     # pages and page folders
     'index.html', '404.html', 'about', 'accessibility', 'notes', 'privacy', 'support', 'terms',
     'ninely', 'middle-east-2030', 'baylight', 'paper-route', 'mila', 'rayvane',
-    # static Hebrew and Arabic versions of the Tier-1 pages (tools/tier1_localize.py)
-    'he', 'ar',
+    # static localized versions of the Tier-1 pages (tools/tier1_localize.py)
+    'he', 'ar', 'de', 'fr', 'es', 'it', 'nl', 'pt-br', 'tr', 'ru', 'ja', 'ko', 'zh-tw', 'zh-cn', 'sv', 'da', 'nb', 'fi',
     # legacy and compatibility URLs (keep /beamwise/ live until store consoles move to /rayvane/)
     'beamwise', 'redline-2030', 'morning-route',
     'press',

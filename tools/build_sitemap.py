@@ -30,7 +30,7 @@ STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.
 UNRELEASED_DIRS = ['beamwise']  # compatibility URL for the former name; RayVane lives in /rayvane/
 # Static Hebrew and Arabic versions of the Tier-1 pages (tools/tier1_localize.py): /he/... and /ar/...
-LOCALIZED_DIRS = ['he', 'ar']
+LOCALIZED_DIRS = list(tier1_localize.LANGS)
 ALLOWED_PREFIXES = [d for _, dirs in ALLOWLIST for d in dirs] + UNRELEASED_DIRS + LOCALIZED_DIRS
 
 
@@ -73,7 +73,9 @@ def pages():
 
 
 def alternates_for(url):
-    """hreflang alternates (en, he, ar, x-default) for a Tier-1 URL in any of its three languages."""
+    """hreflang alternates (every existing language + x-default) for a Tier-1 URL."""
+    import build_site
+    reg = build_site.load_registry()
     path = url[len(BASE) - 1:]
     for lang in tier1_localize.LANGS:
         if path.startswith('/' + lang + '/'):
@@ -83,12 +85,9 @@ def alternates_for(url):
         return []
     rel = tier1_localize.tier1_paths()[path]
     en = BASE.rstrip('/') + tier1_localize.localized_path(rel, 'en')
-    return [
-        ('en', en),
-        ('he', BASE.rstrip('/') + tier1_localize.localized_path(rel, 'he')),
-        ('ar', BASE.rstrip('/') + tier1_localize.localized_path(rel, 'ar')),
-        ('x-default', en),
-    ]
+    alts = [(c, BASE.rstrip('/') + tier1_localize.localized_path(rel, c)) for c in tier1_localize.langs_for(rel, reg)]
+    alts.append(('x-default', en))
+    return alts
 
 
 def render():

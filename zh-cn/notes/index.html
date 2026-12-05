@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-cn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aviisr games 笔记 · 开发日志与设计笔记</title>
+<meta name="description" content="aviisr games 开发日志与设计笔记：我们的谜题如何制作与验证。">
+<meta property="og:title" content="aviisr games 笔记 · 开发日志与设计笔记">
+<meta property="og:description" content="aviisr games 开发日志与设计笔记：我们的谜题如何制作与验证。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aviisrgames.com/zh-cn/notes/">
+<meta property="og:locale" content="zh_CN">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<link rel="canonical" href="https://aviisrgames.com/zh-cn/notes/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/notes/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/notes/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/notes/">
+<link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/notes/">
+<link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/notes/">
+<link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/notes/">
+<link rel="alternate" hreflang="it" href="https://aviisrgames.com/it/notes/">
+<link rel="alternate" hreflang="nl" href="https://aviisrgames.com/nl/notes/">
+<link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/notes/">
+<link rel="alternate" hreflang="tr" href="https://aviisrgames.com/tr/notes/">
+<link rel="alternate" hreflang="ru" href="https://aviisrgames.com/ru/notes/">
+<link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/notes/">
+<link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/notes/">
+<link rel="alternate" hreflang="zh-tw" href="https://aviisrgames.com/zh-tw/notes/">
+<link rel="alternate" hreflang="zh-cn" href="https://aviisrgames.com/zh-cn/notes/">
+<link rel="alternate" hreflang="sv" href="https://aviisrgames.com/sv/notes/">
+<link rel="alternate" hreflang="da" href="https://aviisrgames.com/da/notes/">
+<link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/notes/">
+<link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/notes/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/notes/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pilot-2.css">
+</head>
+<body class="edition page-studio">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="/zh-cn/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="主导航"><a href="/zh-cn/">游戏</a><a href="/ninely/strategy/">指南</a><a href="/zh-cn/notes/">笔记</a><a href="/zh-cn/about/">关于</a><a href="/zh-cn/support/">支持</a></nav>
+  <nav class="langbox" aria-label="语言"><details style="position:relative;display:inline-block"><summary style="display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;border:1px solid currentColor;border-radius:8px;cursor:pointer;font-weight:600;list-style:none">简体中文 ▾</summary><div style="position:absolute;inset-inline-end:0;top:100%;z-index:20;margin-top:4px;padding:6px;background:#fff;color:#101426;border:1px solid #bcbab5;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:2px;min-width:290px;max-width:90vw"><a href="/notes/" hreflang="en" lang="en" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">English</a><a href="/he/notes/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">עברית</a><a href="/ar/notes/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">العربية</a><a href="/de/notes/" hreflang="de" lang="de" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Deutsch</a><a href="/fr/notes/" hreflang="fr" lang="fr" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Français</a><a href="/es/notes/" hreflang="es" lang="es" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Español</a><a href="/it/notes/" hreflang="it" lang="it" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Italiano</a><a href="/nl/notes/" hreflang="nl" lang="nl" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Nederlands</a><a href="/pt-br/notes/" hreflang="pt-br" lang="pt-br" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Português (Brasil)</a><a href="/tr/notes/" hreflang="tr" lang="tr" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Türkçe</a><a href="/ru/notes/" hreflang="ru" lang="ru" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Русский</a><a href="/ja/notes/" hreflang="ja" lang="ja" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">日本語</a><a href="/ko/notes/" hreflang="ko" lang="ko" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">한국어</a><a href="/zh-tw/notes/" hreflang="zh-tw" lang="zh-tw" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">繁體中文</a><a href="/zh-cn/notes/" hreflang="zh-cn" lang="zh-cn" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">简体中文</a><a href="/sv/notes/" hreflang="sv" lang="sv" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Svenska</a><a href="/da/notes/" hreflang="da" lang="da" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Dansk</a><a href="/nb/notes/" hreflang="nb" lang="nb" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Norsk</a><a href="/fi/notes/" hreflang="fi" lang="fi" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Suomi</a></div></details></nav>
+</div>
+</header>
+<main id="main" class="col studio" style="max-width:920px;padding-block:32px 48px">
+  <h1 style="font-size:clamp(2rem,4.5vw,3.1rem)">aviisr games 笔记</h1>
+  <p class="lead" style="margin-bottom:24px">小型工作室的开发日志与设计笔记。</p>
+
+  <section class="card">
+    <h2>关于这些笔记</h2>
+    <p>我们分享真实的工程与设计决策：每日生成器、求解器验证与游戏规则。</p>
+    <p>由 aviisr games 撰写，诚实记录系统如何运作与其限制。</p>
+    <p>发现错误或有想看的主题？请寄信至 <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>。</p>
+  </section>
+
+  <section class="card">
+    <h2>笔记列表</h2>
+    <ul>
+      <li><a href="/notes/ninely-technique-ladder/"><b>Ninely 技巧阶梯：难度如何分级</b></a> <small>(2026年12月4日)</small><br>如何依据所需最高技巧为数独分级。</li>
+      <li><a href="/notes/rayvane-light-puzzles/"><b>RayVane 光线谜题的设计与验证</b></a> <small>(2026年12月4日)</small><br>求解器如何扫描每个角度以证明关卡可解。</li>
+      <li><a href="/notes/morning-paper-route-design/"><b>设计 Morning Paper Route</b></a> <small>(2026年12月4日)</small><br>一只拇指转向、另一只投掷的循环设计。</li>
+      <li><a href="/notes/ninely-daily-puzzle/"><b>Ninely 每日数独如何诞生</b></a> <small>(2026年11月24日)</small><br>生成、唯一解验证与技巧分级。</li>
+      <li><a href="/notes/baylight-dock-solver/"><b>为浏览器打造求解器验证的谜题</b></a> <small>(2026年11月24日)</small><br>Baylight 如何使用 BFS 状态求解器。</li>
+      <li><a href="/notes/middle-east-2030-design/"><b>设计 Middle East 2030</b></a> <small>(2026年11月24日)</small><br>每月一个决策与晨报头版。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>延伸阅读</h2>
+    <p>浏览<a href="/ninely/strategy/">数独指南</a>、<a href="/ninely/strategy/glossary/">词汇表</a>、<a href="/middle-east-2030/guide/">Middle East 2030 指南</a>，或回到<a href="/zh-cn/">首页</a>。</p>
+  </section>
+</main>
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© aviisr games · <a href="/zh-cn/">游戏</a> · <a href="/zh-cn/about/">关于</a> · <a href="/zh-cn/notes/">笔记</a> · <a href="/zh-cn/support/">支持</a> · <a href="/privacy/">隐私权</a> · <a href="/terms/">条款</a> · <a href="/accessibility/">无障碍</a> · <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var d = document.documentElement, p = new URLSearchParams(location.search), h = location.hash.replace(/^#/, '');
+    var q = p.get('lang'), ok = /^(en|he)$/;
+    var explicit = (q && ok.test(q)) || ok.test(h);
+    var nav = String(navigator.language || '').toLowerCase();
+    var stored = null;
+    try { stored = localStorage.getItem('aviisr_lang'); } catch (e) {}
+    var campaign = p.get('utm_source') === 'meta' && p.get('utm_campaign') === 'baylight_meta_pilot_001_il';
+    if (!explicit && (campaign || (!stored && /^(he|iw)(-|$)/.test(nav)))) {
+      p.set('lang', 'he');
+      try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
+      q = 'he';
+    }
+    var lang = ok.test(q || '') ? q : (ok.test(h) ? h : (ok.test(stored || '') ? stored : (/^(he|iw)(-|$)/.test(nav) ? 'he' : 'en')));
+    if (lang === 'he') {
+      d.lang = 'he'; d.dir = 'rtl'; d.classList.add('i18n-wait');
+      document.addEventListener('DOMContentLoaded', function () { d.classList.remove('i18n-wait'); });
+    }
+  } catch (e) {}
+})();
+</script>
+<title>Baylight: Parcel Sort Puzzle · Einhändiges Sortier-Rätsel</title>
+<link rel="canonical" href="https://aviisrgames.com/de/baylight/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/baylight/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/baylight/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/baylight/">
+<link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/baylight/">
+<link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/baylight/">
+<link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/baylight/">
+<link rel="alternate" hreflang="it" href="https://aviisrgames.com/it/baylight/">
+<link rel="alternate" hreflang="nl" href="https://aviisrgames.com/nl/baylight/">
+<link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/baylight/">
+<link rel="alternate" hreflang="tr" href="https://aviisrgames.com/tr/baylight/">
+<link rel="alternate" hreflang="ru" href="https://aviisrgames.com/ru/baylight/">
+<link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/baylight/">
+<link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/baylight/">
+<link rel="alternate" hreflang="zh-tw" href="https://aviisrgames.com/zh-tw/baylight/">
+<link rel="alternate" hreflang="zh-cn" href="https://aviisrgames.com/zh-cn/baylight/">
+<link rel="alternate" hreflang="sv" href="https://aviisrgames.com/sv/baylight/">
+<link rel="alternate" hreflang="da" href="https://aviisrgames.com/da/baylight/">
+<link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/baylight/">
+<link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/baylight/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/baylight/">
+<meta name="description" content="Baylight: Parcel Sort Puzzle. Ladebucht antippen, drei gleiche Pakete stapeln, Lkw abfertigen. Auf Google Play, im App Store oder im Browser.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Baylight: Parcel Sort Puzzle">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aviisrgames.com/de/baylight/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/baylight.jpg">
+<meta property="og:description" content="Ladebucht antippen, drei gleiche Pakete stapeln, Lkw abfertigen. Ein ruhiges Sortier-Rätsel.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/hub.css">
+<link rel="stylesheet" href="/assets/pilot-2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Baylight: Parcel Sort Puzzle",
+  "description": "Ladebucht antippen, drei gleiche Pakete stapeln, Lkw abfertigen. Ein ruhiges Sortier-Rätsel.",
+  "url": "https://aviisrgames.com/de/baylight/",
+  "genre": ["Puzzle", "Casual"],
+  "gamePlatform": ["Android", "iOS"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": ["en", "he", "ar"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }
+}
+</script>
+</head>
+<body class="edition page-game">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="/de/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="/de/">Spiele</a><a href="/baylight/tips/">Baylight-Tipps</a><a href="/de/support/">Support</a></nav>
+  <nav class="langbox" aria-label="Sprache"><details style="position:relative;display:inline-block"><summary style="display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;border:1px solid currentColor;border-radius:8px;cursor:pointer;font-weight:600;list-style:none">Deutsch ▾</summary><div style="position:absolute;inset-inline-end:0;top:100%;z-index:20;margin-top:4px;padding:6px;background:#fff;color:#101426;border:1px solid #bcbab5;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:2px;min-width:290px;max-width:90vw"><a href="/baylight/" hreflang="en" lang="en" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">English</a><a href="/he/baylight/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">עברית</a><a href="/ar/baylight/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">العربية</a><a href="/de/baylight/" hreflang="de" lang="de" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Deutsch</a><a href="/fr/baylight/" hreflang="fr" lang="fr" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Français</a><a href="/es/baylight/" hreflang="es" lang="es" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Español</a><a href="/it/baylight/" hreflang="it" lang="it" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Italiano</a><a href="/nl/baylight/" hreflang="nl" lang="nl" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Nederlands</a><a href="/pt-br/baylight/" hreflang="pt-br" lang="pt-br" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Português (Brasil)</a><a href="/tr/baylight/" hreflang="tr" lang="tr" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Türkçe</a><a href="/ru/baylight/" hreflang="ru" lang="ru" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Русский</a><a href="/ja/baylight/" hreflang="ja" lang="ja" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">日本語</a><a href="/ko/baylight/" hreflang="ko" lang="ko" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">한국어</a><a href="/zh-tw/baylight/" hreflang="zh-tw" lang="zh-tw" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">繁體中文</a><a href="/zh-cn/baylight/" hreflang="zh-cn" lang="zh-cn" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">简体中文</a><a href="/sv/baylight/" hreflang="sv" lang="sv" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Svenska</a><a href="/da/baylight/" hreflang="da" lang="da" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Dansk</a><a href="/nb/baylight/" hreflang="nb" lang="nb" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Norsk</a><a href="/fi/baylight/" hreflang="fi" lang="fi" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Suomi</a></div></details></nav>
+</div>
+</header>
+<main id="main">
+<section class="mast" data-world="baylight" aria-labelledby="h-hub">
+  <div class="col wrap">
+    <div class="spread">
+      <div class="copy">
+        <span class="tag">Sortier-Rätsel</span>
+        <div class="id"><img src="/assets/icons/baylight.webp" alt="" width="128" height="128"><h1 id="h-hub">Baylight: Parcel Sort Puzzle</h1></div>
+        <p class="hl">Drei stapeln. Lkw abfertigen.</p>
+        <p class="lead">Ladebucht antippen, drei gleiche Pakete stapeln, Lkw abfertigen. Einhändiges Sortier-Rätsel in kurzen Runden.</p>
+        <p class="note">Google Play &amp; App Store · Geprüft 2026-11-24</p>
+        <div class="acts">
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="150" height="58"></a>
+          <a class="appstore-badge" href="https://apps.apple.com/app/id6826672657" target="_blank" rel="noopener noreferrer" aria-label="Baylight im App Store laden"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
+          <a class="link" href="/baylight/dock/">Laderampe im Browser öffnen</a>
+        </div>
+      </div>
+      <div class="shots">
+        <div class="screens" role="region" aria-label="Baylight Screenshots" tabindex="0"><img src="/assets/screens/baylight-1.webp" width="480" height="960" fetchpriority="high" decoding="async" alt="Bucht 4: Drei gleiche Pakete stapeln, um einen Lkw zu beladen"><img src="/assets/screens/baylight-2.webp" width="480" height="960" loading="lazy" decoding="async" alt="Nächste Pakete beobachten und Züge vorausplanen"><img src="/assets/screens/baylight-3.webp" width="480" height="960" loading="lazy" decoding="async" alt="Palette antippen, um ein Paket zwischenzulagern"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="col hubbody">
+  <ul class="benefits"><li>Keine Timer, keine Leben, kein Druck: ein ruhiges Rätsel für einen Daumen.</li><li>Jede Farbe hat ihr eigenes Muster und ist auch bei Farbsehschwäche vollständig spielbar.</li><li>Funktioniert offline ohne Konto oder Anmeldung über 100 kurze Level.</li></ul>
+  <ul class="hublinks"><li><a href="/baylight/dock/">Laderampe im Browser öffnen</a></li><li><a href="/baylight/tips/">Baylight-Tipps</a></li></ul>
+  <div class="qr-handoff"><img src="/assets/qr/baylight.svg" alt="QR-Code, der diese Seite auf dem Smartphone öffnet" width="112" height="112"><p>Am Computer? Scanne den Code mit der Handykamera, um diese Seite auf dem Smartphone zu öffnen und auf Google Play zu tippen.</p></div>
+
+  <section class="more" aria-labelledby="h-more">
+    <h2 id="h-more">Mehr</h2>
+    <ul class="minis">
+      <li><a class="mini" data-world="ninely" href="/de/ninely/"><img src="/assets/icons/ninely.webp" alt="" width="128" height="128"><span><b>Ninely: Sudoku &amp; Logic Puzzle</b><span>Sudoku, das jeden Zug erklärt.</span></span></a></li>
+      <li><a class="mini" data-world="paper-route" href="/de/paper-route/"><img src="/assets/icons/paper-route.webp" alt="" width="128" height="128"><span><b>Morning Paper Route: Bike Game</b><span>Liefere vor Sonnenaufgang.</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="help" aria-labelledby="h-help">
+    <h2 id="h-help">Support</h2>
+    <h2>Hilfe und Kontakt</h2>
+    <p><span>Schreibe an </span><a href="mailto:aviisr@aviisrgames.com?subject=Baylight%20support">aviisr@aviisrgames.com</a><span>. Nenne Gerätemodell, Betriebssystemversion und was passiert ist. Wir antworten per E-Mail.</span></p>
+    <h2>Häufige Fragen</h2>
+    <p><b>Eine Bucht ist blockiert.</b> <span>Nichts ist verloren. Rückgängig ist anfangs zweimal kostenlos, später einmal nach Werbestart, oder starte das Level neu.</span></p>
+    <p><b>Werbung.</b> <span>Ab Bucht 5: ein kleines Banner oben, gelegentlich eine Vollbildanzeige nach Weiter und optionale Videos für Boni. No Ads im Shop entfernt Werbung.</span></p>
+    <p><b>Ich möchte Nutzungsdaten deaktivieren.</b> <span>Deaktiviere </span><b>Settings &gt; Share usage data</b><span>.</span></p>
+    <p><b>Ich möchte meine Daten löschen lassen.</b> <span>Lösche das Spiel, um alle Daten auf dem Gerät zu entfernen. Für bei Unity gespeicherte Daten schreibe uns.</span></p>
+    <h2>Datenschutz</h2>
+    <p><span>Lies die </span><a href="/baylight/privacy.html">Datenschutzerklärung</a><span>.</span></p>
+  </section>
+  <section class="about" style="margin-top:32px" aria-labelledby="h-about">
+    <h2 id="h-about">Was Baylight besonders macht</h2>
+    <p>Viele Sortier-Rätsel belohnen Tempo oder bestrafen jeden Fehler. Baylight fühlt sich an wie das Aufräumen einer Laderampe nach Schichtende: ruhig, befriedigend und nachsichtig. Es gibt keine Timer und keine Leben.</p>
+    <p>Die Regel ist einfach: Pakete kommen nacheinander an, du tippst eine Bucht an, und drei gleiche Pakete füllen einen Lkw, der abfährt. Die Herausforderung liegt im begrenzten Platz - vorausschauendes Planen schlägt reines Reagieren.</p>
+    <p>Ein paar Gewohnheiten helfen: Prüfe die Warteschlange der nächsten Pakete, halte eine Bucht für die häufigste Farbe frei und nutze die Palette nur, wenn sie dir wirklich einen besseren Zug eröffnet.</p>
+    <p>Barrierefreiheit war von Anfang an Teil des Designs: Jede Farbe trägt ein eigenes Muster, nichts hängt von Reaktionszeit ab, die Runden sind kurz und das Spiel läuft offline.</p>
+    <p><span>Zum Ausprobieren öffne die </span><a href="/baylight/dock/">Browser-Laderampe</a><span> ohne Installation. Für Taktiken lies </span><a href="/baylight/tips/">Baylight-Tipps: so räumst du eine Rampe</a><span>.</span></p>
+  </section>
+</div>
+
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© aviisr games · <a href="/de/support/">Support</a> · <a href="/baylight/privacy.html">Datenschutz</a> · <a href="/de/">Alle Spiele</a></div>
+  </div>
+</footer>
+</main>
+<script src="/assets/play-badge.js"></script>
+<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

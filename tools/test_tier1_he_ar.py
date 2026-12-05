@@ -69,21 +69,24 @@ class Tier1Tests(unittest.TestCase):
             self.assertEqual((ROOT / rel).read_text(encoding='utf-8'), rendered, f'{rel} is stale: run tools/build_site.py')
 
     def test_hreflang_is_reciprocal_with_self_canonical(self):
+        reg = build_site.load_registry()
         for rel in T.TIER1:
-            expected = {'en': url(rel, 'en'), 'he': url(rel, 'he'), 'ar': url(rel, 'ar'), 'x-default': url(rel, 'en')}
+            codes = T.langs_for(rel, reg)
+            expected = {c: url(rel, c) for c in codes}
+            expected['x-default'] = url(rel, 'en')
             for lang in LANGS:
                 html = read(rel, lang)
                 where = served(rel, lang)
                 self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"', html), [url(rel, lang)], where)
                 self.assertEqual(alternates(html), expected, where)
-                self.assertEqual(len(re.findall(r'rel="alternate" hreflang', html)), 4, where)
+                self.assertEqual(len(re.findall(r'rel="alternate" hreflang', html)), len(expected), where)
                 self.assertIn(f'<meta property="og:url" content="{url(rel, lang)}">', html, where)
                 self.assertIn(f'<meta property="og:locale" content="{T.LOCALE[lang]}">', html, where)
 
     def test_lang_and_dir(self):
         for rel in T.TIER1:
             self.assertTrue(read(rel, 'en').startswith('<!doctype html>\n<html lang="en">'), rel)
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 self.assertTrue(html.startswith(f'<!doctype html>\n<html lang="{lang}" dir="rtl">'), served(rel, lang))
                 self.assertEqual(html.count('<html'), 1)
@@ -92,7 +95,7 @@ class Tier1Tests(unittest.TestCase):
         script = {'he': r'[֐-׿]', 'ar': r'[؀-ۿ]'}
         for rel in T.TIER1:
             en = T.english_meta(read(rel, 'en'))
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 meta = T.english_meta(html)
                 for field in ('title', 'desc', 'og_desc'):
@@ -113,7 +116,7 @@ class Tier1Tests(unittest.TestCase):
 
     def test_pages_render_without_javascript(self):
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 where = served(rel, lang)
                 for marker in ('i18n.js', 'data-i18n', 'data-lang=', 'AviisrI18n', 'lang-switcher', 'nav class="lang"'):
@@ -121,13 +124,15 @@ class Tier1Tests(unittest.TestCase):
                 self.assertNotIn(' lang="en" dir="ltr"', html, where)
 
     def test_language_links_are_plain_links_to_the_equivalent_page(self):
+        reg = build_site.load_registry()
         for rel in T.TIER1:
+            codes = T.langs_for(rel, reg)
             for lang in LANGS:
                 html = read(rel, lang)
                 m = re.search(r'<nav class="langbox" aria-label="[^"]+">(.*?)</nav>', html, re.S)
                 self.assertIsNotNone(m, served(rel, lang))
-                links = re.findall(r'<a href="([^"]+)" hreflang="(\w+)" lang="\w+"( aria-current="page")? style="[^"]+">', m.group(1))
-                self.assertEqual([(h, l) for h, l, _ in links], [(T.localized_path(rel, c), c) for c in LANGS], served(rel, lang))
+                links = re.findall(r'<a href="([^"]+)" hreflang="([\w-]+)" lang="[\w-]+"( aria-current="page")? style="[^"]+">', m.group(1))
+                self.assertEqual([(h, l) for h, l, _ in links], [(T.localized_path(rel, c), c) for c in codes], served(rel, lang))
                 self.assertEqual([l for _, l, cur in links if cur], [lang], served(rel, lang))
 
     def test_english_pages_keep_their_language_engine_but_no_longer_swap_on_a_stored_choice(self):
@@ -139,7 +144,7 @@ class Tier1Tests(unittest.TestCase):
 
     def test_no_ads_and_no_site_verification_on_localized_pages(self):
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 for marker in AD_MARKERS:
                     self.assertNotIn(marker, html, f'{served(rel, lang)}: {marker}')
@@ -150,12 +155,12 @@ class Tier1Tests(unittest.TestCase):
             return re.findall(r'<script src="([^"]+)"', html)
         for rel in T.TIER1:
             en_scripts = [s for s in scripts(read(rel, 'en')) if 'i18n.js' not in s]
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 got = [s for s in scripts(read(rel, lang))]
                 self.assertEqual([re.sub(r'^(\.\./)*', '', s).lstrip('/') for s in got],
                                  [re.sub(r'^(\.\./)*', '', s).lstrip('/') for s in en_scripts], served(rel, lang))
                 self.assertEqual('count.js' in ''.join(got), 'count.js' in ''.join(en_scripts), served(rel, lang))
-        for lang in T.LANGS:
+        for lang in ('he', 'ar'):
             self.assertNotIn('count.js', read('support/index.html', lang))
             self.assertIn('count.js', read('index.html', lang))
 
@@ -163,19 +168,19 @@ class Tier1Tests(unittest.TestCase):
         pat = r'Content-Security-Policy" content="([^"]*)"'
         for rel in T.TIER1:
             en = re.search(pat, read(rel, 'en')).group(1)
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 self.assertEqual(re.search(pat, read(rel, lang)).group(1), en, served(rel, lang))
 
     def test_mila_is_linked_only_where_the_english_page_links_it(self):
         for rel in T.TIER1:
             en = sorted(re.findall(r'href="(/mila/[^"]*|\.\./mila/[^"]*|mila/[^"]*)"', read(rel, 'en')))
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 got = sorted(re.findall(r'href="(/mila/[^"]*)"', read(rel, lang)))
                 self.assertEqual(len(got), len(en), served(rel, lang))
                 self.assertFalse(re.search(r'href="/(he|ar)/mila', read(rel, lang)), served(rel, lang))
 
     def test_no_localized_privacy_pages_and_privacy_links_stay_on_the_english_policy(self):
-        for lang in T.LANGS:
+        for lang in ('he', 'ar'):
             self.assertFalse((ROOT / lang / 'privacy').exists())
             self.assertFalse(list((ROOT / lang).rglob('privacy*')))
             for rel in T.TIER1:
@@ -183,7 +188,7 @@ class Tier1Tests(unittest.TestCase):
 
     def test_internal_links_resolve_to_files_in_the_repository(self):
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 for href in re.findall(r'(?:href|src)="(/[^"#?]*)', html):
                     target = ROOT / href.lstrip('/')
@@ -192,7 +197,7 @@ class Tier1Tests(unittest.TestCase):
 
     def test_product_names_are_isolated_in_bdi(self):
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 body = read(rel, lang)
                 body = re.sub(r'<(script|style|title)[^>]*>.*?</\1>', '', body, flags=re.S)
                 body = re.sub(r'<bdi>.*?</bdi>', '', body)
@@ -204,7 +209,7 @@ class Tier1Tests(unittest.TestCase):
         run = re.compile(r"\b[A-Za-z][A-Za-z']+(?:\s+[A-Za-z][A-Za-z']+)+")
         allowed = ('Google Play', 'App Store', 'aviisr games')
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 body = html[html.index('<body'):]
                 body = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', body, flags=re.S)
@@ -217,13 +222,13 @@ class Tier1Tests(unittest.TestCase):
 
     def test_no_long_dashes(self):
         files = [ROOT / 'tools/tier1_strings.py', ROOT / 'tools/tier1_localize.py']
-        files += [ROOT / served(rel, lang) for rel in T.TIER1 for lang in T.LANGS]
+        files += [ROOT / served(rel, lang) for rel in T.TIER1 for lang in ('he', 'ar')]
         for f in files:
             self.assertNotRegex(f.read_text(encoding='utf-8'), '[–—]', str(f))
 
     def test_studio_name_and_email(self):
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 html = read(rel, lang)
                 self.assertNotRegex(html, r'Aviisr [Gg]ames|AVIISR', served(rel, lang))
                 self.assertNotIn('@gmail.com', html)
@@ -233,11 +238,14 @@ class Tier1Tests(unittest.TestCase):
 class SitemapAndManifestTests(unittest.TestCase):
 
     def test_sitemap_lists_every_version_with_alternates(self):
+        reg = build_site.load_registry()
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'x': 'http://www.w3.org/1999/xhtml'}
         root = ET.parse(ROOT / 'sitemap.xml').getroot()
         entries = {u.find('s:loc', ns).text: u for u in root.findall('s:url', ns)}
         for rel in T.TIER1:
-            expected = {'en': url(rel, 'en'), 'he': url(rel, 'he'), 'ar': url(rel, 'ar'), 'x-default': url(rel, 'en')}
+            codes = T.langs_for(rel, reg)
+            expected = {c: url(rel, c) for c in codes}
+            expected['x-default'] = url(rel, 'en')
             for lang in LANGS:
                 entry = entries.get(url(rel, lang))
                 self.assertIsNotNone(entry, f'{url(rel, lang)} missing from sitemap.xml')
@@ -246,10 +254,11 @@ class SitemapAndManifestTests(unittest.TestCase):
         self.assertEqual(build_sitemap.render(), (ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
 
     def test_sitemap_has_no_localized_page_outside_tier1(self):
+        reg = build_site.load_registry()
         locs = re.findall(r'<loc>([^<]+)</loc>', (ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
-        allowed = {url(rel, lang) for rel in T.TIER1 for lang in T.LANGS}
+        allowed = {url(rel, lang) for rel in T.TIER1 for lang in T.langs_for(rel, reg)}
         for loc in locs:
-            if re.match(BASE + r'/(he|ar)/', loc):
+            if re.match(BASE + r'/(?:' + '|'.join(T.LANGS) + r')/', loc):
                 self.assertIn(loc, allowed)
 
     def test_he_and_ar_are_published_and_every_file_is_deployed(self):
@@ -257,7 +266,7 @@ class SitemapAndManifestTests(unittest.TestCase):
         self.assertIn('ar', pages_manifest.PUBLISHED)
         deployed = {str(p) for p in pages_manifest.published_files(pages_manifest.tracked_files())}
         for rel in T.TIER1:
-            for lang in T.LANGS:
+            for lang in ('he', 'ar'):
                 self.assertIn(served(rel, lang), deployed)
 
     def test_new_strings_report_covers_every_new_fragment(self):

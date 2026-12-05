@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Tests for all 16 newly localized languages (ag/all-languages)."""
+
+import html as htmllib
+from pathlib import Path
+import re
+import unittest
+import xml.etree.ElementTree as ET
+
+import build_site
+import pages_manifest
+import tier1_localize as T
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = 'https://aviisrgames.com'
+AD_MARKERS = ['adsbygoogle', 'googlesyndication', 'pagead', 'doubleclick', 'assets/ads.js', 'google-adsense-account']
+HUBS = {
+    'ninely/index.html': 'Ninely: Sudoku & Logic Puzzle',
+    'baylight/index.html': 'Baylight: Parcel Sort Puzzle',
+    'paper-route/index.html': 'Morning Paper Route: Bike Game',
+    'rayvane/index.html': 'RayVane: Light Puzzle',
+}
+ENGLISH_BODY_SENTINELS = [
+    'Small mobile games, made with care',
+    'Why Ninely teaches instead of just checking',
+    'What makes Baylight different',
+    'What to include in a report',
+    'Notes from aviisr games',
+    'Devlogs and design notes from a small studio',
+]
+
+
+class AllLanguagesTests(unittest.TestCase):
+
+    def test_expected_pages_exist_and_unsupported_hubs_do_not(self):
+        reg = build_site.load_registry()
+        for rel in T.TIER1:
+            allowed = set(T.langs_for(rel, reg))
+            for lang in T.NEW_LANGS:
+                p = ROOT / lang / rel
+                if lang in allowed:
+                    self.assertTrue(p.exists(), f'Missing {lang}/{rel}')
+                else:
+                    self.assertFalse(p.exists(), f'Unsupported hub should not exist: {lang}/{rel}')
+
+    def test_lang_dir_and_meta(self):
+        reg = build_site.load_registry()
+        for rel in T.TIER1:
+            en_meta = T.english_meta((ROOT / rel).read_text(encoding='utf-8'))
+            for lang in T.langs_for(rel, reg):
+                if lang in ('en', 'he', 'ar'):
+                    continue
+                html = (ROOT / lang / rel).read_text(encoding='utf-8')
+                self.assertTrue(html.startswith(f'<!doctype html>\n<html lang="{lang}" dir="ltr">'), f'{lang}/{rel}')
+                meta = T.english_meta(html)
+                self.assertNotEqual(meta['title'], en_meta['title'], f'{lang}/{rel} title')
+                self.assertNotEqual(meta['desc'], en_meta['desc'], f'{lang}/{rel} desc')
+                self.assertIn(f'<meta property="og:locale" content="{T.LOCALE[lang]}">', html, f'{lang}/{rel}')
+
+    def test_hreflang_reciprocity_and_sitemap_and_manifest(self):
+        reg = build_site.load_registry()
+        sm_xml = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+        ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'x': 'http://www.w3.org/1999/xhtml'}
+        root = ET.fromstring(sm_xml)
+        locs = {el.text for el in root.findall('.//s:loc', ns)}
+
+        for lang in T.NEW_LANGS:
+            self.assertIn(lang, pages_manifest.PUBLISHED, f'{lang} missing from PUBLISHED')
+
+        for rel in T.TIER1:
+            codes = T.langs_for(rel, reg)
+            expected = {c: BASE + T.localized_path(rel, c) for c in codes}
+            expected['x-default'] = BASE + T.localized_path(rel, 'en')
+            for lang in codes:
+                path = rel if lang == 'en' else f'{lang}/{rel}'
+                html = (ROOT / path).read_text(encoding='utf-8')
+                alts = dict(re.findall(r'<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"', html))
+                self.assertEqual(alts, expected, path)
+                self.assertIn(BASE + T.localized_path(rel, lang), locs, f'{path} missing from sitemap.xml')
+
+    def test_no_ads_and_no_counter_on_support(self):
+        reg = build_site.load_registry()
+        for rel in T.TIER1:
+            for lang in T.langs_for(rel, reg):
+                if lang == 'en':
+                    continue
+                html = (ROOT / lang / rel).read_text(encoding='utf-8')
+                for marker in AD_MARKERS:
+                    self.assertNotIn(marker, html, f'{lang}/{rel}: {marker}')
+                if rel == 'support/index.html':
+                    self.assertNotIn('count.js', html, f'{lang}/{rel}: count.js')
+
+    def test_no_untranslated_english_body_copy_or_placeholders(self):
+        reg = build_site.load_registry()
+        for rel in T.TIER1:
+            for lang in T.langs_for(rel, reg):
+                if lang == 'en':
+                    continue
+                html = (ROOT / lang / rel).read_text(encoding='utf-8')
+                for marker in ('data-i18n', 'data-lang=', 'i18n.js'):
+                    self.assertNotIn(marker, html, f'{lang}/{rel}: {marker}')
+                for sentinel in ENGLISH_BODY_SENTINELS:
+                    self.assertNotIn(sentinel, html, f'{lang}/{rel}: untranslated "{sentinel}"')
+
+
+if __name__ == '__main__':
+    unittest.main()

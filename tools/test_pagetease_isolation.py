@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""PageTease (App Store 17+) adult section isolation. Owner decision D-02, 2026-12-05.
+"""PageTease (18+, App Store rating 17+) adult section isolation. Owner decision D-02, 2026-12-05.
 
 The adult section lives only under /pagetease/, behind an age gate, is not indexed, carries
 no ads, counter or cross-promotion, and is never linked to or from Mila or any game page.
-Its single studio entry point is a footer link labelled "17+" on the homepage.
+Its single studio entry point is a footer link labelled "18+" on the homepage.
 """
 
 from pathlib import Path
@@ -87,7 +87,7 @@ class PageTeaseIsolationTests(unittest.TestCase):
             footer = text.split('<footer', 1)[-1] if '<footer' in text else ''
             for match in re.finditer(r'<a [^>]*href="[^"]*pagetease/?"[^>]*>(.*?)</a>', text, re.S):
                 self.assertIn(match.group(0), footer, f'{rel}: entry link must be in the footer')
-                self.assertIn('17+', match.group(1), f'{rel}: entry link must say 17+')
+                self.assertIn('18+', match.group(1), f'{rel}: entry link must say 18+')
 
     def test_mila_never_mentions_the_section(self):
         for p in (ROOT / 'mila').rglob('*'):

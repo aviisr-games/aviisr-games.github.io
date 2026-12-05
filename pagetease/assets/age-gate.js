@@ -1,4 +1,4 @@
-/* PageTease (17+) age gate. Owner decision D-02, 2026-12-05.
+/* PageTease (18+) age gate. Owner decision D-02, 2026-12-05.
  * Content pages under /pagetease/ load this file first. Readers who have not confirmed
  * their age are sent to the gate page (/pagetease/). The answer is kept only in this
  * browser (localStorage); nothing is sent anywhere and no cookie is set.

@@ -1,19 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aviisrgames.com/</loc></url>
-  <url><loc>https://aviisrgames.com/about/</loc></url>
-  <url><loc>https://aviisrgames.com/support/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aviisrgames.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/about/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/support/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
+  </url>
   <url><loc>https://aviisrgames.com/privacy/</loc></url>
   <url><loc>https://aviisrgames.com/terms/</loc></url>
   <url><loc>https://aviisrgames.com/accessibility/</loc></url>
-  <url><loc>https://aviisrgames.com/notes/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/notes/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/notes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/notes/"/>
+  </url>
   <url><loc>https://aviisrgames.com/notes/baylight-dock-solver/</loc></url>
   <url><loc>https://aviisrgames.com/notes/middle-east-2030-design/</loc></url>
   <url><loc>https://aviisrgames.com/notes/morning-paper-route-design/</loc></url>
   <url><loc>https://aviisrgames.com/notes/ninely-daily-puzzle/</loc></url>
   <url><loc>https://aviisrgames.com/notes/ninely-technique-ladder/</loc></url>
   <url><loc>https://aviisrgames.com/notes/rayvane-light-puzzles/</loc></url>
-  <url><loc>https://aviisrgames.com/ninely/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/ninely/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/ninely/"/>
+  </url>
   <url><loc>https://aviisrgames.com/ninely/play/</loc></url>
   <url><loc>https://aviisrgames.com/ninely/privacy.html</loc></url>
   <url><loc>https://aviisrgames.com/ninely/strategy/glossary/</loc></url>
@@ -35,18 +65,148 @@
   <url><loc>https://aviisrgames.com/middle-east-2030/he/</loc></url>
   <url><loc>https://aviisrgames.com/middle-east-2030/privacy/</loc></url>
   <url><loc>https://aviisrgames.com/middle-east-2030/support/</loc></url>
-  <url><loc>https://aviisrgames.com/baylight/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/baylight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/baylight/"/>
+  </url>
   <url><loc>https://aviisrgames.com/baylight/dock/</loc></url>
   <url><loc>https://aviisrgames.com/baylight/privacy.html</loc></url>
   <url><loc>https://aviisrgames.com/baylight/tips/</loc></url>
-  <url><loc>https://aviisrgames.com/paper-route/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/paper-route/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/paper-route/"/>
+  </url>
   <url><loc>https://aviisrgames.com/paper-route/privacy/</loc></url>
   <url><loc>https://aviisrgames.com/mila/</loc></url>
   <url><loc>https://aviisrgames.com/mila/privacy/</loc></url>
   <url><loc>https://aviisrgames.com/mila/support/</loc></url>
   <url><loc>https://aviisrgames.com/mila/worksheets/answer-key/</loc></url>
   <url><loc>https://aviisrgames.com/mila/worksheets/</loc></url>
-  <url><loc>https://aviisrgames.com/rayvane/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/rayvane/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/rayvane/"/>
+  </url>
   <url><loc>https://aviisrgames.com/rayvane/privacy.html</loc></url>
   <url><loc>https://aviisrgames.com/beamwise/privacy.html</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/about/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/baylight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/baylight/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/ninely/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/ninely/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/notes/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/notes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/notes/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/paper-route/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/paper-route/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/rayvane/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/rayvane/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/support/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/about/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/baylight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/baylight/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/baylight/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/ninely/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/ninely/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/ninely/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/notes/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/notes/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/notes/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/paper-route/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/paper-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/paper-route/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/rayvane/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/rayvane/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/rayvane/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ar/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/support/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
+  </url>
 </urlset>

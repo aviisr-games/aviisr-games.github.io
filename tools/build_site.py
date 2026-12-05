@@ -2405,7 +2405,7 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/"><b>Middle East 2030</b></a>: its own support page covers restoring purchases and offline play. The <a href="../middle-east-2030/guide/">strategy guide</a> explains the monthly decisions, and the <a href="../middle-east-2030/briefing/">3-month briefing</a> is a short sample you can play in your browser.</li>
       <li><a href="../paper-route/"><b>Morning Paper Route</b></a>: the game page answers questions about ads, Remove ads, restoring purchases, personalized ads and offline play, and shows where to use Report an ad in Settings.</li>
       <li><a href="../baylight/"><b>Baylight</b></a>: the game page covers jammed bays, ads, turning off usage data and deleting your data. The <a href="../baylight/tips/">Baylight tips</a> page has strategy help.</li>
-      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): an Android game for now. For a problem, write to us with your device model and what happened.</li>
+      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): on Google Play, and on the App Store in some countries. For a problem, write to us with your device model and what happened.</li>
       <li><a href="../mila/support/" lang="he" dir="rtl"><b>מילה · Mila</b></a>: the Mila support page is in Hebrew and covers the full version, restoring purchases and moving progress to a new phone.</li>
     </ul>
   </section>
@@ -2487,6 +2487,7 @@ def render_privacy(reg):
       <li><b>Visit counting.</b> Selected studio, game and guide pages, including the Ninely Facebook-group redirect pages under /go/nfb-*, include an aggregate counter (GoatCounter) that adds up totals only. The group redirect pages count visits to each redirect path, not Facebook group joins. They send no cookies or personal identifiers to GoatCounter. After the redirect, Facebook processes the visit under its own privacy policy. The counter records page paths, referring origin, browser/OS family (from headers without saving raw headers), Google Play outbound clicks, home game-card clicks, QR/YouTube entry tags, first browser move/hint/completion events, language switcher picks, and contact email clicks. Nothing links events together or identifies visitors. It never loads on any Mila page, support page or privacy page, ignores visitors with Do Not Track or Global Privacy Control, and excludes Mila links on shared pages.</li>
       <li><b>Advertising on 13 reviewed guide pages.</b> Only the 12 Sudoku strategy guides (<code>/ninely/strategy/how-to-solve-sudoku/</code>, <code>glossary/</code>, and the 10 technique guides) and the Middle East 2030 strategy guide (<code>/middle-east-2030/guide/</code>) load Google AdSense and Google Funding Choices. Where loaded and permitted, Google and its partners may use cookies, beacons or IP addresses to serve and measure ads. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses partner-site data</a>, manage ad personalization at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>, or opt out via <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Ads are never loaded on home, game hubs, playables, privacy or support pages, or any Mila page.</li>
       <li><b>Your choice in the EEA, the UK and Switzerland, and Global Privacy Control.</b> Visitors with Global Privacy Control enabled never load ad code. In consent-required regions, Google's TCF consent dialog asks before personalized/cookie-based ads load, and an on-page <b>Privacy settings</b> link lets you revisit or withdraw consent at any time.</li>
+      <li><b>PageTease (18+) section.</b> Pages under <code>/pagetease/</code> are for adults aged 18 and over. The age question there is a self-declaration; we do not verify age or collect anything. If you confirm, that answer is stored only in your browser (<code>localStorage</code>) and never leaves your device. These pages load no ads and no visit counter, and they ask search engines not to index them.</li>
       <li><b>Language choice.</b> Your selected display language is stored locally in your browser (<code>localStorage</code>) and never leaves your device.</li>
       <li><b>Hosting.</b> Hosted on GitHub Pages, which keeps standard edge/server access logs under GitHub's privacy statement.</li>
     </ul>
@@ -2578,17 +2579,22 @@ TARGETS = [
 
 
 def main():
+    import tier1_localize
     reg = load_registry()
     check_mode = '--check' in sys.argv
     stale = []
-    for rel, fn in TARGETS:
+    renderers = dict(TARGETS)
+    # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
+    outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
+    outputs += tier1_localize.targets(renderers, reg)
+    for rel, rendered in outputs:
         path = ROOT / rel
-        rendered = fn(reg)
         if check_mode:
             current = path.read_text(encoding='utf-8') if path.exists() else ''
             if current != rendered:
                 stale.append(rel)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(rendered, encoding='utf-8')
             print(f'Wrote {rel}')
     if check_mode:

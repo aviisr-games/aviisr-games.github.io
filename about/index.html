@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About aviisr games · Small mobile games, made with care</title>
 <meta name="description" content="Who makes aviisr games, verified store availability across Google Play and the App Store, and advertising and privacy practices.">
+<meta property="og:title" content="About aviisr games · Small mobile games, made with care">
+<meta property="og:description" content="Who makes aviisr games, verified store availability across Google Play and the App Store, and advertising and privacy practices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aviisrgames.com/about/">
+<meta property="og:locale" content="en_US">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/about/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/about/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/about/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/about/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/about/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/pilot-2.css">
@@ -18,7 +27,7 @@
 <div class="col bar">
   <a class="logo" href="../" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="Main"><a href="../" data-i18n="w_games">Games</a><a href="../ninely/strategy/" data-i18n="w_guides">Guides</a><a href="../notes/" data-i18n="w_notes">Notes</a><a href="../about/" data-i18n="w_about">About</a><a href="../support/" data-i18n="navSupport">Support</a></nav>
-  <div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>
+  <nav class="langbox" aria-label="Language"><a href="/about/" hreflang="en" lang="en" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">English</a><a href="/he/about/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">עברית</a><a href="/ar/about/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-weight:600">العربية</a></nav>
 </div>
 </header>
 <main id="main" class="col studio" style="max-width:920px;padding-block:32px 48px">
@@ -67,6 +76,8 @@
   AviisrI18n.init({
     supported: ['en', 'he', 'ar'],
     defaultLang: 'en',
+    storageKey: 'aviisr_lang_en_page',
+    useBrowserLanguage: false,
     translations: {
     "en": {
         "w_skip": "Skip to content",

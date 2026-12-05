@@ -1927,6 +1927,7 @@ def render_me2030_en(reg):
 <link rel="canonical" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/">
 <link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(me["storeTitle"])}">
@@ -1966,7 +1967,7 @@ def render_me2030_en(reg):
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="Main"><a href="/">Games</a><a href="guide/">Strategy guide</a><a href="/support/">Support</a></nav>
-  <nav class="langbox" aria-label="Language"><a id="he" href="he/" hreflang="he" lang="he">עברית</a></nav>
+  <nav class="langbox" aria-label="Language"><a id="he" href="he/" hreflang="he" lang="he">עברית</a> <a id="ar" href="ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -2068,6 +2069,7 @@ def render_me2030_he(reg):
 <link rel="canonical" href="https://aviisrgames.com/middle-east-2030/he/">
 <link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/">
 <link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="המזרח התיכון 2030: משחק פוליטי">
@@ -2088,7 +2090,7 @@ def render_me2030_he(reg):
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="ראשי"><a href="/">משחקים</a><a href="/middle-east-2030/guide/">מדריך אסטרטגיה</a><a href="/support/">תמיכה</a></nav>
-  <nav class="langbox" aria-label="שפה"><a href="/middle-east-2030/" hreflang="en" lang="en" dir="ltr">English</a></nav>
+  <nav class="langbox" aria-label="שפה"><a href="/middle-east-2030/" hreflang="en" lang="en" dir="ltr">English</a> <a href="/middle-east-2030/ar/" hreflang="ar" lang="ar">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -2164,6 +2166,136 @@ def render_me2030_he(reg):
 </html>
 '''
 
+
+
+def render_me2030_ar(reg):
+    games = reg['games']
+    by_id = {g['id']: g for g in games}
+    me = by_id['middle-east-2030']
+    siblings = [by_id['ninely'], by_id['baylight']]
+    shots = me['assets']['screenshots']
+    imgs = []
+    for idx, s in enumerate(shots):
+        attr = 'fetchpriority="high"' if idx == 0 else 'loading="lazy"'
+        imgs.append(
+            f'<img src="/{esc(s["src"])}" width="{s["width"]}" height="{s["height"]}" '
+            f'{attr} decoding="async" alt="{esc(s["alt"]["ar"])}">'
+        )
+    more_items = []
+    for sib in siblings:
+        more_items.append(
+            f'      <li><a class="mini" data-world="{esc(sib["id"])}" href="/{esc(sib["hub"])}">'
+            f'<img src="/{esc(sib["assets"]["icon"])}" alt="" width="{sib["assets"]["iconWidth"]}" height="{sib["assets"]["iconHeight"]}">'
+            f'<span><b><bdi>{esc(sib["storeTitle"])}</bdi></b><span>{esc(sib["copy"]["ar"]["headline"])}</span></span></a></li>'
+        )
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشرق الأوسط 2030: محاكي سياسي</title>
+<meta name="description" content="لعبة استراتيجية ومحاكاة سياسية لأجهزة Android وiPhone. عمل خيالي تدور أحداثه في عام 2030 متخيَّل. اختر إحدى العواصم الثماني، واتخذ قراراتك شهرًا بعد شهر، واقرأ صحيفة الصباح.">
+<link rel="canonical" href="https://aviisrgames.com/middle-east-2030/ar/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="الشرق الأوسط 2030: محاكي سياسي">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://aviisrgames.com/middle-east-2030/ar/">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/middle-east-2030.jpg">
+<meta property="og:description" content="قُد بلدك شهرًا بعد شهر، والصفحة الأولى في صباح الغد تُظهر أثر قراراتك.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/hub.css">
+<link rel="stylesheet" href="/assets/pilot-2.css">
+<link rel="stylesheet" href="/assets/hub-me2030.css">
+</head>
+<body class="edition page-game">
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="الرئيسية"><a href="/ar/">الألعاب</a><a href="/middle-east-2030/guide/">دليل الاستراتيجية (<bdi>EN</bdi>)</a><a href="/ar/support/">الدعم</a></nav>
+  <nav class="langbox" aria-label="اللغة"><a href="/middle-east-2030/" hreflang="en" lang="en" dir="ltr">English</a> <a href="/middle-east-2030/he/" hreflang="he" lang="he">עברית</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="mast me" data-world="middle-east-2030" aria-labelledby="h-hub">
+  <div class="col">
+    <div class="plate">
+      <h1 id="h-hub">الشرق الأوسط 2030: محاكي سياسي</h1>
+      <p class="dateline"><span>طبعة الصباح</span><span>2030 متخيَّل</span><span><bdi>aviisr games</bdi></span></p>
+    </div>
+    <p class="fiction" role="note">لعبة استراتيجية ومحاكاة سياسية لأجهزة <bdi>Android</bdi> و<bdi>iPhone</bdi>. عمل خيالي تدور أحداثه في عام 2030 متخيَّل. لا حدث ولا عنوان ولا قائد في اللعبة حقيقي.</p>
+    <div class="wrap">
+      <div class="copy">
+        <p class="hl">{esc(me["copy"]["ar"]["headline"])}</p>
+        <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
+        <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مُرشَدة تنتهي بالصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
+        <p class="note"><bdi>Google Play</bdi> و<bdi>App Store</bdi> - تم التحقق في {esc(me["verifiedOn"])}</p>
+        <div class="acts">
+          <a class="btn" href="/middle-east-2030/briefing/">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
+          <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-ar.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
+          <a class="appstore-badge" href="{esc(me["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="التنزيل من App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
+        </div>
+        <p class="guide"><a class="link" href="/middle-east-2030/guide/">دليل الاستراتيجية والكراسي (<bdi>EN</bdi>)</a></p>
+      </div>
+      <div class="shots">
+        <div class="screens" role="region" aria-label="لقطات شاشة من اللعبة" tabindex="0">{''.join(imgs)}</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div><span class="k">كل شهر</span><h2>قرار واحد يكفي</h2><p>الثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح.</p></div>
+      <div><span class="k">في الصباح التالي</span><h2>اقرأ أثر اختياراتك</h2><p>يُظهر عنوان الغد أثر قراراتك.</p></div>
+      <div><span class="k">ولاية بعد ولاية</span><h2>ابنِ مسيرة</h2><p>نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="col hubbody">
+  <ul class="hublinks"><li><a href="/middle-east-2030/guide/">دليل الاستراتيجية (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/support/">الدعم والخدمة (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/privacy/">سياسة الخصوصية (<bdi>EN</bdi>)</a></li></ul>
+  <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
+
+  <section class="more" aria-labelledby="h-more">
+    <h2 id="h-more">المزيد من <bdi>aviisr games</bdi></h2>
+    <ul class="minis">
+{chr(10).join(more_items)}
+    </ul>
+  </section>
+  <section class="about" style="margin-top:32px" lang="ar" dir="rtl" aria-labelledby="h-about">
+    <h2 id="h-about">عن اللعبة وكيف تلعبها جيدًا</h2>
+    <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير، ونبرتها تناسب تصنيف <bdi>Everyone 10+</bdi>: تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
+    <p>اخترنا صحيفة الصباح شاشةً رئيسية لأنها توضح الصلة بين الفعل ونتيجته. تقرر في المساء، وتخبرك الصفحة الأولى في اليوم التالي بما حدث. وتعلّمك هذه الحلقة الدرس الأساسي في اللعبة: القرار الذي يساعد فئة قد يكلّفك ثقة فئة أخرى، وكثيرًا ما يصل الحساب بعد شهر.</p>
+    <h3>كيف تبدو الولاية</h3>
+    <p>تستمر الولاية من ستة إلى ثمانية أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
+    <p>الولاية الأولى مُرشَدة. جولة قصيرة بزر «التالي» وعدّاد للخطوات ترافقك حتى الصحيفة الأولى، ويمكنك تخطّيها في أي لحظة. بعدها تتركك اللعبة وحدك، باستثناء بعض النصائح التي تظهر مرة واحدة.</p>
+    <h3>ثماني عواصم ومسيرة</h3>
+    <p>تختار إحدى العواصم الثماني. للعواصم كلها القواعد الأساسية نفسها، لكن لكل منها نظامًا سياسيًا مختلفًا ومؤشرات بداية مختلفة وضغوطًا مختلفة. لذلك قد ينجح القرار نفسه على كرسي ويفشل على كرسي آخر.</p>
+    <p>كل ولاية تُكملها تبني مسيرة من خمس رتب تُحفظ في أرشيفك: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة. تنال الرتبة الأولى عند إكمال ولايتك الأولى، سواء فزت أو خسرت، فحتى الخسارة تُحتسب.</p>
+    <h3>نصائح للعب الجيد</h3>
+    <p>لا تطارد مؤشرًا واحدًا. راجع كل المؤشرات قبل أن تقرر، وانتبه إلى المشكلة التي تكبر بأسرع وتيرة وعالجها مبكرًا، واحتفظ بالقرار الثاني للشهر الذي تستطيع فيه تحمّله. خسارة الولاية مفيدة، لأن الصحيفة تشرح سبب حدوثها.</p>
+    <p>يمكنك أن تجرّب أولًا <a href="/middle-east-2030/briefing/">إحاطة الأزمات لثلاثة أشهر</a> في المتصفح. فيها ثلاثة قرارات شهرية، وخياران في كل قرار، وثمانية مسارات ممكنة. ويصف <a href="/middle-east-2030/guide/">دليل الكراسي</a> (بالإنجليزية) كل نقطة بداية. لديك أسئلة؟ اكتب إلينا عبر صفحة <a href="/middle-east-2030/support/">الدعم</a>.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© <bdi>aviisr games</bdi> · <a href="/middle-east-2030/support/">الدعم</a> · <a href="/middle-east-2030/privacy/">سياسة الخصوصية</a> · <a href="/ar/">كل الألعاب</a></div>
+  </div>
+</footer>
+</main>
+<script src="/assets/play-badge.js"></script>
+<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
 
 def studio_header_and_footer(has_lang=False):
     lang_nav = '<div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>' if has_lang else ''
@@ -2571,6 +2703,7 @@ TARGETS = [
     ('rayvane/index.html', render_rayvane),
     ('middle-east-2030/index.html', render_me2030_en),
     ('middle-east-2030/he/index.html', render_me2030_he),
+    ('middle-east-2030/ar/index.html', render_me2030_ar),
     ('about/index.html', render_about),
     ('support/index.html', render_support),
     ('privacy/index.html', render_privacy),

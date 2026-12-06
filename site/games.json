@@ -1075,7 +1075,7 @@
     },
     {
       "id": "rayvane",
-      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Light Puzzle", "acceptedTitles": []},
+      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Light Puzzle", "acceptedTitles": [{"title": "RayVane: Licht-Puzzle", "reason": "The German App Store storefront shows the localized title; the brand is RayVane."}]},
       "storeTitle": "RayVane: Light Puzzle",
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",

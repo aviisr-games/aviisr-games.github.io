@@ -14,5 +14,6 @@
   "exp_banner_in_play": 0,
   "exp_banner_in_play_start": 0,
   "interstitial_min_seconds": 150,
-  "reshuffle_on_retry": true
+  "reshuffle_on_retry": true,
+  "leaderboard_enabled": false
 }

@@ -35,6 +35,14 @@ class BaylightFlagsTests(unittest.TestCase):
             self.assertIsInstance(value, str, key)
             self.assertTrue(value == '' or VERSION.match(value), f'{key}={value!r} is not a version')
 
+    def test_update_note_is_a_built_in_id(self):
+        # The app shows only lines baked into the binary; the server picks one by id and never sends text.
+        self.assertIn(FLAGS.get('update_note', ''), ('', 'new_bays', 'new_features', 'daily', 'smoother'))
+
+    def test_leaderboard_switch_can_only_hide(self):
+        # Hide-only kill switch (App Review 2.5.19): missing means on; only false is meaningful.
+        self.assertIn(FLAGS.get('leaderboard_enabled', True), (True, False))
+
     def test_backoff_days_in_range(self):
         days = FLAGS.get('update_prompt_backoff_days', 3)
         self.assertIsInstance(days, int)

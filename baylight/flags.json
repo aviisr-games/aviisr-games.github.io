@@ -14,5 +14,7 @@
   "exp_banner_in_play": 0,
   "exp_banner_in_play_start": 0,
   "interstitial_min_seconds": 150,
-  "reshuffle_on_retry": true
+  "reshuffle_on_retry": true,
+  "latest_version_ios": "1.5.0",
+  "latest_version_android": "1.5.0"
 }

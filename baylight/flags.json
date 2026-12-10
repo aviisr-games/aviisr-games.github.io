@@ -16,5 +16,12 @@
   "interstitial_min_seconds": 150,
   "reshuffle_on_retry": true,
   "latest_version_ios": "1.5.0",
-  "latest_version_android": "1.5.0"
+  "latest_version_android": "1.5.0",
+  "rush_enabled": true,
+  "specials_enabled": true,
+  "delight_enabled": true,
+  "gifts_enabled": true,
+  "bay_goals_enabled": true,
+  "cat_cues_enabled": true,
+  "starter_pack_enabled": true
 }

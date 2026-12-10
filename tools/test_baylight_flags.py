@@ -16,6 +16,8 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = json.loads((ROOT / 'baylight/flags.json').read_text(encoding='utf-8'))
 VERSION = re.compile(r'^\d+(\.\d+){1,3}$')
+KILL_KEYS = ('rush_enabled', 'specials_enabled', 'delight_enabled', 'gifts_enabled',
+             'bay_goals_enabled', 'cat_cues_enabled', 'starter_pack_enabled')
 NEW_KEYS = ('latest_version_ios', 'latest_version_android', 'min_version_ios', 'min_version_android')
 
 
@@ -42,6 +44,11 @@ class BaylightFlagsTests(unittest.TestCase):
     def test_leaderboard_switch_can_only_hide(self):
         # Hide-only kill switch (App Review 2.5.19): missing means on; only false is meaningful.
         self.assertIn(FLAGS.get('leaderboard_enabled', True), (True, False))
+
+    def test_kill_switches_default_on(self):
+        # Hide-only kill switches: they ship on, and only false would hide a feature.
+        for key in KILL_KEYS:
+            self.assertIs(FLAGS.get(key, True), True, f'{key} must ship on; it can only hide a feature')
 
     def test_backoff_days_in_range(self):
         days = FLAGS.get('update_prompt_backoff_days', 3)

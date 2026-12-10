@@ -412,6 +412,20 @@ def render_home(reg):
   </div>
 </section>
 
+<section class="col studio" id="about-games" data-en-only lang="en" dir="ltr" aria-labelledby="h-aboutgames">
+  <div class="card">
+    <h2 id="h-aboutgames">What each game is about</h2>
+    <p>aviisr games is a one-person studio, and every title here is small on purpose. This is a short tour of what you will find, with links to the pages that explain how each game works.</p>
+    <p><strong>Ninely</strong> is a sudoku game that explains itself. When you ask for a hint, it names the technique and shows why the move works, and every puzzle is graded by the hardest human technique it needs, never by guessing. The <a href="ninely/strategy/">sudoku guides</a> teach those techniques one at a time, and two notes describe <a href="notes/ninely-daily-puzzle/">how the daily puzzle is made</a> and <a href="notes/ninely-technique-ladder/">how difficulty is graded</a>.</p>
+    <p><strong>Middle East 2030</strong> is a political strategy game set in an invented 2030, and every event in it is fiction. You pick one of eight capitals, make one decision a month and read the morning paper to see what it did. The <a href="middle-east-2030/briefing/">3-month briefing</a> runs in your browser, and the <a href="middle-east-2030/guide/">chair guide</a> and a <a href="notes/middle-east-2030-design/">design note</a> explain the thinking behind it.</p>
+    <p><strong>Baylight</strong> is a one-thumb sorting puzzle: tap a bay, stack three of a kind and ship the truck. The browser docks are checked by a solver before they ship, which the <a href="notes/baylight-dock-solver/">dock solver note</a> walks through.</p>
+    <p><strong>Morning Paper Route</strong> is a bike arcade game. You steer with one thumb, throw with the other, and a ride lasts a minute or two over seven authored days that get faster. See <a href="notes/morning-paper-route-design/">how it was designed</a>.</p>
+    <p><strong>RayVane</strong> is a light puzzle. You drag to aim a single beam that bounces off walls, mirrors, rails and bumpers, and every numbered lamp must be lit by that one shot. A solver sweeps every aim angle to prove each level can be won, as <a href="notes/rayvane-light-puzzles/">this note</a> explains.</p>
+    <p><strong>Mila</strong> helps Hebrew-speaking children in grades 1 to 6 practise English through words, sounds and short stories, with printable worksheets for use away from the screen.</p>
+    <p>New here? Start with the <a href="about/">About page</a> to see how we work, or read the <a href="notes/">studio notes</a> for the engineering behind the puzzles.</p>
+  </div>
+</section>
+
 <section id="studio" class="col studio" aria-labelledby="h-studio">
   <div class="card">
     <h2 id="h-studio" data-i18n="contactTitle">Studio Contact &amp; Support</h2>
@@ -1852,6 +1866,14 @@ def render_rayvane(reg):
   </div>
   <ul class="hublinks"><li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
 
+  <section class="about" data-en-only lang="en" dir="ltr" aria-labelledby="h-how" style="margin-top:32px">
+    <h2 id="h-how">How RayVane works and how to play it well</h2>
+    <p>Every level is one shot. You drag to aim the launcher at the bottom of a portrait board, release, and the beam travels across the board in a deterministic path. You can aim anywhere from 70 degrees left of straight up to 70 degrees right, and the beam can bounce up to six times before it runs out. There is no timer, and a miss costs nothing except another try. The level is won when that single beam has lit every numbered lamp.</p>
+    <p>The board is built from a few simple parts. Numbered lamps are the targets. Rails along the sides and bumpers placed inside the board reflect the beam, and a bumper reflects from either side. Later levels add a prism, which splits the incoming beam into two new beams, one to each side of the original direction. A beam that only grazes the edge of a lamp still lights it, and if a lamp and a wall are reached at the same moment, the lamp is lit first.</p>
+    <p>A few habits help. Start by looking for the straight shot, because the first level needs no bounce at all. Then work backwards from the farthest lamp: ask which surface would send the beam there, and aim at that surface. Count your bounces as you plan, since a long route can run out of them. Small movements matter more as levels get harder. Our own checks put the winning window of an early level near 8 degrees and the tenth level near 2.7, so later levels ask for a steadier finger. If a shot misses by a little, nudge the angle rather than starting over.</p>
+    <p>Daily Shot gives every player the same fresh puzzle each day, generated from the date and checked by the same solver. Weekdays use fewer lamps with wider windows, and weekends bring more lamps and bumpers. For a closer look at how levels are designed and proved winnable, read <a href="/notes/rayvane-light-puzzles/">how RayVane's light puzzles are designed and checked</a>.</p>
+  </section>
+
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
     <ul class="minis">
@@ -2029,6 +2051,14 @@ def render_me2030_en(reg):
     <p>We chose a morning newspaper as the main screen because it makes cause and effect easy to see. You act in the evening, and the next front page tells you what happened. That loop teaches the central lesson of the game: a choice that helps one group can cost you trust with another, and the bill often arrives a month later.</p>
     <p>Each term is short, six to eight months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
     <p>To do well, avoid chasing a single measure. Check every gauge before you commit, notice which problem is growing fastest and deal with it early, and keep the optional second decision for the month when you can afford it. Losing a term is useful, because the paper explains why. The <a href="briefing/">3-month briefing</a> runs in your browser, and the <a href="guide/">chair guide</a> describes each starting position.</p>
+  </section>
+  <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-turn">
+    <h2 id="h-turn">What a turn looks like</h2>
+    <p>You govern one month at a time. A month opens with its biggest problem, and you read what each option would move before you choose. One decision is enough to settle the month, and a second is optional. A third is possible, but it costs political capital, so extra action is always a trade. When you are ready you tap once to print the morning paper, and the next front page reports what your choices did.</p>
+    <p>Three gauges keep you in office: Coalition, Economy and Stability. A choice that helps one of them often costs another, and the cost frequently shows up a month later. If a crisis is still open when you try to print, the game asks first, and printing anyway needs a press and hold, because skipping a crisis has a price.</p>
+    <p>Your first term is guided. A short tour with a Next button and a step counter explains the gauges, how each option shows what it moves, the Print button and the paper line that says why something changed. It ends at your first paper, and you can skip it at any time. After that you are on your own.</p>
+    <p>You choose from eight capitals. They share the same rules but start with different political systems, gauges and pressures, so the same decision can work well from one chair and badly from another. Everything in the game is invented: the ministers, newspapers and crises are made up, and no one in it is a real person.</p>
+    <p>Terms are short, so losing is part of learning. Every finished term builds a career, from Rising Leader to Negotiator, Strategist, Veteran and Statesman. To see the thinking behind these choices, read the <a href="/notes/middle-east-2030-design/">design note</a>.</p>
   </section>
 </div>
 
@@ -2425,6 +2455,19 @@ def render_about(reg):
     <p style="margin-top:12px"><a href="../ninely/strategy/">Sudoku guides</a> · <a href="../middle-east-2030/guide/">Middle East 2030 guide</a> · <a href="../notes/">Studio notes</a></p>
   </section>
 
+  <section class="card" data-en-only lang="en" dir="ltr">
+    <h2>How the games are made and tested</h2>
+    <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane levels are validated for sensible geometry and then swept across every aim angle in steps of one hundredth of a degree, which tells us how wide the winning window is. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
+    <p>Those checks are written as automated tests, and when a rule is broken the tests fail. Hand-made content gets the same treatment: the example boards in our sudoku guides are verified by a solver, and the Middle East 2030 briefing routes into a fixed set of eight outcomes that we can list and test. Judgement still matters, especially for game feel and difficulty, which no test can fully capture.</p>
+    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is six to eight months of play.</p>
+  </section>
+
+  <section class="card" data-en-only lang="en" dir="ltr">
+    <h2>Languages and reading</h2>
+    <p>Several games ship in many languages, including right-to-left Hebrew and Arabic: RayVane in 14 languages and Morning Paper Route in 11. Mila is written for Hebrew-speaking children learning English. This website is available in English, Hebrew and Arabic, with more languages on the home page, and its layout mirrors correctly for right-to-left reading.</p>
+    <p>Our <a href="../notes/">studio notes</a> are written in plain language for anyone curious about how a puzzle is built, and we try to state limits as well as strengths. If a guide is wrong or a level seems impossible, tell us and we will check it. You can read how we approach <a href="../accessibility/">accessibility</a> and find press facts on the <a href="../press/">press page</a>.</p>
+  </section>
+
   <section class="card">
     <h2 data-i18n="adsH">Advertising and privacy</h2>
     <p data-i18n="adsP">{esc(translations["en"]["adsP"])}</p>
@@ -2691,6 +2734,16 @@ def render_notes(reg):
       <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a> <small>(24 Nov 2026)</small><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
       <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a> <small>(24 Nov 2026)</small><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
     </ul>
+  </section>
+
+  <section class="card" data-en-only>
+    <h2>What each note covers</h2>
+    <p><strong>The Ninely technique ladder.</strong> Ninely grades a sudoku by the hardest human technique a solver must use, not by how many clues are printed. This note lists the nine techniques the engine ranks, shows how they fall into five levels from Easy to Master, and explains why a naked single sits one rung above a hidden single.</p>
+    <p><strong>How RayVane's light puzzles are designed and checked.</strong> It describes the pieces of a level (lamps, rails, bumpers and a prism), the rules for awkward cases such as a grazing beam, and the angle-sweep solver that measures how much room for error a level allows. It also covers how the generated Daily Shot is accepted or rejected.</p>
+    <p><strong>Designing Morning Paper Route.</strong> This one is about controls and pacing: a throw preview, a left-handed layout, seven authored days whose speed rises toward a cap, and how stars and a repeating week keep a two-minute game worth another ride.</p>
+    <p><strong>How the Ninely daily puzzle is made.</strong> It follows a puzzle from the date seed to the board, covering symmetric digging, a count of solutions that stops at two, tier-specific clue ranges and the weekly rhythm from easy Mondays to harder weekends.</p>
+    <p><strong>Building a solver-checked puzzle for the browser.</strong> It explains what a Baylight game state is, how a breadth-first search finds a shortest winning sequence, and why the Step Solver Move button searches again from wherever you are.</p>
+    <p><strong>Designing Middle East 2030.</strong> It explains why the game is set in an invented 2030, how the monthly loop with its three gauges works, what the guided first term teaches and how eight capitals create different games from one set of rules.</p>
   </section>
 
   <section class="card">

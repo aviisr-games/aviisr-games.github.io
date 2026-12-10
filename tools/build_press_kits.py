@@ -150,6 +150,26 @@ def page():
     </ul>
   </section>
 
+  <section class="card" id="about-studio">
+    <h2>About the studio</h2>
+    <p>aviisr games is a one-person mobile game studio founded in 2026 and based in Israel. It publishes small games that start fast and respect the player's time, and it explains how they work in public <a href="../notes/">studio notes</a>. The studio name is always written in lower case.</p>
+    <p>The games at a glance:</p>
+    <ul>
+      <li>Ninely is a sudoku game whose Smart Hints explain each move, with a new daily puzzle and a graded difficulty ladder.</li>
+      <li>Middle East 2030 is a political strategy game set in an invented 2030. You govern one of eight capitals a month at a time, and all events are fiction.</li>
+      <li>Baylight is a one-thumb sorting puzzle about stacking three of a kind and shipping the truck.</li>
+      <li>Morning Paper Route is a bike arcade game about steering with one thumb and throwing with the other, set over seven days that get faster.</li>
+      <li>RayVane is a light-reflection puzzle in which one aimed beam must light every numbered lamp. It has 54 free levels, a daily puzzle and 14 languages.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="story-angles">
+    <h2>What makes the games distinctive</h2>
+    <p>The studio checks its puzzles with programs before players see them. Ninely boards are verified to have exactly one solution and graded by the hardest human technique they need. RayVane levels are swept across every aim angle to measure the winning window, and Baylight browser docks are solved by a search before they ship. These methods are described in plain language in the <a href="../notes/">notes</a>.</p>
+    <p>Middle East 2030 deliberately uses an invented timeline, so it is about the shape of hard decisions rather than real events. The consequences arrive as a newspaper front page the morning after each choice. Several games support right-to-left languages: RayVane is available in 14 languages and Morning Paper Route in 11, both including Hebrew and Arabic.</p>
+    <p>Each game has its own page on the <a href="../">home page</a> with store links, and press images and a facts sheet for each are in the kits below.</p>
+  </section>
+
 {sections}
   <section class="card" id="logo">
     <h2>Studio logo</h2>

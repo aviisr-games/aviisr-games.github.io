@@ -563,6 +563,8 @@ def localize(rel, en_html, lang, missing, reg, common=None):
     else:
         table.update(L10N[lang]['keys'])
         table.update(hub_store_status(rel, lang, reg))
+    # English-only prose sections (data-en-only) are not translated; localized pages omit them
+    en_html = re.sub(r'[ \t]*<section\b[^>]*\bdata-en-only\b[^>]*>.*?</section>\n*', '', en_html, flags=re.S)
     html = keep_language_blocks(en_html, lang)
     html = apply_i18n(html, table, rel, lang, missing)
     html = apply_fragments(html, rel, lang)

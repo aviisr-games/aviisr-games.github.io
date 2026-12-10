@@ -68,6 +68,19 @@
     <p style="margin-top:12px"><a href="../ninely/strategy/">Sudoku guides</a> · <a href="../middle-east-2030/guide/">Middle East 2030 guide</a> · <a href="../notes/">Studio notes</a></p>
   </section>
 
+  <section class="card" data-en-only lang="en" dir="ltr">
+    <h2>How the games are made and tested</h2>
+    <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane levels are validated for sensible geometry and then swept across every aim angle in steps of one hundredth of a degree, which tells us how wide the winning window is. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
+    <p>Those checks are written as automated tests, and when a rule is broken the tests fail. Hand-made content gets the same treatment: the example boards in our sudoku guides are verified by a solver, and the Middle East 2030 briefing routes into a fixed set of eight outcomes that we can list and test. Judgement still matters, especially for game feel and difficulty, which no test can fully capture.</p>
+    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is six to eight months of play.</p>
+  </section>
+
+  <section class="card" data-en-only lang="en" dir="ltr">
+    <h2>Languages and reading</h2>
+    <p>Several games ship in many languages, including right-to-left Hebrew and Arabic: RayVane in 14 languages and Morning Paper Route in 11. Mila is written for Hebrew-speaking children learning English. This website is available in English, Hebrew and Arabic, with more languages on the home page, and its layout mirrors correctly for right-to-left reading.</p>
+    <p>Our <a href="../notes/">studio notes</a> are written in plain language for anyone curious about how a puzzle is built, and we try to state limits as well as strengths. If a guide is wrong or a level seems impossible, tell us and we will check it. You can read how we approach <a href="../accessibility/">accessibility</a> and find press facts on the <a href="../press/">press page</a>.</p>
+  </section>
+
   <section class="card">
     <h2 data-i18n="adsH">Advertising and privacy</h2>
     <p data-i18n="adsP">Our mobile games on Google Play (and Middle East 2030 and Baylight on the App Store) are free and may show ads or offer optional purchases, as described in each game&#x27;s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.</p>

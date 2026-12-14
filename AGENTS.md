@@ -11,6 +11,8 @@
 - **COPPA & Privacy Safety:** Never place third-party ads or analytics trackers on `/mila/` or privacy pages.
 
 <!-- aviisr-agent-workflow:v1 -->
+- **App updates ship in every language (owner rule 2026-12-14):** when an app gets an update, update its pages here (hub, features, what's new) in every language the site offers for that app, in the same release cycle as the store update. Store listings, What's New and screenshots are updated in every app language too (done outside this repo). Privacy wording changes still need owner approval.
+
 ## Agent execution standard
 - The primary reasoning agent owns architecture, planning, shared contracts, ambiguous bugs,
   security/privacy, monetization, persistence, and final integration. Use a short plan only

@@ -33,7 +33,7 @@
 <body>
   <nav class="lang"><a href="../">Morning Paper Route</a> <a href="../../">All Games</a></nav>
   <h1 data-i18n="navPrivacy">Privacy Policy: Morning Paper Route</h1>
-  <p><strong>Last updated:</strong> December 6, 2026</p>
+  <p><strong>Last updated:</strong> December 14, 2026</p>
   <p>Firebase works differently in version 1.2.3 and from version 1.2.4. This page names the version wherever they differ; where no version is named, it applies to both.</p>
   <p>This Privacy Policy explains how "Morning Paper Route" (the "Game"), developed and published by Aviisr ("we", "us", or "our"), handles your information. Morning Paper Route has no user accounts, no sign-in requirements, no chat functionality, and operates without custom remote game servers.</p>
 
@@ -89,6 +89,9 @@
 
   <h2>Remote configuration</h2>
   <p>The Game uses <strong>Unity Remote Config</strong> (Unity Technologies) to switch a small number of finished game features on or off without requiring an app update. Once per launch, after your first-launch privacy choice, it connects with an anonymous Unity installation identifier (and an anonymous Unity sign-in) to retrieve these settings. This configuration request is not used to collect gameplay analytics. One of these settings is a switch that tells the Game whether it may start the Google Firebase services described below; it has the same value for every player and the request sends no player attributes, so it cannot be used to single out or target a player. If the switch cannot be read, the Game does not start those services.</p>
+
+  <h2>Update check</h2>
+  <p>From version 1.2.5, on iPhone and iPad, the Game checks Apple's public App Store listing (itunes.apple.com) for a newer version, at most once per session. The request contains only the Game's public store ID, no player data and no advertising ID, but Apple receives your IP address and device user agent like any web request and handles them under Apple's privacy policy. This check does not depend on "Share gameplay statistics". On Android, the Game uses Google Play's in-app update feature, which runs through the Play Store on your device and is covered by Google's privacy policy. Updating is always your choice; the Game never forces an update.</p>
 
   <h2>Gameplay statistics (Unity Analytics)</h2>
   <p>The Game has one switch, "Share gameplay statistics", on the first-launch privacy screen and in Settings &gt; Privacy and data. You can turn it off at any time. On the first-launch screen the switch starts on where Google's consent check says no consent is needed, and off in the EEA, the UK and Switzerland or when the region is unknown. In version 1.2.3, Google Firebase (below) starts only if you have turned the switch on yourself. From version 1.2.4, Google Firebase follows this same switch, with the age rules described under Google Firebase Analytics below.</p>

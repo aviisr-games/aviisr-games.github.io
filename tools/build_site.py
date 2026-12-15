@@ -734,8 +734,8 @@ def render_mila(reg):
             'navPrivacy': 'פרטיות',
             'navAllGames': 'כל המשחקים',
             'heroKicker': 'מילה · אנגלית לכיתות א׳–ו׳',
-            'milaHeroStart': 'מתרגלים אנגלית',
-            'milaHeroAccent': 'בבית.',
+            'milaHeroStart': 'מילה: אפליקציה ללימוד',
+            'milaHeroAccent': 'אנגלית לילדים',
             'milaHeroLead': m['copy']['he']['lead'],
             'storeStatus': f'{m["copy"]["he"]["storeStatus"]} · אומת {m["verifiedOn"]}',
             'iconOriginNote': m['assets']['iconGapNote']['he'],
@@ -796,8 +796,8 @@ def render_mila(reg):
             'navPrivacy': 'Privacy',
             'navAllGames': 'All Games',
             'heroKicker': 'Mila · English for Grades 1–6',
-            'milaHeroStart': 'A little English,',
-            'milaHeroAccent': 'at home.',
+            'milaHeroStart': 'Mila: an English app',
+            'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
             'storeStatus': f'{m["copy"]["en"]["storeStatus"]} · Verified {m["verifiedOn"]}',
             'iconOriginNote': m['assets']['iconGapNote']['en'],
@@ -858,14 +858,14 @@ def render_mila(reg):
   <meta charset="utf-8">
   <link rel="icon" href="assets/icon-apple-il-128.webp" type="image/webp">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>מילה - אנגלית לילדים (כיתות א׳–ו׳) | תרגול מותאם אישית בבית</title>
-  <meta name="description" content="מילה היא אפליקציה לתרגול אנגלית לילדים דוברי עברית בכיתות א׳–ו׳. בלי פרסומות או מנוי. התרגול עובד גם בלי אינטרנט.">
+  <title>אפליקציית מילה - אנגלית לילדים בכיתות א׳–ו׳</title>
+  <meta name="description" content="אפליקציית מילה ללימוד אנגלית לילדים דוברי עברית בכיתות א׳–ו׳: אוצר מילים, צלילים וסיפורים, עם הסברים בעברית. מתחילים בחינם, בלי פרסומות ובלי מנוי.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
   <link rel="canonical" href="https://aviisrgames.com/mila/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aviisrgames.com/mila/">
-  <meta property="og:title" content="מילה - אנגלית לילדים (כיתות א׳–ו׳)">
+  <meta property="og:title" content="אפליקציית מילה - אנגלית לילדים בכיתות א׳–ו׳">
   <meta property="og:description" content="תרגול אנגלית בבית לילדים דוברי עברית. מילים, צלילים וסיפורים קצרים. בלי פרסומות או מנוי.">
   <meta property="og:image" content="https://aviisrgames.com/mila/assets/og-mila.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -873,7 +873,8 @@ def render_mila(reg):
   {{
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "מילה - אנגלית לילדים (Mila - English for Kids)",
+    "name": "מילה - אנגלית לילדים",
+    "alternateName": ["אפליקציית מילה", "Mila - English for Kids"],
     "description": "English practice for Hebrew-speaking children in grades 1–6. Practice works offline. No ads or subscriptions.",
     "url": "https://aviisrgames.com/mila/",
     "applicationCategory": "EducationalApplication",
@@ -1006,7 +1007,7 @@ def render_mila(reg):
     <section class="wrap spread" aria-labelledby="h-mila">
       <div>
         <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store ישראל" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
-        <h1 id="h-mila"><span data-i18n="milaHeroStart">מתרגלים אנגלית</span><br><em data-i18n="milaHeroAccent">בבית.</em></h1>
+        <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
         <p class="store-status" data-i18n="storeStatus">{esc(translations["he"]["storeStatus"])}</p>
         <p class="icon-note" data-i18n="iconOriginNote">{esc(m["assets"]["iconGapNote"]["he"])}</p>
@@ -1097,7 +1098,7 @@ def render_mila(reg):
 <script src="assets/lang.js"></script>
 <script>
   var MILA_TITLES = {{
-    he: "מילה - אנגלית לילדים (כיתות א׳–ו׳) | תרגול מותאם אישית בבית",
+    he: "אפליקציית מילה - אנגלית לילדים בכיתות א׳–ו׳",
     en: "Mila — English for Hebrew-Speaking Kids (Grades 1–6)"
   }};
   AviisrI18n.init({{

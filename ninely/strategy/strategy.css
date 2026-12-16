@@ -251,3 +251,9 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 }
 
 .diagram-board .diagram-cell { min-width: 0; overflow: hidden; }
+
+/* Practice puzzle: hint and solution stay closed until opened */
+.practice-details { margin: 10px 0; border: 1px solid var(--guide-border); border-radius: 8px; padding: 0 14px; }
+.practice-details summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: #C9D2F5; }
+.practice-details pre { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; overflow-x: auto; }
+.practice-details summary + p, .practice-details summary + ol { margin-top: 0; }

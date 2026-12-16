@@ -755,13 +755,18 @@ def render_mila(reg):
             'grade12Desc': 'צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).',
             'grade3Badge': 'כיתה ג׳',
             'grade3Title': 'אותיות, צלילים ומילים ראשונות',
-            'grade3Desc': 'היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד ומילים ראשונות (Pre-Band I).',
+            'grade3Desc': 'היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.',
             'grade4Badge': 'כיתה ד׳',
             'grade4Title': 'אוצר מילים וסיפורים קצרים',
-            'grade4Desc': 'מילים מרשימת Pre-Band I וסיפורים קצרים להבנת הנקרא, עם הקראה ותרגום לעברית.',
+            'grade4Desc': 'מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.',
             'grade56Badge': 'כיתות ה׳–ו׳',
             'grade56Title': 'אוצר מילים והבנת הנקרא',
-            'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) ואתגר האלופים.',
+            'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.',
+            'newTitle': 'חדש בגרסה 1.5',
+            'new1': 'הכתבה (כיתות ג׳–ו׳): ההורה בוחר 5 עד 10 מילים, הילד או הילדה שומעים כל מילה ומקלידים אותה. מילים שהיו קשות חוזרות בסבב נוסף.',
+            'new2': 'דו״ח להורים: מה הילד מזהה מתוך אפשרויות ומה הוא בונה לבד אחרי שבוע, ופעילות קצרה בבית בשם "שתי דקות יחד".',
+            'new3': 'שיעורי קריאה "מצלילים לקריאה" (כיתות ג׳–ד׳), ובניית משפט על סיפור ואתגר שבועי שההורה מפעיל (כיתות ה׳–ו׳).',
+            'new4': 'התאמה טובה יותר למסכי טאבלט ושיפורי נגישות.',
             'pillarsTitle': 'רכישה חד-פעמית ופרטיות ללא פשרות',
             'pillarsSub': 'במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.',
             'pil1Title': 'בלי פרסומות',
@@ -781,6 +786,8 @@ def render_mila(reg):
             'faq2A': 'לא. כל אוצר המילים, ההקלטות הקוליות והסיפורים שמורים בתוך האפליקציה. ניתן לתרגל ללא רשת.',
             'faq3Q': 'האם אפשר להשתמש בכמה ילדים באותו מכשיר?',
             'faq3A': 'כן. באזור ההורים תוכלו להוסיף פרופיל לכל ילד, עם רצף אימון ודו״ח שבועי נפרד. הרכישה מכסה את כל הילדים במכשיר.',
+            'faq5Q': 'איך עובדת ההכתבה?',
+            'faq5A': 'באזור ההורים בוחרים 5 עד 10 מילים מהמאגר. הילד או הילדה שומעים כל מילה ומקלידים אותה, ומילים שהיו קשות חוזרות בסבב נוסף. ההכתבה זמינה מכיתה ג׳.',
             'faq4Q': 'איך יוצרים קשר אם יש שאלה?',
             'faq4Pre': 'אפשר לכתוב אלינו ישירות לכתובת',
             'faq4Mid': 'או לבקר ב',
@@ -818,13 +825,18 @@ def render_mila(reg):
             'grade12Desc': 'Phonics, ABC letters, and listening to first words with clear pictures (grades 1–2 have no official Ministry word list).',
             'grade3Badge': 'Grade 3',
             'grade3Title': 'Letters, sounds and first words',
-            'grade3Desc': 'English letters, sounds, vowels, and first Pre-Band I vocabulary words.',
+            'grade3Desc': 'English letters, sounds, vowels, first Pre-Band I words, short reading lessons ("From sounds to reading") and dictation.',
             'grade4Badge': 'Grade 4',
             'grade4Title': 'Vocabulary and short stories',
-            'grade4Desc': 'Pre-Band I words and short reading-comprehension stories with read-aloud and Hebrew translation.',
+            'grade4Desc': 'Pre-Band I words, short reading-comprehension stories with read-aloud and Hebrew translation, reading lessons and dictation.',
             'grade56Badge': 'Grades 5–6',
             'grade56Title': 'Vocabulary and reading comprehension',
-            'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories, and the Champions Challenge.',
+            'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories with sentence building, dictation, a weekly challenge that a parent switches on, and the Champions Challenge.',
+            'newTitle': 'New in version 1.5',
+            'new1': 'Dictation (grades 3-6): a parent picks 5 to 10 words, the child hears each word and types it. Words that were hard come back in an extra round.',
+            'new2': 'Parent report: what your child recognizes from choices and what they build on their own a week later, plus a short at-home activity, "Two minutes together".',
+            'new3': 'Reading lessons, "From sounds to reading" (grades 3-4), and sentence building about a story and a parent-enabled weekly challenge (grades 5-6).',
+            'new4': 'Better use of tablet screens and accessibility improvements.',
             'pillarsTitle': 'Fair One-Time Purchase & Privacy',
             'pillarsSub': 'Mila has zero ads, no monthly subscription, and zero third-party trackers.',
             'pil1Title': 'Zero Ads',
@@ -844,6 +856,8 @@ def render_mila(reg):
             'faq2A': 'No. All vocabulary, audio recordings, and stories are stored inside the app so children can practice offline anywhere.',
             'faq3Q': 'Can multiple children use the same device?',
             'faq3A': 'Yes. Inside the Parent Area you can add separate child profiles with individual streaks and weekly reports. The one-time unlock covers every child on the device.',
+            'faq5Q': 'How does dictation work?',
+            'faq5A': 'In the parent area you pick 5 to 10 words from the app\'s word list. The child hears each word and types it, and words that were hard come back in an extra round. Dictation is available from grade 3.',
             'faq4Q': 'How do we reach support?',
             'faq4Pre': 'Email us directly at',
             'faq4Mid': 'or visit the',
@@ -968,6 +982,8 @@ def render_mila(reg):
     }}
     .btn-print-sheet:hover {{ background:var(--accent-dark); text-decoration:none; }}
 
+    .new-list {{ margin:0; padding-inline-start:1.2em; color:var(--muted); }}
+    .new-list li {{ margin-bottom:8px; }}
     .faq-item {{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:12px; }}
     .faq-q {{ font-weight:800; color:var(--accent-dark); margin-bottom:6px; }}
     .faq-a {{ color:var(--muted); }}
@@ -1053,9 +1069,19 @@ def render_mila(reg):
       <h2 id="h-curr" data-i18n="curriculumTitle">התאמה לכיתות א׳–ו׳ ורשימות משרד החינוך</h2>
       <p class="section-sub" data-i18n="curriculumDesc">באפליקציה 1,270 מילים בארבע רמות. מכיתה ג׳ מתרגלים גם מילים לפי רשימות משרד החינוך Pre-Band I ו-Band I. מילה אינה קשורה למשרד החינוך.</p>
       <div class="grade-item"><div class="grade-badge" data-i18n="grade12Badge">כיתות א׳–ב׳</div><div class="grade-desc"><h3 data-i18n="grade12Title">אנגלית בעל פה וללא קריאה</h3><p data-i18n="grade12Desc">צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד ומילים ראשונות (Pre-Band I).</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I וסיפורים קצרים להבנת הנקרא, עם הקראה ותרגום לעברית.</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) ואתגר האלופים.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.</p></div></div>
+    </section>
+
+    <section class="wrap band" id="whatsnew" aria-labelledby="h-new">
+      <h2 id="h-new" data-i18n="newTitle">{esc(translations["he"]["newTitle"])}</h2>
+      <ul class="new-list">
+        <li data-i18n="new1">{esc(translations["he"]["new1"])}</li>
+        <li data-i18n="new2">{esc(translations["he"]["new2"])}</li>
+        <li data-i18n="new3">{esc(translations["he"]["new3"])}</li>
+        <li data-i18n="new4">{esc(translations["he"]["new4"])}</li>
+      </ul>
     </section>
 
     <section class="wrap band" id="family" aria-labelledby="h-family">
@@ -1083,6 +1109,7 @@ def render_mila(reg):
       <div class="faq-item"><div class="faq-q" data-i18n="faq1Q">{esc(translations["he"]["faq1Q"])}</div><div class="faq-a" data-i18n="faq1A">{esc(translations["he"]["faq1A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq2Q">{esc(translations["he"]["faq2Q"])}</div><div class="faq-a" data-i18n="faq2A">{esc(translations["he"]["faq2A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq3Q">{esc(translations["he"]["faq3Q"])}</div><div class="faq-a" data-i18n="faq3A">{esc(translations["he"]["faq3A"])}</div></div>
+      <div class="faq-item"><div class="faq-q" data-i18n="faq5Q">{esc(translations["he"]["faq5Q"])}</div><div class="faq-a" data-i18n="faq5A">{esc(translations["he"]["faq5A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq4Q">{esc(translations["he"]["faq4Q"])}</div><div class="faq-a"><span data-i18n="faq4Pre">{esc(translations["he"]["faq4Pre"])}</span> <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a> <span data-i18n="faq4Mid">{esc(translations["he"]["faq4Mid"])}</span> <a href="support/" data-i18n="faq4Support">{esc(translations["he"]["faq4Support"])}</a>.</div></div>
     </section>
   </main>

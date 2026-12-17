@@ -1281,7 +1281,22 @@
           "ko",
           "zh-TW"
         ],
-        "appStore": ["en"]
+        "appStore": [
+          "ar",
+          "de",
+          "en",
+          "es",
+          "fr",
+          "he",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pt",
+          "ru",
+          "tr",
+          "zh"
+        ]
       },
       "reviewStatus": "not-documented",
       "languageSource": {

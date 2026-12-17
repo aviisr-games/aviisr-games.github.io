@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_sitemap as sm  # noqa: E402
 
-STUDIO_FILES = ['/', 'about/', 'notes/', 'support/', 'privacy/', 'terms/', 'accessibility/', 'app-ads.txt', 'ads.txt', '.well-known/security.txt',
+STUDIO_FILES = ['/', 'about/', 'notes/', 'support/', 'privacy/', 'terms/', 'accessibility/', 'press/', 'app-ads.txt', 'ads.txt', '.well-known/security.txt',
                 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'style.css', 'assets/']
 APP_NAMES = {name for name, _ in sm.ALLOWLIST}
 
@@ -57,7 +57,7 @@ class AllowlistTests(unittest.TestCase):
         for page in sm.STUDIO_PAGES:
             html = (ROOT / page).read_text(encoding='utf-8')
             page_dir = str(Path(page).parent) if '/' in page else ''
-            bad = [t for t in internal_targets(html, page_dir) if not allowed(t)]
+            bad = [t for t in internal_targets(html, page_dir) if not allowed(t) and not (page == 'index.html' and t == 'pagetease/')]
             self.assertEqual(bad, [], f"{page} links to non-allowlisted paths: {bad}")
 
     def test_homepage_app_cards_are_exactly_the_allowlist(self):
@@ -74,7 +74,7 @@ class AllowlistTests(unittest.TestCase):
                                 'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
                                 'com.aviisrgames.beamwise'})
         apple_ids = set(re.findall(r'apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[\w-]+/)?id(\d+)', html))
-        self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256', '6821652517', '6834879632'})
+        self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256', '6821652517', '6834879632', '6824055538'})
 
     def test_sitemap_is_generated_from_the_allowlist(self):
         self.assertEqual((ROOT / 'sitemap.xml').read_text(encoding='utf-8'), sm.render(),

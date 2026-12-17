@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aviisr games 노트 · 개발 일지 및 디자인 노트</title>
+<meta name="description" content="aviisr games의 개발 일지와 디자인 노트: 퍼즐 제작 및 검증 과정.">
+<meta property="og:title" content="aviisr games 노트 · 개발 일지 및 디자인 노트">
+<meta property="og:description" content="aviisr games의 개발 일지와 디자인 노트: 퍼즐 제작 및 검증 과정.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aviisrgames.com/ko/notes/">
+<meta property="og:locale" content="ko_KR">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<link rel="canonical" href="https://aviisrgames.com/ko/notes/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/notes/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/notes/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/ar/notes/">
+<link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/notes/">
+<link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/notes/">
+<link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/notes/">
+<link rel="alternate" hreflang="it" href="https://aviisrgames.com/it/notes/">
+<link rel="alternate" hreflang="nl" href="https://aviisrgames.com/nl/notes/">
+<link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/notes/">
+<link rel="alternate" hreflang="tr" href="https://aviisrgames.com/tr/notes/">
+<link rel="alternate" hreflang="ru" href="https://aviisrgames.com/ru/notes/">
+<link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/notes/">
+<link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/notes/">
+<link rel="alternate" hreflang="zh-tw" href="https://aviisrgames.com/zh-tw/notes/">
+<link rel="alternate" hreflang="zh-cn" href="https://aviisrgames.com/zh-cn/notes/">
+<link rel="alternate" hreflang="sv" href="https://aviisrgames.com/sv/notes/">
+<link rel="alternate" hreflang="da" href="https://aviisrgames.com/da/notes/">
+<link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/notes/">
+<link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/notes/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/notes/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pilot-2.css">
+</head>
+<body class="edition page-studio">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="/ko/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="주 메뉴"><a href="/ko/">게임</a><a href="/ninely/strategy/">가이드</a><a href="/ko/notes/">노트</a><a href="/ko/about/">소개</a><a href="/ko/support/">지원</a></nav>
+  <nav class="langbox" aria-label="언어"><details style="position:relative;display:inline-block"><summary style="display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;border:1px solid currentColor;border-radius:8px;cursor:pointer;font-weight:600;list-style:none">한국어 ▾</summary><div style="position:absolute;inset-inline-end:0;top:100%;z-index:20;margin-top:4px;padding:6px;background:#fff;color:#101426;border:1px solid #bcbab5;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:2px;min-width:290px;max-width:90vw"><a href="/notes/" hreflang="en" lang="en" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">English</a><a href="/he/notes/" hreflang="he" lang="he" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">עברית</a><a href="/ar/notes/" hreflang="ar" lang="ar" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">العربية</a><a href="/de/notes/" hreflang="de" lang="de" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Deutsch</a><a href="/fr/notes/" hreflang="fr" lang="fr" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Français</a><a href="/es/notes/" hreflang="es" lang="es" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Español</a><a href="/it/notes/" hreflang="it" lang="it" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Italiano</a><a href="/nl/notes/" hreflang="nl" lang="nl" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Nederlands</a><a href="/pt-br/notes/" hreflang="pt-br" lang="pt-br" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Português (Brasil)</a><a href="/tr/notes/" hreflang="tr" lang="tr" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Türkçe</a><a href="/ru/notes/" hreflang="ru" lang="ru" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Русский</a><a href="/ja/notes/" hreflang="ja" lang="ja" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">日本語</a><a href="/ko/notes/" hreflang="ko" lang="ko" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">한국어</a><a href="/zh-tw/notes/" hreflang="zh-tw" lang="zh-tw" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">繁體中文</a><a href="/zh-cn/notes/" hreflang="zh-cn" lang="zh-cn" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">简体中文</a><a href="/sv/notes/" hreflang="sv" lang="sv" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Svenska</a><a href="/da/notes/" hreflang="da" lang="da" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Dansk</a><a href="/nb/notes/" hreflang="nb" lang="nb" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Norsk</a><a href="/fi/notes/" hreflang="fi" lang="fi" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;font-weight:600;white-space:nowrap;text-decoration:none;color:#101426">Suomi</a></div></details></nav>
+</div>
+</header>
+<main id="main" class="col studio" style="max-width:920px;padding-block:32px 48px">
+  <h1 style="font-size:clamp(2rem,4.5vw,3.1rem)">aviisr games 노트</h1>
+  <p class="lead" style="margin-bottom:24px">작은 스튜디오의 개발 일지와 디자인 노트.</p>
+
+  <section class="card">
+    <h2>노트 소개</h2>
+    <p>일일 퍼즐 생성, 솔버 검증, 게임 루프 등 실제 엔지니어링 및 디자인 결정을 설명합니다.</p>
+    <p>aviisr games가 직접 작성하며 시스템이 실제로 동작하는 방식을 정직하게 기록합니다.</p>
+    <p>오류 제보나 주제 제안은 <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>으로 보내주세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>노트 목록</h2>
+    <ul>
+      <li><a href="/notes/ninely-technique-ladder/"><b>Ninely 기법 사다리: 난이도 등급 기준</b></a> <small>(2026년 12월 4일)</small><br>필요한 최고 난도 기법으로 스도쿠 난이도를 매기는 방법.</li>
+      <li><a href="/notes/rayvane-light-puzzles/"><b>RayVane 빛 퍼즐 설계 및 검증</b></a> <small>(2026년 12월 4일)</small><br>솔버가 모든 각도를 스캔해 클리어 가능성을 증명하는 과정.</li>
+      <li><a href="/notes/morning-paper-route-design/"><b>Morning Paper Route 설계</b></a> <small>(2026년 12월 4일)</small><br>한 엄지로 조종하고 다른 엄지로 던지는 루프.</li>
+      <li><a href="/notes/ninely-daily-puzzle/"><b>Ninely 일일 퍼즐 제작기</b></a> <small>(2026년 11월 24일)</small><br>생성, 유일해 검증 및 난이도 분류.</li>
+      <li><a href="/notes/baylight-dock-solver/"><b>브라우저용 솔버 검증 퍼즐 만들기</b></a> <small>(2026년 11월 24일)</small><br>Baylight가 BFS 상태 솔버를 활용하는 방식.</li>
+      <li><a href="/notes/middle-east-2030-design/"><b>Middle East 2030 설계</b></a> <small>(2026년 11월 24일)</small><br>한 달에 한 번의 결정과 아침 신문.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>더 읽기</h2>
+    <p><a href="/ninely/strategy/">스도쿠 가이드</a>, <a href="/ninely/strategy/glossary/">용어집</a>, <a href="/middle-east-2030/guide/">Middle East 2030 가이드</a> 또는 <a href="/ko/">홈페이지</a>를 둘러보세요.</p>
+  </section>
+</main>
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© aviisr games · <a href="/ko/">게임</a> · <a href="/ko/about/">소개</a> · <a href="/ko/notes/">노트</a> · <a href="/ko/support/">지원</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/accessibility/">접근성</a> · <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

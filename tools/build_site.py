@@ -44,6 +44,20 @@ def platform_lines(games):
     def join_list(items, sep, last):
         return items[0] if len(items) == 1 else sep.join(items[:-1]) + last + items[-1]
 
+    if android_only == 0:
+        # Every game is on both stores; name only the ones limited to Israel on the App Store.
+        only = [g for g in ios_apps if g['appStore'].get('markets') == ['IL']]
+        note = {'en': '', 'he': '', 'ar': ''}
+        if only:
+            note['en'] = f" ({join_list([g['shortTitle'] for g in only], ', ', ' and ')}: App Store in Israel only)"
+            note['he'] = f" ({join_list([g['storeTitle'].split(' · ')[0] for g in only], ', ', ' ו-')}: ב-App Store בישראל בלבד)"
+            note['ar'] = f" ({join_list([g['shortTitle'] for g in only], '، ', ' و')}: على App Store في إسرائيل فقط)"
+        return {
+            'en': f"{gp_live} apps on Google Play and the App Store{note['en']}, with browser previews below.",
+            'he': f"{gp_live} אפליקציות ב-Google Play וב-App Store{note['he']}, עם גרסאות דפדפן להלן.",
+            'ar': f"{gp_live} تطبيقات على Google Play وApp Store{note['ar']}، مع نسخ متصفح أدناه.",
+        }
+
     ios_en = join_list([fmt_ios(g, 'en') for g in ios_apps], ', ', ' and ')
     ios_he = join_list([fmt_ios(g, 'he') for g in ios_apps], ', ', ' ו-')
     ios_ar = join_list([fmt_ios(g, 'ar') for g in ios_apps], '، ', ' و')
@@ -319,7 +333,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight, Morning Paper Route, RayVane and Mila (Israel) also on iPhone.">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too (Mila in Israel).">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -412,6 +426,20 @@ def render_home(reg):
   </div>
 </section>
 
+<section class="col studio" id="about-games" data-en-only lang="en" dir="ltr" aria-labelledby="h-aboutgames">
+  <div class="card">
+    <h2 id="h-aboutgames">What each game is about</h2>
+    <p>aviisr games is a one-person studio, and every title here is small on purpose. This is a short tour of what you will find, with links to the pages that explain how each game works.</p>
+    <p><strong>Ninely</strong> is a sudoku game that explains itself. When you ask for a hint, it names the technique and shows why the move works, and every puzzle is graded by the hardest human technique it needs, never by guessing. The <a href="ninely/strategy/">sudoku guides</a> teach those techniques one at a time, and two notes describe <a href="notes/ninely-daily-puzzle/">how the daily puzzle is made</a> and <a href="notes/ninely-technique-ladder/">how difficulty is graded</a>.</p>
+    <p><strong>Middle East 2030</strong> is a political strategy game set in an invented 2030, and every event in it is fiction. You pick one of eight capitals, make one decision a month and read the morning paper to see what it did. The <a href="middle-east-2030/briefing/">3-month briefing</a> runs in your browser, and the <a href="middle-east-2030/guide/">chair guide</a> and a <a href="notes/middle-east-2030-design/">design note</a> explain the thinking behind it.</p>
+    <p><strong>Baylight</strong> is a one-thumb sorting puzzle: tap a bay, stack three of a kind and ship the truck. The browser docks are checked by a solver before they ship, which the <a href="notes/baylight-dock-solver/">dock solver note</a> walks through.</p>
+    <p><strong>Morning Paper Route</strong> is a bike arcade game. You steer with one thumb, throw with the other, and a ride lasts a minute or two over seven authored days that get faster. See <a href="notes/morning-paper-route-design/">how it was designed</a>.</p>
+    <p><strong>RayVane</strong> is a light puzzle. You drag to aim a single beam that bounces off walls, mirrors, rails and bumpers, and every numbered lamp must be lit by that one shot. A solver sweeps every aim angle to prove each level can be won, as <a href="notes/rayvane-light-puzzles/">this note</a> explains.</p>
+    <p><strong>Mila</strong> helps Hebrew-speaking children in grades 1 to 6 practise English through words, sounds and short stories, with printable worksheets for use away from the screen.</p>
+    <p>New here? Start with the <a href="about/">About page</a> to see how we work, or read the <a href="notes/">studio notes</a> for the engineering behind the puzzles.</p>
+  </div>
+</section>
+
 <section id="studio" class="col studio" aria-labelledby="h-studio">
   <div class="card">
     <h2 id="h-studio" data-i18n="contactTitle">Studio Contact &amp; Support</h2>
@@ -423,7 +451,7 @@ def render_home(reg):
 <footer>
   <div class="col">
     <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
-    <div>© aviisr games · <a href="about/" data-i18n="w_about">About</a> · <a href="notes/" data-i18n="w_notes">Notes</a> · <a href="support/" data-i18n="navSupport">Support</a> · <a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a> · <a href="terms/">Terms</a> · <a href="accessibility/">Accessibility</a> · <a href="app-ads.txt">app-ads.txt</a> · <a href="ads.txt">ads.txt</a> · <a href=".well-known/security.txt" data-i18n="w_security">Security</a></div>
+    <div>© aviisr games · <a href="about/" data-i18n="w_about">About</a> · <a href="notes/" data-i18n="w_notes">Notes</a> · <a href="support/" data-i18n="navSupport">Support</a> · <a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a> · <a href="terms/">Terms</a> · <a href="accessibility/">Accessibility</a> · <a href="press/" hreflang="en" lang="en">Press</a> · <a href="app-ads.txt">app-ads.txt</a> · <a href="ads.txt">ads.txt</a> · <a href=".well-known/security.txt" data-i18n="w_security">Security</a> · <a href="/pagetease/">PageTease (18+)</a></div>
   </div>
 </footer>
 </main>
@@ -502,7 +530,6 @@ def render_ninely(reg):
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_guides': 'Strategy guides',
             'w_more': 'More from aviisr games',
-            'iphoneSoon': 'Not on iPhone yet',
         },
         'he': {
             'w_skip': 'דלגו לתוכן',
@@ -516,7 +543,6 @@ def render_ninely(reg):
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_guides': 'מדריכי אסטרטגיה',
             'w_more': 'עוד מ-aviisr games',
-            'iphoneSoon': 'עדיין לא ב-iPhone',
         },
         'ar': {
             'w_skip': 'تخطَّ إلى المحتوى',
@@ -530,7 +556,6 @@ def render_ninely(reg):
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_guides': 'أدلة الاستراتيجيات',
             'w_more': 'المزيد من aviisr games',
-            'iphoneSoon': 'ليست على iPhone بعد',
         },
     }
 
@@ -543,7 +568,7 @@ def render_ninely(reg):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(n["storeTitle"])} · Sudoku with hints that teach</title>
 <link rel="canonical" href="https://aviisrgames.com/ninely/">
-<meta name="description" content="Ninely: Sudoku that explains every move. Get it on Google Play, play the daily puzzle in your browser, or get help and privacy information.">
+<meta name="description" content="Ninely: Sudoku that explains every move. Get it on Google Play or the App Store, play the daily puzzle in your browser, or get help and privacy information.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(n["storeTitle"])}">
 <meta property="og:type" content="website">
@@ -562,12 +587,16 @@ def render_ninely(reg):
   "description": "Sudoku that explains every move. Smart Hints teach the logic step by step, with a new daily puzzle every day.",
   "url": "https://aviisrgames.com/ninely/",
   "genre": ["Puzzle", "Logic"],
-  "gamePlatform": ["Android"],
+  "gamePlatform": ["Android", "iOS"],
   "applicationCategory": "GameApplication",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS",
   "inLanguage": ["en", "he", "ar", "ja", "ko", "de", "fr", "nl", "es", "pt-BR", "zh-TW", "zh-CN", "it", "ru", "sv", "da", "nb", "fi"],
   "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
-  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }}
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.aviisrgames.ninely",
+    "{esc(n["appStore"]["url"])}"
+  ]
 }}
 </script>
 </head>
@@ -595,7 +624,7 @@ def render_ninely(reg):
         <div class="acts">
           <a class="btn" href="play/" data-i18n="w_ninelyBtn">{esc(n["copy"]["en"]["ctaBrowser"])}</a>
           <a class="play-badge" href="{esc(n["hubPlayLink"])}"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="150" height="58"></a>
-          <p class="ios-note" data-i18n="iphoneSoon">Not on iPhone yet</p>
+          <a class="appstore-badge" href="{esc(n["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
       </div>
       <div class="shots">
@@ -612,7 +641,7 @@ def render_ninely(reg):
   <div data-lang="he" lang="he" dir="rtl"><ul class="benefits"><li>רמזים חכמים מסבירים את ההיגיון מאחורי כל צעד, כך שלומדים במקום לנחש.</li><li>תרגול כל טכניקה בתרגילים קצרים ומעקב אחר ההתקדמות.</li><li>אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר.</li></ul></div>
   <div data-lang="ar" lang="ar" dir="rtl"><ul class="benefits"><li>تلميحات ذكية تشرح المنطق وراء كل خطوة، فتتعلّم بدل أن تخمّن.</li><li>تدرّب على كل تقنية في تمارين قصيرة وتابع تقدّمك.</li><li>تحدٍّ يومي جديد وخمسة مستويات، من السهل إلى الخبير.</li></ul></div>
   <ul class="hublinks"><li><a href="play/" data-i18n="tryInBrowser">Play in your browser</a></li><li><a href="strategy/" data-i18n="w_guides">Strategy guides</a></li></ul>
-  <div class="qr-handoff"><img src="/assets/qr/ninely.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap the Google Play button.</p></div>
+  <div class="qr-handoff"><img src="/assets/qr/ninely.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
@@ -720,8 +749,8 @@ def render_mila(reg):
             'navPrivacy': 'פרטיות',
             'navAllGames': 'כל המשחקים',
             'heroKicker': 'מילה · אנגלית לכיתות א׳–ו׳',
-            'milaHeroStart': 'מתרגלים אנגלית',
-            'milaHeroAccent': 'בבית.',
+            'milaHeroStart': 'מילה: אפליקציה ללימוד',
+            'milaHeroAccent': 'אנגלית לילדים',
             'milaHeroLead': m['copy']['he']['lead'],
             'storeStatus': f'{m["copy"]["he"]["storeStatus"]} · אומת {m["verifiedOn"]}',
             'iconOriginNote': m['assets']['iconGapNote']['he'],
@@ -741,13 +770,18 @@ def render_mila(reg):
             'grade12Desc': 'צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).',
             'grade3Badge': 'כיתה ג׳',
             'grade3Title': 'אותיות, צלילים ומילים ראשונות',
-            'grade3Desc': 'היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד ומילים ראשונות (Pre-Band I).',
+            'grade3Desc': 'היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.',
             'grade4Badge': 'כיתה ד׳',
             'grade4Title': 'אוצר מילים וסיפורים קצרים',
-            'grade4Desc': 'מילים מרשימת Pre-Band I וסיפורים קצרים להבנת הנקרא, עם הקראה ותרגום לעברית.',
+            'grade4Desc': 'מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.',
             'grade56Badge': 'כיתות ה׳–ו׳',
             'grade56Title': 'אוצר מילים והבנת הנקרא',
-            'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) ואתגר האלופים.',
+            'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.',
+            'newTitle': 'חדש בגרסה 1.5',
+            'new1': 'הכתבה (כיתות ג׳–ו׳): ההורה בוחר 5 עד 10 מילים, הילד או הילדה שומעים כל מילה ומקלידים אותה. מילים שהיו קשות חוזרות בסבב נוסף.',
+            'new2': 'דו״ח להורים: מה הילד מזהה מתוך אפשרויות ומה הוא בונה לבד אחרי שבוע, ופעילות קצרה בבית בשם "שתי דקות יחד".',
+            'new3': 'שיעורי קריאה "מצלילים לקריאה" (כיתות ג׳–ד׳), ובניית משפט על סיפור ואתגר שבועי שההורה מפעיל (כיתות ה׳–ו׳).',
+            'new4': 'התאמה טובה יותר למסכי טאבלט ושיפורי נגישות.',
             'pillarsTitle': 'רכישה חד-פעמית ופרטיות ללא פשרות',
             'pillarsSub': 'במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.',
             'pil1Title': 'בלי פרסומות',
@@ -758,6 +792,7 @@ def render_mila(reg):
             'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.',
             'privacyLink': 'לקריאת מדיניות הפרטיות המלאה של מילה ←',
             'printTitle': 'כרטיסיות ודפי עבודה להדפסה בבית',
+            'guideLink': 'מדריך להורים: איך לתרגל אנגלית בבית בכיתה ג׳ ←',
             'printSub': 'בחרו את השכבה המדויקת — דף העבודה ומפתח התשובות נפתחים בהתאמה מלאה לשכבה שנבחרה.',
             'faqTitle': 'שאלות נפוצות',
             'faq1Q': 'לאילו כיתות האפליקציה מתאימה?',
@@ -766,6 +801,8 @@ def render_mila(reg):
             'faq2A': 'לא. כל אוצר המילים, ההקלטות הקוליות והסיפורים שמורים בתוך האפליקציה. ניתן לתרגל ללא רשת.',
             'faq3Q': 'האם אפשר להשתמש בכמה ילדים באותו מכשיר?',
             'faq3A': 'כן. באזור ההורים תוכלו להוסיף פרופיל לכל ילד, עם רצף אימון ודו״ח שבועי נפרד. הרכישה מכסה את כל הילדים במכשיר.',
+            'faq5Q': 'איך עובדת ההכתבה?',
+            'faq5A': 'באזור ההורים בוחרים 5 עד 10 מילים מהמאגר. הילד או הילדה שומעים כל מילה ומקלידים אותה, ומילים שהיו קשות חוזרות בסבב נוסף. ההכתבה זמינה מכיתה ג׳.',
             'faq4Q': 'איך יוצרים קשר אם יש שאלה?',
             'faq4Pre': 'אפשר לכתוב אלינו ישירות לכתובת',
             'faq4Mid': 'או לבקר ב',
@@ -782,8 +819,8 @@ def render_mila(reg):
             'navPrivacy': 'Privacy',
             'navAllGames': 'All Games',
             'heroKicker': 'Mila · English for Grades 1–6',
-            'milaHeroStart': 'A little English,',
-            'milaHeroAccent': 'at home.',
+            'milaHeroStart': 'Mila: an English app',
+            'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
             'storeStatus': f'{m["copy"]["en"]["storeStatus"]} · Verified {m["verifiedOn"]}',
             'iconOriginNote': m['assets']['iconGapNote']['en'],
@@ -803,13 +840,18 @@ def render_mila(reg):
             'grade12Desc': 'Phonics, ABC letters, and listening to first words with clear pictures (grades 1–2 have no official Ministry word list).',
             'grade3Badge': 'Grade 3',
             'grade3Title': 'Letters, sounds and first words',
-            'grade3Desc': 'English letters, sounds, vowels, and first Pre-Band I vocabulary words.',
+            'grade3Desc': 'English letters, sounds, vowels, first Pre-Band I words, short reading lessons ("From sounds to reading") and dictation.',
             'grade4Badge': 'Grade 4',
             'grade4Title': 'Vocabulary and short stories',
-            'grade4Desc': 'Pre-Band I words and short reading-comprehension stories with read-aloud and Hebrew translation.',
+            'grade4Desc': 'Pre-Band I words, short reading-comprehension stories with read-aloud and Hebrew translation, reading lessons and dictation.',
             'grade56Badge': 'Grades 5–6',
             'grade56Title': 'Vocabulary and reading comprehension',
-            'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories, and the Champions Challenge.',
+            'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories with sentence building, dictation, a weekly challenge that a parent switches on, and the Champions Challenge.',
+            'newTitle': 'New in version 1.5',
+            'new1': 'Dictation (grades 3-6): a parent picks 5 to 10 words, the child hears each word and types it. Words that were hard come back in an extra round.',
+            'new2': 'Parent report: what your child recognizes from choices and what they build on their own a week later, plus a short at-home activity, "Two minutes together".',
+            'new3': 'Reading lessons, "From sounds to reading" (grades 3-4), and sentence building about a story and a parent-enabled weekly challenge (grades 5-6).',
+            'new4': 'Better use of tablet screens and accessibility improvements.',
             'pillarsTitle': 'Fair One-Time Purchase & Privacy',
             'pillarsSub': 'Mila has zero ads, no monthly subscription, and zero third-party trackers.',
             'pil1Title': 'Zero Ads',
@@ -820,6 +862,7 @@ def render_mila(reg):
             'pil3Desc': 'Practice stays on your device (and optional iCloud/Android backup). Purchases are verified with the store without sending practice data to our servers.',
             'privacyLink': 'Read Mila’s full privacy policy →',
             'printTitle': 'Printable Practice Sheets (Hebrew & English)',
+            'guideLink': 'Parents’ guide: English practice at home in grade 3 (in Hebrew) →',
             'printSub': 'Pick the exact grade below. Note for adults: the printable sheets and answer keys are intentionally written in Hebrew and English for Hebrew-speaking learners.',
             'faqTitle': 'Frequently Asked Questions',
             'faq1Q': 'Which school grades is Mila designed for?',
@@ -828,6 +871,8 @@ def render_mila(reg):
             'faq2A': 'No. All vocabulary, audio recordings, and stories are stored inside the app so children can practice offline anywhere.',
             'faq3Q': 'Can multiple children use the same device?',
             'faq3A': 'Yes. Inside the Parent Area you can add separate child profiles with individual streaks and weekly reports. The one-time unlock covers every child on the device.',
+            'faq5Q': 'How does dictation work?',
+            'faq5A': 'In the parent area you pick 5 to 10 words from the app\'s word list. The child hears each word and types it, and words that were hard come back in an extra round. Dictation is available from grade 3.',
             'faq4Q': 'How do we reach support?',
             'faq4Pre': 'Email us directly at',
             'faq4Mid': 'or visit the',
@@ -842,16 +887,16 @@ def render_mila(reg):
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <link rel="icon" href="../assets/icons/mila.webp" type="image/webp">
+  <link rel="icon" href="assets/icon-apple-il-128.webp" type="image/webp">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>מילה - אנגלית לילדים (כיתות א׳–ו׳) | תרגול מותאם אישית בבית</title>
-  <meta name="description" content="מילה היא אפליקציה לתרגול אנגלית לילדים דוברי עברית בכיתות א׳–ו׳. בלי פרסומות או מנוי. התרגול עובד גם בלי אינטרנט.">
+  <title>אפליקציית מילה - אנגלית לילדים בכיתות א׳–ו׳</title>
+  <meta name="description" content="אפליקציית מילה ללימוד אנגלית לילדים דוברי עברית בכיתות א׳–ו׳: אוצר מילים, צלילים וסיפורים, עם הסברים בעברית. מתחילים בחינם, בלי פרסומות ובלי מנוי.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
   <link rel="canonical" href="https://aviisrgames.com/mila/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aviisrgames.com/mila/">
-  <meta property="og:title" content="מילה - אנגלית לילדים (כיתות א׳–ו׳)">
+  <meta property="og:title" content="אפליקציית מילה - אנגלית לילדים בכיתות א׳–ו׳">
   <meta property="og:description" content="תרגול אנגלית בבית לילדים דוברי עברית. מילים, צלילים וסיפורים קצרים. בלי פרסומות או מנוי.">
   <meta property="og:image" content="https://aviisrgames.com/mila/assets/og-mila.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -859,7 +904,8 @@ def render_mila(reg):
   {{
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "מילה - אנגלית לילדים (Mila - English for Kids)",
+    "name": "מילה - אנגלית לילדים",
+    "alternateName": ["אפליקציית מילה", "Mila - English for Kids"],
     "description": "English practice for Hebrew-speaking children in grades 1–6. Practice works offline. No ads or subscriptions.",
     "url": "https://aviisrgames.com/mila/",
     "applicationCategory": "EducationalApplication",
@@ -951,6 +997,8 @@ def render_mila(reg):
     }}
     .btn-print-sheet:hover {{ background:var(--accent-dark); text-decoration:none; }}
 
+    .new-list {{ margin:0; padding-inline-start:1.2em; color:var(--muted); }}
+    .new-list li {{ margin-bottom:8px; }}
     .faq-item {{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:12px; }}
     .faq-q {{ font-weight:800; color:var(--accent-dark); margin-bottom:6px; }}
     .faq-a {{ color:var(--muted); }}
@@ -992,7 +1040,7 @@ def render_mila(reg):
     <section class="wrap spread" aria-labelledby="h-mila">
       <div>
         <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store ישראל" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
-        <h1 id="h-mila"><span data-i18n="milaHeroStart">מתרגלים אנגלית</span><br><em data-i18n="milaHeroAccent">בבית.</em></h1>
+        <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
         <p class="store-status" data-i18n="storeStatus">{esc(translations["he"]["storeStatus"])}</p>
         <p class="icon-note" data-i18n="iconOriginNote">{esc(m["assets"]["iconGapNote"]["he"])}</p>
@@ -1036,9 +1084,19 @@ def render_mila(reg):
       <h2 id="h-curr" data-i18n="curriculumTitle">התאמה לכיתות א׳–ו׳ ורשימות משרד החינוך</h2>
       <p class="section-sub" data-i18n="curriculumDesc">באפליקציה 1,270 מילים בארבע רמות. מכיתה ג׳ מתרגלים גם מילים לפי רשימות משרד החינוך Pre-Band I ו-Band I. מילה אינה קשורה למשרד החינוך.</p>
       <div class="grade-item"><div class="grade-badge" data-i18n="grade12Badge">כיתות א׳–ב׳</div><div class="grade-desc"><h3 data-i18n="grade12Title">אנגלית בעל פה וללא קריאה</h3><p data-i18n="grade12Desc">צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד ומילים ראשונות (Pre-Band I).</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I וסיפורים קצרים להבנת הנקרא, עם הקראה ותרגום לעברית.</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) ואתגר האלופים.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.</p></div></div>
+    </section>
+
+    <section class="wrap band" id="whatsnew" aria-labelledby="h-new">
+      <h2 id="h-new" data-i18n="newTitle">{esc(translations["he"]["newTitle"])}</h2>
+      <ul class="new-list">
+        <li data-i18n="new1">{esc(translations["he"]["new1"])}</li>
+        <li data-i18n="new2">{esc(translations["he"]["new2"])}</li>
+        <li data-i18n="new3">{esc(translations["he"]["new3"])}</li>
+        <li data-i18n="new4">{esc(translations["he"]["new4"])}</li>
+      </ul>
     </section>
 
     <section class="wrap band" id="family" aria-labelledby="h-family">
@@ -1058,6 +1116,7 @@ def render_mila(reg):
       <div class="grid-2">
 {chr(10).join(ws_cards)}
       </div>
+      <p style="margin-top:16px;"><a href="guides/english-at-home-grade-3/" hreflang="he" data-i18n="guideLink">מדריך להורים: איך לתרגל אנגלית בבית בכיתה ג׳ ←</a></p>
     </section>
 
     <section class="wrap band" id="faq" aria-labelledby="h-faq">
@@ -1065,6 +1124,7 @@ def render_mila(reg):
       <div class="faq-item"><div class="faq-q" data-i18n="faq1Q">{esc(translations["he"]["faq1Q"])}</div><div class="faq-a" data-i18n="faq1A">{esc(translations["he"]["faq1A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq2Q">{esc(translations["he"]["faq2Q"])}</div><div class="faq-a" data-i18n="faq2A">{esc(translations["he"]["faq2A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq3Q">{esc(translations["he"]["faq3Q"])}</div><div class="faq-a" data-i18n="faq3A">{esc(translations["he"]["faq3A"])}</div></div>
+      <div class="faq-item"><div class="faq-q" data-i18n="faq5Q">{esc(translations["he"]["faq5Q"])}</div><div class="faq-a" data-i18n="faq5A">{esc(translations["he"]["faq5A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq4Q">{esc(translations["he"]["faq4Q"])}</div><div class="faq-a"><span data-i18n="faq4Pre">{esc(translations["he"]["faq4Pre"])}</span> <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a> <span data-i18n="faq4Mid">{esc(translations["he"]["faq4Mid"])}</span> <a href="support/" data-i18n="faq4Support">{esc(translations["he"]["faq4Support"])}</a>.</div></div>
     </section>
   </main>
@@ -1083,7 +1143,7 @@ def render_mila(reg):
 <script src="assets/lang.js"></script>
 <script>
   var MILA_TITLES = {{
-    he: "מילה - אנגלית לילדים (כיתות א׳–ו׳) | תרגול מותאם אישית בבית",
+    he: "אפליקציית מילה - אנגלית לילדים בכיתות א׳–ו׳",
     en: "Mila — English for Hebrew-Speaking Kids (Grades 1–6)"
   }};
   AviisrI18n.init({{
@@ -1125,10 +1185,14 @@ BAYLIGHT_STRINGS = [
     ('b_dockCta', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
     ('b_ben1', 'No timers, no lives, no pressure: a calm puzzle you play with one thumb.',
      'בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.'),
-    ('b_ben2', 'Every color has its own pattern, so the game is fully playable with colorblindness.',
-     'לכל צבע יש דוגמה משלו, כך שאפשר לשחק בנוחות מלאה גם עם עיוורון צבעים.'),
-    ('b_ben3', 'Plays offline with no account or sign-in, across 100 short levels.',
-     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם 100 שלבים קצרים.'),
+    ('b_ben2', 'Clean colors by default, with optional Shape marks in Settings that give every color its own pattern, so the game is fully playable with colorblindness.',
+     'צבעים נקיים כברירת מחדל, ובהגדרות אפשר להפעיל "סימוני צורה" שנותנים לכל צבע דוגמה משלו, כך שאפשר לשחק בנוחות מלאה גם עם עיוורון צבעים.'),
+    ('b_ben3', 'Plays offline with no account or sign-in, across more than 100 short levels.',
+     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם יותר מ-100 שלבים קצרים.'),
+    ('b_ben4', 'Rush Hour: after Bay 15, an endless belt where you chase your own best score. One optional video lets you continue a run once.',
+     'שעת השיא: אחרי עמדה 15, מסוע אינסופי שבו רודפים אחרי השיא האישי שלכם. סרטון אופציונלי אחד מאפשר להמשיך ריצה פעם אחת.'),
+    ('b_ben5', 'The Pilot: a white parcel with an anchor that goes into any truck that already holds a parcel, found on a Specials shelf of 12 extra bays.',
+     'הטייס: חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה, במדף "מיוחדות" עם 12 עמדות נוספות.'),
     ('b_link1', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
     ('w_more', 'More from aviisr games', 'עוד מ-aviisr games'),
     ('w_ninelyH', '{ninely}', 'סודוקו שמסביר כל צעד.'),
@@ -1142,8 +1206,8 @@ BAYLIGHT_STRINGS = [
     ('b_q1b', 'Nothing is lost. Undo is free twice at first, then once after ads start, or restart the level.',
      'שום דבר לא אובד. ביטול חינם פעמיים בהתחלה, ואחר כך פעם אחת אחרי שהפרסומות מתחילות, או שאפשר להתחיל את השלב מחדש.'),
     ('b_q2h', 'Ads.', 'פרסומות.'),
-    ('b_q2b', 'After Bay 5: a small banner at the top, an occasional full-screen ad after Next, and optional videos for bonuses. No Ads in the shop removes ads.',
-     'אחרי עמדה 5: באנר קטן למעלה, מדי פעם פרסומת במסך מלא אחרי הבא, וסרטונים אופציונליים לבונוסים. הרכישה ״בלי פרסומות״ בחנות מסירה את הפרסומות.'),
+    ('b_q2b', 'After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads.',
+     'אחרי עמדה 5: באנר קטן במסך התוצאה, אף פעם לא בזמן המשחק. אחרי עמדה 15: מדי פעם פרסומת במסך מלא אחרי "הבא", אף פעם לא בהפעלה הראשונה ולפחות שלוש דקות בין פרסומת לפרסומת. סרטונים אופציונליים לבונוסים, וסרטון אופציונלי אחד כדי להמשיך ריצה בשעת השיא. הרכישה ״בלי פרסומות״ בחנות מסירה את הבאנר ואת הפרסומות במסך מלא.'),
     ('b_q3h', 'I want to stop the usage data.', 'אני רוצה להפסיק את שליחת נתוני השימוש.'),
     ('b_q3a', 'Turn off ', 'כבו את '),
     ('b_q3s', 'Settings > Share usage data', 'הגדרות > שיתוף נתוני שימוש'),
@@ -1160,10 +1224,14 @@ BAYLIGHT_STRINGS = [
      'הרבה פאזלי מיון מתגמלים מהירות או מענישים על טעות אחת. את Baylight תכננו כך שירגיש כמו לסדר רציף טעינה בסוף משמרת: לאט, מספק ומסלחני. אין טיימרים ואין חיים, אז אפשר לעצור באמצע שלב, לחשוב ולחזור בלי לאבד כלום.'),
     ('b_about2', 'The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and three matching parcels fill a truck that drives away. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.',
      'הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, ושלוש חבילות זהות ממלאות משאית שיוצאת לדרך. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.'),
+    ('b_about2b', 'Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score stays on your device. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.',
+     'אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשאר במכשיר. מדף "מיוחדות" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים.'),
+    ('b_about2c', 'From Bay 4 some bays show an optional goal, such as keeping a pallet spot free, clearing without Undo, shipping one color first or clearing without a booster. A goal never fails a bay and gives no reward. Some bays also hide a gift parcel tied with a ribbon: clear that bay and you find a postcard in your depot.',
+     'מעמדה 4 בחלק מהעמדות מופיעה מטרה אופציונלית, למשל להשאיר מקום פנוי על המשטח, לנקות בלי ביטול, לשלוח קודם משאית בצבע מסוים או לנקות בלי בוסטר. מטרה לא מכשילה עמדה ולא נותנת פרס. בחלק מהעמדות מסתתרת גם חבילת מתנה קשורה בסרט: מנקים את העמדה ומקבלים גלויה במחסן.'),
     ('b_about3', 'A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.',
      'כמה הרגלים מקלים על השלבים. הסתכלו על תור החבילות הבאות לפני שאתם מקישים, והחליטו לאן תלכנה שתיים או שלוש החבילות הבאות. שמרו עמדה אחת לצבע שאתם רואים הכי הרבה. השתמשו במשטח כדי להחנות חבילה רק כשזה משפר את המהלך הבא, כי הוא משאב מוגבל, ועמדה שנתקעה קשה יותר להחזיר מעמדה שהשארתם פנויה.'),
-    ('b_about4', 'Accessibility shaped the design from the start. Each color carries its own pattern, so players with color blindness can tell parcels apart by shape alone, and nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.',
-     'נגישות עיצבה את המשחק כבר מההתחלה. לכל צבע יש דוגמה משלו, כך ששחקנים עם עיוורון צבעים יכולים להבדיל בין חבילות לפי הצורה בלבד, ושום דבר בשלב לא תלוי במהירות תגובה. הסבבים קצרים והמשחק עובד גם בלי אינטרנט, ולכן הוא מתאים לנסיעה או לחדר המתנה.'),
+    ('b_about4', 'Accessibility shaped the design from the start. Turn on Shape marks in Settings and every color carries its own pattern, so players with color blindness can tell parcels apart by shape alone. Nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.',
+     'נגישות עיצבה את המשחק כבר מההתחלה. הפעילו "סימוני צורה" בהגדרות ולכל צבע תהיה דוגמה משלו, כך ששחקנים עם עיוורון צבעים יכולים להבדיל בין חבילות לפי הצורה בלבד. שום דבר בשלב לא תלוי במהירות תגובה. הסבבים קצרים והמשחק עובד גם בלי אינטרנט, ולכן הוא מתאים לנסיעה או לחדר המתנה.'),
     ('b_about5a', 'If you want a taste first, the ', 'אם רוצים לטעום קודם, '),
     ('b_about5b', 'browser dock', 'הרציף בדפדפן'),
     ('b_about5c', ' lets you load a puzzle without installing anything. For strategy, read ',
@@ -1335,7 +1403,7 @@ def render_baylight(reg):
 </section>
 
 <div class="col hubbody">
-  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li></ul>
+  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li><li {a("b_ben4")}>{tx("b_ben4")}</li><li {a("b_ben5")}>{tx("b_ben5")}</li></ul>
   <ul class="hublinks"><li><a href="dock/" {a("b_link1")}>{tx("b_link1")}</a></li><li><a href="tips/" {a("b_tips")}>{tx("b_tips")}</a></li></ul>
   <div class="qr-handoff"><img src="/assets/qr/baylight.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -1362,6 +1430,8 @@ def render_baylight(reg):
     <h2 id="h-about" {a("b_aboutH")}>{tx("b_aboutH")}</h2>
     <p {a("b_about1")}>{tx("b_about1")}</p>
     <p {a("b_about2")}>{tx("b_about2")}</p>
+    <p {a("b_about2b")}>{tx("b_about2b")}</p>
+    <p {a("b_about2c")}>{tx("b_about2c")}</p>
     <p {a("b_about3")}>{tx("b_about3")}</p>
     <p {a("b_about4")}>{tx("b_about4")}</p>
     <p><span {a("b_about5a")}>{tx("b_about5a")}</span><a href="dock/" {a("b_about5b")}>{tx("b_about5b")}</a><span {a("b_about5c")}>{tx("b_about5c")}</span><a href="tips/" {a("b_about5d")}>{tx("b_about5d")}</a><span {a("b_about5e")}>{tx("b_about5e")}</span></p>
@@ -1587,7 +1657,7 @@ def render_paper_route(reg):
     </ul>
   </div>
   <ul class="hublinks"><li><a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
-  <div class="qr-handoff"><img src="/assets/qr/paper-route.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap the Google Play button.</p></div>
+  <div class="qr-handoff"><img src="/assets/qr/paper-route.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
@@ -1842,6 +1912,14 @@ def render_rayvane(reg):
   </div>
   <ul class="hublinks"><li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
 
+  <section class="about" data-en-only lang="en" dir="ltr" aria-labelledby="h-how" style="margin-top:32px">
+    <h2 id="h-how">How RayVane works and how to play it well</h2>
+    <p>Every level is one shot. You drag to aim the launcher at the bottom of a portrait board, release, and the beam travels across the board in a deterministic path. You can aim anywhere from 70 degrees left of straight up to 70 degrees right, and the beam can bounce up to six times before it runs out. There is no timer, and a miss costs nothing except another try. The level is won when that single beam has lit every numbered lamp.</p>
+    <p>The board is built from a few simple parts. Numbered lamps are the targets. Rails along the sides and bumpers placed inside the board reflect the beam, and a bumper reflects from either side. Later levels add a prism, which splits the incoming beam into two new beams, one to each side of the original direction. A beam that only grazes the edge of a lamp still lights it, and if a lamp and a wall are reached at the same moment, the lamp is lit first.</p>
+    <p>A few habits help. Start by looking for the straight shot, because the first level needs no bounce at all. Then work backwards from the farthest lamp: ask which surface would send the beam there, and aim at that surface. Count your bounces as you plan, since a long route can run out of them. Small movements matter more as levels get harder. Our own checks put the winning window of an early level near 8 degrees and the tenth level near 2.7, so later levels ask for a steadier finger. If a shot misses by a little, nudge the angle rather than starting over.</p>
+    <p>Daily Shot gives every player the same fresh puzzle each day, generated from the date and checked by the same solver. Weekdays use fewer lamps with wider windows, and weekends bring more lamps and bumpers. For a closer look at how levels are designed and proved winnable, read <a href="/notes/rayvane-light-puzzles/">how RayVane's light puzzles are designed and checked</a>.</p>
+  </section>
+
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
     <ul class="minis">
@@ -1927,6 +2005,7 @@ def render_me2030_en(reg):
 <link rel="canonical" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/">
 <link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(me["storeTitle"])}">
@@ -1966,7 +2045,7 @@ def render_me2030_en(reg):
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="Main"><a href="/">Games</a><a href="guide/">Strategy guide</a><a href="/support/">Support</a></nav>
-  <nav class="langbox" aria-label="Language"><a id="he" href="he/" hreflang="he" lang="he">עברית</a></nav>
+  <nav class="langbox" aria-label="Language"><a id="he" href="he/" hreflang="he" lang="he">עברית</a> <a id="ar" href="ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -2019,6 +2098,14 @@ def render_me2030_en(reg):
     <p>Each term is short, six to eight months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
     <p>To do well, avoid chasing a single measure. Check every gauge before you commit, notice which problem is growing fastest and deal with it early, and keep the optional second decision for the month when you can afford it. Losing a term is useful, because the paper explains why. The <a href="briefing/">3-month briefing</a> runs in your browser, and the <a href="guide/">chair guide</a> describes each starting position.</p>
   </section>
+  <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-turn">
+    <h2 id="h-turn">What a turn looks like</h2>
+    <p>You govern one month at a time. A month opens with its biggest problem, and you read what each option would move before you choose. One decision is enough to settle the month, and a second is optional. A third is possible, but it costs political capital, so extra action is always a trade. When you are ready you tap once to print the morning paper, and the next front page reports what your choices did.</p>
+    <p>Three gauges keep you in office: Coalition, Economy and Stability. A choice that helps one of them often costs another, and the cost frequently shows up a month later. If a crisis is still open when you try to print, the game asks first, and printing anyway needs a press and hold, because skipping a crisis has a price.</p>
+    <p>Your first term is guided. A short tour with a Next button and a step counter explains the gauges, how each option shows what it moves, the Print button and the paper line that says why something changed. It ends at your first paper, and you can skip it at any time. After that you are on your own.</p>
+    <p>You choose from eight capitals. They share the same rules but start with different political systems, gauges and pressures, so the same decision can work well from one chair and badly from another. Everything in the game is invented: the ministers, newspapers and crises are made up, and no one in it is a real person.</p>
+    <p>Terms are short, so losing is part of learning. Every finished term builds a career, from Rising Leader to Negotiator, Strategist, Veteran and Statesman. To see the thinking behind these choices, read the <a href="/notes/middle-east-2030-design/">design note</a>.</p>
+  </section>
 </div>
 
 <footer>
@@ -2068,6 +2155,7 @@ def render_me2030_he(reg):
 <link rel="canonical" href="https://aviisrgames.com/middle-east-2030/he/">
 <link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/">
 <link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="המזרח התיכון 2030: משחק פוליטי">
@@ -2088,7 +2176,7 @@ def render_me2030_he(reg):
 <div class="col bar">
   <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
   <nav class="links" aria-label="ראשי"><a href="/">משחקים</a><a href="/middle-east-2030/guide/">מדריך אסטרטגיה</a><a href="/support/">תמיכה</a></nav>
-  <nav class="langbox" aria-label="שפה"><a href="/middle-east-2030/" hreflang="en" lang="en" dir="ltr">English</a></nav>
+  <nav class="langbox" aria-label="שפה"><a href="/middle-east-2030/" hreflang="en" lang="en" dir="ltr">English</a> <a href="/middle-east-2030/ar/" hreflang="ar" lang="ar">العربية</a></nav>
 </div>
 </header>
 <main id="main">
@@ -2165,6 +2253,136 @@ def render_me2030_he(reg):
 '''
 
 
+
+def render_me2030_ar(reg):
+    games = reg['games']
+    by_id = {g['id']: g for g in games}
+    me = by_id['middle-east-2030']
+    siblings = [by_id['ninely'], by_id['baylight']]
+    shots = me['assets']['screenshots']
+    imgs = []
+    for idx, s in enumerate(shots):
+        attr = 'fetchpriority="high"' if idx == 0 else 'loading="lazy"'
+        imgs.append(
+            f'<img src="/{esc(s["src"])}" width="{s["width"]}" height="{s["height"]}" '
+            f'{attr} decoding="async" alt="{esc(s["alt"]["ar"])}">'
+        )
+    more_items = []
+    for sib in siblings:
+        more_items.append(
+            f'      <li><a class="mini" data-world="{esc(sib["id"])}" href="/{esc(sib["hub"])}">'
+            f'<img src="/{esc(sib["assets"]["icon"])}" alt="" width="{sib["assets"]["iconWidth"]}" height="{sib["assets"]["iconHeight"]}">'
+            f'<span><b><bdi>{esc(sib["storeTitle"])}</bdi></b><span>{esc(sib["copy"]["ar"]["headline"])}</span></span></a></li>'
+        )
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشرق الأوسط 2030: محاكي سياسي</title>
+<meta name="description" content="لعبة استراتيجية ومحاكاة سياسية لأجهزة Android وiPhone. عمل خيالي تدور أحداثه في عام 2030 متخيَّل. اختر إحدى العواصم الثماني، واتخذ قراراتك شهرًا بعد شهر، واقرأ صحيفة الصباح.">
+<link rel="canonical" href="https://aviisrgames.com/middle-east-2030/ar/">
+<link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/">
+<link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/">
+<link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/">
+<link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="الشرق الأوسط 2030: محاكي سياسي">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://aviisrgames.com/middle-east-2030/ar/">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/middle-east-2030.jpg">
+<meta property="og:description" content="قُد بلدك شهرًا بعد شهر، والصفحة الأولى في صباح الغد تُظهر أثر قراراتك.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/hub.css">
+<link rel="stylesheet" href="/assets/pilot-2.css">
+<link rel="stylesheet" href="/assets/hub-me2030.css">
+</head>
+<body class="edition page-game">
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<header>
+<div class="col bar">
+  <a class="logo" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <nav class="links" aria-label="الرئيسية"><a href="/ar/">الألعاب</a><a href="/middle-east-2030/guide/">دليل الاستراتيجية (<bdi>EN</bdi>)</a><a href="/ar/support/">الدعم</a></nav>
+  <nav class="langbox" aria-label="اللغة"><a href="/middle-east-2030/" hreflang="en" lang="en" dir="ltr">English</a> <a href="/middle-east-2030/he/" hreflang="he" lang="he">עברית</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="mast me" data-world="middle-east-2030" aria-labelledby="h-hub">
+  <div class="col">
+    <div class="plate">
+      <h1 id="h-hub">الشرق الأوسط 2030: محاكي سياسي</h1>
+      <p class="dateline"><span>طبعة الصباح</span><span>2030 متخيَّل</span><span><bdi>aviisr games</bdi></span></p>
+    </div>
+    <p class="fiction" role="note">لعبة استراتيجية ومحاكاة سياسية لأجهزة <bdi>Android</bdi> و<bdi>iPhone</bdi>. عمل خيالي تدور أحداثه في عام 2030 متخيَّل. لا حدث ولا عنوان ولا قائد في اللعبة حقيقي.</p>
+    <div class="wrap">
+      <div class="copy">
+        <p class="hl">{esc(me["copy"]["ar"]["headline"])}</p>
+        <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
+        <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مُرشَدة تنتهي بالصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
+        <p class="note"><bdi>Google Play</bdi> و<bdi>App Store</bdi> - تم التحقق في {esc(me["verifiedOn"])}</p>
+        <div class="acts">
+          <a class="btn" href="/middle-east-2030/briefing/">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
+          <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-ar.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
+          <a class="appstore-badge" href="{esc(me["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="التنزيل من App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
+        </div>
+        <p class="guide"><a class="link" href="/middle-east-2030/guide/">دليل الاستراتيجية والكراسي (<bdi>EN</bdi>)</a></p>
+      </div>
+      <div class="shots">
+        <div class="screens" role="region" aria-label="لقطات شاشة من اللعبة" tabindex="0">{''.join(imgs)}</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div><span class="k">كل شهر</span><h2>قرار واحد يكفي</h2><p>الثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح.</p></div>
+      <div><span class="k">في الصباح التالي</span><h2>اقرأ أثر اختياراتك</h2><p>يُظهر عنوان الغد أثر قراراتك.</p></div>
+      <div><span class="k">ولاية بعد ولاية</span><h2>ابنِ مسيرة</h2><p>نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="col hubbody">
+  <ul class="hublinks"><li><a href="/middle-east-2030/guide/">دليل الاستراتيجية (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/support/">الدعم والخدمة (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/privacy/">سياسة الخصوصية (<bdi>EN</bdi>)</a></li></ul>
+  <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
+
+  <section class="more" aria-labelledby="h-more">
+    <h2 id="h-more">المزيد من <bdi>aviisr games</bdi></h2>
+    <ul class="minis">
+{chr(10).join(more_items)}
+    </ul>
+  </section>
+  <section class="about" style="margin-top:32px" lang="ar" dir="rtl" aria-labelledby="h-about">
+    <h2 id="h-about">عن اللعبة وكيف تلعبها جيدًا</h2>
+    <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير، ونبرتها تناسب تصنيف <bdi>Everyone 10+</bdi>: تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
+    <p>اخترنا صحيفة الصباح شاشةً رئيسية لأنها توضح الصلة بين الفعل ونتيجته. تقرر في المساء، وتخبرك الصفحة الأولى في اليوم التالي بما حدث. وتعلّمك هذه الحلقة الدرس الأساسي في اللعبة: القرار الذي يساعد فئة قد يكلّفك ثقة فئة أخرى، وكثيرًا ما يصل الحساب بعد شهر.</p>
+    <h3>كيف تبدو الولاية</h3>
+    <p>تستمر الولاية من ستة إلى ثمانية أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
+    <p>الولاية الأولى مُرشَدة. جولة قصيرة بزر «التالي» وعدّاد للخطوات ترافقك حتى الصحيفة الأولى، ويمكنك تخطّيها في أي لحظة. بعدها تتركك اللعبة وحدك، باستثناء بعض النصائح التي تظهر مرة واحدة.</p>
+    <h3>ثماني عواصم ومسيرة</h3>
+    <p>تختار إحدى العواصم الثماني. للعواصم كلها القواعد الأساسية نفسها، لكن لكل منها نظامًا سياسيًا مختلفًا ومؤشرات بداية مختلفة وضغوطًا مختلفة. لذلك قد ينجح القرار نفسه على كرسي ويفشل على كرسي آخر.</p>
+    <p>كل ولاية تُكملها تبني مسيرة من خمس رتب تُحفظ في أرشيفك: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة. تنال الرتبة الأولى عند إكمال ولايتك الأولى، سواء فزت أو خسرت، فحتى الخسارة تُحتسب.</p>
+    <h3>نصائح للعب الجيد</h3>
+    <p>لا تطارد مؤشرًا واحدًا. راجع كل المؤشرات قبل أن تقرر، وانتبه إلى المشكلة التي تكبر بأسرع وتيرة وعالجها مبكرًا، واحتفظ بالقرار الثاني للشهر الذي تستطيع فيه تحمّله. خسارة الولاية مفيدة، لأن الصحيفة تشرح سبب حدوثها.</p>
+    <p>يمكنك أن تجرّب أولًا <a href="/middle-east-2030/briefing/">إحاطة الأزمات لثلاثة أشهر</a> في المتصفح. فيها ثلاثة قرارات شهرية، وخياران في كل قرار، وثمانية مسارات ممكنة. ويصف <a href="/middle-east-2030/guide/">دليل الكراسي</a> (بالإنجليزية) كل نقطة بداية. لديك أسئلة؟ اكتب إلينا عبر صفحة <a href="/middle-east-2030/support/">الدعم</a>.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="col">
+    <img class="foot-brand" src="/assets/logo/wordmark-dark.svg" alt="aviisr games" width="128" height="36">
+    <div>© <bdi>aviisr games</bdi> · <a href="/middle-east-2030/support/">الدعم</a> · <a href="/middle-east-2030/privacy/">سياسة الخصوصية</a> · <a href="/ar/">كل الألعاب</a></div>
+  </div>
+</footer>
+</main>
+<script src="/assets/play-badge.js"></script>
+<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+
 def studio_header_and_footer(has_lang=False):
     lang_nav = '<div class="langbox"><label for="lang-switcher" data-i18n="w_lang">Language</label><nav class="lang"></nav></div>' if has_lang else ''
     header = f'''<a class="skip-link" href="#main" data-i18n="w_skip">Skip to content</a>
@@ -2193,7 +2411,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight, Morning Paper Route, RayVane and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store (Mila is on the App Store in Israel only): Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2202,7 +2420,7 @@ def render_about(reg):
             'what4': 'Devlog notes: short notes on how we generate puzzles, verify browser solvers and design game rules.',
             'what5': 'Printable worksheets: free Hebrew and English flashcards and practice sheets for Mila learners, with matched answer keys.',
             'adsH': 'Advertising and privacy',
-            'adsP': 'Our mobile games on Google Play (and Middle East 2030 and Baylight on the App Store) are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
+            'adsP': 'Our mobile games on Google Play and the App Store are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
             'contactH': 'Contact',
             'contactP': 'Questions, bug reports, corrections to a guide, or business enquiries are all welcome. Tell us the page or app, your device and what happened. We reply by email.',
         },
@@ -2212,7 +2430,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight, Morning Paper Route, RayVane ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store (מילה ב-App Store בישראל בלבד): Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2231,7 +2449,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وMorning Paper Route وRayVane وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store (ميلا على App Store في إسرائيل فقط): Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',
@@ -2281,6 +2499,19 @@ def render_about(reg):
       <li data-i18n="what5">{esc(translations["en"]["what5"])}</li>
     </ul>
     <p style="margin-top:12px"><a href="../ninely/strategy/">Sudoku guides</a> · <a href="../middle-east-2030/guide/">Middle East 2030 guide</a> · <a href="../notes/">Studio notes</a></p>
+  </section>
+
+  <section class="card" data-en-only lang="en" dir="ltr">
+    <h2>How the games are made and tested</h2>
+    <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane levels are validated for sensible geometry and then swept across every aim angle in steps of one hundredth of a degree, which tells us how wide the winning window is. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
+    <p>Those checks are written as automated tests, and when a rule is broken the tests fail. Hand-made content gets the same treatment: the example boards in our sudoku guides are verified by a solver, and the Middle East 2030 briefing routes into a fixed set of eight outcomes that we can list and test. Judgement still matters, especially for game feel and difficulty, which no test can fully capture.</p>
+    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is six to eight months of play.</p>
+  </section>
+
+  <section class="card" data-en-only lang="en" dir="ltr">
+    <h2>Languages and reading</h2>
+    <p>Several games ship in many languages, including right-to-left Hebrew and Arabic: RayVane in 14 languages and Morning Paper Route in 11. Mila is written for Hebrew-speaking children learning English. This website is available in English, Hebrew and Arabic, with more languages on the home page, and its layout mirrors correctly for right-to-left reading.</p>
+    <p>Our <a href="../notes/">studio notes</a> are written in plain language for anyone curious about how a puzzle is built, and we try to state limits as well as strengths. If a guide is wrong or a level seems impossible, tell us and we will check it. You can read how we approach <a href="../accessibility/">accessibility</a> and find press facts on the <a href="../press/">press page</a>.</p>
   </section>
 
   <section class="card">
@@ -2405,7 +2636,7 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/"><b>Middle East 2030</b></a>: its own support page covers restoring purchases and offline play. The <a href="../middle-east-2030/guide/">strategy guide</a> explains the monthly decisions, and the <a href="../middle-east-2030/briefing/">3-month briefing</a> is a short sample you can play in your browser.</li>
       <li><a href="../paper-route/"><b>Morning Paper Route</b></a>: the game page answers questions about ads, Remove ads, restoring purchases, personalized ads and offline play, and shows where to use Report an ad in Settings.</li>
       <li><a href="../baylight/"><b>Baylight</b></a>: the game page covers jammed bays, ads, turning off usage data and deleting your data. The <a href="../baylight/tips/">Baylight tips</a> page has strategy help.</li>
-      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): an Android game for now. For a problem, write to us with your device model and what happened.</li>
+      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): on Google Play, and on the App Store in some countries. For a problem, write to us with your device model and what happened.</li>
       <li><a href="../mila/support/" lang="he" dir="rtl"><b>מילה · Mila</b></a>: the Mila support page is in Hebrew and covers the full version, restoring purchases and moving progress to a new phone.</li>
     </ul>
   </section>
@@ -2487,6 +2718,7 @@ def render_privacy(reg):
       <li><b>Visit counting.</b> Selected studio, game and guide pages, including the Ninely Facebook-group redirect pages under /go/nfb-*, include an aggregate counter (GoatCounter) that adds up totals only. The group redirect pages count visits to each redirect path, not Facebook group joins. They send no cookies or personal identifiers to GoatCounter. After the redirect, Facebook processes the visit under its own privacy policy. The counter records page paths, referring origin, browser/OS family (from headers without saving raw headers), Google Play outbound clicks, home game-card clicks, QR/YouTube entry tags, first browser move/hint/completion events, language switcher picks, and contact email clicks. Nothing links events together or identifies visitors. It never loads on any Mila page, support page or privacy page, ignores visitors with Do Not Track or Global Privacy Control, and excludes Mila links on shared pages.</li>
       <li><b>Advertising on 13 reviewed guide pages.</b> Only the 12 Sudoku strategy guides (<code>/ninely/strategy/how-to-solve-sudoku/</code>, <code>glossary/</code>, and the 10 technique guides) and the Middle East 2030 strategy guide (<code>/middle-east-2030/guide/</code>) load Google AdSense and Google Funding Choices. Where loaded and permitted, Google and its partners may use cookies, beacons or IP addresses to serve and measure ads. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses partner-site data</a>, manage ad personalization at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>, or opt out via <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Ads are never loaded on home, game hubs, playables, privacy or support pages, or any Mila page.</li>
       <li><b>Your choice in the EEA, the UK and Switzerland, and Global Privacy Control.</b> Visitors with Global Privacy Control enabled never load ad code. In consent-required regions, Google's TCF consent dialog asks before personalized/cookie-based ads load, and an on-page <b>Privacy settings</b> link lets you revisit or withdraw consent at any time.</li>
+      <li><b>PageTease (18+) section.</b> Pages under <code>/pagetease/</code> are for adults aged 18 and over. The age question there is a self-declaration; we do not verify age or collect anything. If you confirm, that answer is stored only in your browser (<code>localStorage</code>) and never leaves your device. These pages load no ads and no visit counter, and they ask search engines not to index them.</li>
       <li><b>Language choice.</b> Your selected display language is stored locally in your browser (<code>localStorage</code>) and never leaves your device.</li>
       <li><b>Hosting.</b> Hosted on GitHub Pages, which keeps standard edge/server access logs under GitHub's privacy statement.</li>
     </ul>
@@ -2550,6 +2782,16 @@ def render_notes(reg):
     </ul>
   </section>
 
+  <section class="card" data-en-only>
+    <h2>What each note covers</h2>
+    <p><strong>The Ninely technique ladder.</strong> Ninely grades a sudoku by the hardest human technique a solver must use, not by how many clues are printed. This note lists the nine techniques the engine ranks, shows how they fall into five levels from Easy to Master, and explains why a naked single sits one rung above a hidden single.</p>
+    <p><strong>How RayVane's light puzzles are designed and checked.</strong> It describes the pieces of a level (lamps, rails, bumpers and a prism), the rules for awkward cases such as a grazing beam, and the angle-sweep solver that measures how much room for error a level allows. It also covers how the generated Daily Shot is accepted or rejected.</p>
+    <p><strong>Designing Morning Paper Route.</strong> This one is about controls and pacing: a throw preview, a left-handed layout, seven authored days whose speed rises toward a cap, and how stars and a repeating week keep a two-minute game worth another ride.</p>
+    <p><strong>How the Ninely daily puzzle is made.</strong> It follows a puzzle from the date seed to the board, covering symmetric digging, a count of solutions that stops at two, tier-specific clue ranges and the weekly rhythm from easy Mondays to harder weekends.</p>
+    <p><strong>Building a solver-checked puzzle for the browser.</strong> It explains what a Baylight game state is, how a breadth-first search finds a shortest winning sequence, and why the Step Solver Move button searches again from wherever you are.</p>
+    <p><strong>Designing Middle East 2030.</strong> It explains why the game is set in an invented 2030, how the monthly loop with its three gauges works, what the guided first term teaches and how eight capitals create different games from one set of rules.</p>
+  </section>
+
   <section class="card">
     <h2>More to read</h2>
     <p>Explore the <a href="../ninely/strategy/">Sudoku guides hub</a> and the <a href="../ninely/strategy/glossary/">Sudoku glossary</a>, read the <a href="../middle-east-2030/guide/">Middle East 2030 strategy guide</a>, or see all of our games on the <a href="../">home page</a>. New notes are added from time to time and appear at the top of the list, newest first.</p>
@@ -2570,6 +2812,7 @@ TARGETS = [
     ('rayvane/index.html', render_rayvane),
     ('middle-east-2030/index.html', render_me2030_en),
     ('middle-east-2030/he/index.html', render_me2030_he),
+    ('middle-east-2030/ar/index.html', render_me2030_ar),
     ('about/index.html', render_about),
     ('support/index.html', render_support),
     ('privacy/index.html', render_privacy),
@@ -2578,17 +2821,22 @@ TARGETS = [
 
 
 def main():
+    import tier1_localize
     reg = load_registry()
     check_mode = '--check' in sys.argv
     stale = []
-    for rel, fn in TARGETS:
+    renderers = dict(TARGETS)
+    # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
+    outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
+    outputs += tier1_localize.targets(renderers, reg)
+    for rel, rendered in outputs:
         path = ROOT / rel
-        rendered = fn(reg)
         if check_mode:
             current = path.read_text(encoding='utf-8') if path.exists() else ''
             if current != rendered:
                 stale.append(rel)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(rendered, encoding='utf-8')
             print(f'Wrote {rel}')
     if check_mode:

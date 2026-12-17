@@ -1,3 +1,19 @@
+## Owner confirmations and press link - 2026-12-05
+
+- **Languages approved.** The owner approved the Hebrew and Arabic copy and all 16 more languages (de fr es it nl pt-br tr ru ja ko zh-tw zh-cn sv da nb fi) on 2026-12-05. Shipped in PRs #145-#148.
+- **Screen-reader pass done.** The owner ran the VoiceOver/TalkBack pass on 2026-12-05 and reported it passed. This closes the open item under "Open (not code)" below.
+- **Social accounts.** The studio has Facebook, TikTok and Reddit accounts (owner, 2026-12-05). No handles are recorded here. Do not link or embed any of them until the owner gives the exact profile URL; do not create, post to or change any account.
+- **Press.** `/press/` is now in the sitemap (`STUDIO_PAGES` in `tools/build_sitemap.py`) and linked from every homepage footer (`render_home` in `tools/build_site.py`). The press page is English only, so the localized footers show "Press" marked `lang="en" hreflang="en"`. `tools/test_allowlist.py` lists `press/` as a studio page.
+- **PageTease.** The age gate and wording say 18 and over (App Store rating stays 17+). Version 1.0.4 (name casing PageTease) is with App Review on iOS and on internal/closed testing on Google Play; Play production waits on the 14-day closed test and the production-access application.
+
+## Publishing model and audit fixes - 2026-12-05
+
+- **Pages now deploys from GitHub Actions** (`.github/workflows/pages.yml`, Pages source = Actions). Only files listed in `tools/pages_manifest.py` PUBLISHED are served; `.md`/`.py` never are. A new top-level folder must be added to PUBLISHED or INTERNAL, or the build fails (`tools/test_pages_manifest.py`). Rollback: Pages source back to `main` / root.
+- Casino strings removed from `assets/i18n.js`; `tools/test_no_casino_content.py` scans every served file.
+- Ad pages allow `*.adtrafficquality.google` (script, frame, connect) only on the 13 AdSense pages (owner decision D-06).
+- `/pagetease/` is a noindex age gate (owner decision D-02); `tools/test_pagetease_isolation.py` keeps the 17+ section away from Mila, games, ads and the sitemap. Its privacy page stays ungated. Launch still needs owner-approved privacy/terms wording.
+- PRs #133-#136. Full audit, decisions D-01..D-10 and the issues register live in the private research repo (`research/website-audit/2026-12-05/`).
+
 ## PR #77 integration review — 2026-11-28
 
 - Integrated current main; preserved the Ninely group invitation in `tools/build_site.py` and added it to the newer glossary.
@@ -45,7 +61,7 @@ Merged and verified live on 2026-11-09. Visit counter turned on the same day (Go
 **Generators.** Re-run these after editing their sources; the tests fail if the output is stale.
 - `python3 tools/build_sitemap.py` writes `sitemap.xml`.
 - `MILA_REPO=~/Repos/english-learning python3 tools/generate_mila_pack.py` writes the Mila packs, `GRADE_DATA`, the static grade 3 markup and the generated grade 2 answer key.
-- `dotnet run --project tools/pack_generator/pack_generator.csproj -p:NinelyEngineDir=<Ninely@4fa5c68>/Assets/_Project/Scripts/SudokuEngine ninely/play/daily-pack.json 90` writes the Ninely daily pack.
+- Run `Tools/WebDaily/run.sh <start yyyy-MM-dd> 400` in the Ninely repository to export the app’s verified Daily puzzles. Copy the exported pack to `ninely/play/daily-pack.json` here and run `python3 tools/check_pack_runway.py`. See [the daily pack notes](../tools/pack_generator/README.md).
 
 **CI.**
 - `agent-workflow.yml` runs the structure check, the sitemap check and the full test suite.

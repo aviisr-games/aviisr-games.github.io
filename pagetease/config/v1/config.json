@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 2,
-  "issued_at": "2026-11-27T14:48:07Z",
-  "expires_at": "2027-02-25T14:48:07Z",
+  "sequence": 3,
+  "issued_at": "2026-12-08T22:30:00Z",
+  "expires_at": "2027-05-31T22:30:00Z",
   "ads_enabled": true,
   "kill_switch": false,
   "pacing": {
@@ -17,5 +17,16 @@
     "admob": {
       "enabled": true
     }
+  },
+  "update": {
+    "latest_version": {
+      "ios": "",
+      "android": ""
+    },
+    "min_version": {
+      "ios": "",
+      "android": ""
+    },
+    "backoff_days": 3
   }
 }

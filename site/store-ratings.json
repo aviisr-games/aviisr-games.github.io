@@ -1,0 +1,90 @@
+{
+  "note": "Store ratings per app, fetched by tools/fetch_store_ratings.py in the weekly store-links workflow. Not shown on any page. fetchedOn is when the stored values were first observed; null rating and count mean the store shows no ratings yet. Mila is never listed.",
+  "apps": {
+    "ninely": {
+      "googlePlay": {
+        "rating": null,
+        "count": null,
+        "fetchedOn": "2026-12-05"
+      }
+    },
+    "middle-east-2030": {
+      "googlePlay": {
+        "rating": null,
+        "count": null,
+        "fetchedOn": "2026-12-05"
+      },
+      "appStore": {
+        "us": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        },
+        "il": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        }
+      }
+    },
+    "baylight": {
+      "googlePlay": {
+        "rating": null,
+        "count": null,
+        "fetchedOn": "2026-12-05"
+      },
+      "appStore": {
+        "us": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        },
+        "il": {
+          "rating": 5.0,
+          "count": 2,
+          "fetchedOn": "2026-12-05"
+        }
+      }
+    },
+    "paper-route": {
+      "googlePlay": {
+        "rating": null,
+        "count": null,
+        "fetchedOn": "2026-12-05"
+      },
+      "appStore": {
+        "us": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        },
+        "il": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        }
+      }
+    },
+    "rayvane": {
+      "googlePlay": {
+        "rating": null,
+        "count": null,
+        "fetchedOn": "2026-12-05"
+      }
+    },
+    "pagetease": {
+      "appStore": {
+        "us": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        },
+        "il": {
+          "rating": null,
+          "count": null,
+          "fetchedOn": "2026-12-05"
+        }
+      }
+    }
+  }
+}

@@ -39,8 +39,12 @@ class AdsIsolation(unittest.TestCase):
             if rel in AD_PAGES:
                 for host in ('pagead2.googlesyndication.com', 'fundingchoicesmessages.google.com', 'googleads.g.doubleclick.net'):
                     self.assertIn(host, csp, f'{rel} CSP must allow {host}')
+                for directive in ('script-src', 'frame-src', 'connect-src'):
+                    values = re.search(directive + r" ([^;]*)", csp).group(1).split()
+                    self.assertIn('https://*.adtrafficquality.google', values, f'{rel} {directive} ad-quality (D-06)')
             else:
                 self.assertNotIn('google', csp, f'{rel} CSP must stay self-only')
+                self.assertNotIn('adtrafficquality', text, f'{rel} must not allow the ad-quality host')
 
     def test_only_allowlisted_pages_load_ads_js(self):
         loaders = {str(p.relative_to(ROOT)) for p in html_files()

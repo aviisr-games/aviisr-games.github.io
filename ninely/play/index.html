@@ -19,7 +19,8 @@
   .play-container { max-width: 540px; margin: 0 auto; text-align: center; }
   .badge-pill { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 999px; font-weight: 700; margin-bottom: 12px; font-size: 0.9rem; }
   .date-pill { display: inline-block; background: rgba(242, 201, 76, 0.15); color: var(--gold); border: 1px solid rgba(242, 201, 76, 0.3); padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; margin-bottom: 10px; }
-  .sudoku-board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; background: #334155; border: 3px solid #0f172a; border-radius: 8px; margin: 16px auto; max-width: 360px; aspect-ratio: 1; padding: 2px; direction: ltr; }
+  .sudoku-board { display: grid; grid-template-rows: repeat(9, 1fr); gap: 1px; background: #334155; border: 3px solid #0f172a; border-radius: 8px; margin: 16px auto; max-width: 360px; aspect-ratio: 1; padding: 2px; direction: ltr; }
+  .sudoku-row { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; }
   .sudoku-cell { background: #1e293b; color: #f8fafc; font-size: 1.25rem; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: background 0.1s; position: relative; }
   .sudoku-cell:hover { background: #334155; }
   .sudoku-cell:focus-visible { outline: 3px solid #facc15; outline-offset: -3px; z-index: 2; }
@@ -30,10 +31,10 @@
   .sudoku-cell.conflict { background: #dc2626; color: #fff; }
   .sudoku-cell:nth-child(3n) { border-right: 2px solid #64748b; }
   .sudoku-cell:nth-child(9n) { border-right: none; }
-  .sudoku-cell:nth-child(n+19):nth-child(-n+27),
-  .sudoku-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #64748b; }
-  .numpad { display: flex; justify-content: center; gap: 6px; margin: 14px auto; flex-wrap: wrap; max-width: 360px; direction: ltr; }
-  .num-btn { background: #334155; color: #fff; border: 1px solid #475569; border-radius: 6px; font-size: 1.15rem; font-weight: bold; padding: 10px 14px; cursor: pointer; min-width: 34px; }
+  .sudoku-row:nth-child(3) .sudoku-cell,
+  .sudoku-row:nth-child(6) .sudoku-cell { border-bottom: 2px solid #64748b; }
+  .numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px auto; max-width: 360px; direction: ltr; }
+  .num-btn { background: #334155; color: #fff; border: 1px solid #475569; border-radius: 6px; font-size: 1.15rem; font-weight: bold; padding: 10px 0; min-height: 44px; cursor: pointer; min-width: 0; }
   .num-btn:hover { background: #0284c7; }
   .action-btn { background: #f59e0b; color: #0f172a; border: none; border-radius: 8px; font-weight: bold; padding: 10px 18px; cursor: pointer; margin: 6px 4px; font-size: 0.95rem; }
   .action-btn:hover { background: #fbbf24; }
@@ -43,15 +44,17 @@
   .daily-notice[hidden] { display: none; }
   .hint-tech { font-weight: bold; color: #38bdf8; display: block; margin-bottom: 4px; }
   .hint-link { display: inline-block; margin-top: 8px; color: var(--gold); font-weight: 600; text-decoration: underline; }
-  .win-card { display: none; margin-top: 16px; padding: 18px; background: #064e3b; border: 1px solid #10b981; color: #fff; border-radius: 10px; font-size: 1rem; }
-  .win-card h2 { color: #a7f3d0; margin: 0 0 8px; font-size: 1.35rem; }
+  .win-card { display: none; margin-top: 16px; padding: 18px; background: rgba(242, 201, 76, 0.14); border: 1px solid #F2C94C; color: #fff; border-radius: 10px; font-size: 1rem; }
+  .win-card h2 { color: #F2C94C; margin: 0 0 8px; font-size: 1.35rem; }
   .win-card .group-line { margin: 14px 0 0; color: #d1fae5; }
   .store-links { margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .store-btn { display: inline-block; background: #000; color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: bold; text-decoration: none; border: 1px solid #334155; transition: background 0.15s; }
   .store-btn:hover { background: #1e293b; text-decoration: none; }
+  .appstore-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 8px; background: #000; border: 1px solid #64748b; color: #fff; text-decoration: none; font: 700 0.95rem/1.2 sans-serif; box-sizing: border-box; }
+  .appstore-badge:hover { background: #1e293b; text-decoration: none; }
 </style>
 </head>
-<body>
+<body data-game="ninely">
 <a class="skip-link" href="#main">Skip to content</a>
 <main id="main">
 <nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
@@ -90,10 +93,10 @@
     
     <div id="win-box" class="win-card" role="status" aria-live="polite">
       <h2>🎉 <span data-i18n="won">Board cleared in</span> <span id="win-time"></span>!</h2>
-      <p style="margin: 8px 0 14px; color: #d1fae5;" data-i18n="practiseMore">Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play.</p>
+      <p style="margin: 8px 0 14px; color: #d1fae5;" data-i18n="practiseMore">Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.</p>
       <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
         <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable-win&amp;utm_campaign=ninely-playable-win" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="150" height="58"></a>
-        <span class="store-note" data-i18n="iphoneSoon">Not on iPhone yet</span>
+        <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
       </div>
       <p class="group-line">If you want company on the techniques, there is a small public group here: <a href="/go/nfb-en-playable/">Learn Sudoku Techniques</a>.</p>
     </div>
@@ -101,7 +104,7 @@
 
   <div class="store-links">
     <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable&amp;utm_campaign=ninely-playable" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
-    <span class="store-note" data-i18n="iphoneSoon">Not on iPhone yet</span>
+    <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
   </div>
 </div>
 
@@ -149,7 +152,6 @@
 
   var translations = {
     en: {
-      iphoneSoon: "Not on iPhone yet",
       badge: "Daily Sudoku Warmup",
       title: "Ninely: Daily Web Puzzle",
       sub: "Train your logic with smart hints. Clear the board in your browser, or download the full game for thousands of puzzles!",
@@ -157,12 +159,11 @@
       restart: "↺ Restart",
       erase: "⌫",
       won: "Board cleared in",
-      practiseMore: "Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play.",
+      practiseMore: "Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.",
       learnGuide: "Learn this technique ➔",
       noDaily: "Today's daily is not available yet. Here is a practice puzzle."
     },
     he: {
-      iphoneSoon: "עדיין לא ב-iPhone",
       badge: "חימום סודוקו יומי",
       title: "Ninely: פאזל יומי בדפדפן",
       sub: "אימון חשיבה עם רמזים חכמים שמסבירים כל צעד. פתרו בדפדפן או הורידו את המשחק המלא לאלפי לוחות נוספים!",
@@ -170,12 +171,11 @@
       restart: "↺ התחלה מחדש",
       erase: "⌫ מחק",
       won: "הלוח הושלם תוך",
-      practiseMore: "ממשיכים ב-Ninely: רמזים שמסבירים כל צעד, תרגילים קצרים לכל טכניקה, אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר. בחינם ב-Google Play.",
+      practiseMore: "ממשיכים ב-Ninely: רמזים שמסבירים כל צעד, תרגילים קצרים לכל טכניקה, אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר. בחינם ב-Google Play וב-App Store.",
       learnGuide: "ללמוד את הטכניקה ➔",
       noDaily: "האתגר היומי של היום עדיין לא זמין. הנה לוח אימון."
     },
     ar: {
-      iphoneSoon: "ليست على iPhone بعد",
       badge: "لغز سودوكو اليومي",
       title: "Ninely: لغز الويب اليومي",
       sub: "درّب تفكيرك المنطقي مع تلميحات ذكية. حل اللوح في المتصفح أو نزّل التطبيق لآلاف الألغاز الإضافية!",
@@ -183,7 +183,7 @@
       restart: "↺ إعادة البدء",
       erase: "⌫ مسح",
       won: "تم حل اللوح في",
-      practiseMore: "تابع في Ninely: تلميحات تشرح كل خطوة، تمارين قصيرة لكل تقنية، تحدٍّ يومي جديد وخمسة مستويات من السهل إلى الخبير. مجاني على Google Play.",
+      practiseMore: "تابع في Ninely: تلميحات تشرح كل خطوة، تمارين قصيرة لكل تقنية، تحدٍّ يومي جديد وخمسة مستويات من السهل إلى الخبير. مجاني على Google Play وApp Store.",
       learnGuide: "تعلّم هذه التقنية ➔",
       noDaily: "تحدي اليوم غير متاح بعد. إليك لغزًا للتدريب."
     }
@@ -368,24 +368,31 @@
     boardEl.replaceChildren();
     cells = [];
     if (activeCell < 0 || activeCell > 80) activeCell = 0;
-    for (var idx = 0; idx < 81; idx++) {
-      var cell = document.createElement('div');
-      cell.className = 'sudoku-cell';
-      cell.setAttribute('role', 'gridcell');
-      if (puzzleGivens[idx] !== 0) {
-        cell.classList.add('fixed');
-        cell.textContent = String(puzzleGivens[idx]);
-      } else if (currentBoard[idx] !== 0) {
-        cell.textContent = String(currentBoard[idx]);
+    for (var r = 0; r < 9; r++) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'sudoku-row';
+      rowEl.setAttribute('role', 'row');
+      for (var c = 0; c < 9; c++) {
+        var idx = r * 9 + c;
+        var cell = document.createElement('div');
+        cell.className = 'sudoku-cell';
+        cell.setAttribute('role', 'gridcell');
+        if (puzzleGivens[idx] !== 0) {
+          cell.classList.add('fixed');
+          cell.textContent = String(puzzleGivens[idx]);
+        } else if (currentBoard[idx] !== 0) {
+          cell.textContent = String(currentBoard[idx]);
+        }
+        if (idx === selectedCell && puzzleGivens[idx] === 0) {
+          cell.classList.add('selected');
+        }
+        cell.setAttribute('data-idx', idx);
+        cell.addEventListener('click', onCellClick);
+        cell.addEventListener('focus', onCellFocus);
+        rowEl.appendChild(cell);
+        cells.push(cell);
       }
-      if (idx === selectedCell && puzzleGivens[idx] === 0) {
-        cell.classList.add('selected');
-      }
-      cell.setAttribute('data-idx', idx);
-      cell.addEventListener('click', onCellClick);
-      cell.addEventListener('focus', onCellFocus);
-      boardEl.appendChild(cell);
-      cells.push(cell);
+      boardEl.appendChild(rowEl);
     }
     refreshBoardA11y();
     if (hadFocus && cells[activeCell]) {

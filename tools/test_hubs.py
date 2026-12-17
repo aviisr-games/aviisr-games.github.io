@@ -51,7 +51,7 @@ class HubTemplateTests(unittest.TestCase):
             self.assertRegex(page, r'<script src="[./]*assets/site\.js" defer>', rel)
             self.assertEqual(page.count('data-world="%s"' % SLUG[rel]), 1, rel)
 
-    def test_play_link_is_unchanged_and_there_is_no_app_store_link(self):
+    def test_play_link_is_unchanged_and_app_store_link_is_the_live_one(self):
         for rel in HUBS:
             page = read(rel)
             self.assertEqual(page.count('href="%s"' % EXPECTED_PLAY[rel]), 1, rel)
@@ -65,7 +65,8 @@ class HubTemplateTests(unittest.TestCase):
                 self.assertEqual(page.count('class="appstore-badge" href="https://apps.apple.com/app/id6834879632"'), 1, rel)
                 self.assertNotIn('Android only', page, rel)
             else:
-                self.assertNotIn('apps.apple.com', page, rel)
+                self.assertEqual(page.count('class="appstore-badge" href="https://apps.apple.com/app/id6824055538"'), 1, rel)
+                self.assertNotIn('Not on iPhone yet', page, rel)
 
     def test_more_from_has_exactly_two_other_hubs_and_never_mila(self):
         for rel in HUBS:

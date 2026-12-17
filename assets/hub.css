@@ -16,7 +16,7 @@ html[lang=en] [data-lang=en],html[lang=he] [data-lang=he],html[lang=ar] [data-la
 
 /* screenshots: a swipe strip on phones, three frames side by side from 760px */
 .shots{min-width:0}
-.screens{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;margin:0}
+.screens{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;margin:0}
 .screens img{flex:none;width:150px;height:auto;border:5px solid #0B0D12;border-radius:22px;background:#0B0D12;box-shadow:var(--e-2);scroll-snap-align:start}
 
 /* body */
@@ -51,7 +51,7 @@ html[lang=en] [data-lang=en],html[lang=he] [data-lang=he],html[lang=ar] [data-la
 @media (min-width:760px){
 .mast[data-world]{padding-block:56px}
 .mast .wrap{align-items:center}
-.screens{overflow:visible;gap:14px;padding:0}
+.screens{align-items:flex-start;overflow:visible;gap:14px;padding:0}
 .screens img{width:calc((100% - 28px)/3);min-width:0}
 .screens img:nth-child(2){margin-block-start:28px}
 }

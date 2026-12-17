@@ -18,7 +18,7 @@ class StoreLinksAndCounterTests(unittest.TestCase):
 
     def test_no_app_store_links_while_no_app_is_live(self):
         """Only verified live App Store IDs may appear across allowlisted pages."""
-        live_app_store_ids = {'6826672657', '6827490842', '6820597256', '6821652517', '6834879632', '6839730838'}
+        live_app_store_ids = {'6826672657', '6827490842', '6820597256', '6821652517', '6834879632', '6839730838', '6824055538'}
         _, apple = links.collect()
         self.assertEqual(set(apple) - live_app_store_ids, set(),
                          f"App Store links to apps that are not live: {apple}")
@@ -43,9 +43,11 @@ class StoreLinksAndCounterTests(unittest.TestCase):
             self.assertEqual(re.findall(r'https://apps\.apple\.com/[^"\s]+', text), [want], rel)
             self.assertIn('(ישראל / Israel)', text, rel)
 
-    def test_iphone_fallback_shown_where_app_store_links_were(self):
+    def test_app_store_links_replace_the_iphone_fallback(self):
         for rel in ['ninely/play/index.html', 'ninely/duel/index.html']:
-            self.assertIn('class="store-note"', (ROOT / rel).read_text(encoding='utf-8'), rel)
+            text = (ROOT / rel).read_text(encoding='utf-8')
+            self.assertIn('class="appstore-badge" href="https://apps.apple.com/app/id6824055538"', text, rel)
+            self.assertNotIn('Not on iPhone yet', text, rel)
         self.assertIn('appstore-badge', (ROOT / 'mila/index.html').read_text(encoding='utf-8'))
         for rel in ('middle-east-2030/index.html', 'middle-east-2030/he/index.html',
                     'middle-east-2030/briefing/index.html', 'middle-east-2030/guide/index.html',
@@ -84,7 +86,7 @@ class StoreLinksAndCounterTests(unittest.TestCase):
         known = {'com.aviisrgames.ninely', 'com.aviisrgames.middleeast2030',
                  'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
                  'com.aviisrgames.beamwise'}
-        allowed_apple = {'6826672657', '6827490842', '6820597256', '6821652517', '6834879632', '6839730838'}
+        allowed_apple = {'6826672657', '6827490842', '6820597256', '6821652517', '6834879632', '6839730838', '6824055538'}
         problems = []
         for path in ROOT.rglob('*.html'):
             if '.git' in path.relative_to(ROOT).parts:

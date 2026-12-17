@@ -45,7 +45,7 @@ class AllLanguagesTests(unittest.TestCase):
 
     def test_hub_store_line_matches_the_game(self):
         """Each localized hub states that game's own platforms and verifiedOn date (games.json),
-        never another game's: Paper Route and RayVane are on the App Store, Ninely is not."""
+        never another game's."""
         reg = build_site.load_registry()
         games = {g['id']: g for g in reg['games']}
         for rel in HUBS:

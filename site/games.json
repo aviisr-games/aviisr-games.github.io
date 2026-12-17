@@ -73,11 +73,25 @@
   "games": [
     {
       "id": "ninely",
+      "appleLookup": {
+        "bundleId": "com.aviisrgames.ninely",
+        "countries": [
+          "us",
+          "il"
+        ],
+        "expectedTitle": "Ninely: Sudoku & Logic Puzzle",
+        "acceptedTitles": [
+          {
+            "title": "Ninely: Logic Number Puzzle",
+            "reason": "The App Store name differs from the Google Play title; the brand is Ninely."
+          }
+        ]
+      },
       "storeTitle": "Ninely: Sudoku & Logic Puzzle",
       "shortTitle": "Ninely",
       "publicVisibility": "portfolio",
       "promote": true,
-      "verifiedOn": "2026-11-24",
+      "verifiedOn": "2026-12-17",
       "hub": "ninely/",
       "browser": "ninely/play/",
       "support": "ninely/#h-help",
@@ -85,7 +99,16 @@
       "playLink": "https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&utm_source=aviisrgames&utm_medium=home&utm_campaign=ninely-home",
       "hubPlayLink": "https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&utm_source=aviisrgames&utm_medium=hub&utm_campaign=ninely-hub",
       "googlePlay": { "package": "com.aviisrgames.ninely", "status": "live", "markets": ["IL", "US"] },
-      "appStore": { "status": "none", "markets": [] },
+      "appStore": {
+        "id": "6824055538",
+        "url": "https://apps.apple.com/app/id6824055538",
+        "status": "live",
+        "markets": [
+          "IL",
+          "US"
+        ],
+        "territoriesCount": 173
+      },
       "analytics": true,
       "crossPromo": true,
       "paperColor": "#adc2ff",
@@ -205,6 +228,25 @@
           "it",
           "nl",
           "zh-TW"
+        ],
+        "appStore": [
+          "ar",
+          "da",
+          "de",
+          "en",
+          "es",
+          "fi",
+          "fr",
+          "he",
+          "it",
+          "ja",
+          "ko",
+          "nb",
+          "nl",
+          "pt",
+          "ru",
+          "sv",
+          "zh"
         ]
       },
       "reviewStatus": "machine-draft",
@@ -225,7 +267,7 @@
           "hubLead": "Number puzzles with Smart Hints that explain every step.",
           "ctaBrowser": "Play today's puzzle",
           "ctaHub": "Discover Ninely",
-          "storeStatus": "Google Play · Not on iPhone yet",
+          "storeStatus": "Google Play & App Store",
           "caption": "From the app · Smart Hints"
         },
         "he": {
@@ -236,7 +278,7 @@
           "hubLead": "פאזלי מספרים עם רמזים חכמים שמסבירים כל צעד.",
           "ctaBrowser": "לשחק בפאזל של היום",
           "ctaHub": "להכיר את Ninely",
-          "storeStatus": "Google Play · עדיין לא ב-iPhone",
+          "storeStatus": "Google Play ו-App Store",
           "caption": "מתוך האפליקציה · רמזים חכמים"
         },
         "ar": {
@@ -247,7 +289,7 @@
           "hubLead": "ألغاز أرقام مع تلميحات ذكية تشرح كل خطوة.",
           "ctaBrowser": "العب لغز اليوم",
           "ctaHub": "تعرّف على Ninely",
-          "storeStatus": "Google Play · ليست على iPhone بعد",
+          "storeStatus": "Google Play و App Store",
           "caption": "من التطبيق · تلميحات ذكية"
         }
       }
@@ -1239,7 +1281,22 @@
           "ko",
           "zh-TW"
         ],
-        "appStore": ["en"]
+        "appStore": [
+          "ar",
+          "de",
+          "en",
+          "es",
+          "fr",
+          "he",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pt",
+          "ru",
+          "tr",
+          "zh"
+        ]
       },
       "reviewStatus": "not-documented",
       "languageSource": {

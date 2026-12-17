@@ -23,13 +23,13 @@ META = {
     'index.html': {
         'he': {
             'title': 'aviisr games · משחקי מובייל קטנים, עשויים בקפידה',
-            'desc': 'aviisr games יוצרים את Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ו-Mila. שישה משחקים ב-Google Play כבר עכשיו; Middle East 2030, Baylight, Morning Paper Route, RayVane ו-Mila (בישראל) זמינים גם ב-iPhone.',
+            'desc': 'aviisr games יוצרים את Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ו-Mila. שישה משחקים ב-Google Play כבר עכשיו, וכולם גם ב-iPhone (Mila בישראל).',
             'og_title': 'aviisr games · משחקי מובייל קטנים, עשויים בקפידה',
             'og_desc': 'Ninely, Middle East 2030, Morning Paper Route, Baylight ו-Mila.',
         },
         'ar': {
             'title': 'aviisr games · ألعاب هاتف صغيرة، مصنوعة بعناية',
-            'desc': 'تصنع aviisr games ألعاب Ninely وMiddle East 2030 وMorning Paper Route وBaylight وRayVane وMila. ست ألعاب على Google Play الآن؛ وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وMila (في إسرائيل) متوفرة أيضاً على iPhone.',
+            'desc': 'تصنع aviisr games ألعاب Ninely وMiddle East 2030 وMorning Paper Route وBaylight وRayVane وMila. ست ألعاب على Google Play الآن، وكلها متوفرة أيضاً على iPhone (Mila في إسرائيل).',
             'og_title': 'aviisr games · ألعاب هاتف صغيرة، مصنوعة بعناية',
             'og_desc': 'Ninely وMiddle East 2030 وMorning Paper Route وBaylight وMila.',
         },
@@ -79,12 +79,12 @@ META = {
     'ninely/index.html': {
         'he': {
             'title': 'Ninely: Sudoku & Logic Puzzle · סודוקו עם רמזים שמלמדים',
-            'desc': 'Ninely: סודוקו שמסביר כל צעד. הורידו ב-Google Play, שחקו בפאזל היומי בדפדפן, או קראו על עזרה ופרטיות.',
+            'desc': 'Ninely: סודוקו שמסביר כל צעד. הורידו מ-Google Play או מ-App Store, שחקו בפאזל היומי בדפדפן, או קראו על עזרה ופרטיות.',
             'og_title': None, 'og_desc': None,
         },
         'ar': {
             'title': 'Ninely: Sudoku & Logic Puzzle · سودوكو بتلميحات تعلّمك',
-            'desc': 'Ninely: سودوكو يشرح كل خطوة. نزّله من Google Play، أو العب لغز اليوم في المتصفح، أو اطّلع على معلومات المساعدة والخصوصية.',
+            'desc': 'Ninely: سودوكو يشرح كل خطوة. نزّله من Google Play أو App Store، أو العب لغز اليوم في المتصفح، أو اطّلع على معلومات المساعدة والخصوصية.',
             'og_title': None, 'og_desc': None,
         },
     },

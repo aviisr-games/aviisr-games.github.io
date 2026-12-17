@@ -61,7 +61,7 @@ Merged and verified live on 2026-11-09. Visit counter turned on the same day (Go
 **Generators.** Re-run these after editing their sources; the tests fail if the output is stale.
 - `python3 tools/build_sitemap.py` writes `sitemap.xml`.
 - `MILA_REPO=~/Repos/english-learning python3 tools/generate_mila_pack.py` writes the Mila packs, `GRADE_DATA`, the static grade 3 markup and the generated grade 2 answer key.
-- `dotnet run --project tools/pack_generator/pack_generator.csproj -p:NinelyEngineDir=<Ninely@4fa5c68>/Assets/_Project/Scripts/SudokuEngine ninely/play/daily-pack.json 90` writes the Ninely daily pack.
+- Run `Tools/WebDaily/run.sh <start yyyy-MM-dd> 400` in the Ninely repository to export the app’s verified Daily puzzles. Copy the exported pack to `ninely/play/daily-pack.json` here and run `python3 tools/check_pack_runway.py`. See [the daily pack notes](../tools/pack_generator/README.md).
 
 **CI.**
 - `agent-workflow.yml` runs the structure check, the sitemap check and the full test suite.

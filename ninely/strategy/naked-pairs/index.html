@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naked Pairs in Sudoku: How to Spot and Use Them | Ninely</title>
-<meta name="description" content="Master Naked Pairs in Sudoku. Learn how two identical candidate pairs in a unit eliminate candidates across rows, columns, and boxes. Interactive diagram.">
+<title>Naked Pairs in Sudoku: Examples and Practice | Ninely</title>
+<meta name="description" content="Learn naked pairs in Sudoku with a worked example, then try a practice puzzle with a step-by-step solution.">
 <link rel="canonical" href="https://aviisrgames.com/ninely/strategy/naked-pairs/">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Naked Pairs in Sudoku: How to Spot and Use Them | Ninely">
+<meta property="og:title" content="Naked Pairs in Sudoku: Examples and Practice | Ninely">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aviisrgames.com/ninely/strategy/naked-pairs/">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/ninely.jpg">
-<meta property="og:description" content="Master Naked Pairs in Sudoku. Learn how two identical candidate pairs in a unit eliminate candidates across rows, columns, and boxes. Interactive diagram.">
+<meta property="og:description" content="Learn naked pairs in Sudoku with a worked example, then try a practice puzzle with a step-by-step solution.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://partner.googleadservices.com https://*.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com https:; object-src 'none'; base-uri 'self'; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://*.google.com https://*.adtrafficquality.google; connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google;">
@@ -21,7 +21,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Naked Pairs in Sudoku: How to Spot and Use Them",
+  "headline": "Naked Pairs in Sudoku: Examples and Practice",
   "description": "Learn how two cells sharing the same two candidates lock those digits and unlock single candidate solutions.",
   "url": "https://aviisrgames.com/ninely/strategy/naked-pairs/",
   "author": { "@type": "Person", "name": "Avi Israeli", "email": "aviisr@aviisrgames.com" },
@@ -40,7 +40,7 @@
     <header>
       <h1>Naked Pairs in Sudoku: How to Spot &amp; Eliminate Pair Candidates</h1>
       <div class="guide-meta">
-        By <strong>Avi Israeli</strong> · Worked boards verified by Ninely solver check · Updated November 2026
+        By <strong>Avi Israeli</strong> · Worked boards verified by Ninely solver check · Updated December 2026
       </div>
     </header>
 
@@ -166,11 +166,63 @@
       <p>Fill in all candidates on a medium puzzle. Highlight every cell with exactly two candidates. For each house, check whether any two highlighted cells match. When you find a pair, cross out its two digits from the other cells in the house, then see whether a single appears. Write down how many pairs you found and which eliminations mattered.</p>
     </div>
 
+    <div class="guide-section" id="practice">
+      <h2>Naked Pairs Practice Puzzle (With Solution)</h2>
+      <p>Try one yourself. This puzzle has one solution. No single is available at the start, so you need a pair to make the first move. Write in the candidates, find the naked pair, and place your first digit. Then open the solution to check.</p>
+      <div class="diagram-board" role="img" aria-label="Practice Sudoku board with 55 given digits. The next item has the same board as text.">
+        <div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">5</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">6</div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">9</div>
+        <div class="diagram-cell fixed">8</div><div class="diagram-cell"></div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">7</div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">4</div>
+        <div class="diagram-cell fixed">7</div><div class="diagram-cell"></div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">5</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">8</div><div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">3</div>
+        <div class="diagram-cell"></div><div class="diagram-cell fixed">8</div><div class="diagram-cell fixed">3</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">5</div><div class="diagram-cell"></div><div class="diagram-cell fixed">2</div>
+        <div class="diagram-cell fixed">6</div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">7</div><div class="diagram-cell fixed">9</div><div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">8</div>
+        <div class="diagram-cell"></div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell fixed">5</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">6</div>
+        <div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">8</div><div class="diagram-cell fixed">3</div><div class="diagram-cell"></div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">4</div><div class="diagram-cell"></div><div class="diagram-cell fixed">7</div>
+        <div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">7</div><div class="diagram-cell fixed">6</div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">5</div>
+        <div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">9</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell fixed">1</div>
+      </div>
+      <details class="practice-details">
+        <summary>Board as text (to copy or print)</summary>
+        <pre>3 2 5 | . . . | 6 1 9
+8 . 1 | 2 . 3 | 7 5 4
+7 . 4 | 5 . . | 8 2 3
+. 8 3 | . . 4 | 5 . 2
+6 5 7 | 9 3 2 | 1 4 8
+. 4 2 | . 5 . | . . 6
+2 1 8 | 3 . 5 | 4 . 7
+4 7 6 | 1 2 . | . . 5
+5 3 9 | . . . | 2 . 1</pre>
+      </details>
+      <details class="practice-details">
+        <summary>Hint</summary>
+        <p>Look at <strong>Column 5</strong>. Two of its empty cells have the same two candidates.</p>
+      </details>
+      <details class="practice-details">
+        <summary>Solution, step by step</summary>
+        <ol>
+          <li><strong>Find the pair.</strong> In Column 5, <code>R2C5</code> and <code>R7C5</code> can each hold only <code>&#123;6, 9&#125;</code>. That is the naked pair.</li>
+          <li><strong>Clear the column.</strong> No other cell in Column 5 can be 6 or 9. Remove 6 and 9 from <code>R3C5</code>, 6 from <code>R4C5</code>, and 6 from <code>R9C5</code>.</li>
+          <li><strong>Place the singles.</strong> <code>R3C5</code> had <code>&#123;1, 6, 9&#125;</code>, so it is now <strong>1</strong>. That leaves <strong>7</strong> in <code>R4C5</code>, and then <strong>6</strong> in <code>R4C4</code>.</li>
+          <li><strong>Finish.</strong> Singles solve the rest of the grid.</li>
+        </ol>
+        <p><strong>Finished grid:</strong></p>
+        <pre>3 2 5 | 4 8 7 | 6 1 9
+8 9 1 | 2 6 3 | 7 5 4
+7 6 4 | 5 1 9 | 8 2 3
+1 8 3 | 6 7 4 | 5 9 2
+6 5 7 | 9 3 2 | 1 4 8
+9 4 2 | 8 5 1 | 3 7 6
+2 1 8 | 3 9 5 | 4 6 7
+4 7 6 | 1 2 8 | 9 3 5
+5 3 9 | 7 4 6 | 2 8 1</pre>
+        <p>Did you find 4 and 8 in <code>R1C5</code> and <code>R9C5</code> instead? That is a <a href="../hidden-pairs/">hidden pair</a> in the same column, and it also solves the puzzle.</p>
+      </details>
+    </div>
+
     <div class="practice-cta">
       <h3>Ready to Spot Naked Pairs?</h3>
       <p>Test your candidate reading skills on today's free daily puzzle:</p>
       <a class="cta-btn" href="../../play/">Play Today's Daily Warmup ➔</a>
-      <p class="guide-store">Prefer the app? Ninely's Smart Hints explain each move the same way. <a href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=guide&amp;utm_campaign=ninely-guide">Get Ninely on Google Play</a></p>
+      <p class="guide-store">Prefer the app? Ninely's Smart Hints explain each move the same way. <a href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=guide&amp;utm_campaign=ninely-guide">Get Ninely on Google Play</a> or <a href="https://apps.apple.com/app/id6824055538">on the App Store</a>.</p>
       <p class="guide-store">Want to talk through these techniques with other players? <a href="/go/nfb-en-site/">Learn Sudoku Techniques</a> is a small public Facebook group run by the solo developer of Ninely at aviisr games. You do not need the app to join.</p>
     </div>
   </article>

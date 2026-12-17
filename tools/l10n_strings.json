@@ -3,7 +3,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Kleine Mobile-Games mit Sorgfalt gemacht",
-        "desc": "aviisr games entwickelt Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane und Mila. Sechs Spiele jetzt auf Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane und Mila (Israel) auch für iPhone.",
+        "desc": "aviisr games entwickelt Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane und Mila. Sechs Spiele jetzt auf Google Play und alle auch für iPhone (Mila in Israel).",
         "og_title": "aviisr games · Kleine Mobile-Games mit Sorgfalt gemacht",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight und Mila."
       },
@@ -27,7 +27,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku mit Hinweisen, die erklären",
-        "desc": "Ninely: Sudoku, das jeden Zug erklärt. Auf Google Play laden, das Tagesrätsel im Browser spielen oder Hilfe und Datenschutz lesen.",
+        "desc": "Ninely: Sudoku, das jeden Zug erklärt. Auf Google Play oder im App Store laden, das Tagesrätsel im Browser spielen oder Hilfe und Datenschutz lesen.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Smarte Hinweise erklären die Logik Schritt für Schritt, mit täglich neuem Rätsel."
       },
@@ -87,7 +87,7 @@
       "w_ninelyLead": "Smarte Hinweise erklären die Logik Schritt für Schritt, mit täglich neuem Rätsel.",
       "w_ninelyHub": "Ninely entdecken",
       "w_ninelyBtn": "Heutiges Rätsel spielen",
-      "platformLine": "6 Apps auf Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) und RayVane gibt es auch im App Store; das andere Spiel vorerst nur für Android, mit Browser-Vorschau unten.",
+      "platformLine": "6 Apps auf Google Play und im App Store (Mila im App Store nur in Israel), mit Browser-Vorschau unten.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Aus der App · Smarte Hinweise",
       "w_playKicker": "Browserspiele",
@@ -103,7 +103,7 @@
       "w_collection": "Die Sammlung",
       "card_tag_ninely": "Logikrätsel",
       "card_lead_ninely": "Smarte Hinweise erklären die Logik Schritt für Schritt, mit täglich neuem Rätsel.",
-      "card_status_ninely": "Google Play · Noch nicht für iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Heutiges Rätsel spielen",
       "card_tag_middle-east-2030": "Politik-Sim",
       "w_fiction": "Fiktion",
@@ -125,7 +125,7 @@
       "h1": "Über aviisr games",
       "sub": "Ein unabhängiges Studio für kleine Mobile-Games - und Notizen darüber, wie sie funktionieren.",
       "whoH": "Wer wir sind",
-      "who1": "aviisr games ist ein Ein-Personen-Studio von Avi Israeli. Alle sechs Titel erscheinen auf Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane und Mila (im israelischen App Store) sind auch im App Store erhältlich: Ninely (Sudoku mit Zug-Erklärungen), Middle East 2030 (fiktive Politik-Simulation im Jahr 2030), Baylight (einhändiges Paket-Sortier-Rätsel), Morning Paper Route (Bike-Arcade), RayVane (Lichtreflexions-Rätsel) und Mila (Englisch-Lern-App für Kinder in hebräischsprachigen Familien).",
+      "who1": "aviisr games ist ein Ein-Personen-Studio von Avi Israeli. Alle sechs Titel erscheinen auf Google Play und im App Store (Mila nur im israelischen App Store): Ninely (Sudoku mit Zug-Erklärungen), Middle East 2030 (fiktive Politik-Simulation im Jahr 2030), Baylight (einhändiges Paket-Sortier-Rätsel), Morning Paper Route (Bike-Arcade), RayVane (Lichtreflexions-Rätsel) und Mila (Englisch-Lern-App für Kinder in hebräischsprachigen Familien).",
       "who2": "Die Spiele sind bewusst kompakt gehalten. Jedes konzentriert sich auf eine Idee, startet schnell und respektiert Zeit und Privatsphäre. Diese Website folgt demselben Prinzip: statische Seiten, keine Konten, keine Formulare und ein anonymer Besucherzähler ohne Kinder- oder Datenschutzseiten.",
       "whatH": "Was du hier findest",
       "what1": "Spieleseiten: Jeder öffentliche Titel hat einen eigenen Hub mit geprüften Store-Links, echten Screenshots und - wo verfügbar - einer Browser-Version ohne Installation.",
@@ -134,7 +134,7 @@
       "what4": "Devlog-Notizen: Kurze Beiträge darüber, wie wir Rätsel generieren, Browser-Solver prüfen und Spielregeln entwerfen.",
       "what5": "Druckbare Arbeitsblätter: Kostenlose hebräische und englische Lernkarten und Übungsblätter für Mila mit passenden Lösungen.",
       "adsH": "Werbung und Datenschutz",
-      "adsP": "Unsere Mobile-Games auf Google Play (sowie Middle East 2030 und Baylight im App Store) sind kostenlos und können Werbung oder optionale Käufe enthalten, wie in der jeweiligen Datenschutzerklärung beschrieben; Mila ist auf Google Play und im App Store in Israel werbefrei mit einmaliger Freischaltung verfügbar. Auf dieser Website laden nur die 12 Sudoku-Strategieseiten und der Middle East 2030-Leitfaden Werbung über Google AdSense (sofern Einwilligung und Global Privacy Control dies erlauben). Spiel-Hubs, Browserspiele, Notizen, Über uns, Support, Datenschutz und alle Mila-Seiten sind werbefrei.",
+      "adsP": "Unsere Mobile-Games auf Google Play und im App Store sind kostenlos und können Werbung oder optionale Käufe enthalten, wie in der jeweiligen Datenschutzerklärung beschrieben; Mila ist auf Google Play und im App Store in Israel werbefrei mit einmaliger Freischaltung verfügbar. Auf dieser Website laden nur die 12 Sudoku-Strategieseiten und der Middle East 2030-Leitfaden Werbung über Google AdSense (sofern Einwilligung und Global Privacy Control dies erlauben). Spiel-Hubs, Browserspiele, Notizen, Über uns, Support, Datenschutz und alle Mila-Seiten sind werbefrei.",
       "contactH": "Kontakt",
       "contactP": "Fragen, Fehlerberichte, Korrekturen zu Anleitungen oder geschäftliche Anfragen sind jederzeit willkommen. Nenne uns die Seite oder App, dein Gerät und was passiert ist. Wir antworten per E-Mail.",
       "pickH": "App auswählen",
@@ -146,7 +146,7 @@
       "w_storeStatus": "Google Play · Noch nicht für iPhone · Geprüft 2026-11-24",
       "iphoneSoon": "Noch nicht für iPhone",
       "tryInBrowser": "Im Browser spielen",
-      "qrText": "Am Computer? Scanne den Code mit der Handykamera, um diese Seite auf dem Smartphone zu öffnen und auf Google Play zu tippen.",
+      "qrText": "Am Computer? Scanne den Code mit der Handykamera, um diese Seite auf dem Smartphone zu öffnen, und tippe dann auf Google Play oder App Store.",
       "w_tagBay": "Sortier-Rätsel",
       "w_bayH": "Drei stapeln. Lkw abfertigen.",
       "w_mprH": "Liefere vor Sonnenaufgang.",
@@ -264,7 +264,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Petits jeux mobiles, faits avec soin",
-        "desc": "aviisr games crée Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane et Mila. Six jeux sur Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane et Mila (Israël) aussi sur iPhone.",
+        "desc": "aviisr games crée Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane et Mila. Six jeux sur Google Play, tous aussi sur iPhone (Mila en Israël).",
         "og_title": "aviisr games · Petits jeux mobiles, faits avec soin",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight et Mila."
       },
@@ -288,7 +288,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku avec indices explicatifs",
-        "desc": "Ninely : le sudoku qui explique chaque coup. Téléchargez sur Google Play, jouez au puzzle quotidien dans le navigateur ou consultez l'aide.",
+        "desc": "Ninely : le sudoku qui explique chaque coup. Téléchargez sur Google Play ou l'App Store, jouez au puzzle quotidien dans le navigateur ou consultez l'aide.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Les Indices intelligents enseignent la logique étape par étape, avec un nouveau puzzle chaque jour."
       },
@@ -348,7 +348,7 @@
       "w_ninelyLead": "Les Indices intelligents enseignent la logique étape par étape, avec un nouveau puzzle chaque jour.",
       "w_ninelyHub": "Découvrir Ninely",
       "w_ninelyBtn": "Jouer au puzzle du jour",
-      "platformLine": "6 applications sur Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israël) et RayVane sont aussi sur l'App Store; l'autre jeu est sur Android pour l'instant, avec aperçu ci-dessous.",
+      "platformLine": "6 applications sur Google Play et l'App Store (Mila : App Store en Israël uniquement), avec aperçu ci-dessous.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Extrait de l'app · Indices intelligents",
       "w_playKicker": "Jeux navigateur",
@@ -364,7 +364,7 @@
       "w_collection": "La collection",
       "card_tag_ninely": "Puzzle logique",
       "card_lead_ninely": "Les Indices intelligents enseignent la logique étape par étape, avec un nouveau puzzle chaque jour.",
-      "card_status_ninely": "Google Play · Pas encore sur iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Jouer au puzzle du jour",
       "card_tag_middle-east-2030": "Sim politique",
       "w_fiction": "Fiction",
@@ -386,7 +386,7 @@
       "h1": "À propos d'aviisr games",
       "sub": "Un studio indépendant créant de petits jeux mobiles, et expliquant comment ils fonctionnent.",
       "whoH": "Qui nous sommes",
-      "who1": "aviisr games est un studio solo dirigé par Avi Israeli. Nos six titres sont sur Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane et Mila (App Store Israël) sont aussi sur l'App Store.",
+      "who1": "aviisr games est un studio solo dirigé par Avi Israeli. Nos six titres sont sur Google Play et l'App Store (Mila : App Store en Israël uniquement).",
       "who2": "Les jeux sont petits à dessein : démarrage rapide, respect du temps et de la vie privée. Ce site suit la même règle : pages statiques, aucun compte ni formulaire.",
       "whatH": "Ce que vous trouverez ici",
       "what1": "Pages de jeux : chaque titre public dispose de son hub avec liens vérifiés, captures et aperçu navigateur.",
@@ -407,7 +407,7 @@
       "w_storeStatus": "Google Play · Pas encore sur iPhone · Vérifié 2026-11-24",
       "iphoneSoon": "Pas encore sur iPhone",
       "tryInBrowser": "Jouer dans le navigateur",
-      "qrText": "Sur ordinateur ? Scannez ce code avec votre téléphone pour ouvrir cette page et installer sur Google Play.",
+      "qrText": "Sur ordinateur ? Scannez ce code avec votre téléphone pour ouvrir cette page, puis touchez Google Play ou App Store.",
       "w_tagBay": "Puzzle de tri",
       "w_bayH": "Empilez trois. Expédiez le camion.",
       "w_mprH": "Livrez avant l'aube.",
@@ -525,7 +525,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Pequeños juegos móviles, hechos con cuidado",
-        "desc": "aviisr games crea Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane y Mila. Seis juegos en Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane y Mila (Israel) también en iPhone.",
+        "desc": "aviisr games crea Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane y Mila. Seis juegos en Google Play, todos también en iPhone (Mila en Israel).",
         "og_title": "aviisr games · Pequeños juegos móviles, hechos con cuidado",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight y Mila."
       },
@@ -549,7 +549,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku con pistas que enseñan",
-        "desc": "Ninely: sudoku que explica cada jugada. Descárgalo en Google Play, juega el reto diario en el navegador o consulta ayuda y privacidad.",
+        "desc": "Ninely: sudoku que explica cada jugada. Descárgalo en Google Play o App Store, juega el reto diario en el navegador o consulta ayuda y privacidad.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Las Pistas inteligentes enseñan la lógica paso a paso, con un nuevo reto cada día."
       },
@@ -609,7 +609,7 @@
       "w_ninelyLead": "Las Pistas inteligentes enseñan la lógica paso a paso, con un nuevo reto cada día.",
       "w_ninelyHub": "Descubrir Ninely",
       "w_ninelyBtn": "Jugar el reto de hoy",
-      "platformLine": "6 apps en Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) y RayVane también están en App Store; el otro juego solo en Android por ahora, con vista previa abajo.",
+      "platformLine": "6 apps en Google Play y App Store (Mila: App Store solo en Israel), con vista previa abajo.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "De la app · Pistas inteligentes",
       "w_playKicker": "Juegos de navegador",
@@ -625,7 +625,7 @@
       "w_collection": "La colección",
       "card_tag_ninely": "Rompecabezas lógico",
       "card_lead_ninely": "Las Pistas inteligentes enseñan la lógica paso a paso, con un nuevo reto cada día.",
-      "card_status_ninely": "Google Play · Aún no en iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Jugar el reto de hoy",
       "card_tag_middle-east-2030": "Simulación política",
       "w_fiction": "Ficción",
@@ -640,14 +640,14 @@
       "card_lead_paper-route": "Recorre tu ruta matinal, lanza el periódico y reparte antes del amanecer. Sin anuncios forzados durante el recorrido.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Rompecabezas de luz",
-      "card_lead_rayvane": "Arrastra para apuntar un haz que rebota en paredes, espejos y rieles. 54 niveles gratis, reto diario y 14 idiomas.",
+      "card_lead_rayvane": "Arrastra para apuntar un haz que rebota en paredes, espejos y raíles. 54 niveles gratis, reto diario y 14 idiomas.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Más",
       "moreAbout": "Acerca de, ayuda y privacidad",
       "h1": "Acerca de aviisr games",
       "sub": "Un estudio independiente que crea pequeños juegos móviles y explica cómo funcionan.",
       "whoH": "Quiénes somos",
-      "who1": "aviisr games es un estudio unipersonal dirigido por Avi Israeli. Publicamos los seis títulos en Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane y Mila (App Store Israel) también están en App Store.",
+      "who1": "aviisr games es un estudio unipersonal dirigido por Avi Israeli. Publicamos los seis títulos en Google Play y App Store (Mila: App Store solo en Israel).",
       "who2": "Los juegos son pequeños a propósito: inicio rápido y respeto por tu tiempo y privacidad. Este sitio sigue la misma regla: páginas estáticas, sin cuentas ni formularios.",
       "whatH": "Qué encontrarás aquí",
       "what1": "Páginas de juegos: cada título público tiene su espacio con enlaces verificados, capturas y versión web.",
@@ -668,7 +668,7 @@
       "w_storeStatus": "Google Play · Aún no en iPhone · Verificado 2026-11-24",
       "iphoneSoon": "Aún no en iPhone",
       "tryInBrowser": "Jugar en el navegador",
-      "qrText": "¿En ordenador? Apunta la cámara de tu móvil al código para abrir esta página en Google Play.",
+      "qrText": "¿En ordenador? Apunta la cámara de tu móvil al código para abrir esta página y toca Google Play o App Store.",
       "w_tagBay": "Clasificación",
       "w_bayH": "Apila tres. Despacha el camión.",
       "w_mprH": "Reparte antes del amanecer.",
@@ -677,7 +677,7 @@
       "w_tagRv": "Rompecabezas de luz",
       "baylightDesc": "Toca un muelle, apila tres iguales, despacha el camión. Rompecabezas tranquilo con un pulgar.",
       "mprDesc": "Recorre tu ruta matinal, lanza el periódico y reparte antes del amanecer. Sin anuncios forzados durante el recorrido.",
-      "rvDesc": "Arrastra para apuntar un haz que rebota en paredes, espejos y rieles. 54 niveles gratis, reto diario y 14 idiomas.",
+      "rvDesc": "Arrastra para apuntar un haz que rebota en paredes, espejos y raíles. 54 niveles gratis, reto diario y 14 idiomas.",
       "b_note": "Google Play & App Store · Verificado 2026-11-24",
       "b_dockCta": "Cargar un muelle en el navegador",
       "b_ben1": "Sin temporizadores, sin vidas, sin presión: un rompecabezas tranquilo con un pulgar.",
@@ -732,7 +732,7 @@
       "ninely.help": "<p>¿Dudas o ideas? Escríbenos:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Consejo: <b>Settings &gt; Send feedback</b> redacta el correo con registro técnico.</p><h2>Anuncios y privacidad</h2><p>Elige anuncios personalizados o no en <b>Ajustes</b>. Lee la <a href=\"privacy.html\">política de privacidad</a>.</p><h2>Compras</h2><p>Usa <b>Settings &gt; Restore purchases</b> tras reinstalar.</p>",
       "mpr.about": "<h2>Acerca del juego</h2><p>Dirige con un pulgar, lanza con el otro y lleva el periódico matinal a cada buzón.</p><ul class=\"benefits\"><li>7 días cada vez más rápidos: perros, coches, drones, patinadores</li><li>Buzón o porche, combos, lanzamientos en caballito y ronda extra</li><li>3 estrellas al día, récords, misiones diarias y semana en bucle</li><li>Cosméticos solo con monedas del juego</li><li>Vista previa del lanzamiento, controles para zurdos, háptica, movimiento reducido, 11 idiomas</li></ul>",
       "mpr.help": "<h2>Preguntas</h2><p><strong>¿Hay anuncios?</strong> Vídeos opcionales reviven o duplican monedas; puede aparecer un anuncio breve entre días, nunca en marcha.</p><p><strong>¿Quitar anuncios?</strong> Compra «Remove ads» en Ajustes o en la tienda.</p><p><strong>¿Reinstalaste?</strong> Pulsa «Restore purchases» con la misma cuenta.</p><p><strong>¿Anuncios personalizados?</strong> Settings &gt; Ad privacy choices &gt; Non-personalized ads.</p><p><strong>¿Sin conexión?</strong> Sí, salvo anuncios y compras.</p><p><strong>¿Anuncio inapropiado?</strong> Usa «Report an ad» o escríbenos.</p><h2>Soporte y contacto</h2><p>Escríbenos:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Leer política de privacidad →</a></p>",
-      "rv.about": "<h2>Acerca del juego</h2><p>RayVane es un rompecabezas de reflexión de luz. Arrastra para apuntar un haz por paredes, espejos y rieles.</p><ul class=\"benefits\"><li>54 niveles gratis en 5 distritos más el primer nivel de Prism gratis (nivel 55)</li><li>11 niveles más en el paquete opcional Prism</li><li>Daily Shot: un reto nuevo cada día</li><li>Modo Night Shift</li><li>14 idiomas, incluidos hebreo y árabe</li><li>Gratis en Android y iPhone</li></ul>",
+      "rv.about": "<h2>Acerca del juego</h2><p>RayVane es un rompecabezas de reflexión de luz. Arrastra para apuntar un haz por paredes, espejos y raíles.</p><ul class=\"benefits\"><li>54 niveles gratis en 5 distritos más el primer nivel de Prism gratis (nivel 55)</li><li>11 niveles más en el paquete opcional Prism</li><li>Daily Shot: un reto nuevo cada día</li><li>Modo Night Shift</li><li>14 idiomas, incluidos hebreo y árabe</li><li>Gratis en Android y iPhone</li></ul>",
       "rv.help": "<h2>Soporte y contacto</h2><p>Escríbenos con el modelo de tu dispositivo:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Leer política de privacidad →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Guías de Sudoku</a> · <a href=\"../middle-east-2030/guide/\">Guía de Middle East 2030</a> · <a href=\"../notes/\">Notas del estudio</a>",
       "support.report.h2": "Qué incluir en un aviso",
@@ -786,7 +786,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Piccoli giochi mobile, fatti con cura",
-        "desc": "aviisr games crea Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane e Mila. Sei giochi su Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane e Mila (Israele) anche su iPhone.",
+        "desc": "aviisr games crea Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane e Mila. Sei giochi su Google Play, tutti anche su iPhone (Mila in Israele).",
         "og_title": "aviisr games · Piccoli giochi mobile, fatti con cura",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight e Mila."
       },
@@ -810,7 +810,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku con suggerimenti che spiegano",
-        "desc": "Ninely: sudoku che spiega ogni mossa. Scaricalo su Google Play, gioca il puzzle del giorno nel browser o leggi aiuto e privacy.",
+        "desc": "Ninely: sudoku che spiega ogni mossa. Scaricalo su Google Play o App Store, gioca il puzzle del giorno nel browser o leggi aiuto e privacy.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "I Suggerimenti intelligenti insegnano la logica passo dopo passo, con un nuovo puzzle ogni giorno."
       },
@@ -870,7 +870,7 @@
       "w_ninelyLead": "I Suggerimenti intelligenti insegnano la logica passo dopo passo, con un nuovo puzzle ogni giorno.",
       "w_ninelyHub": "Scopri Ninely",
       "w_ninelyBtn": "Gioca al puzzle di oggi",
-      "platformLine": "6 app su Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israele) e RayVane sono anche su App Store; l'altro gioco è solo su Android per ora, con anteprima sotto.",
+      "platformLine": "6 app su Google Play e App Store (Mila: App Store solo in Israele), con anteprima sotto.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Dall'app · Suggerimenti intelligenti",
       "w_playKicker": "Giochi nel browser",
@@ -886,7 +886,7 @@
       "w_collection": "La collezione",
       "card_tag_ninely": "Puzzle logico",
       "card_lead_ninely": "I Suggerimenti intelligenti insegnano la logica passo dopo passo, con un nuovo puzzle ogni giorno.",
-      "card_status_ninely": "Google Play · Non ancora su iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Gioca al puzzle di oggi",
       "card_tag_middle-east-2030": "Sim politica",
       "w_fiction": "Finzione",
@@ -908,7 +908,7 @@
       "h1": "Informazioni su aviisr games",
       "sub": "Uno studio indipendente che crea piccoli giochi mobile e racconta come funzionano.",
       "whoH": "Chi siamo",
-      "who1": "aviisr games è uno studio individuale guidato da Avi Israeli. Tutti e sei i titoli sono su Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane e Mila (App Store Israele) sono anche su App Store.",
+      "who1": "aviisr games è uno studio individuale guidato da Avi Israeli. Tutti e sei i titoli sono su Google Play e App Store (Mila: App Store solo in Israele).",
       "who2": "I giochi sono piccoli per scelta: avvio rapido, rispetto del tempo e della privacy. Lo stesso vale per questo sito: pagine statiche, nessun account né moduli.",
       "whatH": "Cosa trovi qui",
       "what1": "Pagine dei giochi: ogni titolo ha la sua scheda con link verificati, schermate e anteprima web.",
@@ -929,7 +929,7 @@
       "w_storeStatus": "Google Play · Non ancora su iPhone · Verificato 2026-11-24",
       "iphoneSoon": "Non ancora su iPhone",
       "tryInBrowser": "Gioca nel browser",
-      "qrText": "Da computer? Inquadra il codice QR con il telefono per aprire questa pagina su Google Play.",
+      "qrText": "Da computer? Inquadra il codice QR con il telefono per aprire questa pagina, poi tocca Google Play o App Store.",
       "w_tagBay": "Smistamento",
       "w_bayH": "Impila tre. Fai partire il camion.",
       "w_mprH": "Consegna prima dell'alba.",
@@ -1047,7 +1047,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Kleine mobiele games, met zorg gemaakt",
-        "desc": "aviisr games maakt Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane en Mila. Zes games op Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane en Mila (Israël) ook op iPhone.",
+        "desc": "aviisr games maakt Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane en Mila. Zes games op Google Play, allemaal ook op iPhone (Mila in Israël).",
         "og_title": "aviisr games · Kleine mobiele games, met zorg gemaakt",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight en Mila."
       },
@@ -1071,7 +1071,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku met slimme hints",
-        "desc": "Ninely: sudoku die elke zet uitlegt. Download op Google Play, speel de dagelijkse puzzel in je browser of lees hulp en privacy.",
+        "desc": "Ninely: sudoku die elke zet uitlegt. Download op Google Play of in de App Store, speel de dagelijkse puzzel in je browser of lees hulp en privacy.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Slimme hints leggen de logica stap voor stap uit, elke dag een nieuwe puzzel."
       },
@@ -1131,7 +1131,7 @@
       "w_ninelyLead": "Slimme hints leggen de logica stap voor stap uit, elke dag een nieuwe puzzel.",
       "w_ninelyHub": "Ontdek Ninely",
       "w_ninelyBtn": "Speel de puzzel van vandaag",
-      "platformLine": "6 apps op Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israël) en RayVane staan ook in de App Store; de andere game is voorlopig alleen voor Android, met browservoorbeeld hieronder.",
+      "platformLine": "6 apps op Google Play en in de App Store (Mila: App Store alleen in Israël), met browservoorbeeld hieronder.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Uit de app · Slimme hints",
       "w_playKicker": "Browsergames",
@@ -1147,7 +1147,7 @@
       "w_collection": "De collectie",
       "card_tag_ninely": "Logische puzzel",
       "card_lead_ninely": "Slimme hints leggen de logica stap voor stap uit, elke dag een nieuwe puzzel.",
-      "card_status_ninely": "Google Play · Nog niet op iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Speel de puzzel van vandaag",
       "card_tag_middle-east-2030": "Politieke sim",
       "w_fiction": "Fictie",
@@ -1169,7 +1169,7 @@
       "h1": "Over aviisr games",
       "sub": "Een onafhankelijke studio die kleine mobiele games maakt en uitlegt hoe ze werken.",
       "whoH": "Wie we zijn",
-      "who1": "aviisr games is een eenmansstudio van Avi Israeli. Alle zes titels staan op Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane en Mila (App Store Israël) ook in de App Store.",
+      "who1": "aviisr games is een eenmansstudio van Avi Israeli. Alle zes titels staan op Google Play en in de App Store (Mila: App Store alleen in Israël).",
       "who2": "De games zijn bewust klein: snel starten, respect voor tijd en privacy. Deze site werkt net zo: statische pagina's, geen accounts of formulieren.",
       "whatH": "Wat je hier vindt",
       "what1": "Gamepagina's: elke titel heeft zijn eigen hub met geverifieerde store-links, screenshots en browserversie.",
@@ -1190,7 +1190,7 @@
       "w_storeStatus": "Google Play · Nog niet op iPhone · Geverifieerd 2026-11-24",
       "iphoneSoon": "Nog niet op iPhone",
       "tryInBrowser": "Speel in je browser",
-      "qrText": "Op een computer? Scan de code met je telefoon om deze pagina op Google Play te openen.",
+      "qrText": "Op een computer? Scan de code met je telefoon om deze pagina te openen en tik op Google Play of App Store.",
       "w_tagBay": "Sorteerpuzzel",
       "w_bayH": "Stapel drie. Verstuur de truck.",
       "w_mprH": "Bezorg voor zonsopgang.",
@@ -1308,7 +1308,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Pequenos jogos mobile, feitos com cuidado",
-        "desc": "A aviisr games cria Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane e Mila. Seis jogos no Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane e Mila (Israel) também no iPhone.",
+        "desc": "A aviisr games cria Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane e Mila. Seis jogos no Google Play, todos também no iPhone (Mila em Israel).",
         "og_title": "aviisr games · Pequenos jogos mobile, feitos com cuidado",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight e Mila."
       },
@@ -1332,7 +1332,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku com dicas que ensinam",
-        "desc": "Ninely: sudoku que explica cada jogada. Baixe no Google Play ou jogue o desafio diário no navegador.",
+        "desc": "Ninely: sudoku que explica cada jogada. Baixe no Google Play ou na App Store ou jogue o desafio diário no navegador.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Dicas inteligentes ensinam a lógica passo a passo, com um novo desafio todo dia."
       },
@@ -1392,7 +1392,7 @@
       "w_ninelyLead": "Dicas inteligentes ensinam a lógica passo a passo, com um novo desafio todo dia.",
       "w_ninelyHub": "Conhecer Ninely",
       "w_ninelyBtn": "Jogar o desafio de hoje",
-      "platformLine": "6 apps no Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) e RayVane também estão na App Store; o outro jogo está só no Android por enquanto.",
+      "platformLine": "6 apps no Google Play e na App Store (Mila: App Store somente em Israel).",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Do app · Dicas inteligentes",
       "w_playKicker": "Jogos de navegador",
@@ -1408,7 +1408,7 @@
       "w_collection": "A coleção",
       "card_tag_ninely": "Puzzle lógico",
       "card_lead_ninely": "Dicas inteligentes ensinam a lógica passo a passo, com um novo desafio todo dia.",
-      "card_status_ninely": "Google Play · Ainda não no iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Jogar o desafio de hoje",
       "card_tag_middle-east-2030": "Simulação política",
       "w_fiction": "Ficção",
@@ -1430,7 +1430,7 @@
       "h1": "Sobre a aviisr games",
       "sub": "Um estúdio independente criando pequenos jogos mobile e explicando como funcionam.",
       "whoH": "Quem somos",
-      "who1": "A aviisr games é um estúdio solo comandado por Avi Israeli. Todos os seis títulos estão no Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane e Mila (App Store Israel) também na App Store.",
+      "who1": "A aviisr games é um estúdio solo comandado por Avi Israeli. Todos os seis títulos estão no Google Play e na App Store (Mila: App Store somente em Israel).",
       "who2": "Os jogos são pequenos de propósito: início rápido e respeito ao seu tempo e privacidade. Este site segue a mesma regra: páginas estáticas, sem contas ou formulários.",
       "whatH": "O que você encontra aqui",
       "what1": "Páginas dos jogos: links verificados, capturas reais e versões de navegador.",
@@ -1451,7 +1451,7 @@
       "w_storeStatus": "Google Play · Ainda não no iPhone · Verificado 2026-11-24",
       "iphoneSoon": "Ainda não no iPhone",
       "tryInBrowser": "Jogar no navegador",
-      "qrText": "No computador? Aponte a câmera do celular para abrir esta página no Google Play.",
+      "qrText": "No computador? Aponte a câmera do celular para abrir esta página e toque em Google Play ou App Store.",
       "w_tagBay": "Triagem",
       "w_bayH": "Empilhe três. Despache o caminhão.",
       "w_mprH": "Entregue antes do amanhecer.",
@@ -1569,7 +1569,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Özenle yapılmış küçük mobil oyunlar",
-        "desc": "aviisr games Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ve Mila'yı geliştirir. Altı oyun Google Play'de; Middle East 2030, Baylight, Morning Paper Route, RayVane ve Mila (İsrail) iPhone'da da var.",
+        "desc": "aviisr games Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ve Mila'yı geliştirir. Altı oyun Google Play'de; hepsi iPhone'da da var (Mila İsrail'de).",
         "og_title": "aviisr games · Özenle yapılmış küçük mobil oyunlar",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight ve Mila."
       },
@@ -1593,7 +1593,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Öğreten ipuçlu sudoku",
-        "desc": "Ninely: her hamleyi açıklayan sudoku. Google Play'den indirin veya tarayıcıda oynayın.",
+        "desc": "Ninely: her hamleyi açıklayan sudoku. Google Play veya App Store'dan indirin veya tarayıcıda oynayın.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Akıllı İpuçları mantığı adım adım öğretir."
       },
@@ -1653,7 +1653,7 @@
       "w_ninelyLead": "Akıllı İpuçları mantığı adım adım öğretir, her gün yeni bir bulmaca sunar.",
       "w_ninelyHub": "Ninely'yi keşfet",
       "w_ninelyBtn": "Günün bulmacasını oyna",
-      "platformLine": "Google Play'de 6 uygulama. Middle East 2030, Baylight, Morning Paper Route, Mila (İsrail) ve RayVane App Store'da da mevcut; diğer oyun şimdilik sadece Android'de, aşağıda tarayıcı önizlemeleri var.",
+      "platformLine": "Google Play ve App Store'da 6 uygulama (Mila: App Store'da yalnızca İsrail), aşağıda tarayıcı önizlemeleri var.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Uygulamadan · Akıllı İpuçları",
       "w_playKicker": "Tarayıcı oyunları",
@@ -1669,7 +1669,7 @@
       "w_collection": "Koleksiyon",
       "card_tag_ninely": "Mantık bulmacası",
       "card_lead_ninely": "Akıllı İpuçları mantığı adım adım öğretir, her gün yeni bir bulmaca sunar.",
-      "card_status_ninely": "Google Play · Henüz iPhone'da değil",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Günün bulmacasını oyna",
       "card_tag_middle-east-2030": "Siyaset simülasyonu",
       "w_fiction": "Kurgu",
@@ -1691,7 +1691,7 @@
       "h1": "aviisr games Hakkında",
       "sub": "Küçük mobil oyunlar yapan ve nasıl çalıştıklarını anlatan bağımsız bir stüdyo.",
       "whoH": "Biz kimiz",
-      "who1": "aviisr games, Avi Israeli tarafından yönetilen tek kişilik bir stüdyodur. Altı oyunun tümü Google Play'de; Middle East 2030, Baylight, Morning Paper Route, RayVane ve Mila (İsrail App Store) App Store'da da yer alır.",
+      "who1": "aviisr games, Avi Israeli tarafından yönetilen tek kişilik bir stüdyodur. Altı oyunun tümü Google Play ve App Store'da (Mila: App Store'da yalnızca İsrail).",
       "who2": "Oyunlar bilerek küçüktür: hızlı başlar, zamanınıza ve gizliliğinize saygı duyar. Bu site de statiktir, hesap veya form gerektirmez.",
       "whatH": "Burada neler var",
       "what1": "Oyun sayfaları: doğrulanmış mağaza bağlantıları, gerçek ekran görüntüleri ve tarayıcı önizlemeleri.",
@@ -1830,7 +1830,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Небольшие мобильные игры, сделанные с заботой",
-        "desc": "aviisr games создаёт Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane и Mila. Шесть игр в Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane и Mila (Израиль) также на iPhone.",
+        "desc": "aviisr games создаёт Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane и Mila. Шесть игр в Google Play, и все они есть на iPhone (Mila - в Израиле).",
         "og_title": "aviisr games · Небольшие мобильные игры, сделанные с заботой",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight и Mila."
       },
@@ -1854,7 +1854,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Судоку с обучающими подсказками",
-        "desc": "Ninely: судоку, объясняющее каждый ход. Скачайте в Google Play или решите ежедневную головоломку в браузере.",
+        "desc": "Ninely: судоку, объясняющее каждый ход. Скачайте в Google Play или App Store или решите ежедневную головоломку в браузере.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Умные подсказки шаг за шагом объясняют логику, каждый день новая головоломка."
       },
@@ -1914,7 +1914,7 @@
       "w_ninelyLead": "Умные подсказки шаг за шагом объясняют логику, каждый день новая головоломка.",
       "w_ninelyHub": "Узнать о Ninely",
       "w_ninelyBtn": "Решить сегодняшнюю задачу",
-      "platformLine": "6 приложений в Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Израиль) и RayVane также есть в App Store; ещё одна игра пока только для Android, с веб-версией ниже.",
+      "platformLine": "6 приложений в Google Play и App Store (Mila в App Store - только в Израиле), с веб-версией ниже.",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Из приложения · Умные подсказки",
       "w_playKicker": "Браузерные игры",
@@ -1930,7 +1930,7 @@
       "w_collection": "Коллекция",
       "card_tag_ninely": "Логическая игра",
       "card_lead_ninely": "Умные подсказки шаг за шагом объясняют логику, каждый день новая головоломка.",
-      "card_status_ninely": "Google Play · Пока нет на iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Решить сегодняшнюю задачу",
       "card_tag_middle-east-2030": "Полит. симулятор",
       "w_fiction": "Вымысел",
@@ -1952,7 +1952,7 @@
       "h1": "О студии aviisr games",
       "sub": "Независимая студия, создающая небольшие мобильные игры и рассказывающая об их устройстве.",
       "whoH": "Кто мы",
-      "who1": "aviisr games - сольная студия Ави Исраэли. Все шесть игр опубликованы в Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane и Mila (App Store Израиля) также доступны в App Store.",
+      "who1": "aviisr games - сольная студия Ави Исраэли. Все шесть игр опубликованы в Google Play и App Store (Mila в App Store - только в Израиле).",
       "who2": "Игры специально небольшие: быстрый старт, уважение ко времени и приватности игрока. Сайт работает так же: статические страницы, без аккаунтов и форм.",
       "whatH": "Что здесь есть",
       "what1": "Страницы игр: проверенные ссылки на магазины, скриншоты и веб-версии.",
@@ -1973,7 +1973,7 @@
       "w_storeStatus": "Google Play · Пока нет на iPhone · Проверено 2026-11-24",
       "iphoneSoon": "Пока нет на iPhone",
       "tryInBrowser": "Играть в браузере",
-      "qrText": "На компьютере? Наведите камеру телефона на код, чтобы открыть эту страницу в Google Play.",
+      "qrText": "На компьютере? Наведите камеру телефона на код, чтобы открыть эту страницу, и нажмите Google Play или App Store.",
       "w_tagBay": "Сортировка",
       "w_bayH": "Собери три. Отправь грузовик.",
       "w_mprH": "Доставь до рассвета.",
@@ -2091,7 +2091,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · 丁寧に作った小さなモバイルゲーム",
-        "desc": "aviisr gamesはNinely、Middle East 2030、Morning Paper Route、Baylight、RayVane、Milaを制作しています。Google Playで6作配信中。Middle East 2030、Baylight、Morning Paper Route、RayVane、Mila（イスラエル）はiPhone版も配信中です。",
+        "desc": "aviisr gamesはNinely、Middle East 2030、Morning Paper Route、Baylight、RayVane、Milaを制作しています。Google Playで6作配信中。すべてiPhone版もあります（Milaはイスラエルのみ）。",
         "og_title": "aviisr games · 丁寧に作った小さなモバイルゲーム",
         "og_desc": "Ninely、Middle East 2030、Morning Paper Route、Baylight、Mila。"
       },
@@ -2115,7 +2115,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · 解き方を学べるナンプレ",
-        "desc": "Ninely：一手ごとに理由を説明する数独パズル。Google Playで入手、またはブラウザで毎日の問題に挑戦できます。",
+        "desc": "Ninely：一手ごとに理由を説明する数独パズル。Google PlayまたはApp Storeで入手、またはブラウザで毎日の問題に挑戦できます。",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "スマートヒントが論理をステップごとに解説。毎日新しい問題が届きます。"
       },
@@ -2175,7 +2175,7 @@
       "w_ninelyLead": "スマートヒントが論理をステップごとに解説。毎日新しい問題が届きます。",
       "w_ninelyHub": "Ninelyを見る",
       "w_ninelyBtn": "今日のパズルを遊ぶ",
-      "platformLine": "Google Playで6アプリ配信中。Middle East 2030、Baylight、Morning Paper Route、Mila（イスラエル）、RayVaneはApp Storeでも配信中。もう1作は現在Android版のみで、下のブラウザ版を試せます。",
+      "platformLine": "Google PlayとApp Storeで6アプリ配信中（MilaのApp Store版はイスラエルのみ）。下のブラウザ版を試せます。",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "アプリより · スマートヒント",
       "w_playKicker": "ブラウザゲーム",
@@ -2191,7 +2191,7 @@
       "w_collection": "コレクション",
       "card_tag_ninely": "論理パズル",
       "card_lead_ninely": "スマートヒントが論理をステップごとに解説。毎日新しい問題が届きます。",
-      "card_status_ninely": "Google Play · iPhone版は準備中",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "今日のパズルを遊ぶ",
       "card_tag_middle-east-2030": "政治シム",
       "w_fiction": "フィクション",
@@ -2213,7 +2213,7 @@
       "h1": "aviisr gamesについて",
       "sub": "小さなモバイルゲームを作り、その仕組みを記すインディースタジオ。",
       "whoH": "私たちについて",
-      "who1": "aviisr gamesはAvi Israeliによる個人スタジオです。全6作をGoogle Playで配信し、Middle East 2030、Baylight、Morning Paper Route、RayVane、Mila（イスラエルApp Store）はApp Storeでも配信しています。",
+      "who1": "aviisr gamesはAvi Israeliによる個人スタジオです。全6作をGoogle PlayとApp Storeで配信しています（MilaのApp Store版はイスラエルのみ）。",
       "who2": "ゲームは意図的に小さく作っています。起動が速く、時間とプライバシーを尊重します。このサイトも静的ページのみでアカウント不要です。",
       "whatH": "このサイトの内容",
       "what1": "ゲームページ：各タイトルのストアリンク、スクリーンショット、ブラウザ版を掲載。",
@@ -2234,7 +2234,7 @@
       "w_storeStatus": "Google Play · iPhone版は準備中 · 2026-11-24確認",
       "iphoneSoon": "iPhone版は準備中",
       "tryInBrowser": "ブラウザで遊ぶ",
-      "qrText": "PCでご覧ですか？スマホのカメラでQRコードを読み取り、Google Playを開けます。",
+      "qrText": "PCでご覧ですか？スマホのカメラでQRコードを読み取ってこのページを開き、Google PlayまたはApp Storeをタップしてください。",
       "w_tagBay": "仕分けパズル",
       "w_bayH": "3つ積んで。トラックを出荷。",
       "w_mprH": "日の出前に届けよう。",
@@ -2352,7 +2352,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · 정성껏 만든 작은 모바일 게임",
-        "desc": "aviisr games는 Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane, Mila를 만듭니다. Google Play에서 6종 출시, Middle East 2030, Baylight, Morning Paper Route, RayVane, Mila(이스라엘)는 iPhone에서도 이용 가능합니다.",
+        "desc": "aviisr games는 Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane, Mila를 만듭니다. Google Play에서 6종 출시, 모두 iPhone에서도 이용 가능합니다(Mila는 이스라엘).",
         "og_title": "aviisr games · 정성껏 만든 작은 모바일 게임",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight, Mila."
       },
@@ -2376,7 +2376,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · 풀이 원리를 알려주는 스도쿠",
-        "desc": "Ninely: 모든 수의 이유를 설명하는 스도쿠. Google Play에서 다운로드하거나 브라우저에서 오늘의 퍼즐을 풀어보세요.",
+        "desc": "Ninely: 모든 수의 이유를 설명하는 스도쿠. Google Play 또는 App Store에서 다운로드하거나 브라우저에서 오늘의 퍼즐을 풀어보세요.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "스마트 힌트가 단계별 논리를 알려주며 매일 새로운 퍼즐이 열립니다."
       },
@@ -2436,7 +2436,7 @@
       "w_ninelyLead": "스마트 힌트가 단계별 논리를 알려주며 매일 새로운 퍼즐이 열립니다.",
       "w_ninelyHub": "Ninely 살펴보기",
       "w_ninelyBtn": "오늘의 퍼즐 풀기",
-      "platformLine": "Google Play에 6개 앱 출시. Middle East 2030, Baylight, Morning Paper Route, Mila(이스라엘), RayVane는 App Store에서도 이용 가능하며, 나머지 1종은 현재 Android 전용입니다.",
+      "platformLine": "Google Play와 App Store에 6개 앱 출시(Mila의 App Store 버전은 이스라엘만 해당).",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "앱 화면 · 스마트 힌트",
       "w_playKicker": "브라우저 게임",
@@ -2452,7 +2452,7 @@
       "w_collection": "컬렉션",
       "card_tag_ninely": "논리 퍼즐",
       "card_lead_ninely": "스마트 힌트가 단계별 논리를 알려주며 매일 새로운 퍼즐이 열립니다.",
-      "card_status_ninely": "Google Play · iPhone 미출시",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "오늘의 퍼즐 풀기",
       "card_tag_middle-east-2030": "정치 시뮬레이션",
       "w_fiction": "픽션",
@@ -2474,7 +2474,7 @@
       "h1": "aviisr games 소개",
       "sub": "작은 모바일 게임을 만들고 그 원리를 기록하는 독립 스튜디오입니다.",
       "whoH": "스튜디오 소개",
-      "who1": "aviisr games는 Avi Israeli가 운영하는 1인 스튜디오입니다. 6개 타이틀 모두 Google Play에 출시되었으며 Middle East 2030, Baylight, Morning Paper Route, RayVane, Mila(이스라엘 App Store)는 App Store에도 있습니다.",
+      "who1": "aviisr games는 Avi Israeli가 운영하는 1인 스튜디오입니다. 6개 타이틀 모두 Google Play와 App Store에 출시되었습니다(Mila의 App Store 버전은 이스라엘만 해당).",
       "who2": "게임은 의도적으로 작고 빠르게 시작하며 플레이어의 시간과 프라이버시를 존중합니다. 웹사이트도 계정이나 양식 없이 정적 페이지로 운영됩니다.",
       "whatH": "제공 콘텐츠",
       "what1": "게임 페이지: 검증된 스토어 링크, 실제 스크린샷 및 브라우저 체험판.",
@@ -2495,7 +2495,7 @@
       "w_storeStatus": "Google Play · iPhone 미출시 · 2026-11-24 확인",
       "iphoneSoon": "iPhone 미출시",
       "tryInBrowser": "브라우저에서 플레이",
-      "qrText": "PC에서 보고 계신가요? 휴대폰 카메라로 QR 코드를 스캔해 Google Play에서 바로 여세요.",
+      "qrText": "PC에서 보고 계신가요? 휴대폰 카메라로 QR 코드를 스캔해 이 페이지를 연 다음 Google Play 또는 App Store를 누르세요.",
       "w_tagBay": "분류 퍼즐",
       "w_bayH": "세 개를 쌓고, 트럭을 보내세요.",
       "w_mprH": "해 뜨기 전에 배달하세요.",
@@ -2613,7 +2613,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · 用心打造的小型手機遊戲",
-        "desc": "aviisr games 製作 Ninely、Middle East 2030、Morning Paper Route、Baylight、RayVane 與 Mila。六款遊戲均已上架 Google Play；Middle East 2030、Baylight、Morning Paper Route、RayVane 與 Mila（以色列）亦支援 iPhone。",
+        "desc": "aviisr games 製作 Ninely、Middle East 2030、Morning Paper Route、Baylight、RayVane 與 Mila。六款遊戲均已上架 Google Play，也都支援 iPhone（Mila 僅限以色列）。",
         "og_title": "aviisr games · 用心打造的小型手機遊戲",
         "og_desc": "Ninely、Middle East 2030、Morning Paper Route、Baylight 與 Mila。"
       },
@@ -2637,7 +2637,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · 會教解法的數獨",
-        "desc": "Ninely：每一步都有邏輯解說的數獨。在 Google Play 下載，或在瀏覽器遊玩每日謎題。",
+        "desc": "Ninely：每一步都有邏輯解說的數獨。在 Google Play 或 App Store 下載，或在瀏覽器遊玩每日謎題。",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "智慧提示一步步教導邏輯，每天都有新謎題。"
       },
@@ -2697,7 +2697,7 @@
       "w_ninelyLead": "智慧提示一步步教導邏輯，每天都有新謎題。",
       "w_ninelyHub": "探索 Ninely",
       "w_ninelyBtn": "遊玩今日謎題",
-      "platformLine": "Google Play 上架 6 款應用。Middle East 2030、Baylight、Morning Paper Route、Mila（以色列）與 RayVane 亦已上架 App Store；另一款目前僅限 Android，下方提供瀏覽器試玩。",
+      "platformLine": "Google Play 與 App Store 上架 6 款應用（Mila 的 App Store 版僅限以色列），下方提供瀏覽器試玩。",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "遊戲實機 · 智慧提示",
       "w_playKicker": "瀏覽器遊戲",
@@ -2713,7 +2713,7 @@
       "w_collection": "遊戲集",
       "card_tag_ninely": "邏輯謎題",
       "card_lead_ninely": "智慧提示一步步教導邏輯，每天都有新謎題。",
-      "card_status_ninely": "Google Play · 尚未上架 iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "遊玩今日謎題",
       "card_tag_middle-east-2030": "政治模擬",
       "w_fiction": "虛構作品",
@@ -2735,7 +2735,7 @@
       "h1": "關於 aviisr games",
       "sub": "製作小型手機遊戲並分享其運作原理的獨立工作室。",
       "whoH": "我們是誰",
-      "who1": "aviisr games 是由 Avi Israeli 經營的一人工作室。全部六款作品均已上架 Google Play；Middle East 2030、Baylight、Morning Paper Route、RayVane 與 Mila（以色列 App Store）亦已上架 App Store。",
+      "who1": "aviisr games 是由 Avi Israeli 經營的一人工作室。全部六款作品均已上架 Google Play 與 App Store（Mila 的 App Store 版僅限以色列）。",
       "who2": "遊戲刻意保持小巧：啟動快速，尊重玩家的時間與隱私。本網站亦採靜態頁面，無須帳號或表單。",
       "whatH": "這裡有什麼",
       "what1": "遊戲專頁：提供經過驗證的商店連結、實機截圖與瀏覽器試玩。",
@@ -2756,7 +2756,7 @@
       "w_storeStatus": "Google Play · 尚未上架 iPhone · 驗證於 2026-11-24",
       "iphoneSoon": "尚未上架 iPhone",
       "tryInBrowser": "在瀏覽器中遊玩",
-      "qrText": "正在使用電腦嗎？用手機相機掃描條碼即可開啟 Google Play 頁面。",
+      "qrText": "正在使用電腦嗎？用手機相機掃描條碼開啟此頁面，再點選 Google Play 或 App Store。",
       "w_tagBay": "分類益智",
       "w_bayH": "堆疊三個，發車出貨。",
       "w_mprH": "在日出前送達。",
@@ -2874,7 +2874,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · 用心打造的小型手机游戏",
-        "desc": "aviisr games 制作 Ninely、Middle East 2030、Morning Paper Route、Baylight、RayVane 与 Mila。六款游戏均已上线 Google Play；Middle East 2030、Baylight、Morning Paper Route、RayVane 与 Mila（以色列）亦支持 iPhone。",
+        "desc": "aviisr games 制作 Ninely、Middle East 2030、Morning Paper Route、Baylight、RayVane 与 Mila。六款游戏均已上线 Google Play，也都支持 iPhone（Mila 仅限以色列）。",
         "og_title": "aviisr games · 用心打造的小型手机游戏",
         "og_desc": "Ninely、Middle East 2030、Morning Paper Route、Baylight 与 Mila。"
       },
@@ -2898,7 +2898,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · 会教解法的数独",
-        "desc": "Ninely：每一步都有逻辑解说的数独。在 Google Play 下载，或在浏览器游玩每日谜题。",
+        "desc": "Ninely：每一步都有逻辑解说的数独。在 Google Play 或 App Store 下载，或在浏览器游玩每日谜题。",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "智能提示一步步教导逻辑，每天都有新谜题。"
       },
@@ -2958,7 +2958,7 @@
       "w_ninelyLead": "智能提示一步步教导逻辑，每天都有新谜题。",
       "w_ninelyHub": "探索 Ninely",
       "w_ninelyBtn": "游玩今日谜题",
-      "platformLine": "Google Play 上架 6 款应用。Middle East 2030、Baylight、Morning Paper Route、Mila（以色列）与 RayVane 亦已上线 App Store；另一款目前仅限 Android，下方提供浏览器试玩。",
+      "platformLine": "Google Play 与 App Store 上架 6 款应用（Mila 的 App Store 版仅限以色列），下方提供浏览器试玩。",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "游戏实机 · 智能提示",
       "w_playKicker": "浏览器游戏",
@@ -2974,7 +2974,7 @@
       "w_collection": "游戏集",
       "card_tag_ninely": "逻辑谜题",
       "card_lead_ninely": "智能提示一步步教导逻辑，每天都有新谜题。",
-      "card_status_ninely": "Google Play · 尚未上线 iPhone",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "游玩今日谜题",
       "card_tag_middle-east-2030": "政治模拟",
       "w_fiction": "虚构作品",
@@ -2996,7 +2996,7 @@
       "h1": "关于 aviisr games",
       "sub": "制作小型手机游戏并分享其运作原理的独立工作室。",
       "whoH": "我们是谁",
-      "who1": "aviisr games 是由 Avi Israeli 经营的一人工作室。全部六款作品均已上线 Google Play；Middle East 2030、Baylight、Morning Paper Route、RayVane 与 Mila（以色列 App Store）亦已上线 App Store。",
+      "who1": "aviisr games 是由 Avi Israeli 经营的一人工作室。全部六款作品均已上线 Google Play 与 App Store（Mila 的 App Store 版仅限以色列）。",
       "who2": "游戏刻意保持小巧：启动快速，尊重玩家的时间与隐私。本网站亦采用静态页面，无需账号或表单。",
       "whatH": "这里有什么",
       "what1": "游戏专页：提供经过验证的商店链接、实机截图与浏览器试玩。",
@@ -3017,7 +3017,7 @@
       "w_storeStatus": "Google Play · 尚未上线 iPhone · 验证于 2026-11-24",
       "iphoneSoon": "尚未上线 iPhone",
       "tryInBrowser": "在浏览器中游玩",
-      "qrText": "正在使用电脑吗？用手机相机扫描二维码即可打开 Google Play 页面。",
+      "qrText": "正在使用电脑吗？用手机相机扫描二维码打开此页面，再点按 Google Play 或 App Store。",
       "w_tagBay": "分类益智",
       "w_bayH": "堆叠三个，发车出货。",
       "w_mprH": "在日出前送达。",
@@ -3135,7 +3135,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Små mobilspel, gjorda med omsorg",
-        "desc": "aviisr games gör Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane och Mila. Sex spel på Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane och Mila (Israel) finns även på iPhone.",
+        "desc": "aviisr games gör Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane och Mila. Sex spel på Google Play, alla även på iPhone (Mila i Israel).",
         "og_title": "aviisr games · Små mobilspel, gjorda med omsorg",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight och Mila."
       },
@@ -3159,7 +3159,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku med smarta ledtrådar",
-        "desc": "Ninely: sudoku som förklarar varje drag. Hämta på Google Play eller spela dagens pussel i webbläsaren.",
+        "desc": "Ninely: sudoku som förklarar varje drag. Hämta på Google Play eller App Store eller spela dagens pussel i webbläsaren.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Smarta ledtrådar lär ut logiken steg för steg, med ett nytt pussel varje dag."
       },
@@ -3219,7 +3219,7 @@
       "w_ninelyLead": "Smarta ledtrådar lär ut logiken steg för steg, med ett nytt pussel varje dag.",
       "w_ninelyHub": "Upptäck Ninely",
       "w_ninelyBtn": "Spela dagens pussel",
-      "platformLine": "6 appar på Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) och RayVane finns även i App Store; det andra spelet är än så länge bara för Android.",
+      "platformLine": "6 appar på Google Play och App Store (Mila: App Store endast i Israel).",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Från appen · Smarta ledtrådar",
       "w_playKicker": "Webbläsarspel",
@@ -3235,7 +3235,7 @@
       "w_collection": "Samlingen",
       "card_tag_ninely": "Logikpussel",
       "card_lead_ninely": "Smarta ledtrådar lär ut logiken steg för steg, med ett nytt pussel varje dag.",
-      "card_status_ninely": "Google Play · Inte på iPhone än",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Spela dagens pussel",
       "card_tag_middle-east-2030": "Politiksim",
       "w_fiction": "Fiktion",
@@ -3257,7 +3257,7 @@
       "h1": "Om aviisr games",
       "sub": "En oberoende studio som gör små mobilspel och berättar hur de fungerar.",
       "whoH": "Vilka vi är",
-      "who1": "aviisr games är en enmansstudio driven av Avi Israeli. Alla sex titlar finns på Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane och Mila (Israel) finns även på App Store.",
+      "who1": "aviisr games är en enmansstudio driven av Avi Israeli. Alla sex titlar finns på Google Play och App Store (Mila: App Store endast i Israel).",
       "who2": "Spelen är små med flit: snabb start och respekt för tid och integritet. Webbplatsen består enbart av statiska sidor utan konton.",
       "whatH": "Vad du hittar här",
       "what1": "Spelsidor: verifierade butikslänkar, skärmbilder och webbversioner.",
@@ -3278,7 +3278,7 @@
       "w_storeStatus": "Google Play · Inte på iPhone än · Verifierad 2026-11-24",
       "iphoneSoon": "Inte på iPhone än",
       "tryInBrowser": "Spela i webbläsaren",
-      "qrText": "På dator? Rikta telefonens kamera mot koden för att öppna sidan på Google Play.",
+      "qrText": "På dator? Rikta telefonens kamera mot koden för att öppna sidan och tryck på Google Play eller App Store.",
       "w_tagBay": "Sorteringspussel",
       "w_bayH": "Stapla tre. Skicka lastbilen.",
       "w_mprH": "Leverera före soluppgången.",
@@ -3396,7 +3396,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Små mobilspil, lavet med omhu",
-        "desc": "aviisr games laver Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane og Mila. Seks spil på Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane og Mila (Israel) også på iPhone.",
+        "desc": "aviisr games laver Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane og Mila. Seks spil på Google Play, alle også på iPhone (Mila i Israel).",
         "og_title": "aviisr games · Små mobilspil, lavet med omhu",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight og Mila."
       },
@@ -3420,7 +3420,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku med smarte hints",
-        "desc": "Ninely: sudoku der forklarer hvert træk. Hent på Google Play eller spil dagens opgave i browseren.",
+        "desc": "Ninely: sudoku der forklarer hvert træk. Hent på Google Play eller App Store eller spil dagens opgave i browseren.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Smarte hints lærer dig logikken trin for trin med en ny opgave hver dag."
       },
@@ -3480,7 +3480,7 @@
       "w_ninelyLead": "Smarte hints lærer dig logikken trin for trin med en ny opgave hver dag.",
       "w_ninelyHub": "Opdag Ninely",
       "w_ninelyBtn": "Spil dagens opgave",
-      "platformLine": "6 apps på Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) og RayVane er også på App Store; det andet spil er indtil videre kun til Android.",
+      "platformLine": "6 apps på Google Play og App Store (Mila: App Store kun i Israel).",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Fra appen · Smarte hints",
       "w_playKicker": "Browserspil",
@@ -3496,7 +3496,7 @@
       "w_collection": "Samlingen",
       "card_tag_ninely": "Logikspil",
       "card_lead_ninely": "Smarte hints lærer dig logikken trin for trin med en ny opgave hver dag.",
-      "card_status_ninely": "Google Play · Ikke på iPhone endnu",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Spil dagens opgave",
       "card_tag_middle-east-2030": "Politiksim",
       "w_fiction": "Fiktion",
@@ -3518,7 +3518,7 @@
       "h1": "Om aviisr games",
       "sub": "Et uafhængigt studie der laver små mobilspil og fortæller hvordan de fungerer.",
       "whoH": "Hvem vi er",
-      "who1": "aviisr games er et enkeltmandsstudie drevet af Avi Israeli. Alle seks titler er på Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane og Mila (Israel) er også i App Store.",
+      "who1": "aviisr games er et enkeltmandsstudie drevet af Avi Israeli. Alle seks titler er på Google Play og App Store (Mila: App Store kun i Israel).",
       "who2": "Spillene er små med vilje: hurtig opstart og respekt for din tid og dit privatliv. Webstedet har kun statiske sider uden konti.",
       "whatH": "Hvad du finder her",
       "what1": "Spilsider: verificerede butiklinks, skærmbilleder og browserversioner.",
@@ -3539,7 +3539,7 @@
       "w_storeStatus": "Google Play · Ikke på iPhone endnu · Verificeret 2026-11-24",
       "iphoneSoon": "Ikke på iPhone endnu",
       "tryInBrowser": "Spil i browseren",
-      "qrText": "På computer? Peg telefonens kamera mod koden for at åbne siden på Google Play.",
+      "qrText": "På computer? Peg telefonens kamera mod koden for at åbne siden, og tryk på Google Play eller App Store.",
       "w_tagBay": "Sorteringsspil",
       "w_bayH": "Stabl tre. Send lastbilen.",
       "w_mprH": "Aflever før solopgang.",
@@ -3657,7 +3657,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Små mobilspill, laget med omtanke",
-        "desc": "aviisr games lager Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane og Mila. Seks spill på Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane og Mila (Israel) finnes også på iPhone.",
+        "desc": "aviisr games lager Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane og Mila. Seks spill på Google Play, alle også på iPhone (Mila i Israel).",
         "og_title": "aviisr games · Små mobilspill, laget med omtanke",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight og Mila."
       },
@@ -3681,7 +3681,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Sudoku med smarte hint",
-        "desc": "Ninely: sudoku som forklarer hvert trekk. Last ned på Google Play eller spill dagens oppgave i nettleseren.",
+        "desc": "Ninely: sudoku som forklarer hvert trekk. Last ned på Google Play eller App Store eller spill dagens oppgave i nettleseren.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Smarte hint lærer deg logikken steg for steg med en ny oppgave hver dag."
       },
@@ -3741,7 +3741,7 @@
       "w_ninelyLead": "Smarte hint lærer deg logikken steg for steg med en ny oppgave hver dag.",
       "w_ninelyHub": "Oppdag Ninely",
       "w_ninelyBtn": "Spill dagens oppgave",
-      "platformLine": "6 apper på Google Play. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) og RayVane er også på App Store; det andre spillet er foreløpig kun for Android.",
+      "platformLine": "6 apper på Google Play og App Store (Mila: App Store kun i Israel).",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Fra appen · Smarte hint",
       "w_playKicker": "Nettleserspill",
@@ -3757,7 +3757,7 @@
       "w_collection": "Samlingen",
       "card_tag_ninely": "Logikkspill",
       "card_lead_ninely": "Smarte hint lærer deg logikken steg for steg med en ny oppgave hver dag.",
-      "card_status_ninely": "Google Play · Ikke på iPhone ennå",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Spill dagens oppgave",
       "card_tag_middle-east-2030": "Politikksim",
       "w_fiction": "Fiksjon",
@@ -3779,7 +3779,7 @@
       "h1": "Om aviisr games",
       "sub": "Et uavhengig studio som lager små mobilspill og forteller hvordan de fungerer.",
       "whoH": "Hvem vi er",
-      "who1": "aviisr games er et enmannsstudio drevet av Avi Israeli. Alle seks titlene er på Google Play; Middle East 2030, Baylight, Morning Paper Route, RayVane og Mila (Israel) er også i App Store.",
+      "who1": "aviisr games er et enmannsstudio drevet av Avi Israeli. Alle seks titlene er på Google Play og App Store (Mila: App Store kun i Israel).",
       "who2": "Spillene er små med vilje: rask oppstart og respekt for din tid og ditt personvern. Nettstedet har bare statiske sider uten kontoer.",
       "whatH": "Hva du finner her",
       "what1": "Spillsider: verifiserte butikklenker, skjermbilder og nettleserversjoner.",
@@ -3800,7 +3800,7 @@
       "w_storeStatus": "Google Play · Ikke på iPhone ennå · Verifisert 2026-11-24",
       "iphoneSoon": "Ikke på iPhone ennå",
       "tryInBrowser": "Spill i nettleseren",
-      "qrText": "På datamaskin? Rett telefonkameraet mot koden for å åpne siden på Google Play.",
+      "qrText": "På datamaskin? Rett telefonkameraet mot koden for å åpne siden, og trykk på Google Play eller App Store.",
       "w_tagBay": "Sorteringsspill",
       "w_bayH": "Stable tre. Send lastebilen.",
       "w_mprH": "Lever før soloppgang.",
@@ -3918,7 +3918,7 @@
     "meta": {
       "index.html": {
         "title": "aviisr games · Pieniä mobiilipelejä huolella tehtynä",
-        "desc": "aviisr games tekee pelit Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ja Mila. Kuusi peliä Google Playssa; Middle East 2030, Baylight, Morning Paper Route, RayVane ja Mila (Israel) myös iPhonelle.",
+        "desc": "aviisr games tekee pelit Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ja Mila. Kuusi peliä Google Playssa, kaikki myös iPhonelle (Mila Israelissa).",
         "og_title": "aviisr games · Pieniä mobiilipelejä huolella tehtynä",
         "og_desc": "Ninely, Middle East 2030, Morning Paper Route, Baylight ja Mila."
       },
@@ -3942,7 +3942,7 @@
       },
       "ninely/index.html": {
         "title": "Ninely: Sudoku & Logic Puzzle · Opettava sudoku",
-        "desc": "Ninely: sudoku, joka selittää jokaisen siirron. Lataa Google Playsta tai pelaa päivän pulmaa selaimessa.",
+        "desc": "Ninely: sudoku, joka selittää jokaisen siirron. Lataa Google Playsta tai App Storesta tai pelaa päivän pulmaa selaimessa.",
         "og_title": "Ninely: Sudoku & Logic Puzzle",
         "og_desc": "Älyvihjeet opettavat logiikan askel askeleelta, uusi pulma joka päivä."
       },
@@ -4002,7 +4002,7 @@
       "w_ninelyLead": "Älyvihjeet opettavat logiikan askel askeleelta, uusi pulma joka päivä.",
       "w_ninelyHub": "Tutustu Ninelyyn",
       "w_ninelyBtn": "Pelaa päivän pulma",
-      "platformLine": "6 sovellusta Google Playssa. Middle East 2030, Baylight, Morning Paper Route, Mila (Israel) ja RayVane ovat myös App Storessa; toinen peli on toistaiseksi vain Androidille.",
+      "platformLine": "6 sovellusta Google Playssa ja App Storessa (Mila: App Store vain Israelissa).",
       "w_heroCaption": "Ninely",
       "w_heroCaptionSub": "Sovelluksesta · Älyvihjeet",
       "w_playKicker": "Selainpelit",
@@ -4018,7 +4018,7 @@
       "w_collection": "Kokoelma",
       "card_tag_ninely": "Logiikkapulma",
       "card_lead_ninely": "Älyvihjeet opettavat logiikan askel askeleelta, uusi pulma joka päivä.",
-      "card_status_ninely": "Google Play · Ei vielä iPhonella",
+      "card_status_ninely": "Google Play & App Store",
       "card_browser_ninely": "Pelaa päivän pulma",
       "card_tag_middle-east-2030": "Politiikkasimulaatio",
       "w_fiction": "Fiktio",
@@ -4040,7 +4040,7 @@
       "h1": "Tietoja: aviisr games",
       "sub": "Itsenäinen studio, joka tekee pieniä mobiilipelejä ja kertoo niiden toiminnasta.",
       "whoH": "Keitä olemme",
-      "who1": "aviisr games on Avi Israelin yhden henkilön studio. Kaikki kuusi peliä ovat Google Playssa; Middle East 2030, Baylight, Morning Paper Route, RayVane ja Mila (Israel) myös App Storessa.",
+      "who1": "aviisr games on Avi Israelin yhden henkilön studio. Kaikki kuusi peliä ovat Google Playssa ja App Storessa (Mila: App Store vain Israelissa).",
       "who2": "Pelit ovat tarkoituksella pieniä: nopea käynnistys sekä ajan ja yksityisyyden kunnioitus. Sivusto toimii staattisilla sivuilla ilman tilejä.",
       "whatH": "Mitä täältä löytyy",
       "what1": "Pelisivut: varmistetut kauppalinkit, kuvakaappaukset ja selainversiot.",
@@ -4061,7 +4061,7 @@
       "w_storeStatus": "Google Play · Ei vielä iPhonella · Varmistettu 2026-11-24",
       "iphoneSoon": "Ei vielä iPhonella",
       "tryInBrowser": "Pelaa selaimessa",
-      "qrText": "Tietokoneella? Osoita koodia puhelimen kameralla avataksesi sivun Google Playssa.",
+      "qrText": "Tietokoneella? Osoita koodia puhelimen kameralla avataksesi sivun ja napauta Google Play tai App Store.",
       "w_tagBay": "Lajittelupulma",
       "w_bayH": "Pinoa kolme. Lähetä rekka.",
       "w_mprH": "Toimita ennen auringonnousua.",

@@ -60,8 +60,7 @@
 
   var AVIISR_STRINGS = {
     'en': {
-      qrText: 'On a computer? Point your phone camera at the code to open this page on your phone, then tap the Google Play button.',
-      iphoneSoon: 'Not on iPhone yet',
+      qrText: 'On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.',
       tryInBrowser: 'Play in your browser',
       heroTitle: 'aviisr games',
       heroSub: 'Independent mobile games studio. Strategy, puzzles, and arcade games crafted for iOS and Android.',
@@ -100,8 +99,7 @@
       actSplit: 'SPLIT'
     },
     'he': {
-      qrText: 'במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על כפתור Google Play.',
-      iphoneSoon: 'עדיין לא ב-iPhone',
+      qrText: 'במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על Google Play או על App Store.',
       tryInBrowser: 'לשחק בדפדפן',
       heroTitle: 'aviisr games',
       heroSub: 'סטודיו עצמאי למשחקי מובייל. אסטרטגיה, פאזלים וארקייד ל-iOS ו-Android.',
@@ -140,8 +138,7 @@
       actSplit: 'פיצול (Split)'
     },
     'ar': {
-      qrText: 'على الكمبيوتر؟ وجّه كاميرا هاتفك نحو الرمز لفتح هذه الصفحة على هاتفك، ثم اضغط زر Google Play.',
-      iphoneSoon: 'ليست على iPhone بعد',
+      qrText: 'على الكمبيوتر؟ وجّه كاميرا هاتفك نحو الرمز لفتح هذه الصفحة على هاتفك، ثم اضغط على Google Play أو App Store.',
       tryInBrowser: 'العب في المتصفح',
       heroTitle: 'aviisr games',
       heroSub: 'استوديو مستقل لألعاب الهواتف المحمولة. ألعاب استراتيجية، ألغاز وأركيد لنظامي iOS و Android.',

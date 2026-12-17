@@ -44,6 +44,20 @@ def platform_lines(games):
     def join_list(items, sep, last):
         return items[0] if len(items) == 1 else sep.join(items[:-1]) + last + items[-1]
 
+    if android_only == 0:
+        # Every game is on both stores; name only the ones limited to Israel on the App Store.
+        only = [g for g in ios_apps if g['appStore'].get('markets') == ['IL']]
+        note = {'en': '', 'he': '', 'ar': ''}
+        if only:
+            note['en'] = f" ({join_list([g['shortTitle'] for g in only], ', ', ' and ')}: App Store in Israel only)"
+            note['he'] = f" ({join_list([g['storeTitle'].split(' · ')[0] for g in only], ', ', ' ו-')}: ב-App Store בישראל בלבד)"
+            note['ar'] = f" ({join_list([g['shortTitle'] for g in only], '، ', ' و')}: على App Store في إسرائيل فقط)"
+        return {
+            'en': f"{gp_live} apps on Google Play and the App Store{note['en']}, with browser previews below.",
+            'he': f"{gp_live} אפליקציות ב-Google Play וב-App Store{note['he']}, עם גרסאות דפדפן להלן.",
+            'ar': f"{gp_live} تطبيقات على Google Play وApp Store{note['ar']}، مع نسخ متصفح أدناه.",
+        }
+
     ios_en = join_list([fmt_ios(g, 'en') for g in ios_apps], ', ', ' and ')
     ios_he = join_list([fmt_ios(g, 'he') for g in ios_apps], ', ', ' ו-')
     ios_ar = join_list([fmt_ios(g, 'ar') for g in ios_apps], '، ', ' و')
@@ -319,7 +333,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now; Middle East 2030, Baylight, Morning Paper Route, RayVane and Mila (Israel) also on iPhone.">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too (Mila in Israel).">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -516,7 +530,6 @@ def render_ninely(reg):
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_guides': 'Strategy guides',
             'w_more': 'More from aviisr games',
-            'iphoneSoon': 'Not on iPhone yet',
         },
         'he': {
             'w_skip': 'דלגו לתוכן',
@@ -530,7 +543,6 @@ def render_ninely(reg):
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_guides': 'מדריכי אסטרטגיה',
             'w_more': 'עוד מ-aviisr games',
-            'iphoneSoon': 'עדיין לא ב-iPhone',
         },
         'ar': {
             'w_skip': 'تخطَّ إلى المحتوى',
@@ -544,7 +556,6 @@ def render_ninely(reg):
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_guides': 'أدلة الاستراتيجيات',
             'w_more': 'المزيد من aviisr games',
-            'iphoneSoon': 'ليست على iPhone بعد',
         },
     }
 
@@ -557,7 +568,7 @@ def render_ninely(reg):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(n["storeTitle"])} · Sudoku with hints that teach</title>
 <link rel="canonical" href="https://aviisrgames.com/ninely/">
-<meta name="description" content="Ninely: Sudoku that explains every move. Get it on Google Play, play the daily puzzle in your browser, or get help and privacy information.">
+<meta name="description" content="Ninely: Sudoku that explains every move. Get it on Google Play or the App Store, play the daily puzzle in your browser, or get help and privacy information.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(n["storeTitle"])}">
 <meta property="og:type" content="website">
@@ -576,12 +587,16 @@ def render_ninely(reg):
   "description": "Sudoku that explains every move. Smart Hints teach the logic step by step, with a new daily puzzle every day.",
   "url": "https://aviisrgames.com/ninely/",
   "genre": ["Puzzle", "Logic"],
-  "gamePlatform": ["Android"],
+  "gamePlatform": ["Android", "iOS"],
   "applicationCategory": "GameApplication",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS",
   "inLanguage": ["en", "he", "ar", "ja", "ko", "de", "fr", "nl", "es", "pt-BR", "zh-TW", "zh-CN", "it", "ru", "sv", "da", "nb", "fi"],
   "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
-  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }}
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.aviisrgames.ninely",
+    "{esc(n["appStore"]["url"])}"
+  ]
 }}
 </script>
 </head>
@@ -609,7 +624,7 @@ def render_ninely(reg):
         <div class="acts">
           <a class="btn" href="play/" data-i18n="w_ninelyBtn">{esc(n["copy"]["en"]["ctaBrowser"])}</a>
           <a class="play-badge" href="{esc(n["hubPlayLink"])}"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="150" height="58"></a>
-          <p class="ios-note" data-i18n="iphoneSoon">Not on iPhone yet</p>
+          <a class="appstore-badge" href="{esc(n["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
       </div>
       <div class="shots">
@@ -626,7 +641,7 @@ def render_ninely(reg):
   <div data-lang="he" lang="he" dir="rtl"><ul class="benefits"><li>רמזים חכמים מסבירים את ההיגיון מאחורי כל צעד, כך שלומדים במקום לנחש.</li><li>תרגול כל טכניקה בתרגילים קצרים ומעקב אחר ההתקדמות.</li><li>אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר.</li></ul></div>
   <div data-lang="ar" lang="ar" dir="rtl"><ul class="benefits"><li>تلميحات ذكية تشرح المنطق وراء كل خطوة، فتتعلّم بدل أن تخمّن.</li><li>تدرّب على كل تقنية في تمارين قصيرة وتابع تقدّمك.</li><li>تحدٍّ يومي جديد وخمسة مستويات، من السهل إلى الخبير.</li></ul></div>
   <ul class="hublinks"><li><a href="play/" data-i18n="tryInBrowser">Play in your browser</a></li><li><a href="strategy/" data-i18n="w_guides">Strategy guides</a></li></ul>
-  <div class="qr-handoff"><img src="/assets/qr/ninely.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap the Google Play button.</p></div>
+  <div class="qr-handoff"><img src="/assets/qr/ninely.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
@@ -755,13 +770,18 @@ def render_mila(reg):
             'grade12Desc': 'צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).',
             'grade3Badge': 'כיתה ג׳',
             'grade3Title': 'אותיות, צלילים ומילים ראשונות',
-            'grade3Desc': 'היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד ומילים ראשונות (Pre-Band I).',
+            'grade3Desc': 'היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.',
             'grade4Badge': 'כיתה ד׳',
             'grade4Title': 'אוצר מילים וסיפורים קצרים',
-            'grade4Desc': 'מילים מרשימת Pre-Band I וסיפורים קצרים להבנת הנקרא, עם הקראה ותרגום לעברית.',
+            'grade4Desc': 'מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.',
             'grade56Badge': 'כיתות ה׳–ו׳',
             'grade56Title': 'אוצר מילים והבנת הנקרא',
-            'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) ואתגר האלופים.',
+            'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.',
+            'newTitle': 'חדש בגרסה 1.5',
+            'new1': 'הכתבה (כיתות ג׳–ו׳): ההורה בוחר 5 עד 10 מילים, הילד או הילדה שומעים כל מילה ומקלידים אותה. מילים שהיו קשות חוזרות בסבב נוסף.',
+            'new2': 'דו״ח להורים: מה הילד מזהה מתוך אפשרויות ומה הוא בונה לבד אחרי שבוע, ופעילות קצרה בבית בשם "שתי דקות יחד".',
+            'new3': 'שיעורי קריאה "מצלילים לקריאה" (כיתות ג׳–ד׳), ובניית משפט על סיפור ואתגר שבועי שההורה מפעיל (כיתות ה׳–ו׳).',
+            'new4': 'התאמה טובה יותר למסכי טאבלט ושיפורי נגישות.',
             'pillarsTitle': 'רכישה חד-פעמית ופרטיות ללא פשרות',
             'pillarsSub': 'במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.',
             'pil1Title': 'בלי פרסומות',
@@ -781,6 +801,8 @@ def render_mila(reg):
             'faq2A': 'לא. כל אוצר המילים, ההקלטות הקוליות והסיפורים שמורים בתוך האפליקציה. ניתן לתרגל ללא רשת.',
             'faq3Q': 'האם אפשר להשתמש בכמה ילדים באותו מכשיר?',
             'faq3A': 'כן. באזור ההורים תוכלו להוסיף פרופיל לכל ילד, עם רצף אימון ודו״ח שבועי נפרד. הרכישה מכסה את כל הילדים במכשיר.',
+            'faq5Q': 'איך עובדת ההכתבה?',
+            'faq5A': 'באזור ההורים בוחרים 5 עד 10 מילים מהמאגר. הילד או הילדה שומעים כל מילה ומקלידים אותה, ומילים שהיו קשות חוזרות בסבב נוסף. ההכתבה זמינה מכיתה ג׳.',
             'faq4Q': 'איך יוצרים קשר אם יש שאלה?',
             'faq4Pre': 'אפשר לכתוב אלינו ישירות לכתובת',
             'faq4Mid': 'או לבקר ב',
@@ -818,13 +840,18 @@ def render_mila(reg):
             'grade12Desc': 'Phonics, ABC letters, and listening to first words with clear pictures (grades 1–2 have no official Ministry word list).',
             'grade3Badge': 'Grade 3',
             'grade3Title': 'Letters, sounds and first words',
-            'grade3Desc': 'English letters, sounds, vowels, and first Pre-Band I vocabulary words.',
+            'grade3Desc': 'English letters, sounds, vowels, first Pre-Band I words, short reading lessons ("From sounds to reading") and dictation.',
             'grade4Badge': 'Grade 4',
             'grade4Title': 'Vocabulary and short stories',
-            'grade4Desc': 'Pre-Band I words and short reading-comprehension stories with read-aloud and Hebrew translation.',
+            'grade4Desc': 'Pre-Band I words, short reading-comprehension stories with read-aloud and Hebrew translation, reading lessons and dictation.',
             'grade56Badge': 'Grades 5–6',
             'grade56Title': 'Vocabulary and reading comprehension',
-            'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories, and the Champions Challenge.',
+            'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories with sentence building, dictation, a weekly challenge that a parent switches on, and the Champions Challenge.',
+            'newTitle': 'New in version 1.5',
+            'new1': 'Dictation (grades 3-6): a parent picks 5 to 10 words, the child hears each word and types it. Words that were hard come back in an extra round.',
+            'new2': 'Parent report: what your child recognizes from choices and what they build on their own a week later, plus a short at-home activity, "Two minutes together".',
+            'new3': 'Reading lessons, "From sounds to reading" (grades 3-4), and sentence building about a story and a parent-enabled weekly challenge (grades 5-6).',
+            'new4': 'Better use of tablet screens and accessibility improvements.',
             'pillarsTitle': 'Fair One-Time Purchase & Privacy',
             'pillarsSub': 'Mila has zero ads, no monthly subscription, and zero third-party trackers.',
             'pil1Title': 'Zero Ads',
@@ -844,6 +871,8 @@ def render_mila(reg):
             'faq2A': 'No. All vocabulary, audio recordings, and stories are stored inside the app so children can practice offline anywhere.',
             'faq3Q': 'Can multiple children use the same device?',
             'faq3A': 'Yes. Inside the Parent Area you can add separate child profiles with individual streaks and weekly reports. The one-time unlock covers every child on the device.',
+            'faq5Q': 'How does dictation work?',
+            'faq5A': 'In the parent area you pick 5 to 10 words from the app\'s word list. The child hears each word and types it, and words that were hard come back in an extra round. Dictation is available from grade 3.',
             'faq4Q': 'How do we reach support?',
             'faq4Pre': 'Email us directly at',
             'faq4Mid': 'or visit the',
@@ -968,6 +997,8 @@ def render_mila(reg):
     }}
     .btn-print-sheet:hover {{ background:var(--accent-dark); text-decoration:none; }}
 
+    .new-list {{ margin:0; padding-inline-start:1.2em; color:var(--muted); }}
+    .new-list li {{ margin-bottom:8px; }}
     .faq-item {{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:12px; }}
     .faq-q {{ font-weight:800; color:var(--accent-dark); margin-bottom:6px; }}
     .faq-a {{ color:var(--muted); }}
@@ -1053,9 +1084,19 @@ def render_mila(reg):
       <h2 id="h-curr" data-i18n="curriculumTitle">התאמה לכיתות א׳–ו׳ ורשימות משרד החינוך</h2>
       <p class="section-sub" data-i18n="curriculumDesc">באפליקציה 1,270 מילים בארבע רמות. מכיתה ג׳ מתרגלים גם מילים לפי רשימות משרד החינוך Pre-Band I ו-Band I. מילה אינה קשורה למשרד החינוך.</p>
       <div class="grade-item"><div class="grade-badge" data-i18n="grade12Badge">כיתות א׳–ב׳</div><div class="grade-desc"><h3 data-i18n="grade12Title">אנגלית בעל פה וללא קריאה</h3><p data-i18n="grade12Desc">צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד ומילים ראשונות (Pre-Band I).</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I וסיפורים קצרים להבנת הנקרא, עם הקראה ותרגום לעברית.</p></div></div>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) ואתגר האלופים.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.</p></div></div>
+    </section>
+
+    <section class="wrap band" id="whatsnew" aria-labelledby="h-new">
+      <h2 id="h-new" data-i18n="newTitle">{esc(translations["he"]["newTitle"])}</h2>
+      <ul class="new-list">
+        <li data-i18n="new1">{esc(translations["he"]["new1"])}</li>
+        <li data-i18n="new2">{esc(translations["he"]["new2"])}</li>
+        <li data-i18n="new3">{esc(translations["he"]["new3"])}</li>
+        <li data-i18n="new4">{esc(translations["he"]["new4"])}</li>
+      </ul>
     </section>
 
     <section class="wrap band" id="family" aria-labelledby="h-family">
@@ -1083,6 +1124,7 @@ def render_mila(reg):
       <div class="faq-item"><div class="faq-q" data-i18n="faq1Q">{esc(translations["he"]["faq1Q"])}</div><div class="faq-a" data-i18n="faq1A">{esc(translations["he"]["faq1A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq2Q">{esc(translations["he"]["faq2Q"])}</div><div class="faq-a" data-i18n="faq2A">{esc(translations["he"]["faq2A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq3Q">{esc(translations["he"]["faq3Q"])}</div><div class="faq-a" data-i18n="faq3A">{esc(translations["he"]["faq3A"])}</div></div>
+      <div class="faq-item"><div class="faq-q" data-i18n="faq5Q">{esc(translations["he"]["faq5Q"])}</div><div class="faq-a" data-i18n="faq5A">{esc(translations["he"]["faq5A"])}</div></div>
       <div class="faq-item"><div class="faq-q" data-i18n="faq4Q">{esc(translations["he"]["faq4Q"])}</div><div class="faq-a"><span data-i18n="faq4Pre">{esc(translations["he"]["faq4Pre"])}</span> <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a> <span data-i18n="faq4Mid">{esc(translations["he"]["faq4Mid"])}</span> <a href="support/" data-i18n="faq4Support">{esc(translations["he"]["faq4Support"])}</a>.</div></div>
     </section>
   </main>
@@ -1615,7 +1657,7 @@ def render_paper_route(reg):
     </ul>
   </div>
   <ul class="hublinks"><li><a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
-  <div class="qr-handoff"><img src="/assets/qr/paper-route.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap the Google Play button.</p></div>
+  <div class="qr-handoff"><img src="/assets/qr/paper-route.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
@@ -2369,7 +2411,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play, with Middle East 2030, Baylight, Morning Paper Route, RayVane and Mila (on the App Store in Israel) also available on the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store (Mila is on the App Store in Israel only): Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2378,7 +2420,7 @@ def render_about(reg):
             'what4': 'Devlog notes: short notes on how we generate puzzles, verify browser solvers and design game rules.',
             'what5': 'Printable worksheets: free Hebrew and English flashcards and practice sheets for Mila learners, with matched answer keys.',
             'adsH': 'Advertising and privacy',
-            'adsP': 'Our mobile games on Google Play (and Middle East 2030 and Baylight on the App Store) are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
+            'adsP': 'Our mobile games on Google Play and the App Store are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
             'contactH': 'Contact',
             'contactP': 'Questions, bug reports, corrections to a guide, or business enquiries are all welcome. Tell us the page or app, your device and what happened. We reply by email.',
         },
@@ -2388,7 +2430,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play, כאשר Middle East 2030, Baylight, Morning Paper Route, RayVane ומילה (ב-App Store בישראל) זמינות גם ב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store (מילה ב-App Store בישראל בלבד): Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2407,7 +2449,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play، كما تتوفر Middle East 2030 وBaylight وMorning Paper Route وRayVane وميلا (في إسرائيل) على App Store أيضاً: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store (ميلا على App Store في إسرائيل فقط): Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',

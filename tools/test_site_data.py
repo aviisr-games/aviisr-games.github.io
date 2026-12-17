@@ -65,6 +65,7 @@ class SiteDataTests(unittest.TestCase):
 
     def test_no_app_store_link_anywhere_and_statuses_say_none(self):
         expected_ios = {
+            'ninely': ('6824055538', ['IL', 'US'], 'apps.apple.com/app/id6824055538'),
             'baylight': ('6826672657', ['IL', 'US'], 'apps.apple.com/app/id6826672657'),
             'mila': ('6827490842', ['IL'], 'apps.apple.com/il/app/id6827490842'),
             'middle-east-2030': ('6820597256', ['IL', 'US'], 'apps.apple.com/app/middle-east-2030/id6820597256'),
@@ -85,8 +86,9 @@ class SiteDataTests(unittest.TestCase):
     def test_store_availability_claims_consistent_without_blanket_denial(self):
         self.assertNotIn('Our games are not on the App Store yet', HOME)
         self.assertNotIn('המשחקים שלנו עדיין לא ב-App Store', HOME)
-        self.assertIn('Baylight, Morning Paper Route, Mila (Israel) and RayVane', HOME)
-        self.assertIn('the other game is Android-only for now', HOME)
+        self.assertIn('6 apps on Google Play and the App Store (Mila: App Store in Israel only)', HOME)
+        self.assertNotIn('Android-only', HOME)
+        self.assertNotIn('Not on the App Store yet.</p>', HOME)
         self.assertNotIn('(IL, US)', HOME)
         about = (ROOT / 'about/index.html').read_text(encoding='utf-8')
         self.assertIn('App Store in Israel', about)

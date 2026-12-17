@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hidden Pairs in Sudoku: Locked Twins Explained | Ninely</title>
-<meta name="description" content="Master Hidden Pairs in Sudoku. Learn how to identify two digits restricted to two cells among extra candidates and strip them clean. Interactive diagram.">
+<title>Hidden Pairs in Sudoku: Examples and Practice | Ninely</title>
+<meta name="description" content="Learn hidden pairs in Sudoku with a worked example, then try a practice puzzle with a step-by-step solution.">
 <link rel="canonical" href="https://aviisrgames.com/ninely/strategy/hidden-pairs/">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Hidden Pairs in Sudoku: Locked Twins Explained | Ninely">
+<meta property="og:title" content="Hidden Pairs in Sudoku: Examples and Practice | Ninely">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aviisrgames.com/ninely/strategy/hidden-pairs/">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/ninely.jpg">
-<meta property="og:description" content="Master Hidden Pairs in Sudoku. Learn how to identify two digits restricted to two cells among extra candidates and strip them clean. Interactive diagram.">
+<meta property="og:description" content="Learn hidden pairs in Sudoku with a worked example, then try a practice puzzle with a step-by-step solution.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://partner.googleadservices.com https://*.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com https:; object-src 'none'; base-uri 'self'; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://*.google.com https://*.adtrafficquality.google; connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google;">
@@ -21,7 +21,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Hidden Pairs in Sudoku: Locked Twins Explained",
+  "headline": "Hidden Pairs in Sudoku: Examples and Practice",
   "description": "Learn how two digits that appear in only two cells of a unit lock those spots and eliminate extraneous candidates.",
   "url": "https://aviisrgames.com/ninely/strategy/hidden-pairs/",
   "author": { "@type": "Person", "name": "Avi Israeli", "email": "aviisr@aviisrgames.com" },
@@ -40,7 +40,7 @@
     <header>
       <h1>Hidden Pairs in Sudoku: Finding Locked Twins in Crowded Units</h1>
       <div class="guide-meta">
-        By <strong>Avi Israeli</strong> · Worked boards verified by Ninely solver check · Updated November 2026
+        By <strong>Avi Israeli</strong> · Worked boards verified by Ninely solver check · Updated December 2026
       </div>
     </header>
 
@@ -174,6 +174,58 @@
     <div class="guide-section">
       <h2>Practice routine</h2>
       <p>Pick one box on a mid-difficulty grid. Write down, for each missing digit, the list of cells that can take it, then underline any two digits whose lists match. Do this for a single box per puzzle until the counting becomes automatic, then extend it to rows and columns.</p>
+    </div>
+
+    <div class="guide-section" id="practice">
+      <h2>Hidden Pairs practice puzzle (with solution)</h2>
+      <p>Try one yourself. This puzzle has one solution. No single is available at the start, and there is no naked pair to help you, so the first move needs a hidden pair. Write in the candidates, find the pair, and place your first digit. Then open the solution to check.</p>
+      <div class="diagram-board" role="img" aria-label="Practice Sudoku board with 45 given digits. The next item has the same board as text.">
+        <div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">4</div>
+        <div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">7</div><div class="diagram-cell"></div><div class="diagram-cell fixed">9</div><div class="diagram-cell"></div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell fixed">8</div>
+        <div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">4</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div>
+        <div class="diagram-cell"></div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell fixed">6</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">5</div>
+        <div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">5</div><div class="diagram-cell"></div><div class="diagram-cell fixed">1</div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">2</div>
+        <div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell"></div><div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">2</div><div class="diagram-cell"></div><div class="diagram-cell fixed">7</div><div class="diagram-cell"></div><div class="diagram-cell fixed">6</div>
+        <div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">6</div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">7</div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">8</div><div class="diagram-cell fixed">9</div>
+        <div class="diagram-cell fixed">7</div><div class="diagram-cell fixed">9</div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">8</div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">6</div><div class="diagram-cell"></div><div class="diagram-cell"></div>
+        <div class="diagram-cell fixed">3</div><div class="diagram-cell fixed">8</div><div class="diagram-cell fixed">4</div><div class="diagram-cell fixed">1</div><div class="diagram-cell fixed">6</div><div class="diagram-cell fixed">9</div><div class="diagram-cell fixed">5</div><div class="diagram-cell fixed">2</div><div class="diagram-cell fixed">7</div>
+      </div>
+      <details class="practice-details">
+        <summary>Board as text (to copy or print)</summary>
+        <pre>. . . | 2 . . | . . 4
+4 7 . | 9 . 5 | 2 . 8
+. . 2 | 4 . . | . . .
+. 2 . | 6 . . | . . 5
+. . . | 5 . 1 | . . 2
+. . . | 3 2 . | 7 . 6
+2 6 1 | 7 5 3 | 4 8 9
+7 9 5 | 8 4 2 | 6 . .
+3 8 4 | 1 6 9 | 5 2 7</pre>
+      </details>
+      <details class="practice-details">
+        <summary>Hint</summary>
+        <p>Look at <strong>Box 3</strong>, the top right box. Where can 5 and 7 go?</p>
+      </details>
+      <details class="practice-details">
+        <summary>Solution, step by step</summary>
+        <ol>
+          <li><strong>Find the pair.</strong> Box 3 still needs a 5 and a 7. Row 2, Column 7 and Column 9 already contain both digits. Only <code>R1C8</code> and <code>R3C8</code> are left for them, so <code>&#123;5, 7&#125;</code> is the hidden pair.</li>
+          <li><strong>Clear the two cells.</strong> Both cells started with <code>&#123;1, 3, 5, 6, 7, 9&#125;</code>. Remove 1, 3, 6 and 9 from each, and keep only 5 and 7.</li>
+          <li><strong>Place the singles.</strong> In Box 3, 6 now fits only in <code>R2C8</code>. With 6 used in Row 2, <code>R2C3</code> is <strong>3</strong>, and then <code>R2C5</code> is <strong>1</strong>.</li>
+          <li><strong>Finish.</strong> Singles solve the rest of the grid.</li>
+        </ol>
+        <p><strong>Finished grid:</strong></p>
+        <pre>8 1 6 | 2 3 7 | 9 5 4
+4 7 3 | 9 1 5 | 2 6 8
+9 5 2 | 4 8 6 | 1 7 3
+1 2 8 | 6 7 4 | 3 9 5
+6 3 7 | 5 9 1 | 8 4 2
+5 4 9 | 3 2 8 | 7 1 6
+2 6 1 | 7 5 3 | 4 8 9
+7 9 5 | 8 4 2 | 6 3 1
+3 8 4 | 1 6 9 | 5 2 7</pre>
+        <p>Want the mirror technique next? Try the <a href="../naked-pairs/#practice">naked pairs practice puzzle</a>.</p>
+      </details>
     </div>
 
     <div class="practice-cta">

@@ -1206,8 +1206,8 @@ BAYLIGHT_STRINGS = [
     ('b_q1b', 'Nothing is lost. Undo is free twice at first, then once after ads start, or restart the level.',
      'שום דבר לא אובד. ביטול חינם פעמיים בהתחלה, ואחר כך פעם אחת אחרי שהפרסומות מתחילות, או שאפשר להתחיל את השלב מחדש.'),
     ('b_q2h', 'Ads.', 'פרסומות.'),
-    ('b_q2b', 'After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads.',
-     'אחרי עמדה 5: באנר קטן במסך התוצאה, אף פעם לא בזמן המשחק. אחרי עמדה 15: מדי פעם פרסומת במסך מלא אחרי "הבא", אף פעם לא בהפעלה הראשונה ולפחות שלוש דקות בין פרסומת לפרסומת. סרטונים אופציונליים לבונוסים, וסרטון אופציונלי אחד כדי להמשיך ריצה בשעת השיא. הרכישה ״בלי פרסומות״ בחנות מסירה את הבאנר ואת הפרסומות במסך מלא.'),
+    ('b_q2b', 'After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads. The Captain\'s Bundle does the same.',
+     'אחרי עמדה 5: באנר קטן במסך התוצאה, אף פעם לא בזמן המשחק. אחרי עמדה 15: מדי פעם פרסומת במסך מלא אחרי "הבא", אף פעם לא בהפעלה הראשונה ולפחות שלוש דקות בין פרסומת לפרסומת. סרטונים אופציונליים לבונוסים, וסרטון אופציונלי אחד כדי להמשיך ריצה בשעת השיא. הרכישה ״בלי פרסומות״ בחנות מסירה את הבאנר ואת הפרסומות במסך מלא. חבילת הקפטן עושה את אותו הדבר.'),
     ('b_q3h', 'I want to stop the usage data.', 'אני רוצה להפסיק את שליחת נתוני השימוש.'),
     ('b_q3a', 'Turn off ', 'כבו את '),
     ('b_q3s', 'Settings > Share usage data', 'הגדרות > שיתוף נתוני שימוש'),
@@ -1228,6 +1228,8 @@ BAYLIGHT_STRINGS = [
      'אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשאר במכשיר. מדף "מיוחדות" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים.'),
     ('b_about2c', 'From Bay 4 some bays show an optional goal, such as keeping a pallet spot free, clearing without Undo, shipping one color first or clearing without a booster. A goal never fails a bay and gives no reward. Some bays also hide a gift parcel tied with a ribbon: clear that bay and you find a postcard in your depot.',
      'מעמדה 4 בחלק מהעמדות מופיעה מטרה אופציונלית, למשל להשאיר מקום פנוי על המשטח, לנקות בלי ביטול, לשלוח קודם משאית בצבע מסוים או לנקות בלי בוסטר. מטרה לא מכשילה עמדה ולא נותנת פרס. בחלק מהעמדות מסתתרת גם חבילת מתנה קשורה בסרט: מנקים את העמדה ומקבלים גלויה במחסן.'),
+    ('b_about2d', 'Chapters 4 and 5 (Bays 61 to 100) add sealed crates: a crate with a wax seal opens only after you ship the truck in the seal\'s color first. Daily, Rush Hour and Specials now sit together in one Harbor hub, with your depot a tap away, and you can pick the sky, dock and lights of your harbor. Two optional supporter packs, Harbor Supporter and Captain\'s Bundle, are entirely your choice.',
+     'בפרקים 4 ו-5 (עמדות 61 עד 100) מופיעים ארגזים חתומים: ארגז עם חותם שעווה נפתח רק אחרי ששולחים קודם את המשאית בצבע החותם. היומי, שעת השיא והמיוחדות נמצאים עכשיו יחד במרכז אחד, והמחסן במרחק הקשה, ואפשר לבחור שמיים, רציף ותאורה למראה של הרציף שלכם. שתי חבילות תמיכה אופציונליות, חבילת התומך וחבילת הקפטן, הן בחירה שלכם לגמרי.'),
     ('b_about3', 'A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.',
      'כמה הרגלים מקלים על השלבים. הסתכלו על תור החבילות הבאות לפני שאתם מקישים, והחליטו לאן תלכנה שתיים או שלוש החבילות הבאות. שמרו עמדה אחת לצבע שאתם רואים הכי הרבה. השתמשו במשטח כדי להחנות חבילה רק כשזה משפר את המהלך הבא, כי הוא משאב מוגבל, ועמדה שנתקעה קשה יותר להחזיר מעמדה שהשארתם פנויה.'),
     ('b_about4', 'Accessibility shaped the design from the start. Turn on Shape marks in Settings and every color carries its own pattern, so players with color blindness can tell parcels apart by shape alone. Nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.',
@@ -1432,6 +1434,7 @@ def render_baylight(reg):
     <p {a("b_about2")}>{tx("b_about2")}</p>
     <p {a("b_about2b")}>{tx("b_about2b")}</p>
     <p {a("b_about2c")}>{tx("b_about2c")}</p>
+    <p {a("b_about2d")}>{tx("b_about2d")}</p>
     <p {a("b_about3")}>{tx("b_about3")}</p>
     <p {a("b_about4")}>{tx("b_about4")}</p>
     <p><span {a("b_about5a")}>{tx("b_about5a")}</span><a href="dock/" {a("b_about5b")}>{tx("b_about5b")}</a><span {a("b_about5c")}>{tx("b_about5c")}</span><a href="tips/" {a("b_about5d")}>{tx("b_about5d")}</a><span {a("b_about5e")}>{tx("b_about5e")}</span></p>

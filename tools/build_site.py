@@ -777,17 +777,17 @@ def render_mila(reg):
             'grade56Badge': 'כיתות ה׳–ו׳',
             'grade56Title': 'אוצר מילים והבנת הנקרא',
             'grade56Desc': 'מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.',
-            'newTitle': 'חדש בגרסה 1.6',
-            'new1': 'כיתות א׳–ב׳: הרמזים, מילות העידוד וסיום האימון מוקראים בקול בעברית, כך שגם ילדים שעוד לא קוראים מבינים מה לעשות.',
-            'new2': 'אימון מלא יותר: 10 תרגילים בכיתות א׳–ב׳, 12 בכיתות ג׳–ד׳ ו־14 בכיתות ה׳–ו׳. מילה שנענתה רק אחרי רמז חוזרת לחזרה מוקדם יותר.',
-            'new3': 'הכתבה: מילה שנשמעת אותו דבר, כמו two ו־too, נחשבת נכונה עם הסבר קצר, והמקלדת ב־Android כבר לא מציעה את המילה.',
-            'new4': 'דו״ח ההורים נשאר מדויק גם אחרי הרבה אימונים, ושיפורי נגישות לקוראי מסך.',
+            'newTitle': 'חדש בגרסה 1.7.3',
+            'new1': 'יותר מילים חדשות: באימון היומי יש לפחות 2 מילים חדשות, ורק כשמצטברות הרבה חזרות מתרגלים קודם את מה שכבר למדנו.',
+            'new2': 'מילה שאין לה תרגיל כתיבה נחשבת למילה שנלמדה אחרי תשובות נכונות ב-4 ימים שונים.',
+            'new3': 'בהשלמת משפט, המילה החסרה כבר לא נשמעת לפני התשובה. אין יותר תמונות כפולות באותה שאלה, וההקראה נעצרת כשעוברים הלאה.',
+            'new4': 'ההתקדמות מוגנת יותר כשנגמר המקום במכשיר, ותיקונים למכשירים ישנים.',
             'pillarsTitle': 'רכישה חד-פעמית ופרטיות ללא פשרות',
             'pillarsSub': 'במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.',
             'pil1Title': 'בלי פרסומות',
             'pil1Desc': 'אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.',
             'pil2Title': 'רכישה חד-פעמית (₪49.90)',
-            'pil2Desc': 'מתחילים בחינם (20 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.',
+            'pil2Desc': 'מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.',
             'pil3Title': 'פרטיות מלאה במכשיר',
             'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.',
             'privacyLink': 'לקריאת מדיניות הפרטיות המלאה של מילה ←',
@@ -847,17 +847,17 @@ def render_mila(reg):
             'grade56Badge': 'Grades 5–6',
             'grade56Title': 'Vocabulary and reading comprehension',
             'grade56Desc': 'Band I words, sentence completion, 54 illustrated short stories with sentence building, dictation, a weekly challenge that a parent switches on, and the Champions Challenge.',
-            'newTitle': 'New in version 1.6',
-            'new1': 'Grades 1-2: hints, encouragement and the end of practice are read aloud in Hebrew, so children who cannot read yet know what to do.',
-            'new2': 'More practice: 10 items in grades 1-2, 12 in grades 3-4 and 14 in grades 5-6. A word answered only after a hint comes back for review sooner.',
-            'new3': 'Dictation: a word that sounds the same, like two and too, counts as right with a short note, and the Android keyboard no longer suggests the word.',
-            'new4': 'The parent report stays accurate after many sessions, plus screen-reader improvements.',
+            'newTitle': 'New in version 1.7.3',
+            'new1': 'More new words: daily practice brings at least 2 new words, and pauses them only when many reviews are waiting.',
+            'new2': 'Words with no spelling exercise are mastered after correct answers on 4 different days.',
+            'new3': 'In sentence completion, the missing word is no longer spoken before the answer. No more repeated pictures in one question, and speech stops when you move on.',
+            'new4': 'Progress is better protected when the device runs out of space, plus fixes for older devices.',
             'pillarsTitle': 'Fair One-Time Purchase & Privacy',
             'pillarsSub': 'Mila has zero ads, no monthly subscription, and zero third-party trackers.',
             'pil1Title': 'Zero Ads',
             'pil1Desc': 'No pop-ups, no video ads, and no cross-promotion to other studio games.',
             'pil2Title': 'One-Time Purchase (₪49.90)',
-            'pil2Desc': 'Start free (20 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.',
+            'pil2Desc': 'Start free (10 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.',
             'pil3Title': 'On-Device Privacy',
             'pil3Desc': 'Practice stays on your device (and optional iCloud/Android backup). Purchases are verified with the store without sending practice data to our servers.',
             'privacyLink': 'Read Mila’s full privacy policy →',
@@ -1104,7 +1104,7 @@ def render_mila(reg):
       <p class="section-sub" data-i18n="pillarsSub">במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.</p>
       <div class="grid-3">
         <div class="card"><h3 data-i18n="pil1Title">בלי פרסומות</h3><p data-i18n="pil1Desc">אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.</p></div>
-        <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪49.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (20 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
+        <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪49.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
         <div class="card"><h3 data-i18n="pil3Title">פרטיות מלאה במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.</p></div>
       </div>
       <p style="margin-top:16px;"><a href="privacy/" data-i18n="privacyLink">לקריאת מדיניות הפרטיות המלאה של מילה ←</a></p>

@@ -85,7 +85,7 @@ class StoreLinksAndCounterTests(unittest.TestCase):
         """Scans EVERY *.html in the repo, not only allowlisted folders (legacy casino ids bit us)."""
         known = {'com.aviisrgames.ninely', 'com.aviisrgames.middleeast2030',
                  'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
-                 'com.aviisrgames.beamwise'}
+                 'com.aviisrgames.beamwise', 'com.aviisrgames.pagetease'}
         allowed_apple = {'6826672657', '6827490842', '6820597256', '6821652517', '6834879632', '6839730838', '6824055538'}
         problems = []
         for path in ROOT.rglob('*.html'):

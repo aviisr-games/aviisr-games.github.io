@@ -1883,6 +1883,7 @@ def render_rayvane(reg):
       <li>Daily Shot: a fresh puzzle every day</li>
       <li>Night Shift mode</li>
       <li>14 languages, including Hebrew and Arabic</li>
+      <li>Plays full screen on iPad and Android tablets, with a layout made for bigger screens</li>
       <li>Free to play on Android and iPhone</li>
     </ul>
   </div>
@@ -1895,6 +1896,7 @@ def render_rayvane(reg):
       <li>Daily Shot: חידה חדשה בכל יום</li>
       <li>מצב Night Shift</li>
       <li>14 שפות, כולל עברית וערבית</li>
+      <li>משחקים במסך מלא ב-iPad ובטאבלטים של Android, עם פריסה שנבנתה למסכים גדולים</li>
       <li>חינם לשחק ב-Android וב-iPhone</li>
     </ul>
   </div>
@@ -1907,6 +1909,7 @@ def render_rayvane(reg):
       <li>Daily Shot: لغز جديد كل يوم</li>
       <li>وضع Night Shift</li>
       <li>14 لغة، منها العبرية والعربية</li>
+      <li>تُلعب بملء الشاشة على iPad وأجهزة Android اللوحية، بتصميم مخصّص للشاشات الأكبر</li>
       <li>مجانية اللعب على Android وiPhone</li>
     </ul>
   </div>

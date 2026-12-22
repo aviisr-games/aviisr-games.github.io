@@ -7,10 +7,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class AppAdsRecordsTests(unittest.TestCase):
     def test_seller_record_count_is_unchanged(self):
-        """Only comment lines may change; the seller records are pinned (1,157 on 2026-11-19; 1,158 on 2026-11-27 after Unity's missing playdigo.com 1965 line)."""
+        """Only comment lines may change; the seller records are pinned (1,157 on 2026-11-19; 1,158 on 2026-11-27 after Unity's missing playdigo.com 1965 line; 1,159 on 2026-12-20 after Liftoff's liftoff.ai DIRECT line, owner-approved)."""
         lines = (ROOT / 'app-ads.txt').read_text(encoding='utf-8').splitlines()
         records = [l for l in lines if re.search(r',\s*(DIRECT|RESELLER)\b', l) and not l.lstrip().startswith('#')]
-        self.assertEqual(len(records), 1158)
+        self.assertEqual(len(records), 1159)
 
     def test_header_lists_current_apps(self):
         first = (ROOT / 'app-ads.txt').read_text(encoding='utf-8').splitlines()[0]

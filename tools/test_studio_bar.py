@@ -39,7 +39,7 @@ class StudioBarTests(unittest.TestCase):
         self.assertIn('<h1 data-i18n="title">Ninely: Daily Web Sudoku</h1>', html)
         for title in ('Ninely: Daily Web Sudoku', 'Ninely: סודוקו יומי בדפדפן', 'Ninely: سودوكو يومي على الويب'):
             self.assertEqual(html.count(f'title: "{title}"'), 1, title)
-        self.assertIn('renderDateLabel();\n    }', html)
+        self.assertIn('refreshBoardA11y();\n      renderDateLabel();\n      renderResult();\n', html)
         for word in ('Daily Puzzle', 'החידה היומית', 'لغز اليوم'):
             self.assertIn(f"daily: '{word}'", html)
 

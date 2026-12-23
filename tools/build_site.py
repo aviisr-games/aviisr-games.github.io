@@ -1564,7 +1564,7 @@ def render_baylight(reg):
 
 
 # Set to True (and rebuild) only once version 2.0.1 is live in both stores.
-MPR_WHATS_NEW_201 = False
+MPR_WHATS_NEW_201 = True
 
 
 def render_paper_route(reg):

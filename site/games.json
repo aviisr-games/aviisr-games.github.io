@@ -36,7 +36,7 @@
       "kind": "og",
       "sourceType": "site",
       "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
-      "sha256": "ef08daec83b5699b378e81d3aa8814c5112c7917b6b7b342d8c633546bc30ab9"
+      "sha256": "85c58bc8fda6a3b590aeb69e3447c6061dc00d682e0a8b9f08e46c6a17c7c9b6"
     },
     {
       "path": "assets/og/note-ninely-daily-puzzle.jpg",
@@ -790,33 +790,33 @@
             "src": "assets/screens/paper-route-1.webp",
             "width": 480,
             "height": 960,
-            "origin": "Google Play frame 1 (com.aviisr.paperroute)",
+            "origin": "2.0.1 store screenshot 01-deliver at 1:2 (com.aviisr.paperroute)",
             "alt": {
-              "en": "Deliver the morning paper: steer with one thumb, throw with the other",
-              "he": "חלקו את עיתון הבוקר: נווטו באגודל אחת וזרקו בשנייה",
-              "ar": "وزّع صحيفة الصباح: قُد بإبهام وارمِ بالآخر"
+              "en": "Throw the paper into the mailbox: steer with one thumb, throw with the other",
+              "he": "זרקו את העיתון לתיבת הדואר: היגוי באגודל אחד, זריקה באגודל השני",
+              "ar": "ارمِ الصحيفة في صندوق البريد: قُد بإبهام واحد وارمِ بالإبهام الآخر"
             }
           },
           {
             "src": "assets/screens/paper-route-2.webp",
             "width": 480,
             "height": 960,
-            "origin": "Google Play frame 2 (com.aviisr.paperroute)",
+            "origin": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute), 8 towns shown",
             "alt": {
-              "en": "Dodge dogs, cars and drones, with something new every day of the week",
-              "he": "התחמקו מכלבים, מכוניות ורחפנים, עם אתגר חדש בכל יום בשבוע",
-              "ar": "تفادَ الكلاب والسيارات والطائرات المسيرة مع تحدٍّ جديد كل يوم"
+              "en": "Ride ten towns: London, Tokyo, New York, Tel Aviv and more",
+              "he": "רכבו בעשר עיירות: לונדון, טוקיו, ניו יורק, תל אביב ועוד",
+              "ar": "اركب في عشر بلدات: لندن وطوكيو ونيويورك وتل أبيب وغيرها"
             }
           },
           {
             "src": "assets/screens/paper-route-3.webp",
             "width": 480,
             "height": 960,
-            "origin": "Google Play frame 3 (com.aviisr.paperroute)",
+            "origin": "2.0.1 store screenshot 06-hazards at 1:2 (com.aviisr.paperroute)",
             "alt": {
-              "en": "Ride four living cities: London, Tokyo, New York and San Francisco",
-              "he": "רכבו בארבע ערים חיות: לונדון, טוקיו, ניו יורק וסן פרנסיסקו",
-              "ar": "قُد في أربع مدن نابضة بالحياة: لندن وطوكيو ونيويورك وسان فرانسيسكو"
+              "en": "Dodge dogs, cars and drones: something new every day of the week",
+              "he": "התחמקו מכלבים, ממכוניות ומרחפנים: משהו חדש בכל יום בשבוע",
+              "ar": "تفادَ الكلاب والسيارات والطائرات المسيّرة: شيء جديد في كل يوم من الأسبوع"
             }
           }
         ]
@@ -840,22 +840,22 @@
           "path": "assets/screens/paper-route-1.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "Google Play frame 1 (com.aviisr.paperroute)",
-          "sha256": "3ae7c92d9ff31abafd20562c24aea46e9e3fa5c263fcfc64c4528c1db24b2ed8"
+          "source": "2.0.1 store screenshot 01-deliver at 1:2 (com.aviisr.paperroute)",
+          "sha256": "87f03fa449e54aac1b1b6561d4b820bc132b68122d659fdbdcc83b78d3bd6b93"
         },
         {
           "path": "assets/screens/paper-route-2.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "Google Play frame 2 (com.aviisr.paperroute)",
-          "sha256": "8256aebd54ea4645180f1d7e6a1e803fe6d79a4adaf0ca657a3ffd8cde6b98db"
+          "source": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute), 8 towns shown",
+          "sha256": "175192f30e7eb41b7f1ba24692cb9e3183659ad45dc83115192f430dff99ca3e"
         },
         {
           "path": "assets/screens/paper-route-3.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "Google Play frame 3 (com.aviisr.paperroute)",
-          "sha256": "582e560afb3813dfca1862909e497bbef1248d38820eb0c30f5a3c42bee9267d"
+          "source": "2.0.1 store screenshot 06-hazards at 1:2 (com.aviisr.paperroute)",
+          "sha256": "59de4eaaad3197c68ddd47b0a6e60b5aa5caeca6529670c677131ad706b14628"
         }
       ],
       "inAppLanguages": [

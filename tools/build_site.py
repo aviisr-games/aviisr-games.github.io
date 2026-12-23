@@ -360,7 +360,6 @@ def render_home(reg):
   "logo": "https://aviisrgames.com/favicon.svg",
   "email": "aviisr@aviisrgames.com",
   "sameAs": [
-    "https://play.google.com/store/apps/developer?id=Aviisr",
     "https://www.youtube.com/@aviisrgames"
   ]
 }}
@@ -384,7 +383,7 @@ def render_home(reg):
     <h1 id="h-hero"><span data-i18n="w_heroStart">A little more</span><br><em data-i18n="w_heroAccent">logic.</em></h1>
     <p class="lead" data-i18n="w_ninelyLead">{esc(ninely["copy"]["en"]["lead"])}</p>
     <div class="actions">
-      <a class="action" href="{esc(ninely["hub"])}" data-i18n="w_ninelyHub">{esc(ninely["copy"]["en"]["ctaHub"])}</a>
+      <a class="action" href="{esc(ninely["hub"])}"><span data-i18n="w_ninelyHub">{esc(ninely["copy"]["en"]["ctaHub"])}</span></a>
       <a class="action action-secondary" href="{esc(ninely["browser"])}" data-i18n="w_ninelyBtn">{esc(ninely["copy"]["en"]["ctaBrowser"])}</a>
     </div>
     <p class="note" data-i18n="platformLine">{esc(lines["en"])}</p>
@@ -525,7 +524,7 @@ def render_ninely(reg):
             'w_tagNinely': n['copy']['en']['tag'],
             'w_ninelyH': n['copy']['en']['headline'],
             'w_ninelyBtn': n['copy']['en']['ctaBrowser'],
-            'w_storeStatus': f'{n["copy"]["en"]["storeStatus"]} · Verified {n["verifiedOn"]}',
+            'w_storeStatus': n['copy']['en']['storeStatus'],
             'w_meH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_guides': 'Strategy guides',
@@ -538,7 +537,7 @@ def render_ninely(reg):
             'w_tagNinely': n['copy']['he']['tag'],
             'w_ninelyH': n['copy']['he']['headline'],
             'w_ninelyBtn': n['copy']['he']['ctaBrowser'],
-            'w_storeStatus': f'{n["copy"]["he"]["storeStatus"]} · אומת {n["verifiedOn"]}',
+            'w_storeStatus': n['copy']['he']['storeStatus'],
             'w_meH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_guides': 'מדריכי אסטרטגיה',
@@ -551,7 +550,7 @@ def render_ninely(reg):
             'w_tagNinely': n['copy']['ar']['tag'],
             'w_ninelyH': n['copy']['ar']['headline'],
             'w_ninelyBtn': n['copy']['ar']['ctaBrowser'],
-            'w_storeStatus': f'{n["copy"]["ar"]["storeStatus"]} · {n["verifiedOn"]}',
+            'w_storeStatus': n['copy']['ar']['storeStatus'],
             'w_meH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_guides': 'أدلة الاستراتيجيات',
@@ -620,7 +619,7 @@ def render_ninely(reg):
         <p class="lead" data-lang="en" lang="en">{esc(n["copy"]["en"]["hubLead"])}</p>
         <p class="lead" data-lang="he" lang="he" dir="rtl">{esc(n["copy"]["he"]["hubLead"])}</p>
         <p class="lead" data-lang="ar" lang="ar" dir="rtl">{esc(n["copy"]["ar"]["hubLead"])}</p>
-        <p class="note" data-i18n="w_storeStatus">{esc(hub_translations["en"]["w_storeStatus"])}</p>
+        <p class="note" data-i18n="w_storeStatus" data-verified="{esc(n["verifiedOn"])}">{esc(hub_translations["en"]["w_storeStatus"])}</p>
         <div class="acts">
           <a class="btn" href="play/" data-i18n="w_ninelyBtn">{esc(n["copy"]["en"]["ctaBrowser"])}</a>
           <a class="play-badge" href="{esc(n["hubPlayLink"])}"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="150" height="58"></a>
@@ -659,7 +658,7 @@ def render_ninely(reg):
 <h2>Ads and privacy</h2>
 <p>Choose personalized or non-personalized ads in <b>Settings</b>. You see the same number of ads either way. Usage statistics can be turned off in <b>Settings</b>. See the <a href="privacy.html">privacy policy</a>.</p>
 <h2>Purchases</h2>
-<p>Bought Remove Ads or VIP on another device or after reinstalling? Use <b>Settings &gt; Restore purchases</b>.</p>
+<p>Bought Ninely Pro (or, in earlier versions, Remove Ads or VIP) on another device or after reinstalling? Use <b>Settings &gt; Restore purchases</b>.</p>
     </div>
     <div data-lang="he" lang="he" dir="rtl">
 <p>שאלות, תקלות או רעיונות? כתבו לנו:</p>
@@ -668,7 +667,7 @@ def render_ninely(reg):
 <h2>פרסומות ופרטיות</h2>
 <p>אפשר לבחור פרסומות מותאמות או לא מותאמות ב<b>הגדרות</b>. מספר הפרסומות זהה בכל מקרה. את סטטיסטיקת השימוש אפשר לכבות ב<b>הגדרות</b>. פרטים ב<a href="privacy.html#he">מדיניות הפרטיות</a>.</p>
 <h2>רכישות</h2>
-<p>קנית הסרת פרסומות או VIP במכשיר אחר או לפני התקנה מחדש? <b>הגדרות &gt; שחזור רכישות</b>.</p>
+<p>קנית Ninely Pro (או, בגרסאות קודמות, הסרת פרסומות או VIP) במכשיר אחר או לפני התקנה מחדש? <b>הגדרות &gt; שחזור רכישות</b>.</p>
     </div>
     <div data-lang="ar" lang="ar" dir="rtl">
 <p>أسئلة أو مشكلات أو أفكار؟ راسلنا:</p>
@@ -677,7 +676,7 @@ def render_ninely(reg):
 <h2>الإعلانات والخصوصية</h2>
 <p>اختر إعلانات مخصصة أو غير مخصصة من <b>الإعدادات</b>. عدد الإعلانات هو نفسه في الحالتين. ويمكن إيقاف إحصائيات الاستخدام من <b>الإعدادات</b>. التفاصيل في <a href="privacy.html#ar">سياسة الخصوصية</a>.</p>
 <h2>المشتريات</h2>
-<p>اشتريت إزالة الإعلانات أو VIP على جهاز آخر أو قبل إعادة التثبيت؟ <b>الإعدادات &gt; استعادة المشتريات</b>.</p>
+<p>اشتريت Ninely Pro (أو «إزالة الإعلانات» أو VIP في الإصدارات السابقة) على جهاز آخر أو قبل إعادة التثبيت؟ <b>الإعدادات &gt; استعادة المشتريات</b>.</p>
     </div>
   </section>
   <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-about">
@@ -752,8 +751,7 @@ def render_mila(reg):
             'milaHeroStart': 'מילה: אפליקציה ללימוד',
             'milaHeroAccent': 'אנגלית לילדים',
             'milaHeroLead': m['copy']['he']['lead'],
-            'storeStatus': f'{m["copy"]["he"]["storeStatus"]} · אומת {m["verifiedOn"]}',
-            'iconOriginNote': m['assets']['iconGapNote']['he'],
+            'storeStatus': m['copy']['he']['storeStatus'],
             'appStoreLabel': 'App Store (ישראל / Israel)',
             'screenCap1': story_shot['alt']['he'],
             'screenCap2': home_shot['alt']['he'],
@@ -786,7 +784,7 @@ def render_mila(reg):
             'pillarsSub': 'במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.',
             'pil1Title': 'בלי פרסומות',
             'pil1Desc': 'אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.',
-            'pil2Title': 'רכישה חד-פעמית (₪49.90)',
+            'pil2Title': 'רכישה חד-פעמית (₪69.90)',
             'pil2Desc': 'מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.',
             'pil3Title': 'פרטיות מלאה במכשיר',
             'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.',
@@ -822,8 +820,7 @@ def render_mila(reg):
             'milaHeroStart': 'Mila: an English app',
             'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
-            'storeStatus': f'{m["copy"]["en"]["storeStatus"]} · Verified {m["verifiedOn"]}',
-            'iconOriginNote': m['assets']['iconGapNote']['en'],
+            'storeStatus': m['copy']['en']['storeStatus'],
             'appStoreLabel': 'App Store (ישראל / Israel)',
             'screenCap1': story_shot['alt']['en'],
             'screenCap2': home_shot['alt']['en'],
@@ -856,7 +853,7 @@ def render_mila(reg):
             'pillarsSub': 'Mila has zero ads, no monthly subscription, and zero third-party trackers.',
             'pil1Title': 'Zero Ads',
             'pil1Desc': 'No pop-ups, no video ads, and no cross-promotion to other studio games.',
-            'pil2Title': 'One-Time Purchase (₪49.90)',
+            'pil2Title': 'One-Time Purchase (₪69.90)',
             'pil2Desc': 'Start free (10 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.',
             'pil3Title': 'On-Device Privacy',
             'pil3Desc': 'Practice stays on your device (and optional iCloud/Android backup). Purchases are verified with the store without sending practice data to our servers.',
@@ -946,7 +943,6 @@ def render_mila(reg):
     h1 em {{ font-style:normal; color:var(--accent); }}
     .lead {{ margin:16px 0 0; font-size:clamp(1.08rem,1.5vw,1.25rem); max-width:40ch; }}
     .store-status {{ margin:12px 0 0; font-size:.9rem; font-weight:700; color:var(--accent-dark); }}
-    .icon-note {{ margin:8px 0 0; font-size:.84rem; color:var(--muted); max-width:48ch; }}
     .actions {{ display:flex; flex-wrap:wrap; gap:12px 14px; align-items:center; margin-top:20px; }}
     .appstore-badge {{
       display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:10px 18px; border-radius:8px;
@@ -1042,8 +1038,7 @@ def render_mila(reg):
         <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store ישראל" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
         <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
-        <p class="store-status" data-i18n="storeStatus">{esc(translations["he"]["storeStatus"])}</p>
-        <p class="icon-note" data-i18n="iconOriginNote">{esc(m["assets"]["iconGapNote"]["he"])}</p>
+        <p class="store-status" data-i18n="storeStatus" data-verified="{esc(m["verifiedOn"])}">{esc(translations["he"]["storeStatus"])}</p>
         <div class="actions">
           <a class="appstore-badge" href="{esc(m["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="הורדה ב-App Store (ישראל)">
             {appstore_svg(20)}
@@ -1104,7 +1099,7 @@ def render_mila(reg):
       <p class="section-sub" data-i18n="pillarsSub">במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.</p>
       <div class="grid-3">
         <div class="card"><h3 data-i18n="pil1Title">בלי פרסומות</h3><p data-i18n="pil1Desc">אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.</p></div>
-        <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪49.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
+        <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪69.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
         <div class="card"><h3 data-i18n="pil3Title">פרטיות מלאה במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.</p></div>
       </div>
       <p style="margin-top:16px;"><a href="privacy/" data-i18n="privacyLink">לקריאת מדיניות הפרטיות המלאה של מילה ←</a></p>
@@ -1172,7 +1167,6 @@ def render_mila(reg):
 # Baylight hub: every visible string, English (static HTML) and Hebrew (AviisrI18n page table).
 # Hebrew uses the game's own Hebrew terms (Localization/he.txt): bay = עמדה, dock = רציף, pallet = משטח,
 # parcels = חבילות, Undo = ביטול, Next = הבא, No Ads = בלי פרסומות, Settings = הגדרות.
-BAYLIGHT_META_CAMPAIGN = 'baylight_meta_pilot_001_il'
 BAYLIGHT_STRINGS = [
     ('w_skip', 'Skip to content', 'דילוג לתוכן'),
     ('w_games', 'Games', 'משחקים'),
@@ -1180,8 +1174,8 @@ BAYLIGHT_STRINGS = [
     ('w_lang', 'Language', 'שפה'),
     ('w_tagBay', 'Sorting puzzle', 'פאזל מיון'),
     ('w_bayH', 'Match colors. Ship the truck.', 'התאימו צבעים. שלחו את המשאית.'),
-    ('b_note', 'Google Play & App Store · Verified {verified}',
-     'חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android. נבדק ב-{verified_he}'),
+    ('b_note', 'Google Play & App Store',
+     'חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android.'),
     ('b_dockCta', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
     ('b_ben1', 'No timers, no lives, no pressure: a calm puzzle you play with one thumb.',
      'בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.'),
@@ -1286,11 +1280,9 @@ def render_baylight(reg):
             f'<img src="/{esc(sib["assets"]["icon"])}" alt="" width="{sib["assets"]["iconWidth"]}" height="{sib["assets"]["iconHeight"]}">'
             f'<span><b>{esc(sib["storeTitle"])}</b><span data-i18n="{key}">{esc(sib["copy"]["en"]["headline"])}</span></span></a></li>'
         )
-    verified = b['verifiedOn']
-    y, m, d = verified.split('-')
-    fill = {'verified': verified, 'verified_he': f'{int(d)}.{int(m)}.{y}', 'ninely': siblings[0]['copy']['en']['headline'], 'mpr': siblings[1]['copy']['en']['headline']}
+    fill = {'ninely': siblings[0]['copy']['en']['headline'], 'mpr': siblings[1]['copy']['en']['headline']}
     S = {k: (en.format(**fill) if '{' in en else en, he.format(**fill) if '{' in he else he) for k, en, he in BAYLIGHT_STRINGS}
-    assert S['b_note'][0] == f'{b["copy"]["en"]["storeStatus"]} · Verified {verified}'
+    assert S['b_note'][0] == b['copy']['en']['storeStatus']
 
     def a(key):
         return f'data-i18n="{key}"'
@@ -1311,7 +1303,9 @@ def render_baylight(reg):
         return ',\n'.join(f'      {k}: {json.dumps(v, ensure_ascii=False)}' for k, v in d.items())
 
     attrs_js = json.dumps(attrs, ensure_ascii=False)
-    early_he = """<script>
+    # English page only (localized copies drop it). Hebrew when the URL asks (?lang / #he), else the stored
+    # choice (this page's, then the site-wide one), else a Hebrew browser. Campaign parameters are kept.
+    early_he = """<script data-early-lang>
 (function () {
   try {
     var d = document.documentElement, p = new URLSearchParams(location.search), h = location.hash.replace(/^#/, '');
@@ -1319,21 +1313,19 @@ def render_baylight(reg):
     var explicit = (q && ok.test(q)) || ok.test(h);
     var nav = String(navigator.language || '').toLowerCase();
     var stored = null;
-    try { stored = localStorage.getItem('aviisr_lang'); } catch (e) {}
-    var campaign = p.get('utm_source') === 'meta' && p.get('utm_campaign') === '%s';
-    if (!explicit && (campaign || (!stored && /^(he|iw)(-|$)/.test(nav)))) {
-      p.set('lang', 'he');
-      try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
-      q = 'he';
-    }
+    try { stored = localStorage.getItem('aviisr_lang_en_page') || localStorage.getItem('aviisr_lang'); } catch (e) {}
     var lang = ok.test(q || '') ? q : (ok.test(h) ? h : (ok.test(stored || '') ? stored : (/^(he|iw)(-|$)/.test(nav) ? 'he' : 'en')));
     if (lang === 'he') {
+      if (!explicit) {
+        p.set('lang', 'he');
+        try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
+      }
       d.lang = 'he'; d.dir = 'rtl'; d.classList.add('i18n-wait');
       document.addEventListener('DOMContentLoaded', function () { d.classList.remove('i18n-wait'); });
     }
   } catch (e) {}
 })();
-</script>""" % BAYLIGHT_META_CAMPAIGN
+</script>"""
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1390,7 +1382,7 @@ def render_baylight(reg):
         <div class="id"><img src="/{esc(b["assets"]["icon"])}" alt="" width="{b["assets"]["iconWidth"]}" height="{b["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(b["storeTitle"])}</h1></div>
         <p class="hl" data-i18n="w_bayH">{esc(b["copy"]["en"]["headline"])}</p>
         <p class="lead" data-i18n="baylightDesc">{esc(b["copy"]["en"]["lead"])}</p>
-        <p class="note" {a("b_note")}>{tx("b_note")}</p>
+        <p class="note" {a("b_note")} data-verified="{esc(b["verifiedOn"])}">{tx("b_note")}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(b["hubPlayLink"])}"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="150" height="58"></a>
           <a class="appstore-badge" href="{esc(b["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
@@ -1515,7 +1507,7 @@ def render_paper_route(reg):
             'w_tagMpr': p['copy']['en']['tag'],
             'w_mprH': p['copy']['en']['headline'],
             'mprDesc': p['copy']['en']['lead'],
-            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Verified {p["verifiedOn"]}',
+            'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_more': 'More from aviisr games',
@@ -1530,7 +1522,7 @@ def render_paper_route(reg):
             'w_tagMpr': p['copy']['he']['tag'],
             'w_mprH': p['copy']['he']['headline'],
             'mprDesc': p['copy']['he']['lead'],
-            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · אומת {p["verifiedOn"]}',
+            'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_more': 'עוד מ-aviisr games',
@@ -1545,7 +1537,7 @@ def render_paper_route(reg):
             'w_tagMpr': p['copy']['ar']['tag'],
             'w_mprH': p['copy']['ar']['headline'],
             'mprDesc': p['copy']['ar']['lead'],
-            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · {p["verifiedOn"]}',
+            'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_more': 'المزيد من aviisr games',
@@ -1612,7 +1604,7 @@ def render_paper_route(reg):
         <div class="id"><img src="/{esc(p["assets"]["icon"])}" alt="" width="{p["assets"]["iconWidth"]}" height="{p["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(p["storeTitle"])}</h1></div>
         <p class="hl" data-i18n="w_mprH">{esc(p["copy"]["en"]["headline"])}</p>
         <p class="lead" data-i18n="mprDesc">{esc(p["copy"]["en"]["lead"])}</p>
-        <p class="note" data-i18n="w_storeStatus">{esc(translations["en"]["w_storeStatus"])}</p>
+        <p class="note" data-i18n="w_storeStatus" data-verified="{esc(p["verifiedOn"])}">{esc(translations["en"]["w_storeStatus"])}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="Morning Paper Route" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Morning Paper Route" width="150" height="58"></a>
           <a class="appstore-badge" href="{esc(p["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Morning Paper Route on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
@@ -1634,7 +1626,7 @@ def render_paper_route(reg):
       <li>Mailbox or porch, combos, wheelie throws, close calls, window bonuses and a bonus run at the end of each day</li>
       <li>3 stars per day, personal bests, daily missions, and a week that loops at a higher speed</li>
       <li>Cosmetics earned with in-game coins only</li>
-      <li>Throw-path preview, one-handed and left-handed controls, haptics, Reduced Motion, 11 languages</li>
+      <li>Throw-path preview, one-handed and left-handed controls, haptics, Reduced Motion, 14 languages</li>
     </ul>
   </div>
   <div data-lang="he" lang="he" dir="rtl" class="about">
@@ -1645,7 +1637,7 @@ def render_paper_route(reg):
       <li>תיבת דואר או מרפסת, קומבואים, זריקות בזמן רכיבה על גלגל אחד, חמיקות בקושי, בונוסי חלונות וסבב בונוס בסוף כל יום</li>
       <li>3 כוכבים בכל יום, שיאים אישיים, משימות יומיות, ושבוע שחוזר על עצמו במהירות גבוהה יותר</li>
       <li>פריטי עיצוב שמרוויחים במטבעות המשחק בלבד</li>
-      <li>תצוגה מקדימה של מסלול הזריקה, שליטה ביד אחת ומצב לשמאליים, רטט, הפחתת תנועה, 11 שפות</li>
+      <li>תצוגה מקדימה של מסלול הזריקה, שליטה ביד אחת ומצב לשמאליים, רטט, הפחתת תנועה, 14 שפות</li>
     </ul>
   </div>
   <div data-lang="ar" lang="ar" dir="rtl" class="about">
@@ -1656,7 +1648,7 @@ def render_paper_route(reg):
       <li>صندوق بريد أو شرفة، وسلاسل متتالية، ورميات أثناء رفع العجلة، ونجاة بشق الأنفس، ومكافآت النوافذ، وجولة مكافأة في نهاية كل يوم</li>
       <li>3 نجوم في كل يوم، وأفضل نتائجك الشخصية، ومهام يومية، وأسبوع يتكرر بسرعة أعلى</li>
       <li>عناصر تجميلية تُكسب بعملات اللعبة فقط</li>
-      <li>معاينة مسار الرمي، وتحكم بيد واحدة ووضع لمستخدمي اليد اليسرى، واهتزاز لمسي، وتقليل الحركة، و11 لغة</li>
+      <li>معاينة مسار الرمي، وتحكم بيد واحدة ووضع لمستخدمي اليد اليسرى، واهتزاز لمسي، وتقليل الحركة، و14 لغة</li>
     </ul>
   </div>
   <ul class="hublinks"><li><a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
@@ -1766,7 +1758,7 @@ def render_rayvane(reg):
             'w_tagRv': p['copy']['en']['tag'],
             'w_rvH': p['copy']['en']['headline'],
             'rvDesc': p['copy']['en']['lead'],
-            'w_storeStatus': f'{p["copy"]["en"]["storeStatus"]} · Verified {p["verifiedOn"]}',
+            'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_more': 'More from aviisr games',
@@ -1781,7 +1773,7 @@ def render_rayvane(reg):
             'w_tagRv': p['copy']['he']['tag'],
             'w_rvH': p['copy']['he']['headline'],
             'rvDesc': p['copy']['he']['lead'],
-            'w_storeStatus': f'{p["copy"]["he"]["storeStatus"]} · אומת {p["verifiedOn"]}',
+            'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_more': 'עוד מ-aviisr games',
@@ -1796,7 +1788,7 @@ def render_rayvane(reg):
             'w_tagRv': p['copy']['ar']['tag'],
             'w_rvH': p['copy']['ar']['headline'],
             'rvDesc': p['copy']['ar']['lead'],
-            'w_storeStatus': f'{p["copy"]["ar"]["storeStatus"]} · {p["verifiedOn"]}',
+            'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_more': 'المزيد من aviisr games',
@@ -1863,7 +1855,7 @@ def render_rayvane(reg):
         <div class="id"><img src="/{esc(p["assets"]["icon"])}" alt="" width="{p["assets"]["iconWidth"]}" height="{p["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(p["storeTitle"])}</h1></div>
         <p class="hl" data-i18n="w_rvH">{esc(p["copy"]["en"]["headline"])}</p>
         <p class="lead" data-i18n="rvDesc">{esc(p["copy"]["en"]["lead"])}</p>
-        <p class="note" data-i18n="w_storeStatus">{esc(translations["en"]["w_storeStatus"])}</p>
+        <p class="note" data-i18n="w_storeStatus" data-verified="{esc(p["verifiedOn"])}">{esc(translations["en"]["w_storeStatus"])}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="RayVane" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: RayVane" width="150" height="58"></a>
           <a class="appstore-badge" href="{esc(p["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download RayVane on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
@@ -2067,7 +2059,7 @@ def render_me2030_en(reg):
         <p class="hl">{esc(me["copy"]["en"]["headline"])}</p>
         <p class="lead">Pick one of eight capitals, take the chair, and govern one month at a time through a term of six to eight months. Each month one decision is enough (a second is optional), then one tap prints the morning paper and tomorrow's front page shows what your choices did.</p>
         <p class="lead">New players get a short guided first term that ends at their first paper, and every finished term builds a career: Rising Leader, Negotiator, Strategist, Veteran, Statesman.</p>
-        <p class="note">Google Play &amp; App Store - Verified {esc(me["verifiedOn"])}</p>
+        <p class="note" data-verified="{esc(me["verifiedOn"])}">Google Play &amp; App Store</p>
         <div class="acts">
           <a class="btn" href="briefing/">Play the 3-month briefing</a>
           <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
@@ -2198,7 +2190,7 @@ def render_me2030_he(reg):
         <p class="hl">{esc(me["copy"]["he"]["headline"])}</p>
         <p class="lead">בחרו אחת משמונה בירות, שבו בכיסא המנהיג והובילו את המדינה חודש אחר חודש לאורך קדנציה מלאה. בכל חודש מספיקה החלטה אחת (השנייה רשות), ואז הקשה אחת מדפיסה את עיתון הבוקר, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
         <p class="lead">שחקנים חדשים מקבלים קדנציה ראשונה מודרכת וקצרה שמסתיימת בעיתון הראשון, וכל קדנציה שמסתיימת בונה קריירה: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p>
-        <p class="note"><bdi>Google Play</bdi> ו-<bdi>App Store</bdi> - אומת {esc(me["verifiedOn"])}</p>
+        <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> ו-<bdi>App Store</bdi></p>
         <div class="acts">
           <a class="btn" href="/middle-east-2030/briefing/">שחקו בתדרוך המשברים</a>
           <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-iw.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
@@ -2329,7 +2321,7 @@ def render_me2030_ar(reg):
         <p class="hl">{esc(me["copy"]["ar"]["headline"])}</p>
         <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
         <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مُرشَدة تنتهي بالصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
-        <p class="note"><bdi>Google Play</bdi> و<bdi>App Store</bdi> - تم التحقق في {esc(me["verifiedOn"])}</p>
+        <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> و<bdi>App Store</bdi></p>
         <div class="acts">
           <a class="btn" href="/middle-east-2030/briefing/">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
           <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-ar.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
@@ -2516,7 +2508,7 @@ def render_about(reg):
 
   <section class="card" data-en-only lang="en" dir="ltr">
     <h2>Languages and reading</h2>
-    <p>Several games ship in many languages, including right-to-left Hebrew and Arabic: RayVane in 14 languages and Morning Paper Route in 11. Mila is written for Hebrew-speaking children learning English. This website is available in English, Hebrew and Arabic, with more languages on the home page, and its layout mirrors correctly for right-to-left reading.</p>
+    <p>Several games ship in many languages, including right-to-left Hebrew and Arabic: RayVane and Morning Paper Route in 14 languages each. Mila is written for Hebrew-speaking children learning English. This website is available in English, Hebrew and Arabic, with more languages on the home page, and its layout mirrors correctly for right-to-left reading.</p>
     <p>Our <a href="../notes/">studio notes</a> are written in plain language for anyone curious about how a puzzle is built, and we try to state limits as well as strengths. If a guide is wrong or a level seems impossible, tell us and we will check it. You can read how we approach <a href="../accessibility/">accessibility</a> and find press facts on the <a href="../press/">press page</a>.</p>
   </section>
 
@@ -2609,6 +2601,7 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/">Morning Paper Route: Bike Game</a></li>
       <li><a href="../baylight/">Baylight: Parcel Sort Puzzle</a></li>
+      <li><a href="../rayvane/">RayVane: Light Puzzle</a></li>
       <li><a href="../mila/support/" lang="he" dir="rtl">מילה · Mila (תמיכה בעברית)</a></li>
     </ul>
   </section>
@@ -2638,7 +2631,7 @@ def render_support(reg):
     <h2>Help for each game</h2>
     <p>Each game has its own page with store links, and most have a short help section. These are the questions people ask most often, and where the answers are.</p>
     <ul>
-      <li><a href="../ninely/"><b>Ninely</b></a>: purchases, ads and usage statistics are explained on the game page. If you bought Remove Ads or VIP on another device or before a reinstall, open Settings and tap Restore purchases. New to sudoku? The <a href="../ninely/strategy/">strategy guides</a> and the <a href="../ninely/play/">browser warmup</a> are free to read and play.</li>
+      <li><a href="../ninely/"><b>Ninely</b></a>: purchases, ads and usage statistics are explained on the game page. If you bought Ninely Pro (or, in earlier versions, Remove Ads or VIP) on another device or before a reinstall, open Settings and tap Restore purchases. New to sudoku? The <a href="../ninely/strategy/">strategy guides</a> and the <a href="../ninely/play/">browser warmup</a> are free to read and play.</li>
       <li><a href="../middle-east-2030/support/"><b>Middle East 2030</b></a>: its own support page covers restoring purchases and offline play. The <a href="../middle-east-2030/guide/">strategy guide</a> explains the monthly decisions, and the <a href="../middle-east-2030/briefing/">3-month briefing</a> is a short sample you can play in your browser.</li>
       <li><a href="../paper-route/"><b>Morning Paper Route</b></a>: the game page answers questions about ads, Remove ads, restoring purchases, personalized ads and offline play, and shows where to use Report an ad in Settings.</li>
       <li><a href="../baylight/"><b>Baylight</b></a>: the game page covers jammed bays, ads, turning off usage data and deleting your data. The <a href="../baylight/tips/">Baylight tips</a> page has strategy help.</li>

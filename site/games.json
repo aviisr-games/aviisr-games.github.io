@@ -930,14 +930,10 @@
       "posterLetter": "Aa",
       "languages": ["he", "en"],
       "assets": {
-        "icon": "mila/assets/icon-apple-il.jpg",
-        "iconWidth": 512,
-        "iconHeight": 512,
+        "icon": "mila/assets/icon-apple-il-128.webp",
+        "iconWidth": 128,
+        "iconHeight": 128,
         "iconOrigin": "Apple App Store Israel (id6827490842) — owner-approved reading-children artwork",
-        "iconGapNote": {
-          "he": "האיור המוצג הוא האיור שאושר בחנות Apple בישראל (id6827490842). ב-Google Play מופיע כיום איור סגול עם כתר — הפער פתוח ליישור מול חנות Google Play.",
-          "en": "Icon source: approved artwork published on Apple App Store Israel (id6827490842). Google Play (com.aviisr.mila) currently shows a purple crowned character; store creative alignment is tracked on the release checklist."
-        },
         "screenshots": [
           {
             "src": "mila/assets/screen-story.webp",

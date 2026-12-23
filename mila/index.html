@@ -61,7 +61,6 @@
     h1 em { font-style:normal; color:var(--accent); }
     .lead { margin:16px 0 0; font-size:clamp(1.08rem,1.5vw,1.25rem); max-width:40ch; }
     .store-status { margin:12px 0 0; font-size:.9rem; font-weight:700; color:var(--accent-dark); }
-    .icon-note { margin:8px 0 0; font-size:.84rem; color:var(--muted); max-width:48ch; }
     .actions { display:flex; flex-wrap:wrap; gap:12px 14px; align-items:center; margin-top:20px; }
     .appstore-badge {
       display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:10px 18px; border-radius:8px;
@@ -154,11 +153,10 @@
   <main id="main">
     <section class="wrap spread" aria-labelledby="h-mila">
       <div>
-        <p class="kicker"><img class="familyicon" src="assets/icon-apple-il.jpg" alt="איור מילה מתוך App Store ישראל" width="512" height="512"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
+        <p class="kicker"><img class="familyicon" src="assets/icon-apple-il-128.webp" alt="איור מילה מתוך App Store ישראל" width="128" height="128"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
         <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">ילדים דוברי עברית בכיתות א׳–ו׳ מתרגלים אנגלית בעזרת מילים, צלילים וסיפורים קצרים. בלי פרסומות ובלי חשבון.</p>
-        <p class="store-status" data-i18n="storeStatus">Google Play · App Store (ישראל) · אומת 2026-11-24</p>
-        <p class="icon-note" data-i18n="iconOriginNote">האיור המוצג הוא האיור שאושר בחנות Apple בישראל (id6827490842). ב-Google Play מופיע כיום איור סגול עם כתר — הפער פתוח ליישור מול חנות Google Play.</p>
+        <p class="store-status" data-i18n="storeStatus" data-verified="2026-11-24">Google Play · App Store (ישראל)</p>
         <div class="actions">
           <a class="appstore-badge" href="https://apps.apple.com/il/app/id6827490842" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="הורדה ב-App Store (ישראל)">
             <svg viewBox="0 0 170 170" aria-hidden="true" width="20" height="20" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg>
@@ -198,19 +196,19 @@
     <section class="wrap band" id="curriculum" aria-labelledby="h-curr">
       <h2 id="h-curr" data-i18n="curriculumTitle">התאמה לכיתות א׳–ו׳ ורשימות משרד החינוך</h2>
       <p class="section-sub" data-i18n="curriculumDesc">באפליקציה 1,270 מילים בארבע רמות. מכיתה ג׳ מתרגלים גם מילים לפי רשימות משרד החינוך Pre-Band I ו-Band I. מילה אינה קשורה למשרד החינוך.</p>
-      <div class="grade-item"><div class="grade-badge" data-i18n="grade12Badge">כיתות א׳–ב׳</div><div class="grade-desc"><h3 data-i18n="grade12Title">אנגלית בעל פה וללא קריאה</h3><p data-i18n="grade12Desc">צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).</p></div></div>
+      <div class="grade-item"><div class="grade-badge" data-i18n="grade12Badge">כיתות א׳–ב׳</div><div class="grade-desc"><h3 data-i18n="grade12Title">אנגלית בעל פה וללא קריאה</h3><p data-i18n="grade12Desc">צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות. הרמזים והעידוד מוקראים בקול בעברית (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).</p></div></div>
       <div class="grade-item"><div class="grade-badge" data-i18n="grade3Badge">כיתה ג׳</div><div class="grade-desc"><h3 data-i18n="grade3Title">אותיות, צלילים ומילים ראשונות</h3><p data-i18n="grade3Desc">היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים "מצלילים לקריאה" והכתבה.</p></div></div>
       <div class="grade-item"><div class="grade-badge" data-i18n="grade4Badge">כיתה ד׳</div><div class="grade-desc"><h3 data-i18n="grade4Title">אוצר מילים וסיפורים קצרים</h3><p data-i18n="grade4Desc">מילים מרשימת Pre-Band I, סיפורים קצרים להבנת הנקרא עם הקראה ותרגום לעברית, שיעורי קריאה והכתבה.</p></div></div>
       <div class="grade-item"><div class="grade-badge" data-i18n="grade56Badge">כיתות ה׳–ו׳</div><div class="grade-desc"><h3 data-i18n="grade56Title">אוצר מילים והבנת הנקרא</h3><p data-i18n="grade56Desc">מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.</p></div></div>
     </section>
 
     <section class="wrap band" id="whatsnew" aria-labelledby="h-new">
-      <h2 id="h-new" data-i18n="newTitle">חדש בגרסה 1.5</h2>
+      <h2 id="h-new" data-i18n="newTitle">חדש בגרסה 1.7.3</h2>
       <ul class="new-list">
-        <li data-i18n="new1">הכתבה (כיתות ג׳–ו׳): ההורה בוחר 5 עד 10 מילים, הילד או הילדה שומעים כל מילה ומקלידים אותה. מילים שהיו קשות חוזרות בסבב נוסף.</li>
-        <li data-i18n="new2">דו״ח להורים: מה הילד מזהה מתוך אפשרויות ומה הוא בונה לבד אחרי שבוע, ופעילות קצרה בבית בשם &quot;שתי דקות יחד&quot;.</li>
-        <li data-i18n="new3">שיעורי קריאה &quot;מצלילים לקריאה&quot; (כיתות ג׳–ד׳), ובניית משפט על סיפור ואתגר שבועי שההורה מפעיל (כיתות ה׳–ו׳).</li>
-        <li data-i18n="new4">התאמה טובה יותר למסכי טאבלט ושיפורי נגישות.</li>
+        <li data-i18n="new1">יותר מילים חדשות: באימון היומי יש לפחות 2 מילים חדשות, ורק כשמצטברות הרבה חזרות מתרגלים קודם את מה שכבר למדנו.</li>
+        <li data-i18n="new2">מילה שאין לה תרגיל כתיבה נחשבת למילה שנלמדה אחרי תשובות נכונות ב-4 ימים שונים.</li>
+        <li data-i18n="new3">בהשלמת משפט, המילה החסרה כבר לא נשמעת לפני התשובה. אין יותר תמונות כפולות באותה שאלה, וההקראה נעצרת כשעוברים הלאה.</li>
+        <li data-i18n="new4">ההתקדמות מוגנת יותר כשנגמר המקום במכשיר, ותיקונים למכשירים ישנים.</li>
       </ul>
     </section>
 
@@ -219,7 +217,7 @@
       <p class="section-sub" data-i18n="pillarsSub">במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.</p>
       <div class="grid-3">
         <div class="card"><h3 data-i18n="pil1Title">בלי פרסומות</h3><p data-i18n="pil1Desc">אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.</p></div>
-        <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪49.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (20 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
+        <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪69.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
         <div class="card"><h3 data-i18n="pil3Title">פרטיות מלאה במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.</p></div>
       </div>
       <p style="margin-top:16px;"><a href="privacy/" data-i18n="privacyLink">לקריאת מדיניות הפרטיות המלאה של מילה ←</a></p>
@@ -307,8 +305,7 @@
             "milaHeroStart": "מילה: אפליקציה ללימוד",
             "milaHeroAccent": "אנגלית לילדים",
             "milaHeroLead": "ילדים דוברי עברית בכיתות א׳–ו׳ מתרגלים אנגלית בעזרת מילים, צלילים וסיפורים קצרים. בלי פרסומות ובלי חשבון.",
-            "storeStatus": "Google Play · App Store (ישראל) · אומת 2026-11-24",
-            "iconOriginNote": "האיור המוצג הוא האיור שאושר בחנות Apple בישראל (id6827490842). ב-Google Play מופיע כיום איור סגול עם כתר — הפער פתוח ליישור מול חנות Google Play.",
+            "storeStatus": "Google Play · App Store (ישראל)",
             "appStoreLabel": "App Store (ישראל / Israel)",
             "screenCap1": "סיפור קצר עם הקראה ותרגום לעברית",
             "screenCap2": "מסך הבית של מילה עם כוכבים ומסלול אימון",
@@ -322,7 +319,7 @@
             "curriculumDesc": "באפליקציה 1,270 מילים בארבע רמות. מכיתה ג׳ מתרגלים גם מילים לפי רשימות משרד החינוך Pre-Band I ו-Band I. מילה אינה קשורה למשרד החינוך.",
             "grade12Badge": "כיתות א׳–ב׳",
             "grade12Title": "אנגלית בעל פה וללא קריאה",
-            "grade12Desc": "צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).",
+            "grade12Desc": "צלילים, אותיות ה-ABC והאזנה למילים ראשונות עם תמונות ברורות. הרמזים והעידוד מוקראים בקול בעברית (בכיתות א׳–ב׳ אין רשימת מילים רשמית של משרד החינוך).",
             "grade3Badge": "כיתה ג׳",
             "grade3Title": "אותיות, צלילים ומילים ראשונות",
             "grade3Desc": "היכרות עם אותיות באנגלית, צלילים, אותיות ניקוד, מילים ראשונות (Pre-Band I), שיעורי קריאה קצרים \"מצלילים לקריאה\" והכתבה.",
@@ -332,17 +329,17 @@
             "grade56Badge": "כיתות ה׳–ו׳",
             "grade56Title": "אוצר מילים והבנת הנקרא",
             "grade56Desc": "מילים מרשימת Band I, השלמת משפטים, סיפורים קצרים (54 סיפורים בסך הכל) עם בניית משפט על סיפור, הכתבה, אתגר השבוע שההורה מפעיל ואתגר האלופים.",
-            "newTitle": "חדש בגרסה 1.5",
-            "new1": "הכתבה (כיתות ג׳–ו׳): ההורה בוחר 5 עד 10 מילים, הילד או הילדה שומעים כל מילה ומקלידים אותה. מילים שהיו קשות חוזרות בסבב נוסף.",
-            "new2": "דו״ח להורים: מה הילד מזהה מתוך אפשרויות ומה הוא בונה לבד אחרי שבוע, ופעילות קצרה בבית בשם \"שתי דקות יחד\".",
-            "new3": "שיעורי קריאה \"מצלילים לקריאה\" (כיתות ג׳–ד׳), ובניית משפט על סיפור ואתגר שבועי שההורה מפעיל (כיתות ה׳–ו׳).",
-            "new4": "התאמה טובה יותר למסכי טאבלט ושיפורי נגישות.",
+            "newTitle": "חדש בגרסה 1.7.3",
+            "new1": "יותר מילים חדשות: באימון היומי יש לפחות 2 מילים חדשות, ורק כשמצטברות הרבה חזרות מתרגלים קודם את מה שכבר למדנו.",
+            "new2": "מילה שאין לה תרגיל כתיבה נחשבת למילה שנלמדה אחרי תשובות נכונות ב-4 ימים שונים.",
+            "new3": "בהשלמת משפט, המילה החסרה כבר לא נשמעת לפני התשובה. אין יותר תמונות כפולות באותה שאלה, וההקראה נעצרת כשעוברים הלאה.",
+            "new4": "ההתקדמות מוגנת יותר כשנגמר המקום במכשיר, ותיקונים למכשירים ישנים.",
             "pillarsTitle": "רכישה חד-פעמית ופרטיות ללא פשרות",
             "pillarsSub": "במילה אין פרסומות, אין מנוי חודשי ואין כלי מעקב או אנליטיקה.",
             "pil1Title": "בלי פרסומות",
             "pil1Desc": "אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.",
-            "pil2Title": "רכישה חד-פעמית (₪49.90)",
-            "pil2Desc": "מתחילים בחינם (20 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.",
+            "pil2Title": "רכישה חד-פעמית (₪69.90)",
+            "pil2Desc": "מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.",
             "pil3Title": "פרטיות מלאה במכשיר",
             "pil3Desc": "נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.",
             "privacyLink": "לקריאת מדיניות הפרטיות המלאה של מילה ←",
@@ -388,8 +385,7 @@
             "milaHeroStart": "Mila: an English app",
             "milaHeroAccent": "for Hebrew-speaking kids",
             "milaHeroLead": "English practice for Hebrew-speaking children in grades 1–6, through words, sounds and short stories. No ads or accounts.",
-            "storeStatus": "Google Play · App Store (Israel) · Verified 2026-11-24",
-            "iconOriginNote": "Icon source: approved artwork published on Apple App Store Israel (id6827490842). Google Play (com.aviisr.mila) currently shows a purple crowned character; store creative alignment is tracked on the release checklist.",
+            "storeStatus": "Google Play · App Store (Israel)",
             "appStoreLabel": "App Store (ישראל / Israel)",
             "screenCap1": "Short story with read-aloud and Hebrew translation",
             "screenCap2": "Mila home screen with stars and practice path",
@@ -403,7 +399,7 @@
             "curriculumDesc": "Mila includes 1,270 words across four bands. From grade 3, words align with Ministry of Education Pre-Band I and Band I lists (Mila is independent and not affiliated with the Ministry).",
             "grade12Badge": "Grades 1–2",
             "grade12Title": "Spoken English before reading",
-            "grade12Desc": "Phonics, ABC letters, and listening to first words with clear pictures (grades 1–2 have no official Ministry word list).",
+            "grade12Desc": "Phonics, ABC letters, and listening to first words with clear pictures. Hints and encouragement are read aloud in Hebrew (grades 1–2 have no official Ministry word list).",
             "grade3Badge": "Grade 3",
             "grade3Title": "Letters, sounds and first words",
             "grade3Desc": "English letters, sounds, vowels, first Pre-Band I words, short reading lessons (\"From sounds to reading\") and dictation.",
@@ -413,17 +409,17 @@
             "grade56Badge": "Grades 5–6",
             "grade56Title": "Vocabulary and reading comprehension",
             "grade56Desc": "Band I words, sentence completion, 54 illustrated short stories with sentence building, dictation, a weekly challenge that a parent switches on, and the Champions Challenge.",
-            "newTitle": "New in version 1.5",
-            "new1": "Dictation (grades 3-6): a parent picks 5 to 10 words, the child hears each word and types it. Words that were hard come back in an extra round.",
-            "new2": "Parent report: what your child recognizes from choices and what they build on their own a week later, plus a short at-home activity, \"Two minutes together\".",
-            "new3": "Reading lessons, \"From sounds to reading\" (grades 3-4), and sentence building about a story and a parent-enabled weekly challenge (grades 5-6).",
-            "new4": "Better use of tablet screens and accessibility improvements.",
+            "newTitle": "New in version 1.7.3",
+            "new1": "More new words: daily practice brings at least 2 new words, and pauses them only when many reviews are waiting.",
+            "new2": "Words with no spelling exercise are mastered after correct answers on 4 different days.",
+            "new3": "In sentence completion, the missing word is no longer spoken before the answer. No more repeated pictures in one question, and speech stops when you move on.",
+            "new4": "Progress is better protected when the device runs out of space, plus fixes for older devices.",
             "pillarsTitle": "Fair One-Time Purchase & Privacy",
             "pillarsSub": "Mila has zero ads, no monthly subscription, and zero third-party trackers.",
             "pil1Title": "Zero Ads",
             "pil1Desc": "No pop-ups, no video ads, and no cross-promotion to other studio games.",
-            "pil2Title": "One-Time Purchase (₪49.90)",
-            "pil2Desc": "Start free (20 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.",
+            "pil2Title": "One-Time Purchase (₪69.90)",
+            "pil2Desc": "Start free (10 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.",
             "pil3Title": "On-Device Privacy",
             "pil3Desc": "Practice stays on your device (and optional iCloud/Android backup). Purchases are verified with the store without sending practice data to our servers.",
             "privacyLink": "Read Mila’s full privacy policy →",

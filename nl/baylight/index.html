@@ -5,29 +5,6 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-(function () {
-  try {
-    var d = document.documentElement, p = new URLSearchParams(location.search), h = location.hash.replace(/^#/, '');
-    var q = p.get('lang'), ok = /^(en|he)$/;
-    var explicit = (q && ok.test(q)) || ok.test(h);
-    var nav = String(navigator.language || '').toLowerCase();
-    var stored = null;
-    try { stored = localStorage.getItem('aviisr_lang'); } catch (e) {}
-    var campaign = p.get('utm_source') === 'meta' && p.get('utm_campaign') === 'baylight_meta_pilot_001_il';
-    if (!explicit && (campaign || (!stored && /^(he|iw)(-|$)/.test(nav)))) {
-      p.set('lang', 'he');
-      try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
-      q = 'he';
-    }
-    var lang = ok.test(q || '') ? q : (ok.test(h) ? h : (ok.test(stored || '') ? stored : (/^(he|iw)(-|$)/.test(nav) ? 'he' : 'en')));
-    if (lang === 'he') {
-      d.lang = 'he'; d.dir = 'rtl'; d.classList.add('i18n-wait');
-      document.addEventListener('DOMContentLoaded', function () { d.classList.remove('i18n-wait'); });
-    }
-  } catch (e) {}
-})();
-</script>
 <title>Baylight: Parcel Sort Puzzle · Eénduimige sorteerpuzzel</title>
 <link rel="canonical" href="https://aviisrgames.com/nl/baylight/">
 <link rel="alternate" hreflang="en" href="https://aviisrgames.com/baylight/">
@@ -50,14 +27,14 @@
 <link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/baylight/">
 <link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/baylight/">
 <link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/baylight/">
-<meta name="description" content="Baylight: Parcel Sort Puzzle. Tik op een laadperron, stapel drie gelijke pakketten en verstuur de truck. Op Google Play, App Store of in de browser.">
+<meta name="description" content="Baylight: Parcel Sort Puzzle. Tik op een laadperron, match de kleuren en verstuur de truck. Op Google Play, App Store of in de browser.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Baylight: Parcel Sort Puzzle">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/nl/baylight/">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/baylight.jpg">
-<meta property="og:description" content="Tik op een laadperron, stapel drie gelijke pakketten en verstuur de truck.">
+<meta property="og:description" content="Tik op een laadperron, match de kleuren en verstuur de truck.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/hub.css">
@@ -67,7 +44,7 @@
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Baylight: Parcel Sort Puzzle",
-  "description": "Tik op een laadperron, stapel drie gelijke pakketten en verstuur de truck.",
+  "description": "Tik op een laadperron, match de kleuren en verstuur de truck.",
   "url": "https://aviisrgames.com/nl/baylight/",
   "genre": ["Puzzle", "Casual"],
   "gamePlatform": ["Android", "iOS"],
@@ -95,9 +72,9 @@
       <div class="copy">
         <span class="tag">Sorteerpuzzel</span>
         <div class="id"><img src="/assets/icons/baylight.webp" alt="" width="128" height="128"><h1 id="h-hub">Baylight: Parcel Sort Puzzle</h1></div>
-        <p class="hl">Stapel drie. Verstuur de truck.</p>
-        <p class="lead">Tik op een perron, stapel drie gelijke pakketten, verstuur de truck. Rustige puzzel met één duim.</p>
-        <p class="note">Google Play &amp; App Store · Geverifieerd 2026-11-24</p>
+        <p class="hl">Match de kleuren. Verstuur de truck.</p>
+        <p class="lead">Tik op een perron, match de kleuren, verstuur de truck. Rustige puzzel met één duim.</p>
+        <p class="note" data-verified="2026-11-24">Google Play &amp; App Store</p>
         <div class="acts">
           <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="150" height="58"></a>
           <a class="appstore-badge" href="https://apps.apple.com/app/id6826672657" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight in de App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
@@ -105,7 +82,7 @@
         </div>
       </div>
       <div class="shots">
-        <div class="screens" role="region" aria-label="Baylight schermafbeeldingen" tabindex="0"><img src="/assets/screens/baylight-1.webp" width="480" height="960" fetchpriority="high" decoding="async" alt="Perron 4: stapel drie gelijke pakketten om een truck te vullen"><img src="/assets/screens/baylight-2.webp" width="480" height="960" loading="lazy" decoding="async" alt="Bekijk de volgende pakketten en plan vooruit"><img src="/assets/screens/baylight-3.webp" width="480" height="960" loading="lazy" decoding="async" alt="Tik op de pallet om een pakket tijdelijk te parkeren"></div>
+        <div class="screens" role="region" aria-label="Baylight schermafbeeldingen" tabindex="0"><img src="/assets/screens/baylight-1.webp" width="480" height="960" fetchpriority="high" decoding="async" alt="Perron 14: match de kleuren en verstuur de truck"><img src="/assets/screens/baylight-2.webp" width="480" height="960" loading="lazy" decoding="async" alt="Bekijk de volgende pakketten en plan vooruit"><img src="/assets/screens/baylight-3.webp" width="480" height="960" loading="lazy" decoding="async" alt="Tik op de pallet om een pakket tijdelijk te parkeren"></div>
       </div>
     </div>
   </div>
@@ -130,7 +107,7 @@
     <p><span>Mail naar </span><a href="mailto:aviisr@aviisrgames.com?subject=Baylight%20support">aviisr@aviisrgames.com</a><span> met apparaatmodel, OS-versie en wat er gebeurde.</span></p>
     <h2>Veelgestelde vragen</h2>
     <p><b>Een perron zit vast.</b> <span>Niets gaat verloren. Ongedaan maken is eerst twee keer gratis en daarna eenmaal na advertentiestart, of herstart het level.</span></p>
-    <p><b>Advertenties.</b> <span>Na perron 5: een kleine banner op het resultaatscherm, nooit tijdens het spelen. Na perron 15: af en toe een advertentie op volledig scherm na Volgende, nooit in je eerste sessie en minstens drie minuten uit elkaar. Optionele video&#x27;s voor bonussen en één optionele video om een &quot;Rush Hour&quot;-run voort te zetten. No Ads in de winkel verwijdert de banner en de advertenties op volledig scherm.</span></p>
+    <p><b>Advertenties.</b> <span>Na perron 5: een kleine banner op het resultaatscherm, nooit tijdens het spelen. Na perron 15: af en toe een advertentie op volledig scherm na Volgende, nooit in je eerste sessie en minstens drie minuten uit elkaar. Optionele video&#x27;s voor bonussen en één optionele video om een &quot;Rush Hour&quot;-run voort te zetten. No Ads in de winkel verwijdert de banner en de advertenties op volledig scherm. Het Kapiteinspakket doet hetzelfde.</span></p>
     <p><b>Gebruiksgegevens uitschakelen.</b> <span>Zet </span><b>Settings &gt; Share usage data</b><span> uit.</span></p>
     <p><b>Mijn gegevens verwijderen.</b> <span>Verwijder het spel om lokale data te wissen; mail ons voor Unity-gegevens.</span></p>
     <h2>Privacy</h2>
@@ -139,9 +116,10 @@
   <section class="about" style="margin-top:32px" aria-labelledby="h-about">
     <h2 id="h-about">Wat Baylight anders maakt</h2>
     <p>Veel sorteerpuzzels straffen fouten of belonen haast. Baylight is rustig, bevredigend en zonder timers of levens.</p>
-    <p>De regel is simpel: tik op een perron en drie gelijke pakketten vullen een truck. Beperkte ruimte beloont vooruitdenken.</p>
-    <p>Als je perron 15 hebt gehaald, is er nog meer te spelen. &quot;Rush Hour&quot; is een scoremodus met een eindeloze band: de run eindigt als de pallet vol is, en je topscore blijft op je apparaat. De &quot;Specials&quot;-plank voegt 12 extra perrons toe rond de Loods, een wit pakket met een anker dat in elke truck past die al een pakket bevat. Beide zijn optioneel, en elk gewoon perron kun je nog steeds zonder boosters halen.</p>
+    <p>De regel is simpel: tik op een perron en pakketten van dezelfde kleur vullen een truck (de meeste trucks dragen er drie, sommige twee of vier). Beperkte ruimte beloont vooruitdenken.</p>
+    <p>Als je perron 15 hebt gehaald, is er nog meer te spelen. &quot;Rush Hour&quot; is een scoremodus met een eindeloze band: de run eindigt als de pallet vol is, en je topscore wordt met je voortgang opgeslagen. De &quot;Specials&quot;-plank voegt 12 extra perrons toe rond de Loods, een wit pakket met een anker dat in elke truck past die al een pakket bevat. Beide zijn optioneel, en elk gewoon perron kun je nog steeds zonder boosters halen.</p>
     <p>Vanaf perron 4 tonen sommige perrons een optioneel doel, zoals een plek op de pallet vrijhouden, halen zonder Ongedaan maken, eerst één kleur verzenden of halen zonder booster. Een doel laat een perron nooit mislukken en geeft geen beloning. Sommige perrons verbergen ook een cadeaupakket met een strik: haal dat perron en je vindt een ansichtkaart in je depot.</p>
+    <p>In hoofdstuk 4 en 5 (perron 61 tot en met 100) zitten verzegelde kisten: een kist met een lakzegel gaat pas open als je eerst de vrachtwagen in de zegelkleur wegstuurt. &quot;Dagelijks&quot;, &quot;Rush Hour&quot; en &quot;Specials&quot; staan nu samen in één havenhub, met je depot een tik verderop, en je kiest de lucht, de kade en de lampen van je haven. De twee optionele supporterpakketten, Havensupporter en Kapiteinspakket, zijn helemaal aan jou.</p>
     <p>Let op de wachtrij, houd een perron vrij voor de meest voorkomende kleur en gebruik de pallet verstandig.</p>
     <p>Toegankelijkheid bepaalde het ontwerp vanaf het begin. Zet &quot;Shape marks&quot; aan in Instellingen en elke kleur krijgt een eigen patroon, zodat spelers met kleurenblindheid pakketten alleen aan de vorm kunnen herkennen. Niets in een level hangt af van reactiesnelheid. Rondes zijn kort en het spel werkt offline, handig voor onderweg of in de wachtkamer.</p>
     <p><span>Probeer het direct in het </span><a href="/baylight/dock/">browserperron</a><span>. Lees voor tactiek </span><a href="/baylight/tips/">Baylight-tips: een perron leegmaken</a><span>.</span></p>

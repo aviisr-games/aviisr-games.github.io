@@ -345,7 +345,18 @@ def wrap_names(html):
             out.append(part)
         else:
             out.append(pat.sub(lambda mm: '<bdi>%s</bdi>' % mm.group(0), part))
-    return ''.join(out)
+    return MIXED_LINK.sub(one_box, ''.join(out))
+
+
+# A link may be inline-flex (44px touch target); text and <bdi> siblings would then be separate flex items
+# and lose the space between them, so such a label goes in one span.
+MIXED_LINK = re.compile(r'(<a\b[^>]*>)([^<]*(?:<bdi>[^<]*</bdi>[^<]*)+)(</a>)')
+
+
+def one_box(m):
+    if not re.sub(r'<bdi>[^<]*</bdi>', '', m.group(2)).strip():
+        return m.group(0)
+    return '%s<span>%s</span>%s' % m.groups()
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -526,13 +537,10 @@ def shared_table(en_tables, lang):
     return out
 
 
-DATE_RE = re.compile(r'\d{4}-\d{2}-\d{2}')
-
-
 def hub_store_status(rel, lang, reg):
-    """The hub's store line for this game, from games.json: platforms from the English storeStatus and
-    the game's own verifiedOn date. The translated wording comes from the two shared strings
-    (w_storeStatus = Google Play only, b_note = Google Play and App Store); only their date is replaced."""
+    """The hub's store line for this game: platforms from the English storeStatus in games.json. The
+    translated wording comes from the two shared strings (w_storeStatus = Google Play only,
+    b_note = Google Play and App Store)."""
     game_id = rel.split('/', 1)[0]
     game = next((g for g in reg['games'] if g['id'] == game_id), None)
     keys = L10N[lang]['keys']
@@ -545,8 +553,7 @@ def hub_store_status(rel, lang, reg):
         template = keys['w_storeStatus']
     else:
         raise ValueError(f'{game_id}: no translated store line for {en!r}')
-    line = DATE_RE.sub(game['verifiedOn'], template)
-    return {'w_storeStatus': line, 'b_note': line}
+    return {'w_storeStatus': template, 'b_note': template}
 
 
 def localize(rel, en_html, lang, missing, reg, common=None):
@@ -557,9 +564,8 @@ def localize(rel, en_html, lang, missing, reg, common=None):
     table.update(i18n_js_strings(lang))
     if lang in RTL_LANGS:
         table.update(own.get(lang, {}))
-        fill = {'verified': next(g for g in reg['games'] if g['id'] == 'baylight')['verifiedOn']}
         for k, v in S.PAGE_STRINGS.get(rel, {}).get(lang, {}).items():
-            table[k] = v.format(**fill)
+            table[k] = v
     else:
         table.update(L10N[lang]['keys'])
         table.update(hub_store_status(rel, lang, reg))
@@ -576,6 +582,8 @@ def localize(rel, en_html, lang, missing, reg, common=None):
     # drop the language engine: the URL is the language
     html = re.sub(r'<script src="[^"]*assets/i18n\.js"></script>\n', '', html)
     html = re.sub(r'<script>\n(?:(?!</script>).)*?AviisrI18n\.init\((?:(?!</script>).)*?</script>\n', '', html, flags=re.S)
+    # the URL is the language here too: no browser-language switch on a localized copy
+    html = re.sub(r'<script data-early-lang>.*?</script>\n', '', html, flags=re.S)
     # Domain verification and the AdSense account tag belong to the root page only.
     html = re.sub(r'<meta name="(?:google-site-verification|facebook-domain-verification|google-adsense-account)"[^>]*>\n', '', html)
     html = rewrite_urls(html, rel, lang, reg)  # before the head and language links, which are final already

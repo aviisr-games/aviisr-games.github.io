@@ -44,8 +44,8 @@ class AllLanguagesTests(unittest.TestCase):
                     self.assertFalse(p.exists(), f'Unsupported hub should not exist: {lang}/{rel}')
 
     def test_hub_store_line_matches_the_game(self):
-        """Each localized hub states that game's own platforms and verifiedOn date (games.json),
-        never another game's."""
+        """Each localized hub states that game's own platforms, never another game's. The verification date
+        (games.json) stays as a data attribute and is not shown."""
         reg = build_site.load_registry()
         games = {g['id']: g for g in reg['games']}
         for rel in HUBS:
@@ -55,10 +55,11 @@ class AllLanguagesTests(unittest.TestCase):
                 if lang in ('en', 'he', 'ar'):
                     continue
                 page = (ROOT / lang / rel).read_text(encoding='utf-8')
-                m = re.search(r'<p class="note">([^<]*Google Play[^<]*)</p>', page)
+                m = re.search(r'<p class="note" data-verified="([^"]*)">([^<]*Google Play[^<]*)</p>', page)
                 self.assertIsNotNone(m, f'{lang}/{rel}: store line')
-                line = htmllib.unescape(m.group(1))
-                self.assertIn(game['verifiedOn'], line, f'{lang}/{rel}: {line}')
+                line = htmllib.unescape(m.group(2))
+                self.assertEqual(m.group(1), game['verifiedOn'], f'{lang}/{rel}')
+                self.assertNotRegex(line, r'\d{4}', f'{lang}/{rel}: visible date: {line}')
                 self.assertEqual('App Store' in line, on_app_store, f'{lang}/{rel}: {line}')
 
     def test_translated_text_is_not_marked_english(self):

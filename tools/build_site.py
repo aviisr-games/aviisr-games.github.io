@@ -1563,8 +1563,8 @@ def render_baylight(reg):
 '''
 
 
-# Set to True (and rebuild) only once version 2.0.1 is live in both stores.
-MPR_WHATS_NEW_201 = True
+# Set to True (and rebuild) only once version 2.0.2 is live in both stores.
+MPR_WHATS_NEW = True
 
 
 def render_paper_route(reg):
@@ -1597,8 +1597,8 @@ def render_paper_route(reg):
             'mprEyebrow': 'New: Version 2.0',
             'mprHl': 'Ride the morning route through 10 towns with a new 2.5D look',
             'mprSub': 'Steer, dodge and land every newspaper in the mailbox as Sam or Zoe. The core game plays offline.',
-            'mprNewH': "What's New in 2.0.1",
-            'mprNewP': 'Delivered papers now land properly. Clearer streets. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
+            'mprNewH': "What's New in 2.0.2",
+            'mprNewP': "In San Francisco, houses, people and shadows now sit properly on the hills. Street lamps and people no longer hide mailboxes, porches or bonus targets. Your goal and tips now appear one at a time above the Throw button, and the points for a delivery are easier to read. The home screen shows a whole house with its mailbox, and your courier is back upright after a crash.",
             'w_mprH': p['copy']['en']['headline'],
             'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
@@ -1614,9 +1614,9 @@ def render_paper_route(reg):
             'w_lang': 'שפה',
             'mprEyebrow': 'חדש: גרסה 2.0',
             'mprHl': 'רכבו במסלול הבוקר ב-10 עיירות במראה 2.5D חדש',
-            'mprSub': 'נווטו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
-            'mprNewH': 'מה חדש בגרסה 2.0.1',
-            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. רחובות ברורים יותר. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
+            'mprSub': 'כוונו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
+            'mprNewH': "מה חדש בגרסה 2.0.2",
+            'mprNewP': "בסן פרנסיסקו הבתים, האנשים והצללים יושבים עכשיו כמו שצריך על הגבעות. פנסי רחוב ואנשים כבר לא מסתירים תיבות דואר, מרפסות ומטרות בונוס. היעד והטיפים מופיעים עכשיו אחד אחד מעל כפתור הזריקה, ואת הנקודות על מסירה קל יותר לקרוא. במסך הבית רואים בית שלם עם תיבת הדואר שלו, ואחרי התרסקות השליח שוב עומד זקוף.",
             'w_mprH': p['copy']['he']['headline'],
             'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
@@ -1633,8 +1633,8 @@ def render_paper_route(reg):
             'mprEyebrow': 'الإصدار 2.0 متوفر الآن',
             'mprHl': 'جولة الصباح في 10 بلدات بمظهر 2.5D جديد',
             'mprSub': 'وجّه دراجتك وتفادَ العقبات وأوصل كل جريدة إلى صندوق البريد بشخصية سام أو زوي. اللعب الأساسي يعمل بدون إنترنت.',
-            'mprNewH': 'الجديد في الإصدار 2.0.1',
-            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
+            'mprNewH': "الجديد في الإصدار 2.0.2",
+            'mprNewP': "في سان فرانسيسكو أصبحت المنازل والأشخاص والظلال مستقرة كما يجب على التلال. لم تعد أعمدة الإنارة والمارة تحجب صناديق البريد أو الشرفات أو أهداف المكافآت. يظهر الهدف والنصائح الآن واحدًا تلو الآخر فوق زر الرمي، وأصبحت قراءة نقاط التوصيل أسهل. الشاشة الرئيسية تعرض منزلًا كاملًا مع صندوق بريده، ويعود الساعي منتصبًا بعد الاصطدام.",
             'w_mprH': p['copy']['ar']['headline'],
             'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
@@ -1645,7 +1645,7 @@ def render_paper_route(reg):
         },
     }
     whats_new = ''
-    if not MPR_WHATS_NEW_201:
+    if not MPR_WHATS_NEW:
         # The English page embeds this table, so the unreleased text must leave it too.
         for table in translations.values():
             del table['mprNewH'], table['mprNewP']

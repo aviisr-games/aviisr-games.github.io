@@ -330,6 +330,10 @@
   /* Studio bar: long translated links keep their width; the language menu gives way instead. */
   .studiobar nav.lang a { flex-shrink: 0; }
   .studiobar nav.lang .lang-switcher { min-width: 44px; }
+  @media (max-width: 400px) {
+    .studiobar nav.lang>*, .studiobar nav.lang .lang-switcher { font-size: .8rem; }
+    .studiobar nav.lang .lang-switcher { padding-inline: 4px; }
+  }
 
   /* Translations: no flash of English, no broken letter joining, long words may wrap. */
   html.i18n-wait body { visibility: hidden; }
@@ -338,6 +342,7 @@
   .btn-dock, .level-picker button { max-width: 100%; }
   :lang(ar) .belt-label, :lang(he) .belt-label, :lang(ja) .belt-label, :lang(ko) .belt-label, :lang(zh) .belt-label { letter-spacing: 0; }
   #solution { margin-top: 14px; }
+  code[dir="ltr"] { white-space: nowrap; }
   #solution summary { cursor: pointer; font-weight: bold; min-height: 44px; display: flex; align-items: center; gap: 8px; }
   #solution summary::before { content: "+"; }
   #solution[open] summary::before { content: "-"; }
@@ -427,7 +432,7 @@
     <li><strong data-i18n="d_how1b">Only the front parcel on the conveyor belt plays:</strong> <span data-i18n="d_how1">Tap any open dock bay (or press keys 1, 2, 3, 4) that is either empty or holds that same color.</span></li>
     <li><strong data-i18n="d_how2b">3 of a kind ships the truck:</strong> <span data-i18n="d_how2">The 3rd parcel completes the load and ships the truck, immediately clearing the bay. In the game, trucks hold two to four parcels; on these two browser docks every truck holds three.</span></li>
     <li><strong data-i18n="d_how3b">Locked Lanes (Dock 5):</strong> <span data-i18n="d_how3">Certain docks feature locked bays (🔒) that open only after you successfully ship your first truck.</span></li>
-    <li><strong data-i18n="d_how4b">The Pallet (Dock 6):</strong> <span data-i18n="d_how4">When no bay has room, park the front parcel on the pallet (press P). Whenever a bay of that color is placed or freed, the parked parcel jumps in automatically!</span></li>
+    <li><strong data-i18n="d_how4b">The Pallet (Dock 6):</strong> <span data-i18n="d_how4">When no bay has room, park the front parcel on the pallet (press P). As soon as a bay holding that color has room, the parked parcel moves in by itself.</span></li>
     <li><strong data-i18n="d_how5b">Colorblind Symbols:</strong> <span data-i18n="d_cB">Blue</span> <code dir="ltr">B [≡]</code>, <span data-i18n="d_cY">Yellow</span> <code dir="ltr">Y [●]</code>, <span data-i18n="d_cR">Red</span> <code dir="ltr">R [✚]</code>, <span data-i18n="d_cG">Green</span> <code dir="ltr">G [◎]</code>, <span data-i18n="d_cP">Purple</span> <code dir="ltr">P [╱]</code>, <span data-i18n="d_cO">Orange</span> <code dir="ltr">O [■]</code>.</li>
   </ul>
 
@@ -864,7 +869,7 @@
       banner.className = 'status-banner';
       if (state.i < lvl.belt.length) {
         var fColor = lvl.belt[state.i];
-        banner.textContent = t('status', { color: L['d_c' + fColor], sym: SYMBOLS[fColor] || '', keys: ltr('1-' + state.bays.length) });
+        banner.textContent = t('status', { color: L['d_c' + fColor], sym: SYMBOLS[fColor] || '', keys: ltr('1\u2011' + state.bays.length) });
       } else {
         banner.textContent = t('clearing');
       }
@@ -1010,8 +1015,9 @@
     // Typing in the language menu is not a move; browser shortcuts are left alone.
     if (e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName || '')) return;
     // e.code names the physical key, so P, U and R also work on Hebrew, Arabic and Russian layouts.
+    // A Latin layout (also Dvorak or Colemak) is read by the letter it types.
     var code = e.code || '';
-    var key = /^Key[PUR]$/.test(code) ? code.slice(3).toLowerCase() : e.key;
+    var key = !/^[a-z0-9]$/i.test(e.key) && /^Key[PUR]$/.test(code) ? code.slice(3).toLowerCase() : e.key;
     if (key >= '1' && key <= '4') {
       stopReplayTimer();
       var idx = parseInt(key, 10) - 1;
@@ -1067,6 +1073,10 @@
     defaultLang: 'en',
     translations: STRINGS,
     onLanguageChange: onLanguageChange
+  });
+  // Each language's own name only: "Deutsch (German)" is cut off in the studio bar.
+  [].forEach.call(document.querySelectorAll('.lang-switcher option'), function(o) {
+    o.textContent = window.AVIISR_LANGS[o.value].nativeName.replace(/ \(.*\)$/, '');  // one Portuguese only
   });
   initLevel(5);
 })();

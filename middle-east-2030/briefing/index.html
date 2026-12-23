@@ -39,8 +39,6 @@
   .guide-callout a { color: #7f1d1d; font-weight: bold; }
   .store-banner { background: #1a1a1a; color: #fff; padding: 20px; border-radius: 6px; text-align: center; margin-top: 24px; }
   .store-banner:focus { outline: 2px solid #fff; outline-offset: 3px; }
-  nav.lang { color: #1a1a1a; }
-  nav.lang a { color: #7f1d1d; text-decoration: underline; }
   nav.lang .lang-switcher { background: #fff; color: #1a1a1a; border-color: #1a1a1a; }
   footer { color: #1a1a1a !important; }
   footer a { color: #7f1d1d; text-decoration: underline; }
@@ -530,6 +528,10 @@
     if (firstChoice) firstChoice.focus();
   });
 
+  // Each language's own name only, so the menu is not cut off in the studio bar.
+  [].forEach.call(document.querySelectorAll('.lang-switcher option'), function (o) {
+    o.textContent = window.AVIISR_LANGS[o.value].nativeName;
+  });
   renderCurrentCrisis();
 })();
 </script>

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build /press/ (page and per-game press kits) from site/games.json.
 
+The kit images are stored in site/press-src/ (not published): the store icon at 1024px, the current App Store
+screenshots and PNG renders of the logo. studio.zip holds the logo and its usage notes.
+
 Deterministic: zip entries use a fixed timestamp, fixed order, stored (no compression),
 so re-running gives identical bytes. tools/test_press_kits.py fails when output is stale.
 
@@ -8,10 +11,16 @@ Usage: python3 tools/build_press_kits.py
 """
 from html import escape
 from pathlib import Path
+import io
 import json
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import build_site  # noqa: E402  (the purchases wording of the game pages)
+
+SRC = ROOT / 'site/press-src'
 GAMES = json.loads((ROOT / 'site/games.json').read_text(encoding='utf-8'))['games']
 # Promotable games only. Mila (children's app) and PageTease (17+) never appear here.
 PRESS_IDS = ['ninely', 'middle-east-2030', 'baylight', 'paper-route', 'rayvane']
@@ -40,6 +49,37 @@ def apple_url(g):
     return a.get('url') if a.get('status') == 'live' else None
 
 
+# Facts checked against the live App Store and Google Play listings on 2026-12-23. No prices.
+_14 = ('English, Hebrew, Arabic, German, French, Spanish, Italian, Dutch, Portuguese (Brazil), Turkish, Russian, '
+       'Japanese, Korean, Traditional Chinese')
+LANGUAGES = {
+    'ninely': (18, 'English, Hebrew, Arabic, German, French, Spanish, Italian, Dutch, Portuguese (Brazil), Russian, '
+                   'Japanese, Korean, Traditional Chinese, Simplified Chinese, Swedish, Danish, Norwegian, Finnish'),
+    'middle-east-2030': (14, _14),
+    'baylight': (19, 'English, Hebrew, Arabic, German, French, Spanish, Italian, Dutch, Portuguese (Brazil), Turkish, '
+                     'Russian, Japanese, Korean, Traditional Chinese, Simplified Chinese, Swedish, Danish, Norwegian, '
+                     'Finnish'),
+    'paper-route': (14, _14),
+    'rayvane': (14, _14),
+}
+PURCHASES = {
+    'ninely': (
+        'Ads: a banner and occasional ads between puzzles. No full-screen ad interrupts a puzzle. Reward videos are '
+        'optional.',
+        'Purchases: Ninely Pro is a one-time purchase, not a subscription: no banners or ads between puzzles, past '
+        'Daily Challenges without videos and 2 extra Smart Hints a day. Hint packs, Streak Shields and a Color Pack '
+        'are optional.'),
+    'middle-east-2030': build_site.ME_BUY['en'][1:],
+    'baylight': (
+        'Ads: a small banner on the result screen, never during play, and after Bay 15 an occasional full-screen ad '
+        'after Next, never in the first session. Videos for bonuses are optional.',
+        'Purchases: No Ads removes the banner and the full-screen ads. The Harbor Supporter and Captain\'s Bundle '
+        'packs add coins, boosters, a truck and a depot look, and Captain\'s Bundle also removes those ads.'),
+    'paper-route': build_site.MPR_BUY['en'][1:],
+    'rayvane': build_site.RV_BUY['en'][1:],
+}
+
+
 def description(g):
     c = g['copy']['en']
     return f"{c['headline']} {c['lead']}"
@@ -47,20 +87,50 @@ def description(g):
 
 def facts(g):
     lines = [g['storeTitle'], '', f"By aviisr games, {SITE}", f"Press contact: {MAIL}", '',
-             'Description', description(g), '', 'Store links', f"Google Play: {play_url(g)}"]
+             'Description', description(g), '',
+             'Platforms: iOS (App Store), Android (Google Play)',
+             'Price: free to play, with ads and optional purchases', *PURCHASES[g['id']], '',
+             f"Languages ({LANGUAGES[g['id']][0]}): {LANGUAGES[g['id']][1]}", '',
+             'Store links', f"Google Play: {play_url(g)}"]
     if apple_url(g):
         lines.append(f"App Store: {apple_url(g)}")
     lines += ['', f"Game page: {SITE}{g['hub']}", '',
-              'Files: icon.webp, screenshots/, og-image.jpg. Free to use for coverage of the game.']
+              'Files: icon.png (1024x1024), screenshots/ (App Store, English), og-image.jpg (1200x630). '
+              'Free to use for coverage of the game.']
     return ('\n'.join(lines) + '\n').encode('utf-8')
 
 
+def screenshots(g):
+    return sorted((SRC / g['id']).glob('shot-*.jpg'))
+
+
 def kit_entries(g):
-    a = g['assets']
-    out = [('facts.txt', facts(g)), ('icon.webp', (ROOT / a['icon']).read_bytes())]
-    for i, s in enumerate(a['screenshots'], 1):
-        out.append((f"screenshots/{g['id']}-{i}.webp", (ROOT / s['src']).read_bytes()))
+    out = [('facts.txt', facts(g)), ('icon.png', (SRC / g['id'] / 'icon.png').read_bytes())]
+    for i, shot in enumerate(screenshots(g), 1):
+        out.append((f"screenshots/{g['id']}-{i}.jpg", shot.read_bytes()))
     out.append(('og-image.jpg', (ROOT / f"assets/og/{g['id']}.jpg").read_bytes()))
+    return out
+
+
+def usage_notes():
+    """The Colours and Rules sections of assets/logo/README.md, plus the licence line of the typeface."""
+    readme = (ROOT / 'assets/logo/README.md').read_text(encoding='utf-8')
+    blocks = readme.split('\n\n')
+    picked = [b for b in blocks if b.startswith(('Colours', 'Rules'))]
+    picked.append(blocks[-1].strip())
+    head = f'aviisr games studio logo\n\nWebsite: {SITE}\nPress contact: {MAIL}'
+    files = ('Files: svg/ (vector) and png/ (large, transparent). "dark" and mark.svg are for dark backgrounds, '
+             '"light" for light backgrounds.')
+    return ('\n\n'.join([head, files, *picked]) + '\n').encode('utf-8')
+
+
+STUDIO_SVG = ['mark.svg', 'mark-light.svg', 'app-icon.svg'] + [f for f, _ in LOGOS]
+
+
+def studio_entries():
+    out = [('usage.txt', usage_notes()), ('OFL-Inter.txt', (ROOT / 'assets/logo/OFL-Inter.txt').read_bytes())]
+    out += [(f'svg/{f}', (ROOT / 'assets/logo' / f).read_bytes()) for f in STUDIO_SVG]
+    out += [(f'png/{p.name}', p.read_bytes()) for p in sorted((SRC / 'studio').glob('*.png'))]
     return out
 
 
@@ -68,21 +138,31 @@ def kit_path(g):
     return ROOT / 'press/kits' / f"{g['id']}.zip"
 
 
-def kit_bytes(g, tmp):
-    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_STORED) as z:
-        for name, data in kit_entries(g):
+STUDIO_KIT = ROOT / 'press/kits/studio.zip'
+
+
+def zip_bytes(entries):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_STORED) as z:
+        for name, data in entries:
             zi = zipfile.ZipInfo(name, ZIP_DATE)
             zi.compress_type = zipfile.ZIP_STORED
             zi.external_attr = 0o644 << 16
             zi.create_system = 3
             z.writestr(zi, data)
+    return buf.getvalue()
 
 
 def build_kit(g):
-    import io
-    buf = io.BytesIO()
-    kit_bytes(g, buf)
-    return buf.getvalue()
+    return zip_bytes(kit_entries(g))
+
+
+def build_studio_kit():
+    return zip_bytes(studio_entries())
+
+
+def size_label(data):
+    return f'{len(data) / 1_000_000:.1f} MB' if len(data) >= 1_000_000 else f'{round(len(data) / 1000)} KB'
 
 
 def section(g):
@@ -102,7 +182,7 @@ def section(g):
     <p>{escape(description(g))}</p>
     <p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">{''.join(links)}</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px">{shots}</div>
-    <p><a href="kits/{g['id']}.zip" download>Download press kit (zip)</a> - icon, screenshots, share image and a facts sheet.</p>
+    <p><a href="kits/{g['id']}.zip" download>Download press kit (zip, {size_label(build_kit(g))})</a> - 1024 px icon, {len(screenshots(g))} App Store screenshots, share image and a facts sheet.</p>
   </section>
 '''
 
@@ -164,7 +244,7 @@ def page():
       <li>Ninely is a sudoku game whose Smart Hints explain each move, with a new daily puzzle and a graded difficulty ladder.</li>
       <li>Middle East 2030 is a political strategy game set in an invented 2030. You govern one of eight capitals a month at a time, and all events are fiction.</li>
       <li>Baylight is a one-thumb sorting puzzle about matching colors and shipping the trucks.</li>
-      <li>Morning Paper Route is a bike arcade game about steering with one thumb and throwing with the other, set over seven days that get faster.</li>
+      <li>Morning Paper Route is a bike arcade game about steering with one thumb and throwing with the other, across ten towns with seven daily routes in each.</li>
       <li>RayVane is a light-reflection puzzle in which one aimed beam must light every numbered lamp. It has 54 free levels, a daily puzzle and 14 languages.</li>
     </ul>
   </section>
@@ -180,6 +260,7 @@ def page():
   <section class="card" id="logo">
     <h2>Studio logo</h2>
     <p>The name is always written in lower case: aviisr games. Do not recolour or stretch the logo.</p>
+    <p><a href="kits/studio.zip" download>Download the logo kit (zip, {size_label(build_studio_kit())})</a> - SVG and large transparent PNG files for light and dark backgrounds, with usage notes.</p>
     <ul>{logos}</ul>
   </section>
 
@@ -204,9 +285,11 @@ def build():
     (ROOT / 'press/index.html').write_text(page(), encoding='utf-8')
     for g in games():
         kit_path(g).write_bytes(build_kit(g))
+    STUDIO_KIT.write_bytes(build_studio_kit())
 
 
 if __name__ == '__main__':
     build()
     for g in games():
         print(kit_path(g).relative_to(ROOT), kit_path(g).stat().st_size)
+    print(STUDIO_KIT.relative_to(ROOT), STUDIO_KIT.stat().st_size)

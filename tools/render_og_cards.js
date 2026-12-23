@@ -51,8 +51,26 @@ const noteCard = (n) => `<!doctype html><html><body style="margin:0;width:1200px
 
 const notesRun = process.argv[2] === 'notes';
 
+// Large transparent PNGs of the studio logo for the press kit (site/press-src/studio).
+// Run: node tools/render_og_cards.js logos
+const logos = [['wordmark-dark', 2400], ['wordmark-light', 2400], ['mark', 1024], ['mark-light', 1024]];
+async function renderLogos(br) {
+  for (const [name, width] of logos) {
+    const svg = fs.readFileSync(path.join(ROOT, 'assets/logo', `${name}.svg`), 'utf8');
+    const [, , w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(/[ ,]+/).map(Number);
+    const height = Math.round(width * h / w);
+    const pg = await br.newPage({ viewport: { width, height } });
+    await pg.setContent(`<body style="margin:0"><img style="display:block;width:${width}px;height:${height}px" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}"></body>`);
+    const out = path.join(ROOT, 'site/press-src/studio', `${name}.png`);
+    await pg.screenshot({ path: out, omitBackground: true });
+    console.log(path.basename(out), width, height, fs.statSync(out).size, 'bytes');
+    await pg.close();
+  }
+}
+
 (async () => {
   const br = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+  if (process.argv[2] === 'logos') { await renderLogos(br); await br.close(); return; }
   for (const c of notesRun ? notes : cards) {
     const ctx = await br.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     const pg = await ctx.newPage();

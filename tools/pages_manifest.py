@@ -33,6 +33,8 @@ PUBLISHED = {
     'press',
     # PageTease privacy page and its app's remote config
     'pagetease',
+    # privacy page
+    'teahouse',
     # campaign redirect pages, media hosted for social scheduling
     'go', 'media',
     # shared assets and root files

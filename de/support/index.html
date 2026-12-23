@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/de/support/">
 <meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/de/support/">
@@ -64,7 +66,12 @@
 
   <section class="card">
     <h2>Schreib uns</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <button type="button" data-copy="aviisr@aviisrgames.com" style="min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer" hidden>Adresse kopieren</button>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done hidden>Kopiert</span><span data-copy-fail hidden>Kopieren nicht möglich. Die Adresse ist markiert, bitte von dort kopieren.</span>
+    </div>
     <p>Nenne uns die App, dein Gerätemodell, die Betriebssystemversion und was passiert ist. Wir antworten per E-Mail.</p>
     <p>Käufe erfolgen über Google Play oder den App Store. Um einen berechtigten Kauf nach Neuinstallation oder Gerätewechsel wiederherzustellen, nutze Restore purchases in den App-Einstellungen.</p>
   </section>
@@ -124,5 +131,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>

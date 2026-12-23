@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/support/">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/support/">
@@ -64,7 +66,12 @@
 
   <section class="card">
     <h2 data-i18n="writeH">Write to us</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <button type="button" data-copy="aviisr@aviisrgames.com" data-i18n="copy_btn" style="min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer" hidden>Copy address</button>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done data-i18n="copy_done" hidden>Copied</span><span data-copy-fail data-i18n="copy_fail" hidden>Could not copy. The address is selected, copy it from there.</span>
+    </div>
     <p data-i18n="write1">Tell us the app, your device model, the operating system version and what happened. We reply by email.</p>
     <p data-i18n="write2">Purchases are made through Google Play or the App Store. To restore an eligible purchase after reinstalling or switching devices, use Restore purchases inside the app Settings screen.</p>
   </section>
@@ -132,6 +139,9 @@
     useBrowserLanguage: false,
     translations: {
     "en": {
+        "copy_btn": "Copy address",
+        "copy_done": "Copied",
+        "copy_fail": "Could not copy. The address is selected, copy it from there.",
         "w_skip": "Skip to content",
         "w_games": "Games",
         "w_guides": "Guides",
@@ -148,6 +158,9 @@
         "write2": "Purchases are made through Google Play or the App Store. To restore an eligible purchase after reinstalling or switching devices, use Restore purchases inside the app Settings screen."
     },
     "he": {
+        "copy_btn": "העתקת הכתובת",
+        "copy_done": "הכתובת הועתקה",
+        "copy_fail": "ההעתקה לא הצליחה. הכתובת מסומנת, אפשר להעתיק אותה משם.",
         "w_skip": "דלגו לתוכן",
         "w_games": "משחקים",
         "w_guides": "מדריכים",
@@ -164,6 +177,9 @@
         "write2": "רכישות מתבצעות דרך Google Play או App Store. לשחזור רכישה אחרי התקנה מחדש או החלפת מכשיר, השתמשו באפשרות שחזור רכישות (Restore purchases) במסך ההגדרות באפליקציה."
     },
     "ar": {
+        "copy_btn": "نسخ العنوان",
+        "copy_done": "تم النسخ",
+        "copy_fail": "تعذّر النسخ. العنوان محدَّد، انسخه من مكانه.",
         "w_skip": "تخطَّ إلى المحتوى",
         "w_games": "الألعاب",
         "w_guides": "الأدلة",
@@ -183,5 +199,6 @@
   });
 </script>
 <script src="../assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>

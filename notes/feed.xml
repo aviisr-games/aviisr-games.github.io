@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Notes from aviisr games</title>
+  <link>https://aviisrgames.com/notes/</link>
+  <description>Devlogs and design notes from aviisr games: how our puzzles are made, checked and designed.</description>
+  <language>en</language>
+  <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <atom:link href="https://aviisrgames.com/notes/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>The Ninely technique ladder: how difficulty is graded</title>
+    <link>https://aviisrgames.com/notes/ninely-technique-ladder/</link>
+    <guid isPermaLink="true">https://aviisrgames.com/notes/ninely-technique-ladder/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Why Ninely grades a sudoku by the hardest technique it needs, and which technique belongs to which of the five levels, from Easy to Master.</description>
+  </item>
+  <item>
+    <title>How RayVane&#x27;s light puzzles are designed and checked</title>
+    <link>https://aviisrgames.com/notes/rayvane-light-puzzles/</link>
+    <guid isPermaLink="true">https://aviisrgames.com/notes/rayvane-light-puzzles/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    <description>How a beam, mirrors and numbered lamps become a level, and how a solver sweeps every aim angle to prove each level can be won.</description>
+  </item>
+  <item>
+    <title>Designing Morning Paper Route: one thumb to steer, one to throw</title>
+    <link>https://aviisrgames.com/notes/morning-paper-route-design/</link>
+    <guid isPermaLink="true">https://aviisrgames.com/notes/morning-paper-route-design/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+    <description>The ride-and-throw loop, the controls, the seven days that speed up, and how stars and a looping week keep a short game going.</description>
+  </item>
+  <item>
+    <title>How the Ninely daily puzzle is made</title>
+    <link>https://aviisrgames.com/notes/ninely-daily-puzzle/</link>
+    <guid isPermaLink="true">https://aviisrgames.com/notes/ninely-daily-puzzle/</guid>
+    <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+    <description>How each day&#x27;s Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</description>
+  </item>
+  <item>
+    <title>Building a solver-checked puzzle for the browser</title>
+    <link>https://aviisrgames.com/notes/baylight-dock-solver/</link>
+    <guid isPermaLink="true">https://aviisrgames.com/notes/baylight-dock-solver/</guid>
+    <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+    <description>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</description>
+  </item>
+  <item>
+    <title>Designing Middle East 2030: one decision a month and a morning paper</title>
+    <link>https://aviisrgames.com/notes/middle-east-2030-design/</link>
+    <guid isPermaLink="true">https://aviisrgames.com/notes/middle-east-2030-design/</guid>
+    <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+    <description>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</description>
+  </item>
+</channel>
+</rss>

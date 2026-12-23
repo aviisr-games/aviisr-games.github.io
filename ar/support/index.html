@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/ar/support/">
 <meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/ar/support/">
@@ -64,7 +66,12 @@
 
   <section class="card">
     <h2>راسلنا</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com"><bdi>aviisr@aviisrgames.com</bdi></a></p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com"><bdi>aviisr@aviisrgames.com</bdi></a></p>
+      <button type="button" data-copy="aviisr@aviisrgames.com" style="min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer" hidden>نسخ العنوان</button>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done hidden>تم النسخ</span><span data-copy-fail hidden>تعذّر النسخ. العنوان محدَّد، انسخه من مكانه.</span>
+    </div>
     <p>اذكر اسم التطبيق وطراز الجهاز وإصدار النظام وما حدث وسنرد عبر البريد الإلكتروني.</p>
     <p>تتم المشتريات عبر Google Play أو App Store. لاستعادة المشتريات بعد إعادة التثبيت، استخدم خيار استعادة المشتريات في إعدادات التطبيق.</p>
   </section>
@@ -124,5 +131,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>

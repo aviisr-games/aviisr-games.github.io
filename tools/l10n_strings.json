@@ -214,7 +214,7 @@
       "mprHl": "Die Morgenroute durch 10 Städte im neuen 2.5D-Look",
       "mprSub": "Lenke, weiche aus und wirf jede Zeitung in den Briefkasten, als Sam oder Zoe. Das Kernspiel läuft offline.",
       "mprNewH": "Neu in Version 2.0.2",
-      "mprNewP": "In San Francisco stehen Häuser, Menschen und Schatten jetzt richtig auf den Hügeln. Straßenlaternen und Passanten verdecken keine Briefkästen, Veranden oder Bonusziele mehr. Ziel und Tipps erscheinen jetzt nacheinander über dem Werfen-Knopf, und die Punkte für eine Zustellung sind besser lesbar. Der Startbildschirm zeigt ein ganzes Haus mit Briefkasten, und nach einem Sturz sitzt dein Fahrer wieder aufrecht."
+      "mprNewP": "In San Francisco stehen Häuser, Menschen und Schatten jetzt richtig auf den Hügeln. Straßenlaternen verdecken keine Briefkästen, Veranden oder Bonusziele mehr. Ziel und Tipps erscheinen jetzt nacheinander über dem Werfen-Knopf, und die Punkte für eine Zustellung sind besser lesbar. Der Startbildschirm zeigt ein ganzes Haus mit Briefkasten, und nach einem Sturz sitzt dein Fahrer wieder aufrecht."
     },
     "fragments": {
       "ninely.about.h2": "Warum Ninely erklärt statt nur zu prüfen",
@@ -493,7 +493,7 @@
       "mprHl": "La tournée du matin dans 10 villes au nouveau look 2.5D",
       "mprSub": "Dirigez, esquivez et glissez chaque journal dans la boîte aux lettres avec Sam ou Zoé. Le jeu principal fonctionne hors ligne.",
       "mprNewH": "Nouveautés de la version 2.0.2",
-      "mprNewP": "À San Francisco, les maisons, les passants et les ombres suivent désormais bien les collines. Les lampadaires et les passants ne cachent plus les boîtes aux lettres, les porches ni les cibles bonus. L'objectif et les conseils s'affichent l'un après l'autre au-dessus du bouton Lancer, et les points d'une livraison se lisent mieux. L'accueil montre une maison entière avec sa boîte aux lettres, et votre coursier se redresse bien après une chute."
+      "mprNewP": "À San Francisco, les maisons, les passants et les ombres suivent désormais bien les collines. Les lampadaires ne cachent plus les boîtes aux lettres, les porches ni les cibles bonus. L'objectif et les conseils s'affichent l'un après l'autre au-dessus du bouton Lancer, et les points d'une livraison se lisent mieux. L'accueil montre une maison entière avec sa boîte aux lettres, et votre coursier se redresse bien après une chute."
     },
     "fragments": {
       "ninely.about.h2": "Pourquoi Ninely explique au lieu de seulement vérifier",
@@ -772,7 +772,7 @@
       "mprHl": "Tu ruta matutina en 10 ciudades con nuevo look 2.5D",
       "mprSub": "Maneja, esquiva y deja cada periódico en el buzón con Sam o Zoe. El juego principal funciona sin conexión.",
       "mprNewH": "Novedades de la versión 2.0.2",
-      "mprNewP": "En San Francisco, las casas, la gente y las sombras ahora se asientan bien en las cuestas. Las farolas y los peatones ya no tapan buzones, porches ni dianas de bonificación. El objetivo y los consejos aparecen ahora de uno en uno sobre el botón Lanzar, y los puntos de cada entrega se leen mejor. La pantalla de inicio muestra una casa entera con su buzón, y tu repartidor vuelve a estar erguido tras una caída."
+      "mprNewP": "En San Francisco, las casas, la gente y las sombras ahora se asientan bien en las cuestas. Las farolas ya no tapan buzones, porches ni dianas de bonificación. El objetivo y los consejos aparecen ahora de uno en uno sobre el botón Lanzar, y los puntos de cada entrega se leen mejor. La pantalla de inicio muestra una casa entera con su buzón, y tu repartidor vuelve a estar erguido tras una caída."
     },
     "fragments": {
       "ninely.about.h2": "Por qué Ninely enseña en lugar de solo comprobar",
@@ -1051,7 +1051,7 @@
       "mprHl": "Il giro del mattino in 10 città con un nuovo look 2.5D",
       "mprSub": "Sterza, schiva e centra ogni cassetta delle lettere con Sam o Zoe. Il gioco principale funziona offline.",
       "mprNewH": "Novità della versione 2.0.2",
-      "mprNewP": "A San Francisco case, persone e ombre ora poggiano come si deve sulle colline. Lampioni e passanti non coprono più cassette della posta, portici o bersagli bonus. Obiettivo e suggerimenti compaiono uno alla volta sopra il pulsante Lancia, e i punti di una consegna si leggono meglio. La schermata principale mostra una casa intera con la sua cassetta, e dopo una caduta il fattorino torna dritto in sella."
+      "mprNewP": "A San Francisco case, persone e ombre ora poggiano come si deve sulle colline. I lampioni non coprono più cassette della posta, portici o bersagli bonus. Obiettivo e suggerimenti compaiono uno alla volta sopra il pulsante Lancia, e i punti di una consegna si leggono meglio. La schermata principale mostra una casa intera con la sua cassetta, e dopo una caduta il fattorino torna dritto in sella."
     },
     "fragments": {
       "ninely.about.h2": "Perché Ninely insegna invece di limitarsi a controllare",
@@ -1330,7 +1330,7 @@
       "mprHl": "De ochtendronde door 10 steden met een nieuwe 2.5D-look",
       "mprSub": "Stuur, ontwijk en mik elke krant in de brievenbus als Sam of Zoë. Het basisspel werkt offline.",
       "mprNewH": "Nieuw in versie 2.0.2",
-      "mprNewP": "In San Francisco staan huizen, mensen en schaduwen nu goed op de heuvels. Lantaarnpalen en voorbijgangers verbergen geen brievenbussen, veranda's of bonusdoelen meer. Je doel en tips verschijnen nu een voor een boven de knop Gooien, en de punten voor een bezorging zijn beter leesbaar. Het startscherm toont een heel huis met brievenbus, en na een val zit je bezorger weer rechtop."
+      "mprNewP": "In San Francisco staan huizen, mensen en schaduwen nu goed op de heuvels. Lantaarnpalen verbergen geen brievenbussen, veranda's of bonusdoelen meer. Je doel en tips verschijnen nu een voor een boven de knop Gooien, en de punten voor een bezorging zijn beter leesbaar. Het startscherm toont een heel huis met brievenbus, en na een val zit je bezorger weer rechtop."
     },
     "fragments": {
       "ninely.about.h2": "Waarom Ninely uitlegt in plaats van alleen controleert",
@@ -1609,7 +1609,7 @@
       "mprHl": "A rota da manhã em 10 cidades com visual 2.5D novo",
       "mprSub": "Pilote, desvie e acerte cada jornal na caixa de correio com Sam ou Zoe. O jogo principal funciona offline.",
       "mprNewH": "Novidades da versão 2.0.2",
-      "mprNewP": "Em São Francisco, casas, pessoas e sombras agora se apoiam direito nas ladeiras. Postes e pedestres não escondem mais caixas de correio, varandas nem alvos de bônus. A meta e as dicas agora aparecem uma de cada vez acima do botão de arremesso, e os pontos de cada entrega estão mais fáceis de ler. A tela inicial mostra uma casa inteira com a caixa de correio, e depois de um tombo o entregador volta a ficar em pé."
+      "mprNewP": "Em São Francisco, casas, pessoas e sombras agora se apoiam direito nas ladeiras. Os postes não escondem mais caixas de correio, varandas nem alvos de bônus. A meta e as dicas agora aparecem uma de cada vez acima do botão de arremesso, e os pontos de cada entrega estão mais fáceis de ler. A tela inicial mostra uma casa inteira com a caixa de correio, e depois de um tombo o entregador volta a ficar em pé."
     },
     "fragments": {
       "ninely.about.h2": "Por que Ninely ensina em vez de apenas conferir",
@@ -1888,7 +1888,7 @@
       "mprHl": "Yeni 2.5D görünümlü 10 kasabada sabah rotası",
       "mprSub": "Sam ya da Zoe olarak sür, engellerden kaç ve her gazeteyi posta kutusuna at. Temel oyun çevrimdışı çalışır.",
       "mprNewH": "2.0.2 sürümündeki yenilikler",
-      "mprNewP": "San Francisco'da evler, insanlar ve gölgeler artık yokuşlara düzgünce oturuyor. Sokak lambaları ve yayalar artık posta kutularını, verandaları ve bonus hedeflerini kapatmıyor. Hedefin ve ipuçları artık \"At\" düğmesinin üstünde teker teker beliriyor, teslimat puanları da daha kolay okunuyor. Ana ekranda posta kutusuyla birlikte bütün bir ev görünüyor ve kurye bir çarpışmadan sonra yeniden dik duruyor."
+      "mprNewP": "San Francisco'da evler, insanlar ve gölgeler artık yokuşlara düzgünce oturuyor. Sokak lambaları artık posta kutularını, verandaları ve bonus hedeflerini kapatmıyor. Hedefin ve ipuçları artık \"At\" düğmesinin üstünde teker teker beliriyor, teslimat puanları da daha kolay okunuyor. Ana ekranda posta kutusuyla birlikte bütün bir ev görünüyor ve kurye bir çarpışmadan sonra yeniden dik duruyor."
     },
     "fragments": {
       "ninely.about.h2": "Ninely neden sadece kontrol etmek yerine öğretir",
@@ -2167,7 +2167,7 @@
       "mprHl": "Утренний маршрут по 10 городам в новом 2.5D-виде",
       "mprSub": "Рули, уворачивайся и попадай газетой в каждый ящик за Сэма или Зою. Основная игра работает без интернета.",
       "mprNewH": "Что нового в версии 2.0.2",
-      "mprNewP": "В Сан-Франциско дома, люди и тени теперь как надо стоят на холмах. Фонари и прохожие больше не заслоняют почтовые ящики, крыльцо и бонусные мишени. Цель и подсказки теперь появляются по очереди над кнопкой «Бросок», а очки за доставку стало легче читать. На главном экране виден весь дом с почтовым ящиком, а после падения курьер снова сидит ровно."
+      "mprNewP": "В Сан-Франциско дома, люди и тени теперь как надо стоят на холмах. Фонари больше не заслоняют почтовые ящики, крыльцо и бонусные мишени. Цель и подсказки теперь появляются по очереди над кнопкой «Бросок», а очки за доставку стало легче читать. На главном экране виден весь дом с почтовым ящиком, а после падения курьер снова сидит ровно."
     },
     "fragments": {
       "ninely.about.h2": "Почему Ninely объясняет, а не просто проверяет",
@@ -2446,7 +2446,7 @@
       "mprHl": "2.5Dで生まれ変わった10の街で、朝の配達へ",
       "mprSub": "サムかゾーイでハンドルを切り、よけて、朝刊をポストへ。ゲーム本編はオフラインでも遊べます。",
       "mprNewH": "バージョン2.0.2の新着情報",
-      "mprNewP": "サンフランシスコの家、人、影が坂道にきちんと沿うようになりました。街灯や通行人がポスト、玄関先、ボーナスの的を隠さなくなりました。目標とヒントは「投げる」ボタンの上に一つずつ表示され、配達の得点も読みやすくなりました。ホーム画面には家全体とポストが映り、転倒した後も配達員はまっすぐな姿勢に戻ります。"
+      "mprNewP": "サンフランシスコの家、人、影が坂道にきちんと沿うようになりました。街灯がポスト、玄関先、ボーナスの的を隠さなくなりました。目標とヒントは「投げる」ボタンの上に一つずつ表示され、配達の得点も読みやすくなりました。ホーム画面には家全体とポストが映り、転倒した後も配達員はまっすぐな姿勢に戻ります。"
     },
     "fragments": {
       "ninely.about.h2": "Ninelyが正誤判定だけでなく理由を教える理由",
@@ -2725,7 +2725,7 @@
       "mprHl": "새로운 2.5D 모습의 10개 마을에서 아침 배달",
       "mprSub": "샘이나 조이로 달리고 피하며 신문을 우편함에 넣으세요. 기본 게임은 오프라인에서도 즐길 수 있어요.",
       "mprNewH": "2.0.2 버전의 새로운 점",
-      "mprNewP": "샌프란시스코의 집, 사람, 그림자가 이제 언덕에 제대로 놓여요. 가로등과 행인이 더 이상 우편함, 현관, 보너스 과녁을 가리지 않아요. 목표와 팁은 던지기 버튼 위에 하나씩 나타나고, 배달 점수도 더 잘 읽혀요. 홈 화면에는 집 한 채와 우편함이 온전히 보이고, 넘어진 뒤에도 배달원이 다시 똑바로 서요."
+      "mprNewP": "샌프란시스코의 집, 사람, 그림자가 이제 언덕에 제대로 놓여요. 가로등이 더 이상 우편함, 현관, 보너스 과녁을 가리지 않아요. 목표와 팁은 던지기 버튼 위에 하나씩 나타나고, 배달 점수도 더 잘 읽혀요. 홈 화면에는 집 한 채와 우편함이 온전히 보이고, 넘어진 뒤에도 배달원이 다시 똑바로 서요."
     },
     "fragments": {
       "ninely.about.h2": "Ninely가 단순 채점 대신 원리를 설명하는 이유",
@@ -3004,7 +3004,7 @@
       "mprHl": "在 10 個換上 2.5D 新外觀的城鎮展開清晨送報",
       "mprSub": "選 Sam 或 Zoe，閃避障礙，把每份報紙投進信箱。主要遊戲內容離線也能玩。",
       "mprNewH": "2.0.2 版新內容",
-      "mprNewP": "舊金山的房子、行人和影子現在會穩穩貼合坡道。路燈和行人不再擋住信箱、門廊和加分靶。目標和提示現在會在「丟擲」按鈕上方逐一出現，送達得分也更容易看清楚。主畫面能看到整棟房子和它的信箱，摔車後送報員也會重新挺直。"
+      "mprNewP": "舊金山的房子、行人和影子現在會穩穩貼合坡道。路燈不再擋住信箱、門廊和加分靶。目標和提示現在會在「丟擲」按鈕上方逐一出現，送達得分也更容易看清楚。主畫面能看到整棟房子和它的信箱，摔車後送報員也會重新挺直。"
     },
     "fragments": {
       "ninely.about.h2": "為什麼 Ninely 不只檢查對錯，更教導解法",

@@ -15,6 +15,7 @@
 <meta property="og:description" content="Solve the daily puzzle with Smart Hints that explain each move.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../strategy/strategy.css">
 <link rel="stylesheet" href="/assets/studiobar.css">
 <style>
   .play-container { max-width: 540px; margin: 0 auto; text-align: center; }
@@ -63,7 +64,7 @@
 <div class="play-container">
   <div class="badge-pill" data-i18n="badge">Daily Sudoku Warmup</div>
   <div id="date-label" class="date-pill">Loading puzzle...</div>
-  <h1 data-i18n="title">Ninely: Daily Web Puzzle</h1>
+  <h1 data-i18n="title">Ninely: Daily Web Sudoku</h1>
   <p id="daily-notice" class="daily-notice" role="status" data-i18n="noDaily" hidden>Today's daily is not available yet. Here is a practice puzzle.</p>
   <p class="sub" data-i18n="sub">Train your logic with smart hints. Clear the board in your browser, or download the full game for thousands of puzzles!</p>
 
@@ -107,26 +108,26 @@
 </div>
 
 <div lang="en" dir="ltr" style="text-align:left">
-<section class="card" aria-labelledby="how-play">
-  <h2 id="how-play" style="margin-top:0">How to play</h2>
+<section class="guide-section" aria-labelledby="how-play">
+  <h2 id="how-play">How to play</h2>
   <p>Select an empty cell by tapping or clicking it, then choose a digit on the number pad under the board. You can also type 1 to 9 on a keyboard, and move between cells with the arrow keys. To clear a cell you filled, select it and use the erase key on the pad, or press Backspace, Delete or 0. The digits that came with the puzzle are fixed and cannot be changed. A timer runs while you solve, and a cell turns red when its digit clashes with another in the same row, column or box.</p>
   <p>The Smart Hint button looks at the board as it stands and explains one safe next move. It names the technique, points at the cell and says why the move works. Hints that use a named technique also link to the matching guide. Restart puts the board back to its starting position. When you fill the last cell correctly, the page shows your time.</p>
 </section>
 
-<section class="card" aria-labelledby="sudoku-rules">
-  <h2 id="sudoku-rules" style="margin-top:0">The rules of sudoku</h2>
+<section class="guide-section" aria-labelledby="sudoku-rules">
+  <h2 id="sudoku-rules">The rules of sudoku</h2>
   <p>A sudoku is a 9 by 9 grid divided into nine 3 by 3 boxes. Every row, every column and every box must contain the digits 1 to 9 exactly once. Some cells are filled in at the start, and your job is to fill the rest. A well-made puzzle has exactly one solution, so there is always a logical path to it and you never need to guess. There is no arithmetic either: the digits could be nine different symbols and the puzzle would be the same.</p>
   <p>To find a move, look at one digit at a time. Every copy of that digit already on the board rules out the rest of its row, column and box. When all but one cell in a unit is ruled out for a digit, that digit goes in the remaining cell. If you get stuck, the Smart Hint shows which idea you were missing. For a slower, step-by-step introduction, read <a href="../strategy/how-to-solve-sudoku/">how to solve a sudoku, from easy to master</a>, and use the <a href="../strategy/glossary/">sudoku glossary</a> when a word is unfamiliar.</p>
 </section>
 
-<section class="card" aria-labelledby="daily-tiers">
-  <h2 id="daily-tiers" style="margin-top:0">The daily puzzle and the difficulty tiers</h2>
+<section class="guide-section" aria-labelledby="daily-tiers">
+  <h2 id="daily-tiers">The daily puzzle and the difficulty tiers</h2>
   <p>The warmup shows one puzzle per calendar day, the same for everyone, chosen from your device's local date. The browser version follows a weekly rhythm: Monday is Easy, Tuesday and Wednesday are Medium, and Thursday to Sunday are Hard. If today's puzzle is not available, the page says so and gives you a practice puzzle instead. The note on <a href="../../notes/ninely-daily-puzzle/">how the daily puzzle is made</a> explains how each board is generated and checked for a single solution.</p>
   <p>Ninely grades a puzzle by the hardest technique a person would need to finish it, not by how many cells are empty. Easy boards need only full houses and hidden singles. Medium boards need naked singles. Hard boards need naked pairs or hidden pairs. The full app also has Expert, which needs pointing pairs or naked triples, and Master, which needs an X-Wing or a Swordfish. The note on the <a href="../../notes/ninely-technique-ladder/">technique ladder</a> explains the grading in detail.</p>
 </section>
 
-<section class="card" aria-labelledby="guides-links">
-  <h2 id="guides-links" style="margin-top:0">Guides for each technique</h2>
+<section class="guide-section" aria-labelledby="guides-links">
+  <h2 id="guides-links">Guides for each technique</h2>
   <p>When a hint names a technique, these guides show it on a worked board:</p>
   <ul>
     <li><a href="../strategy/hidden-singles/">Hidden singles</a> and <a href="../strategy/naked-singles/">naked singles</a>, the basis of Easy and Medium.</li>
@@ -139,7 +140,7 @@
 </div>
 
 <footer>
-  <a href="../">Ninely Hub</a> · <a href="../strategy/">Strategy Guides</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../../">All Games</a>
+  <a href="../" data-i18n="footHub">Ninely Hub</a> · <a href="../strategy/" data-i18n="footGuides">Strategy Guides</a> · <a href="../privacy.html" data-i18n="footPrivacy">Privacy Policy</a> · <a href="../../" data-i18n="navAll">All Games</a>
 </footer>
 </main>
 
@@ -151,7 +152,7 @@
   var translations = {
     en: {
       badge: "Daily Sudoku Warmup",
-      title: "Ninely: Daily Web Puzzle",
+      title: "Ninely: Daily Web Sudoku",
       sub: "Train your logic with smart hints. Clear the board in your browser, or download the full game for thousands of puzzles!",
       smartHint: "Smart Hint",
       restart: "↺ Restart",
@@ -162,11 +163,14 @@
       noDaily: "Today's daily is not available yet. Here is a practice puzzle.",
       skip: "Skip to content",
       navStrategy: "Strategy",
-      navAll: "All Games"
+      navAll: "All Games",
+      footHub: "Ninely Hub",
+      footGuides: "Strategy Guides",
+      footPrivacy: "Privacy Policy"
     },
     he: {
       badge: "חימום סודוקו יומי",
-      title: "Ninely: פאזל יומי בדפדפן",
+      title: "Ninely: סודוקו יומי בדפדפן",
       sub: "אימון חשיבה עם רמזים חכמים שמסבירים כל צעד. פתרו בדפדפן או הורידו את המשחק המלא לאלפי לוחות נוספים!",
       smartHint: "רמז חכם",
       restart: "↺ התחלה מחדש",
@@ -177,11 +181,14 @@
       noDaily: "האתגר היומי של היום עדיין לא זמין. הנה לוח אימון.",
       skip: "דילוג לתוכן",
       navStrategy: "אסטרטגיה",
-      navAll: "כל המשחקים"
+      navAll: "כל המשחקים",
+      footHub: "דף הבית של Ninely",
+      footGuides: "מדריכי אסטרטגיה",
+      footPrivacy: "מדיניות פרטיות"
     },
     ar: {
       badge: "لغز سودوكو اليومي",
-      title: "Ninely: لغز الويب اليومي",
+      title: "Ninely: سودوكو يومي على الويب",
       sub: "درّب تفكيرك المنطقي مع تلميحات ذكية. حل اللوح في المتصفح أو نزّل التطبيق لآلاف الألغاز الإضافية!",
       smartHint: "تلميح ذكي",
       restart: "↺ إعادة البدء",
@@ -192,7 +199,10 @@
       noDaily: "تحدي اليوم غير متاح بعد. إليك لغزًا للتدريب.",
       skip: "تخطَّ إلى المحتوى",
       navStrategy: "الاستراتيجيات",
-      navAll: "كل الألعاب"
+      navAll: "كل الألعاب",
+      footHub: "صفحة Ninely",
+      footGuides: "أدلة الاستراتيجيات",
+      footPrivacy: "سياسة الخصوصية"
     }
   };
 
@@ -268,12 +278,21 @@
     for (var i = 0; i < cells.length; i++) updateCellA11y(i);
   }
 
+  var DATE_I18N = {
+    en: { daily: 'Daily Puzzle', practice: 'Practice Board', loading: 'Loading puzzle...', diff: { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard', Expert: 'Expert', Master: 'Master' } },
+    he: { daily: 'החידה היומית', practice: 'לוח אימון', loading: 'טוענים את הלוח...', diff: { Easy: 'קל', Medium: 'בינוני', Hard: 'קשה', Expert: 'מומחה', Master: 'מאסטר' } },
+    ar: { daily: 'لغز اليوم', practice: 'لوح تدريب', loading: 'جارٍ تحميل اللغز...', diff: { Easy: 'سهل', Medium: 'متوسط', Hard: 'صعب', Expert: 'خبير', Master: 'محترف' } }
+  };
+  var activeIsDaily = false;
+  var puzzleLoaded = false;
+
   AviisrI18n.init({
     supported: ['en', 'he', 'ar'],
     translations: translations,
     defaultLang: 'en',
     onLanguageChange: function () {
       refreshBoardA11y();
+      renderDateLabel();
     }
   });
 
@@ -339,7 +358,22 @@
     }, 1000);
   }
 
+  function difficultyName(entry) {
+    var t = DATE_I18N[getActiveLang()];
+    var d = entry.difficulty || 'Medium';
+    return t.diff[d] || d;
+  }
+
+  function renderDateLabel() {
+    if (!dateLabel) return;
+    var t = DATE_I18N[getActiveLang()];
+    if (!puzzleLoaded) { dateLabel.textContent = t.loading; return; }
+    var head = activeIsDaily ? t.daily + ' · \u2066' + activePuzzle.date + '\u2069' : t.practice + ' ·';
+    dateLabel.textContent = head + (activeIsDaily ? ' (' + difficultyName(activePuzzle) + ')' : ' ' + difficultyName(activePuzzle));
+  }
+
   function setupBoard(entry, isDaily) {
+    puzzleLoaded = true;
     activePuzzle = entry;
     gameWon = false;
     selectedCell = -1;
@@ -352,13 +386,8 @@
       currentBoard.push(v);
     }
 
-    if (dateLabel) {
-      if (isDaily && entry.date) {
-        dateLabel.textContent = 'Daily Puzzle · ' + entry.date + ' (' + (entry.difficulty || 'Medium') + ')';
-      } else {
-        dateLabel.textContent = 'Practice Board · ' + (entry.difficulty || 'Medium');
-      }
-    }
+    activeIsDaily = !!(isDaily && entry.date);
+    renderDateLabel();
     var noticeEl = document.getElementById('daily-notice');
     if (noticeEl) noticeEl.hidden = !!isDaily;
 

@@ -86,8 +86,11 @@ class MiddleEastHubTests(unittest.TestCase):
         for rel in PAGES:
             html = read(rel)
             self.assertEqual(re.findall(r'<a class="play-badge" href="([^"]+)"', html), [PLAY], rel)
-            self.assertEqual(re.findall(r'<a class="appstore-badge" href="([^"]+)"', html),
-                             ['https://apps.apple.com/app/middle-east-2030/id6820597256'], rel)
+            apple = ('https://apps.apple.com/app/middle-east-2030/id6820597256'
+                     '?pt=129578315&amp;ct=middle-east-2030-hub&amp;mt=8')
+            self.assertEqual(re.findall(r'<a class="appstore-badge" href="([^"]+)"', html), [apple], rel)
+            # The same two addresses as text buttons mid-page and at the end.
+            self.assertEqual(re.findall(r'<a class="store-link" href="([^"]+)"', html), [apple, PLAY] * 2, rel)
             self.assertNotIn('Not on iPhone yet', html, rel)
             self.assertNotIn('class="store-note"', html, rel)
         self.assertIn('src="/assets/badges/google-play-iw.png"', read(HE))

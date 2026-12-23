@@ -18,6 +18,48 @@
   ],
   "studioAssets": [
     {
+      "path": "assets/og/note-baylight-dock-solver.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "89a7807277dcd0ced9be7887c4d6b51f6df97b351612bd4e84d47a739dac5c00"
+    },
+    {
+      "path": "assets/og/note-middle-east-2030-design.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "06d75458c062787ce95a8e13a8142eb07346dfe0527ccbcf1364fcd96af6dd5c"
+    },
+    {
+      "path": "assets/og/note-morning-paper-route-design.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "ef08daec83b5699b378e81d3aa8814c5112c7917b6b7b342d8c633546bc30ab9"
+    },
+    {
+      "path": "assets/og/note-ninely-daily-puzzle.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "e16e9f96de6374279545c9789e9b9674c100e6642aee3a412de6e5c79102ebf1"
+    },
+    {
+      "path": "assets/og/note-ninely-technique-ladder.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "068f720f5a34b1167f4b28c50021deea4b523884f232d203981b5b83dc62f0c9"
+    },
+    {
+      "path": "assets/og/note-rayvane-light-puzzles.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "5045acb2286e05ed0250ad7f785afd5819e1c4cadbce7682edbbc9cb3fc4e4f9"
+    },
+    {
       "path": "assets/og/studio.jpg",
       "kind": "og",
       "sourceType": "site",

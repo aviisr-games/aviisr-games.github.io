@@ -2264,6 +2264,27 @@ def render_me2030_he(reg):
 <link rel="stylesheet" href="/assets/hub.css">
 <link rel="stylesheet" href="/assets/pilot-2.css">
 <link rel="stylesheet" href="/assets/hub-me2030.css">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "המזרח התיכון 2030: משחק פוליטי",
+  "alternateName": "Middle East 2030: Politics Sim",
+  "description": "הובילו את המדינה חודש אחר חודש, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.",
+  "url": "https://aviisrgames.com/middle-east-2030/he/",
+  "genre": ["Strategy", "Simulation"],
+  "gamePlatform": ["Android", "iOS"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": "he",
+  "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id={esc(me["googlePlay"]["package"])}",
+    "{esc(me["appStore"]["url"])}"
+  ]
+}}
+</script>
 </head>
 <body class="edition page-game">
 <a class="skip-link" href="#main">דלגו לתוכן</a>
@@ -2398,6 +2419,27 @@ def render_me2030_ar(reg):
 <link rel="stylesheet" href="/assets/hub.css">
 <link rel="stylesheet" href="/assets/pilot-2.css">
 <link rel="stylesheet" href="/assets/hub-me2030.css">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "الشرق الأوسط 2030: محاكي سياسي",
+  "alternateName": "Middle East 2030: Politics Sim",
+  "description": "قُد بلدك شهرًا بعد شهر، والصفحة الأولى في صباح الغد تُظهر أثر قراراتك.",
+  "url": "https://aviisrgames.com/middle-east-2030/ar/",
+  "genre": ["Strategy", "Simulation"],
+  "gamePlatform": ["Android", "iOS"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": "ar",
+  "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id={esc(me["googlePlay"]["package"])}",
+    "{esc(me["appStore"]["url"])}"
+  ]
+}}
+</script>
 </head>
 <body class="edition page-game">
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>

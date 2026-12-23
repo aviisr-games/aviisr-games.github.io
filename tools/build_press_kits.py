@@ -82,8 +82,8 @@ PURCHASES = {
 
 # Where the hub copy no longer matches the live listings, the press text says it this way.
 DESCRIPTIONS = {
-    'paper-route': 'Deliver before sunrise. Ride your morning route: steer with one thumb, throw with the other and '
-                   'deliver before sunrise. A bike arcade game with no forced ads during rides.',
+    'paper-route': 'Deliver before sunrise. Ride the morning route through 10 towns with a new 2.5D look, as Sam or '
+                   'Zoe: steer with one thumb and throw with the other. A bike arcade game with no forced ads during rides.',
 }
 
 

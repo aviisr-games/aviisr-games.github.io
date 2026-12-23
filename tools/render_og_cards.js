@@ -23,7 +23,7 @@ const cards = [
     t: 'Morning Paper Route:<br>Bike Game', s: 'Ride, throw, deliver before sunrise.', f: 'On Google Play &amp; App Store · aviisrgames.com' },
   { out: 'baylight.jpg', icon: png(SRC + '/baylight-icon_512.png'),
     bg: 'radial-gradient(circle at 20% 20%,#1E2F52 0%,#0A1222 100%)', title: '#EAF0FF', sub: '#C9D5F0', foot: '#FFD23F', shadow: 'rgba(0,0,0,0.5)',
-    t: 'Baylight: Parcel Sort<br>Puzzle', s: 'Tap a bay, stack three, ship the truck.', f: 'On Google Play &amp; App Store · aviisrgames.com' },
+    t: 'Baylight: Parcel Sort<br>Puzzle', s: 'Tap a bay, match the colors, ship the truck.', f: 'On Google Play &amp; App Store · aviisrgames.com' },
 ];
 
 (async () => {

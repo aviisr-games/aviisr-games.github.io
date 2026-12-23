@@ -432,7 +432,7 @@ def render_home(reg):
     <p>aviisr games is a one-person studio, and every title here is small on purpose. This is a short tour of what you will find, with links to the pages that explain how each game works.</p>
     <p><strong>Ninely</strong> is a sudoku game that explains itself. When you ask for a hint, it names the technique and shows why the move works, and every puzzle is graded by the hardest human technique it needs, never by guessing. The <a href="ninely/strategy/">sudoku guides</a> teach those techniques one at a time, and two notes describe <a href="notes/ninely-daily-puzzle/">how the daily puzzle is made</a> and <a href="notes/ninely-technique-ladder/">how difficulty is graded</a>.</p>
     <p><strong>Middle East 2030</strong> is a political strategy game set in an invented 2030, and every event in it is fiction. You pick one of eight capitals, make one decision a month and read the morning paper to see what it did. The <a href="middle-east-2030/briefing/">3-month briefing</a> runs in your browser, and the <a href="middle-east-2030/guide/">chair guide</a> and a <a href="notes/middle-east-2030-design/">design note</a> explain the thinking behind it.</p>
-    <p><strong>Baylight</strong> is a one-thumb sorting puzzle: tap a bay, stack three of a kind and ship the truck. The browser docks are checked by a solver before they ship, which the <a href="notes/baylight-dock-solver/">dock solver note</a> walks through.</p>
+    <p><strong>Baylight</strong> is a one-thumb sorting puzzle: tap a bay, match the colors and ship the truck. The browser docks are checked by a solver before they ship, which the <a href="notes/baylight-dock-solver/">dock solver note</a> walks through.</p>
     <p><strong>Morning Paper Route</strong> is a bike arcade game. You steer with one thumb, throw with the other, and a ride lasts a minute or two over seven authored days that get faster. See <a href="notes/morning-paper-route-design/">how it was designed</a>.</p>
     <p><strong>RayVane</strong> is a light puzzle. You drag to aim a single beam that bounces off walls, mirrors, rails and bumpers, and every numbered lamp must be lit by that one shot. A solver sweeps every aim angle to prove each level can be won, as <a href="notes/rayvane-light-puzzles/">this note</a> explains.</p>
     <p><strong>Mila</strong> helps Hebrew-speaking children in grades 1 to 6 practise English through words, sounds and short stories, with printable worksheets for use away from the screen.</p>
@@ -1179,7 +1179,7 @@ BAYLIGHT_STRINGS = [
     ('b_tips', 'Baylight tips', 'טיפים ל-Baylight'),
     ('w_lang', 'Language', 'שפה'),
     ('w_tagBay', 'Sorting puzzle', 'פאזל מיון'),
-    ('w_bayH', 'Stack three. Ship the truck.', 'ערמו שלושה. שלחו את המשאית.'),
+    ('w_bayH', 'Match colors. Ship the truck.', 'התאימו צבעים. שלחו את המשאית.'),
     ('b_note', 'Google Play & App Store · Verified {verified}',
      'חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android. נבדק ב-{verified_he}'),
     ('b_dockCta', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
@@ -1222,8 +1222,8 @@ BAYLIGHT_STRINGS = [
     ('b_aboutH', 'What makes Baylight different', 'מה מייחד את Baylight'),
     ('b_about1', 'Many sorting puzzles reward speed or punish a single mistake. Baylight was designed to feel like tidying a loading dock at the end of a shift: slow, satisfying and forgiving. There are no timers and no lives, so you can stop mid-level, think, and come back without losing anything.',
      'הרבה פאזלי מיון מתגמלים מהירות או מענישים על טעות אחת. את Baylight תכננו כך שירגיש כמו לסדר רציף טעינה בסוף משמרת: לאט, מספק ומסלחני. אין טיימרים ואין חיים, אז אפשר לעצור באמצע שלב, לחשוב ולחזור בלי לאבד כלום.'),
-    ('b_about2', 'The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and three matching parcels fill a truck that drives away. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.',
-     'הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, ושלוש חבילות זהות ממלאות משאית שיוצאת לדרך. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.'),
+    ('b_about2', 'The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and parcels of one color fill a truck that drives away. Most trucks hold three parcels, some hold two or four. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.',
+     'הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, וחבילות באותו צבע ממלאות משאית שיוצאת לדרך. ברוב המשאיות יש מקום לשלוש חבילות, ובחלקן לשתיים או לארבע. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.'),
     ('b_about2b', 'Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score stays on your device. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.',
      'אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשאר במכשיר. מדף "מיוחדות" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים.'),
     ('b_about2c', 'From Bay 4 some bays show an optional goal, such as keeping a pallet spot free, clearing without Undo, shipping one color first or clearing without a booster. A goal never fails a bay and gives no reward. Some bays also hide a gift parcel tied with a ribbon: clear that bay and you find a postcard in your depot.',
@@ -1244,14 +1244,14 @@ BAYLIGHT_STRINGS = [
 BAYLIGHT_ATTRS = {
     'en': {
         'title': None,  # filled from the page title at render time
-        'desc': 'Baylight: Parcel Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.',
+        'desc': 'Baylight: Parcel Sort Puzzle. Tap a bay, match the colors, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.',
         'appStore': 'Download Baylight on the App Store',
         'shots': 'Baylight screenshots',
         'qr': 'QR code that opens this page on your phone',
     },
     'he': {
         'title': 'Baylight: Parcel Sort Puzzle · פאזל מיון באגודל אחד',
-        'desc': 'Baylight: Parcel Sort Puzzle. הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.',
+        'desc': 'Baylight: Parcel Sort Puzzle. הקישו על עמדה, התאימו צבעים ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.',
         'appStore': 'הורדת Baylight מ-App Store',
         'shots': 'צילומי מסך של Baylight',
         'qr': 'קוד QR שפותח את הדף הזה בטלפון',
@@ -1261,7 +1261,7 @@ BAYLIGHT_ATTRS = {
     },
 }
 # Page-level override: the shared he lead calls a bay "רציף"; the game calls it עמדה.
-BAYLIGHT_HE_LEAD = 'הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד, בסבבים קצרים.'
+BAYLIGHT_HE_LEAD = 'הקישו על עמדה, התאימו צבעים ושלחו את המשאית. פאזל מיון רגוע באגודל אחד, בסבבים קצרים.'
 BAYLIGHT_HE_QR = 'במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף בטלפון, ואז הקישו על Google Play או על App Store.'
 
 
@@ -1344,7 +1344,7 @@ def render_baylight(reg):
 {early_he}
 <title>{esc(page_title)}</title>
 <link rel="canonical" href="https://aviisrgames.com/baylight/">
-<meta name="description" content="Baylight: Parcel Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
+<meta name="description" content="Baylight: Parcel Sort Puzzle. Tap a bay, match the colors, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(b["storeTitle"])}">
 <meta property="og:type" content="website">
@@ -1360,7 +1360,7 @@ def render_baylight(reg):
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Baylight: Parcel Sort Puzzle",
-  "description": "Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.",
+  "description": "Tap a bay, match the colors, ship the truck. A one-thumb sorting puzzle in short rounds.",
   "url": "https://aviisrgames.com/baylight/",
   "genre": ["Puzzle", "Casual"],
   "gamePlatform": ["Android", "iOS"],

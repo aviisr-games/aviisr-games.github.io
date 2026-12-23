@@ -579,7 +579,7 @@
           "kind": "og",
           "sourceType": "site",
           "source": "Site-authored share image (1200x630); no store master",
-          "sha256": "e23436f8208aa1e5f2d3d04130051cd216af16523273a05065abacaf27963c1a"
+          "sha256": "ab957d1ac8b22861574182ef32720cdf0de277670f99d781006deffca9852573"
         },
         {
           "path": "assets/screens/baylight-1.webp",
@@ -690,24 +690,24 @@
         "en": {
           "tag": "Sorting puzzle",
           "shortCategory": "Sorting puzzle",
-          "headline": "Stack three. Ship the truck.",
-          "lead": "Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.",
+          "headline": "Match colors. Ship the truck.",
+          "lead": "Tap a bay, match the colors, ship the truck. A one-thumb sorting puzzle in short rounds.",
           "ctaBrowser": "Load a dock in your browser",
           "storeStatus": "Google Play & App Store"
         },
         "he": {
           "tag": "פאזל מיון",
           "shortCategory": "משחק מיון",
-          "headline": "ערמו שלושה. שלחו את המשאית.",
-          "lead": "הקישו על רציף, ערמו שלושה זהים ושלחו את המשאית. פאזל מיון באגודל אחת בסבבים קצרים.",
+          "headline": "התאימו צבעים. שלחו את המשאית.",
+          "lead": "הקישו על רציף, התאימו צבעים ושלחו את המשאית. פאזל מיון באגודל אחת בסבבים קצרים.",
           "ctaBrowser": "לנסות רציף בדפדפן",
           "storeStatus": "Google Play ו-App Store"
         },
         "ar": {
           "tag": "لغز فرز",
           "shortCategory": "لغز فرز",
-          "headline": "كدّس ثلاثة. أرسل الشاحنة.",
-          "lead": "انقر على رصيف، كدّس ثلاثة متطابقة وأرسل الشاحنة. لغز فرز بإبهام واحد في جولات قصيرة.",
+          "headline": "طابق الألوان. أرسل الشاحنة.",
+          "lead": "انقر على رصيف، طابق الألوان وأرسل الشاحنة. لغز فرز بإبهام واحد في جولات قصيرة.",
           "ctaBrowser": "جرّب رصيفاً في المتصفح",
           "storeStatus": "Google Play و App Store"
         }

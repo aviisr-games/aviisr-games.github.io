@@ -157,7 +157,7 @@ def page():
     <ul>
       <li>Ninely is a sudoku game whose Smart Hints explain each move, with a new daily puzzle and a graded difficulty ladder.</li>
       <li>Middle East 2030 is a political strategy game set in an invented 2030. You govern one of eight capitals a month at a time, and all events are fiction.</li>
-      <li>Baylight is a one-thumb sorting puzzle about stacking three of a kind and shipping the truck.</li>
+      <li>Baylight is a one-thumb sorting puzzle about matching colors and shipping the trucks.</li>
       <li>Morning Paper Route is a bike arcade game about steering with one thumb and throwing with the other, set over seven days that get faster.</li>
       <li>RayVane is a light-reflection puzzle in which one aimed beam must light every numbered lamp. It has 54 free levels, a daily puzzle and 14 languages.</li>
     </ul>

@@ -71,6 +71,8 @@ DEFERRED = {
         'a human read per language, so no other language is generated.',
 }
 # Links to pages outside Tier-1 that already have a better twin in the same language.
+# One-URL demos that translate themselves: a localized page opens them with ?lang= (the code assets/i18n.js knows).
+QUERY_LANG_PAGES = {'/baylight/dock/'}
 LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {'/middle-east-2030/': '/middle-east-2030/ar/'}}
 
 # Latin names that stay Latin inside Hebrew and Arabic text; the build wraps them in <bdi>.
@@ -326,6 +328,8 @@ def rewrite_urls(html, rel, lang, reg=None):
                 extra = ' hreflang="en"'
         elif path in twins and attr == 'href':
             path = twins[path]
+        if attr == 'href' and path in QUERY_LANG_PAGES and not full.query:
+            full = full._replace(query='lang=' + I18N_KEY.get(lang, lang))
         new = path + ('?' + full.query if full.query else '') + ('#' + full.fragment if full.fragment else '')
         return '%s="%s"%s' % (attr, esc(new), extra)
     return re.sub(r'(?<![\w-])(?P<attr>href|src)="(?P<v>[^"]*)"', fix, html)

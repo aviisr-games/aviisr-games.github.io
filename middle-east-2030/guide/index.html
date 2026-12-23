@@ -16,6 +16,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://partner.googleadservices.com https://*.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com https:; object-src 'none'; base-uri 'self'; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://*.google.com https://*.adtrafficquality.google; connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google;">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="/assets/studiobar.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,16 +69,26 @@
   .chairs-table th, .chairs-table td { border: 1px solid #c9bfa8; padding: 10px 12px; text-align: left; vertical-align: top; }
   .chairs-table th { background: #e8dfcf; font-family: sans-serif; font-size: 0.85rem; text-transform: uppercase; }
   .store-banner { background: #1a1a1a; color: #fff; padding: 20px; border-radius: 6px; text-align: center; margin-top: 28px; }
+  footer { color: #1a1a1a !important; }
+  footer a { color: #7f1d1d; text-decoration: underline; }
   .store-banner a { display: inline-block; background: #fff; color: #1a1a1a; padding: 8px 16px; border-radius: 4px; font-weight: bold; margin: 8px 6px; text-decoration: none; }
+  /* Studio bar: the long game name stays on the wordmark's row at 320px, and links keep their width. */
+  .studiobar nav.lang a { flex-shrink: 0; }
+  .studiobar nav.lang .lang-switcher { min-width: 44px; }
+  @media (max-width: 360px) {
+    .studiobar { column-gap: 8px; }
+    .studiobar .sb-game { gap: 6px; padding-inline-start: 8px; font-size: .8rem; }
+  }
 </style>
 </head>
 <body data-game="middle-east-2030">
 <a class="skip-link" href="#main">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="../"><img src="/assets/icons/middle-east-2030.webp" alt="" width="32" height="32"><span>Middle East 2030</span></a>
+  <nav class="lang" aria-label="Main"><a href="../briefing/">Play Briefing</a> · <a href="../support/">Support</a> · <a href="../../">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang" style="margin-bottom: 12px;">
-  <a href="../">Middle East 2030</a> · <a href="../briefing/">Play 3-Month Briefing</a> · <a href="../support/">Support</a> · <a href="../../">All Games</a>
-</nav>
-
 <div class="newspaper-header">
   <div class="newspaper-title">The Morning Edition · Strategy Desk</div>
   <div class="newspaper-meta">
@@ -320,7 +331,7 @@
   </div>
 </article>
 
-<footer style="margin-top: 30px; text-align: center; font-size: 0.9rem; color: #52525b;">
+<footer>
   <a href="../">Middle East 2030</a> · <a href="../briefing/">Play Briefing</a> · <a href="../privacy/">Privacy Policy</a> · <a href="../support/">Support</a> · <a href="mailto:aviisr@aviisrgames.com">Contact</a>
 </footer>
 </main>

@@ -15,9 +15,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="/assets/studiobar.css">
 <style>
   body { background: #f5f0e3; color: #1a1a1a; font-family: Georgia, serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 24px 16px; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px; }
   h1 { color: #1a1a1a; font-size: 2rem; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; }
   .newspaper-header { text-align: center; border-bottom: 3px double #1a1a1a; margin-bottom: 14px; padding-bottom: 8px; }
   .newspaper-title {
@@ -38,8 +39,6 @@
   .guide-callout a { color: #7f1d1d; font-weight: bold; }
   .store-banner { background: #1a1a1a; color: #fff; padding: 20px; border-radius: 6px; text-align: center; margin-top: 24px; }
   .store-banner:focus { outline: 2px solid #fff; outline-offset: 3px; }
-  nav.lang { color: #1a1a1a; }
-  nav.lang a { color: #7f1d1d; text-decoration: underline; }
   nav.lang .lang-switcher { background: #fff; color: #1a1a1a; border-color: #1a1a1a; }
   footer { color: #1a1a1a !important; }
   footer a { color: #7f1d1d; text-decoration: underline; }
@@ -49,13 +48,23 @@
   .brief-info h3 { font-size: 1.05rem; margin: 14px 0 4px; color: #1a1a1a; }
   .brief-info p, .brief-info li { color: #2d3748; line-height: 1.6; }
   .brief-info a { color: #7f1d1d; text-decoration: underline; }
+  /* Studio bar: the long game name stays on the wordmark's row at 320px, and links keep their width. */
+  .studiobar nav.lang a { flex-shrink: 0; }
+  .studiobar nav.lang .lang-switcher { min-width: 44px; }
+  @media (max-width: 360px) {
+    .studiobar { column-gap: 8px; }
+    .studiobar .sb-game { gap: 6px; padding-inline-start: 8px; font-size: .8rem; }
+  }
 </style>
 </head>
 <body data-game="middle-east-2030">
 <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-light.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="../"><img src="/assets/icons/middle-east-2030.webp" alt="" width="32" height="32"><span>Middle East 2030</span></a>
+  <nav class="lang" aria-label="Main"><a href="../guide/" data-i18n="navGuideShort">Strategy Guide</a> · <a href="../../" data-i18n="navAllGames">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang" style="margin-bottom: 12px;"><a href="../" data-i18n="navMe2030">Middle East 2030</a> · <a href="../guide/" data-i18n="navGuide">Strategy &amp; Chair Guide</a> · <a href="../../" data-i18n="navAllGames">All Games</a></nav>
-
 <div class="newspaper-header">
   <h1 class="newspaper-title" data-i18n="paperTitle">The Morning Edition</h1>
   <div class="newspaper-meta">
@@ -143,7 +152,7 @@
 </section>
 </div>
 
-<footer style="margin-top: 30px; text-align: center; font-size: 0.9rem; color: #71717a;">
+<footer>
   <a href="../" data-i18n="navMe2030">Middle East 2030</a> · <a href="../guide/" data-i18n="navGuideShort">Strategy Guide</a> · <a href="../privacy/" data-i18n="navPrivacy">Privacy Policy</a> · <a href="../support/" data-i18n="navSupport">Support</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="navContact">Contact</a>
 </footer>
 </main>
@@ -519,6 +528,10 @@
     if (firstChoice) firstChoice.focus();
   });
 
+  // Each language's own name only, so the menu is not cut off in the studio bar.
+  [].forEach.call(document.querySelectorAll('.lang-switcher option'), function (o) {
+    o.textContent = window.AVIISR_LANGS[o.value].nativeName;
+  });
   renderCurrentCrisis();
 })();
 </script>

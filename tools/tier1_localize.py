@@ -78,7 +78,7 @@ WRAPPED = [
     'Middle East 2030: Politics Sim', 'Morning Paper Route: Bike Game', 'Ninely: Sudoku & Logic Puzzle',
     'Baylight: Parcel Sort Puzzle', 'RayVane: Light Puzzle',
     'Middle East 2030', 'Morning Paper Route', 'Ninely', 'Baylight', 'RayVane', 'Beamwise', 'aviisr games',
-    'aviisr@aviisrgames.com', 'X-Wing', 'Y-Wing', 'Swordfish', 'BFS', 'Daily Shot', 'Night Shift', 'Google AdSense', 'Global Privacy Control', 'Restore purchases', 'Do Not Track', 'Learn Sudoku Techniques',
+    'aviisr@aviisrgames.com', '2.5D', 'X-Wing', 'Y-Wing', 'Swordfish', 'BFS', 'Daily Shot', 'Night Shift', 'Google AdSense', 'Global Privacy Control', 'Restore purchases', 'Do Not Track', 'Learn Sudoku Techniques',
 ]
 PLAY_BADGE_FILE = {'he': 'iw', 'ar': 'ar'}
 

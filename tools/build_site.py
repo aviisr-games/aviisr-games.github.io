@@ -1477,6 +1477,10 @@ def render_baylight(reg):
 '''
 
 
+# Set to True (and rebuild) only once version 2.0.1 is live in both stores.
+MPR_WHATS_NEW_201 = False
+
+
 def render_paper_route(reg):
     games = reg['games']
     by_id = {g['id']: g for g in games}
@@ -1504,9 +1508,12 @@ def render_paper_route(reg):
             'w_games': 'Games',
             'navSupport': 'Support',
             'w_lang': 'Language',
-            'w_tagMpr': p['copy']['en']['tag'],
+            'mprEyebrow': 'New: Version 2.0',
+            'mprHl': 'Ride the morning route through 10 towns with a new 2.5D look',
+            'mprSub': 'Steer, dodge and land every newspaper in the mailbox as Sam or Zoe. The core game plays offline.',
+            'mprNewH': "What's New in 2.0.1",
+            'mprNewP': 'Delivered papers now land properly. Clearer streets in all 10 towns. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
             'w_mprH': p['copy']['en']['headline'],
-            'mprDesc': p['copy']['en']['lead'],
             'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
@@ -1519,9 +1526,12 @@ def render_paper_route(reg):
             'w_games': 'משחקים',
             'navSupport': 'תמיכה',
             'w_lang': 'שפה',
-            'w_tagMpr': p['copy']['he']['tag'],
+            'mprEyebrow': 'חדש: גרסה 2.0',
+            'mprHl': 'רכבו במסלול הבוקר ב-10 עיירות במראה 2.5D חדש',
+            'mprSub': 'נווטו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
+            'mprNewH': 'מה חדש בגרסה 2.0.1',
+            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. הרחובות ברורים יותר בכל 10 העיירות. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
             'w_mprH': p['copy']['he']['headline'],
-            'mprDesc': p['copy']['he']['lead'],
             'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
@@ -1534,9 +1544,12 @@ def render_paper_route(reg):
             'w_games': 'الألعاب',
             'navSupport': 'الدعم',
             'w_lang': 'اللغة',
-            'w_tagMpr': p['copy']['ar']['tag'],
+            'mprEyebrow': 'الإصدار 2.0 متوفر الآن',
+            'mprHl': 'جولة الصباح في 10 بلدات بمظهر 2.5D جديد',
+            'mprSub': 'وجّه دراجتك وتفادَ العقبات وأوصل كل جريدة إلى صندوق البريد بشخصية سام أو زوي. اللعب الأساسي يعمل بدون إنترنت.',
+            'mprNewH': 'الجديد في الإصدار 2.0.1',
+            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح في البلدات العشر. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
             'w_mprH': p['copy']['ar']['headline'],
-            'mprDesc': p['copy']['ar']['lead'],
             'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
@@ -1545,6 +1558,18 @@ def render_paper_route(reg):
             'navAllGames': 'جميع الألعاب',
         },
     }
+    whats_new = ''
+    if not MPR_WHATS_NEW_201:
+        # The English page embeds this table, so the unreleased text must leave it too.
+        for table in translations.values():
+            del table['mprNewH'], table['mprNewP']
+    else:
+        whats_new = (
+            f'  <div class="about whats-new">\n'
+            f'    <h2 data-i18n="mprNewH">{esc(translations["en"]["mprNewH"])}</h2>\n'
+            f'    <p data-i18n="mprNewP">{esc(translations["en"]["mprNewP"])}</p>\n'
+            f'  </div>\n'
+        )
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1576,7 +1601,7 @@ def render_paper_route(reg):
   "gamePlatform": ["Android", "iOS"],
   "applicationCategory": "GameApplication",
   "operatingSystem": "Android, iOS",
-  "inLanguage": ["en", "he", "ar", "tr", "de", "fr", "es", "ja", "ko", "pt-BR", "ru"],
+  "inLanguage": ["en", "he", "ar", "tr", "de", "fr", "es", "it", "nl", "ja", "ko", "pt-BR", "ru", "zh-TW"],
   "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
   "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
   "sameAs": [
@@ -1600,10 +1625,10 @@ def render_paper_route(reg):
   <div class="col wrap">
     <div class="spread">
       <div class="copy">
-        <span class="tag" data-i18n="w_tagMpr">{esc(p["copy"]["en"]["tag"])}</span>
+        <span class="tag" data-i18n="mprEyebrow">{esc(translations["en"]["mprEyebrow"])}</span>
         <div class="id"><img src="/{esc(p["assets"]["icon"])}" alt="" width="{p["assets"]["iconWidth"]}" height="{p["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(p["storeTitle"])}</h1></div>
-        <p class="hl" data-i18n="w_mprH">{esc(p["copy"]["en"]["headline"])}</p>
-        <p class="lead" data-i18n="mprDesc">{esc(p["copy"]["en"]["lead"])}</p>
+        <p class="hl" data-i18n="mprHl">{esc(translations["en"]["mprHl"])}</p>
+        <p class="lead" data-i18n="mprSub">{esc(translations["en"]["mprSub"])}</p>
         <p class="note" data-i18n="w_storeStatus" data-verified="{esc(p["verifiedOn"])}">{esc(translations["en"]["w_storeStatus"])}</p>
         <div class="acts">
           <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="Morning Paper Route" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Morning Paper Route" width="150" height="58"></a>
@@ -1618,36 +1643,54 @@ def render_paper_route(reg):
 </section>
 
 <div class="col hubbody">
-  <div data-lang="en" lang="en" dir="ltr" class="about">
+{whats_new}  <div data-lang="en" lang="en" dir="ltr" class="about">
     <h2>About the Game</h2>
     <p>Steer with one thumb, throw with the other, and land the morning paper in every subscriber's mailbox.</p>
+    <h3>10 towns, a new 2.5D look</h3>
+    <p>Each town has its own house fronts and trees: Sunny Suburbs, San Francisco, Tokyo, New York, London, Rosh HaAyin, Haifa, Tel Aviv, Seoul, Amsterdam. The new look is on from the first ride.</p>
+    <h3>Sam or Zoe, your view</h3>
+    <p>Pick your courier. If you prefer a straight view down the street, turn on the Classic camera in Settings.</p>
+    <h3>More to ride for</h3>
+    <p>New coin shop picks every Monday, City Week events on some weeks, an optional ad to ride a locked town once a day, and the one-time Welcome Pack: one town of your choice, the Early Bird look and 300 coins (600 coins instead of the town if you own them all). Reward videos are optional, an occasional short ad can play between days, and Remove Ads turns that short ad off.</p>
     <ul class="benefits">
       <li>7 days that get faster and busier: chasing dogs, cars backing out, drones, skaters</li>
       <li>Mailbox or porch, combos, wheelie throws, close calls, window bonuses and a bonus run at the end of each day</li>
       <li>3 stars per day, personal bests, daily missions, and a week that loops at a higher speed</li>
-      <li>Cosmetics earned with in-game coins only</li>
+      <li>Bike and rider looks are earned in the game, with coins or rewards (a town's own looks need that town). The one exception is Early Bird, which comes only with the Welcome Pack.</li>
       <li>Throw-path preview, one-handed and left-handed controls, haptics, Reduced Motion, 14 languages</li>
     </ul>
   </div>
   <div data-lang="he" lang="he" dir="rtl" class="about">
     <h2>על המשחק</h2>
     <p>כוונו באגודל אחד, זרקו עם השני, והנחיתו את עיתון הבוקר בתיבת הדואר של כל מנוי.</p>
+    <h3>10 עיירות במראה <bdi>2.5D</bdi> חדש</h3>
+    <p>לכל עיירה בתים ועצים משלה: פרברים שטופי שמש, סן פרנסיסקו, טוקיו, ניו יורק, לונדון, ראש העין, חיפה, תל אביב, סיאול, אמסטרדם. המראה החדש פעיל כבר מהרכיבה הראשונה.</p>
+    <h3>סאם או זואי, והמבט שנוח לכם</h3>
+    <p>בחרו שליח. מי שמעדיפים מבט ישר לאורך הרחוב יכולים להפעיל בהגדרות מצלמה קלאסית.</p>
+    <h3>עוד סיבות לצאת לרכיבה</h3>
+    <p>פריטים חדשים בחנות המטבעות בכל יום שני, אירועי שבוע העיר בחלק מהשבועות, פרסומת (לא חובה) שפותחת רכיבה אחת ביום בעיירה נעולה, וחבילת פתיחה ברכישה חד-פעמית: עיירה לבחירתכם, מראה "ציפור מוקדמת" ו-300 מטבעות (600 מטבעות במקום העיירה אם כולן כבר שלכם). סרטוני פרס הם לבחירה, בין הימים לפעמים תופיע פרסומת קצרה, ו"הסרת פרסומות" מכבה אותה.</p>
     <ul class="benefits">
       <li>7 ימים שהולכים והופכים מהירים ועמוסים יותר: כלבים רודפים, מכוניות שיוצאות ברוורס, רחפנים, גולשי סקייטבורד</li>
       <li>תיבת דואר או מרפסת, קומבואים, זריקות בזמן רכיבה על גלגל אחד, חמיקות בקושי, בונוסי חלונות וסבב בונוס בסוף כל יום</li>
       <li>3 כוכבים בכל יום, שיאים אישיים, משימות יומיות, ושבוע שחוזר על עצמו במהירות גבוהה יותר</li>
-      <li>פריטי עיצוב שמרוויחים במטבעות המשחק בלבד</li>
+      <li>מראות לאופניים ולרוכב משיגים בתוך המשחק, במטבעות או כפרסים (המראות של עיירה דורשים גישה אליה). היוצא מן הכלל הוא "ציפור מוקדמת", שמגיע רק בחבילת הפתיחה.</li>
       <li>תצוגה מקדימה של מסלול הזריקה, שליטה ביד אחת ומצב לשמאליים, רטט, הפחתת תנועה, 14 שפות</li>
     </ul>
   </div>
   <div data-lang="ar" lang="ar" dir="rtl" class="about">
     <h2>عن اللعبة</h2>
     <p>وجّه الدراجة بإبهام واحد، وارمِ الصحيفة بالآخر، واجعلها تهبط في صندوق بريد كل مشترك.</p>
+    <h3>10 بلدات بمظهر <bdi>2.5D</bdi> جديد</h3>
+    <p>لكل بلدة واجهات منازلها وأشجارها: الضواحي المشمسة، سان فرانسيسكو، طوكيو، نيويورك، لندن، روش هعين، حيفا، تل أبيب، سيول، أمستردام. المظهر الجديد يعمل من أول جولة.</p>
+    <h3>سام أو زوي، والرؤية التي تناسبك</h3>
+    <p>اختر من يوصل الصحف. وإذا كنت تفضّل الرؤية المستقيمة على طول الشارع، فعّل الكاميرا الكلاسيكية من الإعدادات.</p>
+    <h3>أسباب أكثر للانطلاق</h3>
+    <p>اختيارات جديدة في متجر العملات كل اثنين، وفعاليات أسبوع المدينة في بعض الأسابيع، وإعلان اختياري يفتح جولة واحدة يوميًا في بلدة مقفلة، وحزمة الترحيب بشراء لمرة واحدة: بلدة من اختيارك ومظهر "الطائر المبكر" و300 عملة (أو 600 عملة بدلًا من البلدة إذا كنت تملكها كلها). فيديوهات المكافآت اختيارية، وقد يظهر أحيانًا إعلان قصير بين الأيام، وتوقفه "إزالة الإعلانات".</p>
     <ul class="benefits">
       <li>7 أيام تزداد سرعةً وازدحامًا: كلاب تطارد، وسيارات تخرج إلى الخلف، وطائرات مسيّرة، ومتزلجون</li>
       <li>صندوق بريد أو شرفة، وسلاسل متتالية، ورميات أثناء رفع العجلة، ونجاة بشق الأنفس، ومكافآت النوافذ، وجولة مكافأة في نهاية كل يوم</li>
       <li>3 نجوم في كل يوم، وأفضل نتائجك الشخصية، ومهام يومية، وأسبوع يتكرر بسرعة أعلى</li>
-      <li>عناصر تجميلية تُكسب بعملات اللعبة فقط</li>
+      <li>تحصل على مظاهر الدراجة والدرّاج من داخل اللعبة، بالعملات أو كمكافآت (مظاهر كل بلدة تتطلب الوصول إليها). الاستثناء الوحيد هو "الطائر المبكر" الذي يأتي مع حزمة الترحيب فقط.</li>
       <li>معاينة مسار الرمي، وتحكم بيد واحدة ووضع لمستخدمي اليد اليسرى، واهتزاز لمسي، وتقليل الحركة، و14 لغة</li>
     </ul>
   </div>
@@ -1665,8 +1708,8 @@ def render_paper_route(reg):
     <h2 id="h-help" data-i18n="navSupport">Support</h2>
     <div data-lang="en" lang="en" dir="ltr">
       <h2>Questions</h2>
-      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride.</p>
-      <p><strong>How do I remove ads?</strong> Buy "Remove ads" once in Settings or the Cosmetics shop. It turns off the ad between days. The optional reward videos (revive, extra papers, double coins) stay available whenever you want them.</p>
+      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride. An optional video also lets you ride a locked town once a day.</p>
+      <p><strong>How do I remove ads?</strong> Buy "Remove ads" once in Settings or the Shop. It turns off the ad between days. The optional reward videos (revive, extra papers, double coins) stay available whenever you want them.</p>
       <p><strong>I reinstalled or changed phones.</strong> Open Settings and tap "Restore purchases" (signed in to the same Google Play or App Store account).</p>
       <p><strong>How do I turn off personalized ads?</strong> Settings &gt; Ad privacy choices &gt; Non-personalized ads. On iPhone you can also turn off tracking in the system Settings.</p>
       <p><strong>Does the game need the internet?</strong> No, you can play offline. Ads and purchases need a connection.</p>
@@ -1678,10 +1721,10 @@ def render_paper_route(reg):
     </div>
     <div data-lang="he" lang="he" dir="rtl">
       <h2>שאלות</h2>
-      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה.</p>
-      <p><strong>איך מסירים פרסומות?</strong> קנו פעם אחת "הסרת פרסומות" בהגדרות או בחנות פריטי העיצוב. זה מבטל את הפרסומת שבין הימים. סרטוני התגמול האופציונליים (החייאה, עיתונים נוספים, הכפלת מטבעות) נשארים זמינים בכל עת שתרצו.</p>
+      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה. סרטון לפי בחירה פותח גם רכיבה אחת ביום בעיירה נעולה.</p>
+      <p><strong>איך מסירים פרסומות?</strong> קנו פעם אחת "הסרת פרסומות" בהגדרות או בחנות. זה מבטל את הפרסומת שבין הימים. סרטוני התגמול האופציונליים (החייאה, עיתונים נוספים, הכפלת מטבעות) נשארים זמינים בכל עת שתרצו.</p>
       <p><strong>התקנתי מחדש או החלפתי טלפון.</strong> פתחו את ההגדרות והקישו על "שחזור רכישות" (מחוברים לאותו חשבון <bdi>Google Play</bdi> או <bdi>App Store</bdi>).</p>
-      <p><strong>איך מכבים פרסומות מותאמות אישית?</strong> הגדרות &gt; בחירות פרטיות לפרסומות &gt; פרסומות לא מותאמות אישית. ב<bdi>iPhone</bdi> אפשר גם לכבות מעקב בהגדרות המערכת.</p>
+      <p><strong>איך מכבים פרסומות מותאמות אישית?</strong> הגדרות &gt; בחירות פרטיות בפרסומות &gt; פרסומות לא מותאמות. ב<bdi>iPhone</bdi> אפשר גם לכבות מעקב בהגדרות המערכת.</p>
       <p><strong>האם המשחק צריך אינטרנט?</strong> לא, אפשר לשחק ללא חיבור. פרסומות ורכישות דורשות חיבור.</p>
       <p><strong>ראיתי פרסומת לא הולמת.</strong> השתמשו ב"דיווח על פרסומת" בהגדרות, או כתבו לנו בדוא"ל.</p>
       <h2>תמיכה ויצירת קשר</h2>
@@ -1691,8 +1734,8 @@ def render_paper_route(reg):
     </div>
     <div data-lang="ar" lang="ar" dir="rtl">
       <h2>أسئلة</h2>
-      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة.</p>
-      <p><strong>كيف أزيل الإعلانات؟</strong> اشترِ "إزالة الإعلانات" مرة واحدة من الإعدادات أو من متجر العناصر التجميلية. يوقف ذلك الإعلان بين الأيام. تبقى إعلانات المكافآت الاختيارية (الإحياء، وصحف إضافية، ومضاعفة العملات) متاحة متى شئت.</p>
+      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة. ويمكن لفيديو اختياري أيضًا أن يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
+      <p><strong>كيف أزيل الإعلانات؟</strong> اشترِ "إزالة الإعلانات" مرة واحدة من الإعدادات أو من المتجر. يوقف ذلك الإعلان بين الأيام. تبقى إعلانات المكافآت الاختيارية (الإحياء، وصحف إضافية، ومضاعفة العملات) متاحة متى شئت.</p>
       <p><strong>أعدت التثبيت أو غيّرت الهاتف.</strong> افتح الإعدادات واضغط "استعادة المشتريات" (مع تسجيل الدخول إلى حساب <bdi>Google Play</bdi> أو <bdi>App Store</bdi> نفسه).</p>
       <p><strong>كيف أوقف الإعلانات المخصصة؟</strong> الإعدادات &gt; خيارات خصوصية الإعلانات &gt; إعلانات غير مخصصة. على <bdi>iPhone</bdi> يمكنك أيضًا إيقاف التتبع من إعدادات النظام.</p>
       <p><strong>هل تحتاج اللعبة إلى الإنترنت؟</strong> لا، يمكنك اللعب دون اتصال. الإعلانات والمشتريات تحتاج إلى اتصال.</p>

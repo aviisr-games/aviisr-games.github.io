@@ -36,7 +36,7 @@
       "kind": "og",
       "sourceType": "site",
       "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
-      "sha256": "672f98defebf8791b6a829a6438934598f11c9d9dc43795c01b80e92a85c9866"
+      "sha256": "00081235247f1ab4ab1e7712dff7ee9cfa511ee430eda17ddf4f6ef3697cc5af"
     },
     {
       "path": "assets/og/note-ninely-daily-puzzle.jpg",
@@ -801,11 +801,11 @@
             "src": "assets/screens/paper-route-2.webp",
             "width": 480,
             "height": 960,
-            "origin": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute), 8 towns shown",
+            "origin": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute)",
             "alt": {
-              "en": "Ride ten towns: London, Tokyo, New York, Tel Aviv and more",
-              "he": "רכבו בעשר עיירות: לונדון, טוקיו, ניו יורק, תל אביב ועוד",
-              "ar": "اركب في عشر بلدات: لندن وطوكيو ونيويورك وتل أبيب وغيرها"
+              "en": "Ride ten towns. Extra towns sold separately",
+              "he": "רכבו בעשר עיירות. עיירות נוספות נמכרות בנפרד",
+              "ar": "اركب في عشر بلدات. البلدات الإضافية تُباع بشكل منفصل"
             }
           },
           {
@@ -841,14 +841,14 @@
           "kind": "screenshot",
           "sourceType": "store",
           "source": "2.0.1 store screenshot 01-deliver at 1:2 (com.aviisr.paperroute)",
-          "sha256": "563c78a8b1f7b24e22a0c15d7c49dc4435ca6e31a05dd974b0d800e38d6c5b02"
+          "sha256": "981b5fb5c816688ba417e49606e929f561c2bbb8386c25a14830efe50fda789c"
         },
         {
           "path": "assets/screens/paper-route-2.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute), 8 towns shown",
-          "sha256": "175192f30e7eb41b7f1ba24692cb9e3183659ad45dc83115192f430dff99ca3e"
+          "source": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute)",
+          "sha256": "a51f85381156b818225e304f5b5a0d2221a18756dc2832c0a7601ed45200bed0"
         },
         {
           "path": "assets/screens/paper-route-3.webp",

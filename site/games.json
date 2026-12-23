@@ -36,7 +36,7 @@
       "kind": "og",
       "sourceType": "site",
       "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
-      "sha256": "85c58bc8fda6a3b590aeb69e3447c6061dc00d682e0a8b9f08e46c6a17c7c9b6"
+      "sha256": "672f98defebf8791b6a829a6438934598f11c9d9dc43795c01b80e92a85c9866"
     },
     {
       "path": "assets/og/note-ninely-daily-puzzle.jpg",
@@ -841,7 +841,7 @@
           "kind": "screenshot",
           "sourceType": "store",
           "source": "2.0.1 store screenshot 01-deliver at 1:2 (com.aviisr.paperroute)",
-          "sha256": "87f03fa449e54aac1b1b6561d4b820bc132b68122d659fdbdcc83b78d3bd6b93"
+          "sha256": "563c78a8b1f7b24e22a0c15d7c49dc4435ca6e31a05dd974b0d800e38d6c5b02"
         },
         {
           "path": "assets/screens/paper-route-2.webp",
@@ -855,7 +855,7 @@
           "kind": "screenshot",
           "sourceType": "store",
           "source": "2.0.1 store screenshot 06-hazards at 1:2 (com.aviisr.paperroute)",
-          "sha256": "59de4eaaad3197c68ddd47b0a6e60b5aa5caeca6529670c677131ad706b14628"
+          "sha256": "3292c0f98c128495346c1f4837ef740c4fee102b6c7920ea86c3923932c76321"
         }
       ],
       "inAppLanguages": [

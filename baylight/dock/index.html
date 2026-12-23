@@ -94,7 +94,13 @@
     border-bottom: 1px solid var(--dock-border);
     padding-bottom: 12px;
   }
+  .level-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
   .level-picker button {
+    min-height: 44px;
     background: #334155;
     color: #f8fafc;
     border: 1px solid var(--dock-border);
@@ -133,14 +139,16 @@
     color: #94a3b8;
     margin-bottom: 10px;
   }
+  /* Wraps instead of scrolling: a centred scrolling row cuts off its left end, where the front parcel is.
+     The padding holds the front parcel's scale and outline. */
   .belt-queue {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 14px 10px;
     min-height: 60px;
-    overflow-x: auto;
-    padding: 4px 0;
+    padding: 12px;
   }
   .parcel {
     width: 48px;
@@ -534,7 +542,11 @@
     var palletSection = document.getElementById('pallet-section');
     palletSection.style.display = lvl.pallet > 0 ? 'flex' : 'none';
     document.getElementById('pallet-max').textContent = lvl.pallet;
+    var beltEl = document.getElementById('belt-display');
+    beltEl.style.minHeight = '';
     render();
+    // Hold the starting height, so the bays do not jump up as the wrapped rows empty.
+    beltEl.style.minHeight = beltEl.offsetHeight + 'px';
   }
 
   function shipAndPull(lvl, st) {

@@ -165,7 +165,43 @@
     send(path, true);
   }, true);
 
-  // card_click/<game>/<play|hub>: home page cards, derived from the link target (never /mila/).
+  // store_pos/<app>/<page>/<slot>: which Google Play badge position was clicked, once per slot per page view.
+  // Separate from store_click so that event stays comparable. Google Play only: the privacy page names
+  // "Google Play outbound clicks", so App Store clicks get no new event.
+  // The slot comes from data-slot, else from the surrounding block; order matters (a win card also has a store class).
+  var APPS = {
+    'com.aviisrgames.ninely': 'ninely', 'com.aviisrgames.middleeast2030': 'me2030',
+    'com.aviisrgames.baylight': 'baylight', 'com.aviisr.paperroute': 'paper-route',
+    'com.aviisrgames.beamwise': 'rayvane'
+  };
+  var SLOTS = [
+    ['#end-card, #win-box', 'playable-win'],
+    ['.mast', 'hero'],
+    ['.practice-cta, .store-cta, .store-banner, .store-links', 'end']
+  ];
+  function slotOf(a) {
+    var marked = a.closest('[data-slot]');
+    if (marked) {
+      var v = marked.getAttribute('data-slot');
+      return /^(hero|playable-win|end)$/.test(v) ? v : 'other';
+    }
+    for (var i = 0; i < SLOTS.length; i++) {
+      if (a.closest(SLOTS[i][0])) return SLOTS[i][1];
+    }
+    return 'other';
+  }
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="play.google.com/store/apps/details"]') : null;
+      if (!a || isExcludedLink(a)) return;
+      var m = /[?&]id=([\w.]+)/.exec(a.href || a.getAttribute('href') || '');
+      if (!m || !APPS.hasOwnProperty(m[1])) return;
+      var page = location.pathname.replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '').replace(/[^A-Za-z0-9_-]+/g, '-');
+      count('store_pos/' + APPS[m[1]] + '/' + (page || 'home') + '/' + slotOf(a));
+    } catch (err) { /* ignore */ }
+  }, true);
+
+  // card_click/<game>/<play|hub>[/<lang>]: home page cards, derived from the link target (never /mila/).
   var CARDS = {
     '/ninely/play/': ['ninely', 'play'], '/ninely/': ['ninely', 'hub'],
     '/middle-east-2030/briefing/': ['me2030', 'play'], '/middle-east-2030/': ['me2030', 'hub'],
@@ -173,7 +209,14 @@
     '/paper-route/': ['paper-route', 'hub'],
     '/rayvane/': ['rayvane', 'hub']
   };
-  var onHome = /^\/(index\.html)?$/.test(location.pathname);
+  // Home pages: "/" (English, names unchanged) and one folder per language, whose code is appended to the event.
+  var HOME_LANGS = '(ar|da|de|es|fi|fr|he|it|ja|ko|nb|nl|pt-br|ru|sv|tr|zh-cn|zh-tw)';
+  var home = new RegExp('^/(?:' + HOME_LANGS + '/)?(?:index\\.html)?$').exec(location.pathname);
+  var onHome = !!home;
+  var homeLang = home && home[1] ? home[1] : '';
+  // /he/ninely/ and /middle-east-2030/he/ are the same cards as /ninely/ and /middle-east-2030/.
+  var LANG_PREFIX = new RegExp('^/' + HOME_LANGS + '(?=/)');
+  var ME2030_LANG = new RegExp('^/middle-east-2030/' + HOME_LANGS + '/$');
 
   // contact_click/<page>: a mailto: link was clicked (page = path without slashes, "home" for /).
   document.addEventListener('click', function (e) {
@@ -191,8 +234,9 @@
       if (u.origin !== location.origin) return;
       var path = u.pathname.replace(/index\.html$/, '');
       if (/^\/mila(\/|$)/.test(path)) return;
-      var hit = CARDS[path];
-      if (hit) count('card_click/' + hit[0] + '/' + hit[1]);
+      if (homeLang) path = path.replace(LANG_PREFIX, '').replace(ME2030_LANG, '/middle-east-2030/');
+      var hit = CARDS.hasOwnProperty(path) ? CARDS[path] : null;
+      if (hit) count('card_click/' + hit[0] + '/' + hit[1] + (homeLang ? '/' + homeLang : ''));
     } catch (err) { /* ignore */ }
   }, true);
 })();

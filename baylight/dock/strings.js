@@ -68,7 +68,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Ships and unlocks Bay 3!",
   "d_pulls": "Pulls Pallet G!",
   "d_palletMove": "Pallet",
-  "d_lang": "Language"
+  "d_lang": "Language",
+  "d_support": "Support"
  },
  "he": {
   "d_skip": "דילוג לתוכן",
@@ -137,7 +138,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "המשאית יוצאת ועמדה 3 נפתחת!",
   "d_pulls": "החבילה G נמשכת מהמשטח!",
   "d_palletMove": "משטח",
-  "d_lang": "שפה"
+  "d_lang": "שפה",
+  "d_support": "תמיכה"
  },
  "ar": {
   "d_skip": "تخطَّ إلى المحتوى",
@@ -206,7 +208,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "تغادر الشاحنة ويُفتح الرصيف 3!",
   "d_pulls": "يُسحب الطرد G من المنصّة!",
   "d_palletMove": "المنصّة",
-  "d_lang": "اللغة"
+  "d_lang": "اللغة",
+  "d_support": "الدعم"
  },
  "de": {
   "d_skip": "Zum Inhalt springen",
@@ -275,7 +278,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Lkw fährt ab und Bucht 3 öffnet!",
   "d_pulls": "Paket G kommt von der Palette!",
   "d_palletMove": "Palette",
-  "d_lang": "Sprache"
+  "d_lang": "Sprache",
+  "d_support": "Support"
  },
  "fr": {
   "d_skip": "Aller au contenu",
@@ -344,7 +348,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Le camion part et la baie 3 s’ouvre !",
   "d_pulls": "Le colis G quitte la palette !",
   "d_palletMove": "Palette",
-  "d_lang": "Langue"
+  "d_lang": "Langue",
+  "d_support": "Assistance"
  },
  "es": {
   "d_skip": "Ir al contenido",
@@ -413,7 +418,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "¡Sale el camión y se abre el muelle 3!",
   "d_pulls": "¡Entra el paquete G del palé!",
   "d_palletMove": "Palé",
-  "d_lang": "Idioma"
+  "d_lang": "Idioma",
+  "d_support": "Soporte"
  },
  "it": {
   "d_skip": "Vai al contenuto",
@@ -482,7 +488,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Il camion parte e si apre la baia 3!",
   "d_pulls": "Entra il pacco G dal pallet!",
   "d_palletMove": "Pallet",
-  "d_lang": "Lingua"
+  "d_lang": "Lingua",
+  "d_support": "Supporto"
  },
  "nl": {
   "d_skip": "Naar inhoud",
@@ -551,7 +558,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Truck vertrekt en perron 3 gaat open!",
   "d_pulls": "Pakket G komt van de pallet!",
   "d_palletMove": "Pallet",
-  "d_lang": "Taal"
+  "d_lang": "Taal",
+  "d_support": "Support"
  },
  "pt-BR": {
   "d_skip": "Ir para o conteúdo",
@@ -620,7 +628,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "O caminhão sai e a baia 3 abre!",
   "d_pulls": "A encomenda G sai do palete!",
   "d_palletMove": "Palete",
-  "d_lang": "Idioma"
+  "d_lang": "Idioma",
+  "d_support": "Suporte"
  },
  "tr": {
   "d_skip": "İçeriğe geç",
@@ -689,7 +698,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Kamyon yola çıkar ve 3. peron açılır!",
   "d_pulls": "G paketi paletten gelir!",
   "d_palletMove": "Palet",
-  "d_lang": "Dil"
+  "d_lang": "Dil",
+  "d_support": "Destek"
  },
  "ru": {
   "d_skip": "Перейти к содержимому",
@@ -758,7 +768,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Грузовик уезжает, открывается док 3!",
   "d_pulls": "Посылка G приходит с палеты!",
   "d_palletMove": "Палета",
-  "d_lang": "Язык"
+  "d_lang": "Язык",
+  "d_support": "Поддержка"
  },
  "ja": {
   "d_skip": "本文へ移動",
@@ -827,7 +838,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "出荷してドック3が開く！",
   "d_pulls": "パレットのGが入る！",
   "d_palletMove": "パレット",
-  "d_lang": "言語"
+  "d_lang": "言語",
+  "d_support": "サポート"
  },
  "ko": {
   "d_skip": "본문으로 건너뛰기",
@@ -896,7 +908,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "트럭 출발, 도크 3 열림!",
   "d_pulls": "팔레트의 G 소포가 들어옴!",
   "d_palletMove": "팔레트",
-  "d_lang": "언어"
+  "d_lang": "언어",
+  "d_support": "지원"
  },
  "zh-TW": {
   "d_skip": "跳至主要內容",
@@ -965,7 +978,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "出車並開放月台 3！",
   "d_pulls": "棧板上的 G 進場！",
   "d_palletMove": "棧板",
-  "d_lang": "語言"
+  "d_lang": "語言",
+  "d_support": "支援"
  },
  "zh-CN": {
   "d_skip": "跳至主要内容",
@@ -1034,7 +1048,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "发车并开放月台 3！",
   "d_pulls": "栈板上的 G 进场！",
   "d_palletMove": "栈板",
-  "d_lang": "语言"
+  "d_lang": "语言",
+  "d_support": "支持"
  },
  "sv": {
   "d_skip": "Hoppa till innehåll",
@@ -1103,7 +1118,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Lastbilen åker och kaj 3 öppnas!",
   "d_pulls": "Paket G hämtas från pallen!",
   "d_palletMove": "Pallen",
-  "d_lang": "Språk"
+  "d_lang": "Språk",
+  "d_support": "Support"
  },
  "da": {
   "d_skip": "Gå til indhold",
@@ -1172,7 +1188,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Lastbilen kører, og rampe 3 åbner!",
   "d_pulls": "Pakke G hentes fra pallen!",
   "d_palletMove": "Pallen",
-  "d_lang": "Sprog"
+  "d_lang": "Sprog",
+  "d_support": "Support"
  },
  "nb": {
   "d_skip": "Hopp til innhold",
@@ -1241,7 +1258,8 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Lastebilen kjører og rampe 3 åpner!",
   "d_pulls": "Pakke G hentes fra pallen!",
   "d_palletMove": "Pallen",
-  "d_lang": "Språk"
+  "d_lang": "Språk",
+  "d_support": "Støtte"
  },
  "fi": {
   "d_skip": "Siirry sisältöön",
@@ -1310,6 +1328,7 @@ window.BAYLIGHT_DOCK_STRINGS = {
   "d_shipsUnlock": "Rekka lähtee ja laituri 3 avautuu!",
   "d_pulls": "Paketti G tulee lavalta!",
   "d_palletMove": "Lava",
-  "d_lang": "Kieli"
+  "d_lang": "Kieli",
+  "d_support": "Tuki"
  }
 };

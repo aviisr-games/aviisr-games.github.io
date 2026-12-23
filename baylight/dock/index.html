@@ -16,6 +16,7 @@
 <meta property="og:description" content="Play a Baylight dock in your browser, then get the game on Google Play or the App Store.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="/assets/studiobar.css">
 <script src="/assets/i18n.js"></script>
 <script src="strings.js"></script>
 <script type="application/ld+json">
@@ -53,9 +54,9 @@
     line-height: 1.5;
   }
   main {
-    max-width: 720px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: 24px 16px;
+    padding: 24px 20px;
   }
   h1 {
     font-size: 1.85rem;
@@ -326,6 +327,10 @@
   .end-card:focus { outline: 2px solid #38bdf8; outline-offset: 3px; }
   .end-card p { margin: 0 0 12px; color: #f8fafc; }
 
+  /* Studio bar: long translated links keep their width; the language menu gives way instead. */
+  .studiobar nav.lang a { flex-shrink: 0; }
+  .studiobar nav.lang .lang-switcher { min-width: 44px; }
+
   /* Translations: no flash of English, no broken letter joining, long words may wrap. */
   html.i18n-wait body { visibility: hidden; }
   main { overflow-wrap: break-word; }
@@ -345,19 +350,16 @@
 </head>
 <body data-game="baylight">
 <a class="skip-link" href="#main" data-i18n="d_skip">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-dark.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="../" data-nav="hub"><img src="/assets/icons/baylight.webp" alt="" width="32" height="32"><span>Baylight</span></a>
+  <nav class="lang" aria-label="Main"><a href="../privacy.html" data-i18n="d_privacy">Privacy</a> · <a href="../../" data-nav="all" data-i18n="d_allGames">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang" style="margin-bottom: 12px;">
-  <a href="../" data-nav="hub" data-i18n="d_home">Baylight Home</a> · <a href="../privacy.html" data-i18n="d_privacy">Privacy</a> · <a href="../../" data-nav="all" data-i18n="d_allGames">All Games</a>
-</nav>
-
 <header>
   <h1><bdi lang="en">Baylight: Parcel Sort Puzzle</bdi></h1>
   <p class="sub" data-i18n="d_sub">Depot sorting puzzle - load a dock in your browser</p>
 </header>
-
-<div class="notice-box">
-  ℹ️ <strong data-i18n="d_noteLabel">Good to know:</strong> <span data-i18n="d_notice">Baylight is available on Google Play for Android and the App Store for iPhone. This is a short browser version that runs the same depot rules right here in your browser. All puzzle levels and move sequences are solver-verified.</span>
-</div>
 
 <article class="dock-card">
   <div class="dock-header">
@@ -415,6 +417,10 @@
   </div>
 </article>
 
+<div class="notice-box">
+  ℹ️ <strong data-i18n="d_noteLabel">Good to know:</strong> <span data-i18n="d_notice">Baylight is available on Google Play for Android and the App Store for iPhone. This is a short browser version that runs the same depot rules right here in your browser. All puzzle levels and move sequences are solver-verified.</span>
+</div>
+
 <section class="dock-card" style="font-size: 0.95rem;">
   <h2 style="font-size: 1.25rem; color: #38bdf8; margin-top: 0;" data-i18n="d_howH">How to Play the Depot Puzzle</h2>
   <ul>
@@ -439,8 +445,8 @@
 </section>
 
 <p class="store-text" data-slot="end" style="justify-content:center"><a class="store-link" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-playable&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="App Store: Baylight">App Store</a> <a class="store-link" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=playable&amp;utm_campaign=baylight-playable" target="_blank" rel="noopener noreferrer" aria-label="Google Play: Baylight">Google Play</a></p>
-<footer style="margin-top: 30px; text-align: center; font-size: 0.9rem; color: #a3b1c2;">
-  <a href="../" data-nav="hub" data-i18n="d_home">Baylight Home</a> · <a href="../privacy.html" data-i18n="d_privacyPolicy">Privacy Policy</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="d_contact">Contact</a>
+<footer>
+  © aviisr games · <a href="../" data-nav="hub" data-i18n="d_home">Baylight Home</a> · <a href="../../support/" data-nav="support" data-i18n="d_support">Support</a> · <a href="../privacy.html" data-i18n="d_privacyPolicy">Privacy Policy</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="d_contact">Contact</a>
 </footer>
 </main>
 
@@ -1028,9 +1034,10 @@
     var folder = lang === 'en' ? '' : lang.toLowerCase() + '/';
     var links = document.querySelectorAll('a[data-nav]');
     for (var i = 0; i < links.length; i++) {
-      var hub = links[i].getAttribute('data-nav') === 'hub';
+      var to = links[i].getAttribute('data-nav');
       // English keeps the page-relative links of the static HTML.
-      links[i].setAttribute('href', folder ? '/' + folder + (hub ? 'baylight/' : '') : (hub ? '../' : '../../'));
+      var path = { hub: ['baylight/', '../'], all: ['', '../../'], support: ['support/', '../../support/'] }[to];
+      links[i].setAttribute('href', folder ? '/' + folder + path[0] : path[1]);
     }
     var labels = [['nav.lang', 'mainNav'], ['#lang-switcher', 'lang'], ['#level-picker', 'levelAria'],
       ['#belt-display', 'beltAria'], ['#pallet-section', 'palletAria'],

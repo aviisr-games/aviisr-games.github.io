@@ -22,6 +22,7 @@ LANGS = [code(l) for l in tier1_localize.langs_for('baylight/index.html', build_
 # Words that are the same in that language as in English. Nothing else may equal the English text.
 SAME_AS_ENGLISH = {
     ('de', 'd_cO'), ('fr', 'd_cO'), ('sv', 'd_cO'), ('da', 'd_cO'),  # Orange
+    ('de', 'd_support'), ('nl', 'd_support'), ('sv', 'd_support'), ('da', 'd_support'),
     ('fr', 'd_contact'), ('it', 'd_privacy'), ('it', 'd_palletMove'),
     ('nl', 'd_privacy'), ('nl', 'd_contact'), ('nl', 'd_palletMove'),
 }
@@ -89,6 +90,25 @@ class DockTranslationTests(unittest.TestCase):
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
         self.assertIn('<loc>https://aviisrgames.com/baylight/dock/</loc>', sitemap)
         self.assertNotIn('baylight/dock/?', sitemap)
+
+
+class StudioBarTests(unittest.TestCase):
+    PAGES = {
+        'baylight/dock/index.html': ('wordmark-dark', 'baylight'),
+        'baylight/tips/index.html': ('wordmark-dark', 'baylight'),
+        'middle-east-2030/briefing/index.html': ('wordmark-light', 'middle-east-2030'),
+        'middle-east-2030/guide/index.html': ('wordmark-light', 'middle-east-2030'),
+    }
+
+    def test_bar_follows_the_skip_link(self):
+        for rel, (mark, game) in self.PAGES.items():
+            text = (ROOT / rel).read_text(encoding='utf-8')
+            self.assertIn('<link rel="stylesheet" href="/assets/studiobar.css">', text, rel)
+            self.assertRegex(text, r'class="skip-link"[^\n]*\n<header class="studiobar">', rel)
+            bar = re.search(r'<header class="studiobar">.*?</header>', text, re.S).group(0)
+            self.assertIn('/assets/logo/%s.svg' % mark, bar, rel)
+            self.assertIn('/assets/icons/%s.webp' % game, bar, rel)
+            self.assertEqual(text.count('<nav class="lang"'), 1, rel)
 
 
 if __name__ == '__main__':

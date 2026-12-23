@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 2: campaign forwarding, store text links, win-card focus and end-of-page store links."""
+"""Phase 2: store text links, win-card focus and end-of-page store links."""
 
 from pathlib import Path
 import json
@@ -18,26 +18,9 @@ PLAY = ('https://play.google.com/store/apps/details?id=com.aviisrgames.ninely'
         '&utm_source=aviisrgames&utm_medium=guide&utm_campaign=ninely-guide')
 APPLE = 'https://apps.apple.com/app/id6824055538?pt=129578315&ct=ninely-guide&mt=8'
 
-# href on /ninely/play/ -> href after forwarding
-FORWARDED = {
-    '../': '/ninely/?' + TAGS,
-    '../strategy/x-wing/': '/ninely/strategy/x-wing/?' + TAGS,
-    '/baylight/dock/': '/baylight/dock/?' + TAGS,
-    '../../middle-east-2030/guide/#path-AAA': '/middle-east-2030/guide/?' + TAGS + '#path-AAA',
-    '/ninely/duel/?s=1': '/ninely/duel/?s=1&' + TAGS,
-    'https://aviisrgames.com/notes/': '/notes/?' + TAGS,
-    '/about/index.html': '/about/index.html?' + TAGS,
-}
-UNTOUCHED = [
-    '#main', '/mila/', '../../mila/worksheets/', '/pagetease/about/', '/privacy/', '/he/privacy/',
-    '../privacy.html', '/support/', '/support.html', 'mailto:aviisr@aviisrgames.com', 'ninely://duel?s=1',
-    '/app-ads.txt', '/press/kit.zip', '/assets/screens/a.webp', '/ninely/?utm_campaign=own',
-    'https://www.facebook.com/groups/learnsudokutechniques', 'https://example.com/ninely/',
-]
-
 
 @unittest.skipUnless(shutil.which('node'), 'node is required for the DOM harness')
-class CampaignForwardingTests(unittest.TestCase):
+class StoreLinkCampaignTests(unittest.TestCase):
 
     def run_case(self, case):
         env = dict(os.environ, FORWARD_CASE=json.dumps(case), COUNT_JS=str(ROOT / 'assets/count.js'))
@@ -45,35 +28,12 @@ class CampaignForwardingTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
-    def case(self, hrefs, search=SEARCH, **extra):
-        return self.run_case(dict({'pathname': '/ninely/play/', 'search': search,
-                                  'links': [{'href': h} for h in hrefs]}, **extra))
-
-    def test_same_origin_page_links_carry_the_campaign(self):
-        self.assertEqual(self.case(list(FORWARDED))['hrefs'], list(FORWARDED.values()))
-
-    def test_excluded_links_are_untouched(self):
-        self.assertEqual(self.case(UNTOUCHED)['hrefs'], UNTOUCHED)
-
-    def test_downloads_and_no_count_links_are_untouched(self):
-        out = self.run_case({'pathname': '/', 'search': SEARCH, 'links': [
-            {'href': '/press/', 'attrs': {'download': ''}}, {'href': '/notes/', 'attrs': {'data-no-count': ''}}]})
-        self.assertEqual(out['hrefs'], ['/press/', '/notes/'])
-
-    def test_without_a_valid_campaign_nothing_changes(self):
-        for search in ('', '?utm_source=meta', '?utm_campaign=../../evil'):
-            out = self.case(list(FORWARDED), search=search, lateLinks=[{'href': '/notes/'}])
-            self.assertEqual(out['hrefs'], list(FORWARDED), search)
-            self.assertEqual(out['late'], ['/notes/'], search)
-
-    def test_links_added_by_a_page_script_are_forwarded_on_click(self):
-        out = self.case([], lateLinks=[{'href': '../guide/#path-ABA'}])
-        self.assertEqual(out['late'], ['/ninely/guide/?' + TAGS + '#path-ABA'])
-
-    def test_forwarding_runs_with_do_not_track_and_counts_nothing(self):
-        out = self.case(['../'], dnt='1', click=[0])
-        self.assertEqual(out['hrefs'], ['/ninely/?' + TAGS])
-        self.assertEqual(out['events'], [])
+    def test_page_links_are_left_as_they_are(self):
+        # Carrying the campaign between pages waits for the owner's privacy wording.
+        hrefs = ['../', '/notes/', '../strategy/x-wing/']
+        out = self.run_case({'pathname': '/ninely/play/', 'search': SEARCH,
+                             'links': [{'href': h} for h in hrefs], 'click': [0]})
+        self.assertEqual(out['hrefs'], hrefs)
 
     def test_store_text_and_guide_links_get_the_campaign(self):
         out = self.run_case({'pathname': '/baylight/tips/', 'search': SEARCH, 'links': [

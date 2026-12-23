@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// DOM harness for the store links in assets/count.js: runs the script on a landing URL with the given
-// links and clicks some of them. Prints every resulting href and counted event.
+// DOM harness for campaign forwarding in assets/count.js: runs the script on a landing URL with the
+// given links, then clicks any late-added link. Prints every resulting href and counted event.
 // Driven by FORWARD_CASE / COUNT_JS.
 import fs from 'node:fs';
 
@@ -52,10 +52,16 @@ function Image() {
 }
 const navigator = { doNotTrack: cfg.dnt || '0' };
 new Function('window', 'document', 'location', 'navigator', 'Image', src)({}, document, location, navigator, Image);
+
+const late = (cfg.lateLinks || []).map(link);
+for (const a of late) {
+  for (const h of handlers) if (h.type === 'click') h.fn({ target: a });
+}
 for (const i of cfg.click || []) {
   for (const h of handlers) if (h.type === 'click') h.fn({ target: links[i] });
 }
 process.stdout.write(JSON.stringify({
   hrefs: links.map((a) => a.attrs.href),
+  late: late.map((a) => a.attrs.href),
   events,
 }) + '\n');

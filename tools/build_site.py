@@ -1270,6 +1270,8 @@ BAYLIGHT_STRINGS = [
      'שעת השיא: אחרי עמדה 15, מסוע אינסופי שבו רודפים אחרי השיא האישי שלכם. סרטון אופציונלי אחד מאפשר להמשיך ריצה פעם אחת.'),
     ('b_ben5', 'The Pilot: a white parcel with an anchor that goes into any truck that already holds a parcel, found on a Specials shelf of 12 extra bays.',
      'הטייס: חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה, במדף "מיוחדות" עם 12 עמדות נוספות.'),
+    ('b_ben6', 'Tap the front parcel to load it when the move is clear. New players start in a bright Daylight look, and everyone can choose Daylight, Dusk or Night in Settings > Color theme.',
+     'כשהמהלך ברור, הקשה על החבילה הקדמית טוענת אותה. שחקנים חדשים מתחילים במראה "אור יום" בהיר, וכולם יכולים לבחור "אור יום", "דמדומים" או "לילה" בהגדרות > ערכת צבעים.'),
     ('b_link1', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
     ('w_more', 'More from aviisr games', 'עוד מ-aviisr games'),
     ('w_ninelyH', '{ninely}', 'סודוקו שמסביר כל צעד.'),
@@ -1307,6 +1309,8 @@ BAYLIGHT_STRINGS = [
      'מעמדה 4 בחלק מהעמדות מופיעה מטרה אופציונלית, למשל להשאיר מקום פנוי על המשטח, לנקות בלי ביטול, לשלוח קודם משאית בצבע מסוים או לנקות בלי בוסטר. מטרה לא מכשילה עמדה ולא נותנת פרס. בחלק מהעמדות מסתתרת גם חבילת מתנה קשורה בסרט: מנקים את העמדה ומקבלים גלויה במחסן.'),
     ('b_about2d', 'Chapters 4 and 5 (Bays 61 to 100) add sealed crates: a crate with a wax seal opens only after you ship the truck in the seal\'s color first. Daily, Rush Hour and Specials now sit together in one Harbor hub, with your depot a tap away, and you can pick the sky, dock and lights of your harbor. Two optional supporter packs, Harbor Supporter and Captain\'s Bundle, are entirely your choice.',
      'בפרקים 4 ו-5 (עמדות 61 עד 100) מופיעים ארגזים חתומים: ארגז עם חותם שעווה נפתח רק אחרי ששולחים קודם את המשאית בצבע החותם. היומי, שעת השיא והמיוחדות נמצאים עכשיו יחד במרכז אחד, והמחסן במרחק הקשה, ואפשר לבחור שמיים, רציף ותאורה למראה של הרציף שלכם. שתי חבילות תמיכה אופציונליות, חבילת התומך וחבילת הקפטן, הן בחירה שלכם לגמרי.'),
+    ('b_about2e', 'New in version 2.1: hints come sooner on Bays 1 to 3, and on Bays 1 to 5 coming back takes you straight to your board. Home is simpler, parcels, trucks and sounds are livelier, and Bay 11 is easier.',
+     'חדש בגרסה 2.1: בעמדות 1 עד 3 הרמזים מגיעים מהר יותר, ובעמדות 1 עד 5 חזרה למשחק לוקחת אתכם ישר ללוח שלכם. מסך הבית פשוט יותר, החבילות, המשאיות והצלילים חיים יותר, ועמדה 11 קלה יותר.'),
     ('b_about3', 'A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.',
      'כמה הרגלים מקלים על השלבים. הסתכלו על תור החבילות הבאות לפני שאתם מקישים, והחליטו לאן תלכנה שתיים או שלוש החבילות הבאות. שמרו עמדה אחת לצבע שאתם רואים הכי הרבה. השתמשו במשטח כדי להחנות חבילה רק כשזה משפר את המהלך הבא, כי הוא משאב מוגבל, ועמדה שנתקעה קשה יותר להחזיר מעמדה שהשארתם פנויה.'),
     ('b_about4', 'Accessibility shaped the design from the start. Turn on Shape marks in Settings and every color carries its own pattern, so players with color blindness can tell parcels apart by shape alone. Nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.',
@@ -1482,7 +1486,7 @@ def render_baylight(reg):
 
 <div class="col hubbody">
 {store_text(b, b["hubPlayLink"], "mid", "  ")}
-  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li><li {a("b_ben4")}>{tx("b_ben4")}</li><li {a("b_ben5")}>{tx("b_ben5")}</li></ul>
+  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li><li {a("b_ben4")}>{tx("b_ben4")}</li><li {a("b_ben5")}>{tx("b_ben5")}</li><li {a("b_ben6")}>{tx("b_ben6")}</li></ul>
   <ul class="hublinks"><li><a href="dock/" {a("b_link1")}>{tx("b_link1")}</a></li><li><a href="tips/" {a("b_tips")}>{tx("b_tips")}</a></li></ul>
   <div class="qr-handoff"><img src="/assets/qr/baylight.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -1512,6 +1516,7 @@ def render_baylight(reg):
     <p {a("b_about2b")}>{tx("b_about2b")}</p>
     <p {a("b_about2c")}>{tx("b_about2c")}</p>
     <p {a("b_about2d")}>{tx("b_about2d")}</p>
+    <p {a("b_about2e")}>{tx("b_about2e")}</p>
     <p {a("b_about3")}>{tx("b_about3")}</p>
     <p {a("b_about4")}>{tx("b_about4")}</p>
     <p><span {a("b_about5a")}>{tx("b_about5a")}</span><a href="dock/" {a("b_about5b")}>{tx("b_about5b")}</a><span {a("b_about5c")}>{tx("b_about5c")}</span><a href="tips/" {a("b_about5d")}>{tx("b_about5d")}</a><span {a("b_about5e")}>{tx("b_about5e")}</span></p>

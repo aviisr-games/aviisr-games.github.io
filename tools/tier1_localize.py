@@ -71,6 +71,8 @@ DEFERRED = {
         'a human read per language, so no other language is generated.',
 }
 # Links to pages outside Tier-1 that already have a better twin in the same language.
+# One-URL demos that translate themselves: a localized page opens them with ?lang= (the code assets/i18n.js knows).
+QUERY_LANG_PAGES = {'/baylight/dock/'}
 LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {'/middle-east-2030/': '/middle-east-2030/ar/'}}
 
 # Latin names that stay Latin inside Hebrew and Arabic text; the build wraps them in <bdi>.
@@ -78,9 +80,15 @@ WRAPPED = [
     'Middle East 2030: Politics Sim', 'Morning Paper Route: Bike Game', 'Ninely: Sudoku & Logic Puzzle',
     'Baylight: Parcel Sort Puzzle', 'RayVane: Light Puzzle',
     'Middle East 2030', 'Morning Paper Route', 'Ninely', 'Baylight', 'RayVane', 'Beamwise', 'aviisr games',
+    'World Tour', 'Remove Auto Ads', 'RayVane Supporter', 'Night Sky Pack', 'Night Sky', 'Prism Pack',
     'aviisr@aviisrgames.com', '2.5D', 'X-Wing', 'Y-Wing', 'Swordfish', 'BFS', 'Daily Shot', 'Night Shift', 'Google AdSense', 'Global Privacy Control', 'Restore purchases', 'Do Not Track', 'Learn Sudoku Techniques',
 ]
 PLAY_BADGE_FILE = {'he': 'iw', 'ar': 'ar'}
+# Rendered width of Apple's badge at 44px high, per language (also in assets/play-badge.js).
+APPLE_BADGE_WIDTH = {
+    'he': 127, 'de': 132, 'fr': 139, 'es': 132, 'it': 132, 'nl': 132, 'pt-br': 132, 'tr': 166, 'ru': 132,
+    'ja': 120, 'ko': 143, 'zh-tw': 120, 'zh-cn': 120, 'sv': 132, 'da': 132, 'nb': 132, 'fi': 157,
+}
 
 
 def url_path(rel):
@@ -320,6 +328,8 @@ def rewrite_urls(html, rel, lang, reg=None):
                 extra = ' hreflang="en"'
         elif path in twins and attr == 'href':
             path = twins[path]
+        if attr == 'href' and path in QUERY_LANG_PAGES and not full.query:
+            full = full._replace(query='lang=' + I18N_KEY.get(lang, lang))
         new = path + ('?' + full.query if full.query else '') + ('#' + full.fragment if full.fragment else '')
         return '%s="%s"%s' % (attr, esc(new), extra)
     return re.sub(r'(?<![\w-])(?P<attr>href|src)="(?P<v>[^"]*)"', fix, html)
@@ -413,8 +423,10 @@ def ensure_og(html, rel):
         return html
     m = english_meta(html)
     block = ('<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
-             '<meta property="og:type" content="website">\n<meta property="og:url" content="%s">'
-             % (esc(m['title']), esc(m['desc']), BASE + url_path(rel)))
+             '<meta property="og:type" content="website">\n<meta property="og:url" content="%s">\n'
+             '<meta property="og:image" content="%s/assets/og/studio.jpg">\n'
+             '<meta name="twitter:card" content="summary_large_image">'
+             % (esc(m['title']), esc(m['desc']), BASE + url_path(rel), BASE))
     return re.sub(r'(<meta name="description" content="[^"]*">)', lambda mm: mm.group(1) + '\n' + block, html, count=1)
 
 
@@ -477,7 +489,11 @@ def set_meta(html, lang, meta, rel, reg):
 
 def localize_badges(html, lang):
     """The official badge artwork in the page language. The alt text stays "Get it on Google Play: <app>"
-    because tools/test_allowlist.py requires it; assets/play-badge.js sets the localized alt at runtime."""
+    because tools/test_allowlist.py requires it; assets/play-badge.js sets the localized alt at runtime.
+    Apple's badge has no Arabic artwork, so Arabic keeps the English one."""
+    if lang in APPLE_BADGE_WIDTH:
+        html = html.replace('src="/assets/badges/app-store-en.svg" alt="" width="132"',
+                            'src="/assets/badges/app-store-%s.svg" alt="" width="%d"' % (lang, APPLE_BADGE_WIDTH[lang]))
     if lang not in PLAY_BADGE_FILE:
         return html
     return html.replace('/assets/badges/google-play-en.png', '/assets/badges/google-play-%s.png' % PLAY_BADGE_FILE[lang])

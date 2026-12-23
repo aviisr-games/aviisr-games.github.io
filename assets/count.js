@@ -12,9 +12,12 @@
  * are not counted.
  *
  * Incoming ?utm_source=&utm_medium=&utm_campaign= on a landing page are
- * forwarded onto .play-badge and .appstore-badge hrefs only. Without a
- * valid utm_campaign the buttons are left unchanged. This is not counting
- * and still runs when the counter is off or the visitor has DNT/GPC set.
+ * forwarded onto the store links (badges and text links) and onto same-origin
+ * page links, so the campaign survives moving between pages. Nothing is stored:
+ * the tags only travel in the URL. Never forwarded to Mila, PageTease, privacy
+ * or support pages, anchors, mail links or files. Without a valid utm_campaign
+ * every link is left unchanged. This is not counting and still runs when the
+ * counter is off or the visitor has DNT/GPC set.
  */
 (function () {
   'use strict';
@@ -66,7 +69,8 @@
       var medium = utmValue('utm_medium');
       var camp = campaign();
       if (!camp) return;
-      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"]');
+      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"], ' +
+        'a.store-link[href*="play.google.com/store/apps/details"], .guide-store a[href*="play.google.com/store/apps/details"]');
       for (var i = 0; i < playLinks.length; i++) {
         if (isExcludedLink(playLinks[i])) continue;
         try {
@@ -82,7 +86,7 @@
           playLinks[i].setAttribute('href', u.toString());
         } catch (err) { /* ignore one link */ }
       }
-      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"]');
+      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"], a.store-link[href*="apps.apple.com/"]');
       for (var j = 0; j < appleLinks.length; j++) {
         if (isExcludedLink(appleLinks[j])) continue;
         try {
@@ -96,6 +100,39 @@
     } catch (e) { /* never throw into the page */ }
   }
   applyIncomingUtm();
+
+  // Carry the campaign to the next page of this site, in the URL only.
+  var NO_FORWARD_RE = /(^|\/)(mila|pagetease|privacy|support)(\.html|\/|$)/i;
+  function forwardToPage(a) {
+    try {
+      var camp = campaign();
+      if (!camp || !a || a.getAttribute('download') !== null) return;
+      var raw = a.getAttribute('href');
+      if (!raw || raw.charAt(0) === '#' || isExcludedLink(a)) return;
+      var u = new URL(raw, location.href);
+      if ((u.protocol !== 'https:' && u.protocol !== 'http:') || u.origin !== location.origin) return;
+      if (NO_FORWARD_RE.test(u.pathname)) return;
+      var file = /\.([A-Za-z0-9]+)$/.exec(u.pathname);
+      if (file && file[1].toLowerCase() !== 'html') return;
+      if (/[?&]utm_[a-z]+=/i.test(u.search)) return;
+      var source = utmValue('utm_source');
+      var medium = utmValue('utm_medium');
+      if (source) u.searchParams.set('utm_source', source);
+      if (medium) u.searchParams.set('utm_medium', medium);
+      u.searchParams.set('utm_campaign', camp);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    } catch (e) { /* never throw into the page */ }
+  }
+  if (campaign()) {
+    var pageLinks = document.querySelectorAll('a[href]');
+    for (var n = 0; n < pageLinks.length; n++) forwardToPage(pageLinks[n]);
+    // Links that a page script adds or changes later are handled when they are used.
+    var forwardOnUse = function (e) {
+      forwardToPage(e.target && e.target.closest ? e.target.closest('a[href]') : null);
+    };
+    document.addEventListener('click', forwardOnUse, true);
+    document.addEventListener('auxclick', forwardOnUse, true);
+  }
 
   if (!ENDPOINT) return;
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
@@ -183,7 +220,7 @@
     var marked = a.closest('[data-slot]');
     if (marked) {
       var v = marked.getAttribute('data-slot');
-      return /^(hero|playable-win|end)$/.test(v) ? v : 'other';
+      return /^(hero|mid|end|card|playable-win)$/.test(v) ? v : 'other';
     }
     for (var i = 0; i < SLOTS.length; i++) {
       if (a.closest(SLOTS[i][0])) return SLOTS[i][1];

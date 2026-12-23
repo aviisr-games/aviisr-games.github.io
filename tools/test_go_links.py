@@ -129,9 +129,9 @@ class GoLinksGeneratedPagesTests(unittest.TestCase):
             if slug.endswith('-ios'):
                 if slug in BAYLIGHT_SOCIAL_SLUGS:
                     # Social clips land on the approved custom product page "Social video - calm sorting".
-                    self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?ct=baylight-[a-z0-9-]+-w0[2-4]&mt=8&ppid=' + BAYLIGHT_SOCIAL_PPID + '$', slug)
+                    self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?pt=129578315&ct=baylight-[a-z0-9-]+-w0[2-4]&mt=8&ppid=' + BAYLIGHT_SOCIAL_PPID + '$', slug)
                 else:
-                    self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?ct=baylight-[a-z0-9-]+-w0[1-4]&mt=8$', slug)
+                    self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?pt=129578315&ct=baylight-[a-z0-9-]+-w0[1-4]&mt=8$', slug)
                 self.assertLessEqual(len(target.split('ct=')[1].split('&')[0]), 40, slug)
             elif slug.startswith('baylight-') and slug[-4:] in ('-w01', '-w02', '-w03', '-w04'):
                 self.assertIn('referrer=utm_source%3D', target, slug)

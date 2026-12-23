@@ -86,7 +86,7 @@
           playLinks[i].setAttribute('href', u.toString());
         } catch (err) { /* ignore one link */ }
       }
-      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"], a.store-link[href*="apps.apple.com/"]');
+      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"], a.store-link[href*="apps.apple.com/"], .guide-store a[href*="apps.apple.com/"]');
       for (var j = 0; j < appleLinks.length; j++) {
         if (isExcludedLink(appleLinks[j])) continue;
         try {

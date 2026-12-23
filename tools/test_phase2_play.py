@@ -79,10 +79,12 @@ class CampaignForwardingTests(unittest.TestCase):
         out = self.run_case({'pathname': '/baylight/tips/', 'search': SEARCH, 'links': [
             {'href': PLAY, 'attrs': {'class': 'store-link'}},
             {'href': APPLE, 'attrs': {'class': 'store-link'}},
-            {'href': PLAY, 'guide': True}]})
+            {'href': PLAY, 'guide': True},
+            {'href': APPLE, 'guide': True}]})
         play = ('https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&' + TAGS
                 + '&referrer=utm_source%3Dmeta%26utm_medium%3Dpaid_social%26utm_campaign%3Dpilot_001')
-        self.assertEqual(out['hrefs'], [play, APPLE.replace('ct=ninely-guide', 'ct=pilot_001'), play])
+        apple = APPLE.replace('ct=ninely-guide', 'ct=pilot_001')
+        self.assertEqual(out['hrefs'], [play, apple, play, apple])
 
     def test_store_text_links_are_counted_once_under_the_same_names(self):
         for slot in ('mid', 'end', 'card'):
@@ -165,6 +167,28 @@ class StoreSpotTests(unittest.TestCase):
         self.assertIn('src="/assets/badges/app-store-he.svg" alt="" width="127" height="44"', sheets)
         for html in (about, sheets):
             self.assertNotIn('<svg viewBox="0 0 170 170"', html)
+
+
+class AppStoreCampaignTagTests(unittest.TestCase):
+
+    def test_every_app_store_link_on_these_pages_matches_its_google_campaign(self):
+        pages = [p for folder in ('ninely/strategy', 'ninely/play', 'ninely/duel', 'baylight/dock', 'baylight/tips',
+                                  'middle-east-2030/briefing', 'middle-east-2030/guide', 'pagetease/about', 'notes')
+                 for p in (ROOT / folder).rglob('*.html')]
+        seen = 0
+        for page in pages:
+            html = page.read_text(encoding='utf-8')
+            campaigns = set(re.findall(r'href="https://play\.google\.com/[^"]*utm_campaign=([a-z0-9-]+)', html))
+            for href in re.findall(r'href="(https://apps\.apple\.com/[^"]*)"', html):
+                m = re.search(r'\?pt=129578315&amp;ct=([a-z0-9-]+)&amp;mt=8$', href)
+                self.assertIsNotNone(m, '%s: %s' % (page, href))
+                self.assertIn(m.group(1), campaigns, page)
+                seen += 1
+        self.assertEqual(seen, 28)
+
+    def test_guide_play_in_browser_comes_after_the_badges(self):
+        guide = read('middle-east-2030/guide/index.html')
+        self.assertLess(guide.index('<div class="stores"'), guide.index('Play 3-Month Web Briefing'))
 
 
 class WinCardTests(unittest.TestCase):

@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/he/support/">
 <meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/he/support/">
@@ -64,7 +66,12 @@
 
   <section class="card">
     <h2>כתבו לנו</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com"><bdi>aviisr@aviisrgames.com</bdi></a></p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com"><bdi>aviisr@aviisrgames.com</bdi></a></p>
+      <button type="button" data-copy="aviisr@aviisrgames.com" style="min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer" hidden>העתקת הכתובת</button>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done hidden>הכתובת הועתקה</span><span data-copy-fail hidden>ההעתקה לא הצליחה. הכתובת מסומנת, אפשר להעתיק אותה משם.</span>
+    </div>
     <p>ציינו את שם האפליקציה, דגם המכשיר, גרסת מערכת ההפעלה ומה קרה. אנו עונים בדוא״ל.</p>
     <p>רכישות מתבצעות דרך Google Play או App Store. לשחזור רכישה אחרי התקנה מחדש או החלפת מכשיר, השתמשו באפשרות שחזור רכישות (<bdi>Restore purchases</bdi>) במסך ההגדרות באפליקציה.</p>
   </section>
@@ -124,5 +131,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>

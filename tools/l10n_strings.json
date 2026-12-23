@@ -72,6 +72,9 @@
       "shot_rv_4": "Jeden Tag ein neuer Daily Shot"
     },
     "keys": {
+      "copy_btn": "Adresse kopieren",
+      "copy_done": "Kopiert",
+      "copy_fail": "Kopieren nicht möglich. Die Adresse ist markiert, bitte von dort kopieren.",
       "w_skip": "Zum Inhalt springen",
       "w_games": "Spiele",
       "w_guides": "Anleitungen",
@@ -343,6 +346,9 @@
       "shot_rv_4": "Un nouveau Daily Shot chaque jour"
     },
     "keys": {
+      "copy_btn": "Copier l’adresse",
+      "copy_done": "Adresse copiée",
+      "copy_fail": "Copie impossible. L’adresse est sélectionnée, copiez-la à partir de là.",
       "w_skip": "Aller au contenu",
       "w_games": "Jeux",
       "w_guides": "Guides",
@@ -614,6 +620,9 @@
       "shot_rv_4": "Un nuevo Daily Shot cada día"
     },
     "keys": {
+      "copy_btn": "Copiar dirección",
+      "copy_done": "Dirección copiada",
+      "copy_fail": "No se ha podido copiar. La dirección está seleccionada: cópiala desde ahí.",
       "w_skip": "Ir al contenido",
       "w_games": "Juegos",
       "w_guides": "Guías",
@@ -885,6 +894,9 @@
       "shot_rv_4": "Un nuovo Daily Shot ogni giorno"
     },
     "keys": {
+      "copy_btn": "Copia indirizzo",
+      "copy_done": "Indirizzo copiato",
+      "copy_fail": "Copia non riuscita. L’indirizzo è selezionato: copialo da lì.",
       "w_skip": "Vai al contenuto",
       "w_games": "Giochi",
       "w_guides": "Guide",
@@ -1156,6 +1168,9 @@
       "shot_rv_4": "Elke dag een nieuwe Daily Shot"
     },
     "keys": {
+      "copy_btn": "Adres kopiëren",
+      "copy_done": "Gekopieerd",
+      "copy_fail": "Kopiëren is niet gelukt. Het adres is geselecteerd, kopieer het daar.",
       "w_skip": "Naar inhoud",
       "w_games": "Games",
       "w_guides": "Gidsen",
@@ -1427,6 +1442,9 @@
       "shot_rv_4": "Um novo Daily Shot todo dia"
     },
     "keys": {
+      "copy_btn": "Copiar endereço",
+      "copy_done": "Endereço copiado",
+      "copy_fail": "Não foi possível copiar. O endereço está selecionado, copie dali.",
       "w_skip": "Ir para o conteúdo",
       "w_games": "Jogos",
       "w_guides": "Guias",
@@ -1698,6 +1716,9 @@
       "shot_rv_4": "Her gün yeni bir Daily Shot"
     },
     "keys": {
+      "copy_btn": "Adresi kopyala",
+      "copy_done": "Kopyalandı",
+      "copy_fail": "Kopyalanamadı. Adres seçili, oradan kopyalayabilirsiniz.",
       "w_skip": "İçeriğe geç",
       "w_games": "Oyunlar",
       "w_guides": "Rehberler",
@@ -1969,6 +1990,9 @@
       "shot_rv_4": "Новый Daily Shot каждый день"
     },
     "keys": {
+      "copy_btn": "Скопировать адрес",
+      "copy_done": "Скопировано",
+      "copy_fail": "Не удалось скопировать. Адрес выделен, скопируйте его оттуда.",
       "w_skip": "Перейти к содержимому",
       "w_games": "Игры",
       "w_guides": "Руководства",
@@ -2240,6 +2264,9 @@
       "shot_rv_4": "毎日新しいDaily Shot"
     },
     "keys": {
+      "copy_btn": "アドレスをコピー",
+      "copy_done": "コピーしました",
+      "copy_fail": "コピーできませんでした。アドレスが選択されているので、そこからコピーしてください。",
       "w_skip": "本文へ移動",
       "w_games": "ゲーム",
       "w_guides": "ガイド",
@@ -2511,6 +2538,9 @@
       "shot_rv_4": "매일 새로운 Daily Shot"
     },
     "keys": {
+      "copy_btn": "주소 복사",
+      "copy_done": "복사했습니다",
+      "copy_fail": "복사하지 못했습니다. 주소가 선택되어 있으니 직접 복사해 주세요.",
       "w_skip": "본문으로 건너뛰기",
       "w_games": "게임",
       "w_guides": "가이드",
@@ -2782,6 +2812,9 @@
       "shot_rv_4": "每天都有全新 Daily Shot"
     },
     "keys": {
+      "copy_btn": "複製地址",
+      "copy_done": "已複製",
+      "copy_fail": "無法複製。地址已選取，請直接複製。",
       "w_skip": "跳至主要內容",
       "w_games": "遊戲",
       "w_guides": "指南",
@@ -3053,6 +3086,9 @@
       "shot_rv_4": "每天都有全新 Daily Shot"
     },
     "keys": {
+      "copy_btn": "复制地址",
+      "copy_done": "已复制",
+      "copy_fail": "无法复制。地址已选中，请直接复制。",
       "w_skip": "跳至主要内容",
       "w_games": "游戏",
       "w_guides": "指南",
@@ -3324,6 +3360,9 @@
       "shot_rv_4": "Ny Daily Shot varje dag"
     },
     "keys": {
+      "copy_btn": "Kopiera adressen",
+      "copy_done": "Kopierad",
+      "copy_fail": "Det gick inte att kopiera. Adressen är markerad, kopiera den därifrån.",
       "w_skip": "Hoppa till innehåll",
       "w_games": "Spel",
       "w_guides": "Guider",
@@ -3595,6 +3634,9 @@
       "shot_rv_4": "Ny Daily Shot hver dag"
     },
     "keys": {
+      "copy_btn": "Kopiér adressen",
+      "copy_done": "Kopieret",
+      "copy_fail": "Adressen kunne ikke kopieres. Den er markeret, så kopiér den derfra.",
       "w_skip": "Gå til indhold",
       "w_games": "Spil",
       "w_guides": "Guides",
@@ -3866,6 +3908,9 @@
       "shot_rv_4": "Ny Daily Shot hver dag"
     },
     "keys": {
+      "copy_btn": "Kopier adressen",
+      "copy_done": "Kopiert",
+      "copy_fail": "Kunne ikke kopiere. Adressen er markert, kopier den derfra.",
       "w_skip": "Hopp til innhold",
       "w_games": "Spill",
       "w_guides": "Guider",
@@ -4137,6 +4182,9 @@
       "shot_rv_4": "Uusi Daily Shot joka päivä"
     },
     "keys": {
+      "copy_btn": "Kopioi osoite",
+      "copy_done": "Kopioitu",
+      "copy_fail": "Kopiointi ei onnistunut. Osoite on valittuna, kopioi se siitä.",
       "w_skip": "Siirry sisältöön",
       "w_games": "Pelit",
       "w_guides": "Oppaat",

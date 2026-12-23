@@ -423,8 +423,10 @@ def ensure_og(html, rel):
         return html
     m = english_meta(html)
     block = ('<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
-             '<meta property="og:type" content="website">\n<meta property="og:url" content="%s">'
-             % (esc(m['title']), esc(m['desc']), BASE + url_path(rel)))
+             '<meta property="og:type" content="website">\n<meta property="og:url" content="%s">\n'
+             '<meta property="og:image" content="%s/assets/og/studio.jpg">\n'
+             '<meta name="twitter:card" content="summary_large_image">'
+             % (esc(m['title']), esc(m['desc']), BASE + url_path(rel), BASE))
     return re.sub(r'(<meta name="description" content="[^"]*">)', lambda mm: mm.group(1) + '\n' + block, html, count=1)
 
 

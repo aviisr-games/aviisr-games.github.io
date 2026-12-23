@@ -15,6 +15,7 @@
 <meta property="og:description" content="Solve the daily puzzle with Smart Hints that explain each move.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="/assets/studiobar.css">
 <style>
   .play-container { max-width: 540px; margin: 0 auto; text-align: center; }
   .badge-pill { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 999px; font-weight: 700; margin-bottom: 12px; font-size: 0.9rem; }
@@ -51,9 +52,13 @@
 </style>
 </head>
 <body data-game="ninely">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-dark.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="/ninely/"><img src="/assets/icons/ninely.webp" alt="" width="32" height="32"><span>Ninely</span></a>
+  <nav class="lang" aria-label="Main"><a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../../" data-i18n="navAll">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
 
 <div class="play-container">
   <div class="badge-pill" data-i18n="badge">Daily Sudoku Warmup</div>
@@ -154,7 +159,10 @@
       won: "Board cleared in",
       practiseMore: "Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.",
       learnGuide: "Learn this technique ➔",
-      noDaily: "Today's daily is not available yet. Here is a practice puzzle."
+      noDaily: "Today's daily is not available yet. Here is a practice puzzle.",
+      skip: "Skip to content",
+      navStrategy: "Strategy",
+      navAll: "All Games"
     },
     he: {
       badge: "חימום סודוקו יומי",
@@ -166,7 +174,10 @@
       won: "הלוח הושלם תוך",
       practiseMore: "ממשיכים ב-Ninely: רמזים שמסבירים כל צעד, תרגילים קצרים לכל טכניקה, אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר. בחינם ב-Google Play וב-App Store.",
       learnGuide: "ללמוד את הטכניקה ➔",
-      noDaily: "האתגר היומי של היום עדיין לא זמין. הנה לוח אימון."
+      noDaily: "האתגר היומי של היום עדיין לא זמין. הנה לוח אימון.",
+      skip: "דילוג לתוכן",
+      navStrategy: "אסטרטגיה",
+      navAll: "כל המשחקים"
     },
     ar: {
       badge: "لغز سودوكو اليومي",
@@ -178,7 +189,10 @@
       won: "تم حل اللوح في",
       practiseMore: "تابع في Ninely: تلميحات تشرح كل خطوة، تمارين قصيرة لكل تقنية، تحدٍّ يومي جديد وخمسة مستويات من السهل إلى الخبير. مجاني على Google Play وApp Store.",
       learnGuide: "تعلّم هذه التقنية ➔",
-      noDaily: "تحدي اليوم غير متاح بعد. إليك لغزًا للتدريب."
+      noDaily: "تحدي اليوم غير متاح بعد. إليك لغزًا للتدريب.",
+      skip: "تخطَّ إلى المحتوى",
+      navStrategy: "الاستراتيجيات",
+      navAll: "كل الألعاب"
     }
   };
 

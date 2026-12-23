@@ -150,6 +150,7 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 /* Step controls */
 .step-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 12px;
@@ -165,6 +166,11 @@ a, li, code, td, th { overflow-wrap: anywhere; }
   font-weight: bold;
   cursor: pointer;
   transition: background 0.15s;
+  /* Labels never break into single letters; 44px touch target. */
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .step-btn:hover:not(:disabled) {
@@ -180,6 +186,17 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 .step-indicator {
   font-size: 0.9rem;
   color: var(--dim);
+}
+
+/* Phones: the step text takes its own row above the two buttons. */
+@media (max-width: 600px) {
+  .step-indicator { order: -1; flex-basis: 100%; }
+}
+
+/* In-text links are underlined, not told apart by colour alone. Buttons are excluded. */
+.guide-main a:not(.cta-btn),
+.practice-cta p a {
+  text-decoration: underline;
 }
 
 /* Callout Box */

@@ -12,8 +12,8 @@
  * are not counted.
  *
  * Incoming ?utm_source=&utm_medium=&utm_campaign= on a landing page are
- * forwarded onto .play-badge and .appstore-badge hrefs only. Without a
- * valid utm_campaign the buttons are left unchanged. This is not counting
+ * forwarded onto the store links (badges and text links) only. Without a
+ * valid utm_campaign the links are left unchanged. This is not counting
  * and still runs when the counter is off or the visitor has DNT/GPC set.
  */
 (function () {
@@ -66,7 +66,8 @@
       var medium = utmValue('utm_medium');
       var camp = campaign();
       if (!camp) return;
-      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"]');
+      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"], ' +
+        'a.store-link[href*="play.google.com/store/apps/details"], .guide-store a[href*="play.google.com/store/apps/details"]');
       for (var i = 0; i < playLinks.length; i++) {
         if (isExcludedLink(playLinks[i])) continue;
         try {
@@ -82,7 +83,7 @@
           playLinks[i].setAttribute('href', u.toString());
         } catch (err) { /* ignore one link */ }
       }
-      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"]');
+      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"], a.store-link[href*="apps.apple.com/"], .guide-store a[href*="apps.apple.com/"]');
       for (var j = 0; j < appleLinks.length; j++) {
         if (isExcludedLink(appleLinks[j])) continue;
         try {
@@ -183,7 +184,7 @@
     var marked = a.closest('[data-slot]');
     if (marked) {
       var v = marked.getAttribute('data-slot');
-      return /^(hero|playable-win|end)$/.test(v) ? v : 'other';
+      return /^(hero|mid|end|card|playable-win)$/.test(v) ? v : 'other';
     }
     for (var i = 0; i < SLOTS.length; i++) {
       if (a.closest(SLOTS[i][0])) return SLOTS[i][1];

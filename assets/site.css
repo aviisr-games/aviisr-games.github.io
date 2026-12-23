@@ -1,3 +1,4 @@
+@import "stores.css";
 /* aviisrgames.com home. Logical properties. */
 :root{--studio-bg:#101426;--studio-text:#FFF4E4;--studio-dim:#97A0BF;--studio-coral:#FF5A4F;--studio-mint:#3DD6A3;--focus:var(--studio-text);
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--round:ui-rounded,"SF Pro Rounded",var(--sans);--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
@@ -57,7 +58,6 @@ a{color:inherit}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(2px);box-shadow:none}
 .appstore-badge{display:inline-flex;align-items:center;gap:6px;min-height:54px;padding:0 16px;border-radius:10px;background:#000;color:#fff;border:1px solid #a6a6a6;font-weight:600;text-decoration:none;box-sizing:border-box}
-.appstore-badge svg{flex:none}
 .play-badge{display:block}
 .play-badge img{display:block;width:auto;height:54px}
 .link,.app-more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}

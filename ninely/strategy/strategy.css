@@ -194,7 +194,7 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 }
 
 /* In-text links are underlined, not told apart by colour alone. Buttons are excluded. */
-.guide-main a:not(.cta-btn),
+.guide-main a:not(.cta-btn):not(.store-link),
 .practice-cta p a {
   text-decoration: underline;
 }

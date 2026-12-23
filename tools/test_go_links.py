@@ -291,7 +291,7 @@ class GroupHopTests(unittest.TestCase):
         self.assertNotIn('/go/nfb-en-site/', hub)
         play = (ROOT / 'ninely' / 'play' / 'index.html').read_text(encoding='utf-8')
         self.assertIn(PLAY_LINE, play)
-        win = play[play.index('id="win-box"'):play.index('class="store-links"')]
+        win = play[play.index('id="win-box"'):play.index('class="store-text"')]
         self.assertIn(PLAY_LINE, win)
         self.assertNotIn('/go/nfb-en-site/', play)
 

@@ -4,6 +4,7 @@
 from pathlib import Path
 import json
 import os
+import re
 import shutil
 import subprocess
 import unittest
@@ -92,6 +93,92 @@ class CampaignForwardingTests(unittest.TestCase):
                 'store_click/com.aviisrgames.ninely/baylight/tips/',
                 'store_pos/ninely/baylight-tips/' + slot,
                 'store_click/id6824055538/baylight/tips/'], slot)
+
+
+def read(rel):
+    return (ROOT / rel).read_text(encoding='utf-8')
+
+
+APPLE_IDS = {'ninely': 'id6824055538', 'baylight': 'id6826672657', 'me2030': 'middle-east-2030/id6820597256',
+             'mpr': 'id6821652517', 'rayvane': 'id6834879632'}
+PLAY_IDS = {'ninely': 'com.aviisrgames.ninely', 'baylight': 'com.aviisrgames.baylight',
+            'me2030': 'com.aviisrgames.middleeast2030', 'mpr': 'com.aviisr.paperroute',
+            'rayvane': 'com.aviisrgames.beamwise'}
+# Pages that had no way to get their game: one plain text row near the end (I9).
+END_ROWS = {
+    'ninely/strategy/how-to-solve-sudoku/index.html': ('ninely', 'guide', 'ninely-guide'),
+    'baylight/tips/index.html': ('baylight', 'tips', 'baylight-tips'),
+    'notes/baylight-dock-solver/index.html': ('baylight', 'note', 'baylight-note'),
+    'notes/middle-east-2030-design/index.html': ('me2030', 'note', 'middle-east-2030-note'),
+    'notes/morning-paper-route-design/index.html': ('mpr', 'note', 'paper-route-note'),
+    'notes/ninely-daily-puzzle/index.html': ('ninely', 'note', 'ninely-note'),
+    'notes/ninely-technique-ladder/index.html': ('ninely', 'note', 'ninely-note'),
+    'notes/rayvane-light-puzzles/index.html': ('rayvane', 'note', 'rayvane-note'),
+}
+# Page -> (slot of the one official pair, utm_campaign shared by both badges).
+PAIRS = {
+    'ninely/play/index.html': ('playable-win', 'ninely-playable-win'),
+    'ninely/duel/index.html': ('hero', 'ninely-duel'),
+    'baylight/dock/index.html': ('playable-win', 'baylight-playable-win'),
+    'middle-east-2030/briefing/index.html': ('playable-win', 'middle-east-2030-playable-win'),
+    'middle-east-2030/guide/index.html': ('end', 'middle-east-2030-guide'),
+}
+
+
+class StoreSpotTests(unittest.TestCase):
+
+    def test_every_page_without_a_way_to_get_its_game_has_one_end_row(self):
+        for rel, (game, medium, campaign) in END_ROWS.items():
+            html = read(rel)
+            rows = re.findall(r'<p class="store-text" data-slot="end"[^>]*>(.*?)</p>', html, re.S)
+            self.assertEqual(len(rows), 1, rel)
+            self.assertEqual(re.findall(r'href="([^"]+)"', rows[0]), [
+                'https://apps.apple.com/app/%s?pt=129578315&amp;ct=%s&amp;mt=8' % (APPLE_IDS[game], campaign),
+                'https://play.google.com/store/apps/details?id=%s&amp;utm_source=aviisrgames&amp;utm_medium=%s'
+                '&amp;utm_campaign=%s' % (PLAY_IDS[game], medium, campaign)], rel)
+            self.assertIn('<script src="/assets/play-badge.js"></script>', html, rel)
+            self.assertNotIn('class="appstore-badge"', html, rel)
+
+    def test_one_official_pair_apple_first_and_no_home_made_apple_button(self):
+        for rel, (slot, campaign) in PAIRS.items():
+            html = read(rel)
+            pairs = re.findall(r'<div class="stores" data-slot="([a-z-]+)"[^>]*>(.*?)</div>', html, re.S)
+            self.assertEqual([p[0] for p in pairs], [slot], rel)
+            body = pairs[0][1]
+            self.assertEqual(re.findall(r'<a class="([a-z-]+)"', body), ['appstore-badge', 'play-badge'], rel)
+            apple, play = re.findall(r'href="([^"]+)"', body)
+            self.assertTrue(apple.endswith('?pt=129578315&amp;ct=%s&amp;mt=8' % campaign), rel)
+            self.assertTrue(play.endswith('&amp;utm_campaign=' + campaign), rel)
+            self.assertEqual(html.count('class="appstore-badge"'), 1, rel)
+            self.assertIn('src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"', body, rel)
+            self.assertIn('width="170" height="66"', body, rel)
+            self.assertNotIn('<svg viewBox="0 0 170 170"', html, rel)
+            # Without it Android would still show Apple's badge.
+            self.assertIn('<script src="/assets/play-badge.js"></script>', html, rel)
+
+    def test_about_and_worksheets_use_the_official_artwork(self):
+        about = read('pagetease/about/index.html')
+        self.assertIn('https://apps.apple.com/app/id6839730838?pt=129578315&amp;ct=pagetease-about&amp;mt=8', about)
+        self.assertIn('src="/assets/badges/app-store-en.svg"', about)
+        sheets = read('mila/worksheets/index.html')
+        self.assertIn('href="https://apps.apple.com/il/app/id6827490842"', sheets)
+        self.assertIn('src="/assets/badges/app-store-he.svg" alt="" width="127" height="44"', sheets)
+        for html in (about, sheets):
+            self.assertNotIn('<svg viewBox="0 0 170 170"', html)
+
+
+class WinCardTests(unittest.TestCase):
+
+    def test_win_cards_take_focus_once_and_respect_reduced_motion(self):
+        for rel, card_id in (('ninely/play/index.html', 'win-box'), ('baylight/dock/index.html', 'end-card')):
+            html = read(rel)
+            tag = re.search(r'<div id="%s"[^>]*>' % card_id, html).group(0)
+            self.assertIn('tabindex="-1"', tag, rel)
+            self.assertIn('role="region"', tag, rel)
+            self.assertNotIn('aria-live', tag, rel)
+            self.assertIn('.focus({ preventScroll: true });', html, rel)
+            self.assertIn("matchMedia('(prefers-reduced-motion: reduce)')", html, rel)
+            self.assertIn("behavior: still ? 'instant' : 'smooth'", html, rel)
 
 
 if __name__ == '__main__':

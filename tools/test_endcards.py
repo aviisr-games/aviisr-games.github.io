@@ -35,9 +35,12 @@ class EndCardTests(unittest.TestCase):
                 'com.aviisrgames.baylight': 'baylight'}[pkg] + '-playable-win', wins[0], rel)
 
     def test_card_is_announced_and_focusable(self):
-        # Dock: the card itself is the result, so it is announced and takes focus.
+        # Dock: the card itself is the result. It takes focus and is announced by that alone: a live
+        # region as well would read it twice.
         dock = card_open_tag(read('baylight/dock/index.html'))
-        self.assertRegex(dock, r'role="status"|aria-live="polite"')
+        self.assertIn('role="region"', dock)
+        self.assertIn('aria-labelledby="end-card-text"', dock)
+        self.assertNotIn('aria-live', dock)
         self.assertIn('tabindex="-1"', dock)
         # Briefing: the term result comes first. Focus goes to the headline, and the store card is a
         # plain labelled region (a live region around a whole card reads everything or nothing).

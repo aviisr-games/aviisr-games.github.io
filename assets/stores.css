@@ -12,4 +12,4 @@
 .store-text .store-link:hover{text-decoration:underline}
 .stores [hidden],.store-text [hidden]{display:none!important}
 .mast .stores{margin-block-start:14px}
-.learning{margin-block-start:28px}
+#games .learning{margin-block-start:36px}

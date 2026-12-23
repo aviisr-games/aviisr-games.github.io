@@ -117,14 +117,14 @@ def store_pair(g, play_url, indent, play_lang='en', apple_lang='en', aria=None):
     )
 
 
-def store_text(g, play_url, slot, indent, name=None, note=''):
+def store_text(g, play_url, slot, indent, apple_name=None, note=''):
     """Plain text store buttons. The accessible names contain the visible label and the game."""
-    name = name or g['shortTitle']
+    name = 'מילה' if g['id'] == 'mila' else g['shortTitle']
     private = ' referrerpolicy="no-referrer"' if g['id'] == 'mila' else ''
     links = []
     if g['appStore']['status'] == 'live':
         links.append(f'<a class="store-link" href="{esc(apple_url(g, play_url))}" target="_blank" rel="noopener noreferrer"{private} '
-                     f'aria-label="App Store: {esc(name)}">App Store</a>')
+                     f'aria-label="App Store: {esc(apple_name or name)}">App Store</a>')
     links.append(f'<a class="store-link" href="{esc(play_url)}"{private} aria-label="Google Play: {esc(name)}">Google Play</a>')
     return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + note + '</p>'
 
@@ -253,8 +253,8 @@ def render_home(reg):
                 f'          <a class="{btn_cls}" href="{esc(g["browser"])}"{browser_attr}>'
                 f'{esc(display_copy["ctaBrowser"])}</a>'
             )
-        note = ' <span class="store-note">(ישראל / Israel)</span>' if is_mila else ''
-        text = store_text(g, g['playLink'], 'card', '          ', name='מילה (ישראל)' if is_mila else None, note=note)
+        note = ' <span class="store-note">App Store (ישראל / Israel)</span>' if is_mila else ''
+        text = store_text(g, g['playLink'], 'card', '          ', apple_name='מילה (ישראל)' if is_mila else None, note=note)
         acts.insert(0, text)
 
         more_label = 'מידע להורים' if is_mila else 'About, help and privacy'
@@ -833,7 +833,7 @@ def render_mila(reg):
             'milaHeroAccent': 'אנגלית לילדים',
             'milaHeroLead': m['copy']['he']['lead'],
             'storeStatus': m['copy']['he']['storeStatus'],
-            'appStoreLabel': '(ישראל / Israel)',
+            'appStoreLabel': 'App Store (ישראל / Israel)',
             'screenCap1': story_shot['alt']['he'],
             'screenCap2': home_shot['alt']['he'],
             'screenCap3': words_shot['alt']['he'],
@@ -902,7 +902,7 @@ def render_mila(reg):
             'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
             'storeStatus': m['copy']['en']['storeStatus'],
-            'appStoreLabel': '(Israel)',
+            'appStoreLabel': 'App Store (Israel)',
             'screenCap1': story_shot['alt']['en'],
             'screenCap2': home_shot['alt']['en'],
             'screenCap3': words_shot['alt']['en'],
@@ -1120,7 +1120,7 @@ def render_mila(reg):
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
         <p class="store-status" data-i18n="storeStatus" data-verified="{esc(m["verifiedOn"])}">{esc(translations["he"]["storeStatus"])}</p>
 {store_pair(m, m["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדה ב-App Store (ישראל)")}
-        <p class="store-note" data-i18n="appStoreLabel">(ישראל / Israel)</p>
+        <p class="store-note" data-i18n="appStoreLabel">App Store (ישראל / Israel)</p>
       </div>
       <div class="poster">
         <span class="poster-letter" aria-hidden="true" dir="ltr">{esc(m["posterLetter"])}</span>

@@ -82,6 +82,12 @@ class StoreButtonTests(unittest.TestCase):
                 seen += 1
         self.assertGreater(seen, 100)
 
+    def test_redline_stub_app_store_link_carries_the_same_campaign(self):
+        self.assertEqual(
+            re.findall(r'href="(https://apps\.apple\.com/[^"]+)"', read('redline-2030/index.html')),
+            ['https://apps.apple.com/app/middle-east-2030/id6820597256'
+             '?pt=129578315&amp;ct=middle-east-2030-hub&amp;mt=8'])
+
     def test_no_campaign_tags_on_any_mila_link(self):
         for rel in GENERATED:
             for url in re.findall(r'href="(https://apps\.apple\.com/[^"]*id6827490842[^"]*)"', read(rel)):

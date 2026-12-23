@@ -1264,8 +1264,8 @@ BAYLIGHT_STRINGS = [
      'בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.'),
     ('b_ben2', 'Clean colors by default, with optional Shape marks in Settings that give every color its own pattern, so the game is fully playable with colorblindness.',
      'צבעים נקיים כברירת מחדל, ובהגדרות אפשר להפעיל "סימוני צורה" שנותנים לכל צבע דוגמה משלו, כך שאפשר לשחק בנוחות מלאה גם עם עיוורון צבעים.'),
-    ('b_ben3', 'Plays offline with no account or sign-in, across more than 100 short levels.',
-     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם יותר מ-100 שלבים קצרים.'),
+    ('b_ben3', 'Plays offline with no account or sign-in, across 250 short levels.',
+     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם 250 שלבים קצרים.'),
     ('b_ben4', 'Rush Hour: after Bay 15, an endless belt where you chase your own best score. One optional video lets you continue a run once.',
      'שעת השיא: אחרי עמדה 15, מסוע אינסופי שבו רודפים אחרי השיא האישי שלכם. סרטון אופציונלי אחד מאפשר להמשיך ריצה פעם אחת.'),
     ('b_ben5', 'The Pilot: a white parcel with an anchor that goes into any truck that already holds a parcel, found on a Specials shelf of 12 extra bays.',
@@ -1309,6 +1309,8 @@ BAYLIGHT_STRINGS = [
      'מעמדה 4 בחלק מהעמדות מופיעה מטרה אופציונלית, למשל להשאיר מקום פנוי על המשטח, לנקות בלי ביטול, לשלוח קודם משאית בצבע מסוים או לנקות בלי בוסטר. מטרה לא מכשילה עמדה ולא נותנת פרס. בחלק מהעמדות מסתתרת גם חבילת מתנה קשורה בסרט: מנקים את העמדה ומקבלים גלויה במחסן.'),
     ('b_about2d', 'Chapters 4 and 5 (Bays 61 to 100) add sealed crates: a crate with a wax seal opens only after you ship the truck in the seal\'s color first. Daily, Rush Hour and Specials now sit together in one Harbor hub, with your depot a tap away, and you can pick the sky, dock and lights of your harbor. Two optional supporter packs, Harbor Supporter and Captain\'s Bundle, are entirely your choice.',
      'בפרקים 4 ו-5 (עמדות 61 עד 100) מופיעים ארגזים חתומים: ארגז עם חותם שעווה נפתח רק אחרי ששולחים קודם את המשאית בצבע החותם. היומי, שעת השיא והמיוחדות נמצאים עכשיו יחד במרכז אחד, והמחסן במרחק הקשה, ואפשר לבחור שמיים, רציף ותאורה למראה של הרציף שלכם. שתי חבילות תמיכה אופציונליות, חבילת התומך וחבילת הקפטן, הן בחירה שלכם לגמרי.'),
+    ('b_about2f', 'The Outer harbor, Bays 141 to 250, opens after you clear Bay 140. After Bay 250, earn three stars in each puzzle of the Weekly trio for an extra reward. Your campaign board and Undo history are saved automatically, so you can return to Home or close the app and pick up where you stopped.',
+     'האזור החיצוני, עמדות 141 עד 250, נפתח אחרי שמנקים את עמדה 140. אחרי עמדה 250, שלושה כוכבים בכל אחד מהפאזלים של שלישיית השבוע מזכים בפרס נוסף. לוח הקמפיין והיסטוריית הביטולים נשמרים אוטומטית, כך שאפשר לחזור לבית או לסגור את האפליקציה ולהמשיך מאותה נקודה.'),
     ('b_about2e', 'New in version 2.1: hints come sooner on Bays 1 to 3, and on Bays 1 to 5 coming back takes you straight to your board. Home is simpler, parcels, trucks and sounds are livelier, and Bay 11 is easier.',
      'חדש בגרסה 2.1: בעמדות 1 עד 3 הרמזים מגיעים מהר יותר, ובעמדות 1 עד 5 חזרה למשחק לוקחת אתכם ישר ללוח שלכם. מסך הבית פשוט יותר, החבילות, המשאיות והצלילים חיים יותר, ועמדה 11 קלה יותר.'),
     ('b_about3', 'A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.',
@@ -1516,6 +1518,7 @@ def render_baylight(reg):
     <p {a("b_about2b")}>{tx("b_about2b")}</p>
     <p {a("b_about2c")}>{tx("b_about2c")}</p>
     <p {a("b_about2d")}>{tx("b_about2d")}</p>
+    <p {a("b_about2f")}>{tx("b_about2f")}</p>
     <p {a("b_about2e")}>{tx("b_about2e")}</p>
     <p {a("b_about3")}>{tx("b_about3")}</p>
     <p {a("b_about4")}>{tx("b_about4")}</p>

@@ -11,3 +11,5 @@
 .store-text .store-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0 18px;border:1.5px solid currentColor;border-radius:10px;color:inherit;font-weight:700;text-decoration:none}
 .store-text .store-link:hover{text-decoration:underline}
 .stores [hidden],.store-text [hidden]{display:none!important}
+.mast .stores{margin-block-start:14px}
+#games .learning{margin-block-start:36px}

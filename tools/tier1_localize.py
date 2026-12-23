@@ -78,9 +78,15 @@ WRAPPED = [
     'Middle East 2030: Politics Sim', 'Morning Paper Route: Bike Game', 'Ninely: Sudoku & Logic Puzzle',
     'Baylight: Parcel Sort Puzzle', 'RayVane: Light Puzzle',
     'Middle East 2030', 'Morning Paper Route', 'Ninely', 'Baylight', 'RayVane', 'Beamwise', 'aviisr games',
+    'World Tour', 'Remove Auto Ads', 'RayVane Supporter', 'Night Sky Pack', 'Night Sky', 'Prism Pack',
     'aviisr@aviisrgames.com', 'X-Wing', 'Y-Wing', 'Swordfish', 'BFS', 'Daily Shot', 'Night Shift', 'Google AdSense', 'Global Privacy Control', 'Restore purchases', 'Do Not Track', 'Learn Sudoku Techniques',
 ]
 PLAY_BADGE_FILE = {'he': 'iw', 'ar': 'ar'}
+# Rendered width of Apple's badge at 44px high, per language (also in assets/play-badge.js).
+APPLE_BADGE_WIDTH = {
+    'he': 127, 'de': 132, 'fr': 139, 'es': 132, 'it': 132, 'nl': 132, 'pt-br': 132, 'tr': 166, 'ru': 132,
+    'ja': 120, 'ko': 143, 'zh-tw': 120, 'zh-cn': 120, 'sv': 132, 'da': 132, 'nb': 132, 'fi': 157,
+}
 
 
 def url_path(rel):
@@ -477,7 +483,11 @@ def set_meta(html, lang, meta, rel, reg):
 
 def localize_badges(html, lang):
     """The official badge artwork in the page language. The alt text stays "Get it on Google Play: <app>"
-    because tools/test_allowlist.py requires it; assets/play-badge.js sets the localized alt at runtime."""
+    because tools/test_allowlist.py requires it; assets/play-badge.js sets the localized alt at runtime.
+    Apple's badge has no Arabic artwork, so Arabic keeps the English one."""
+    if lang in APPLE_BADGE_WIDTH:
+        html = html.replace('src="/assets/badges/app-store-en.svg" alt="" width="132"',
+                            'src="/assets/badges/app-store-%s.svg" alt="" width="%d"' % (lang, APPLE_BADGE_WIDTH[lang]))
     if lang not in PLAY_BADGE_FILE:
         return html
     return html.replace('/assets/badges/google-play-en.png', '/assets/badges/google-play-%s.png' % PLAY_BADGE_FILE[lang])

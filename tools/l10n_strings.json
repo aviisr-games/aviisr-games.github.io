@@ -197,7 +197,16 @@
       "b_ben5": "Der Lotse: ein weißes Paket mit Anker, das in jeden Lkw passt, der schon ein Paket enthält. Du findest ihn im Regal \"Specials\" mit 12 zusätzlichen Buchten.",
       "b_about2b": "Hast du Bucht 15 geschafft, gibt es noch mehr zu spielen. \"Rush Hour\" ist ein Punktemodus mit endlosem Band: Der Durchgang endet, wenn die Palette voll ist, und dein Bestwert wird mit deinem Spielstand gespeichert. Das Regal \"Specials\" fügt 12 zusätzliche Buchten rund um den Lotsen hinzu, ein weißes Paket mit Anker, das in jeden Lkw passt, der schon ein Paket enthält. Beides ist optional, und jede normale Bucht lässt sich weiterhin ohne Booster schaffen.",
       "b_about2c": "Ab Bucht 4 zeigen manche Buchten ein optionales Ziel, etwa einen Palettenplatz frei zu halten, ohne Rückgängig zu räumen, eine Farbe zuerst zu verschicken oder ohne Booster zu räumen. Ein Ziel lässt eine Bucht nie scheitern und gibt keine Belohnung. In manchen Buchten steckt auch ein Geschenkpaket mit Schleife: Räume diese Bucht, und du findest eine Postkarte in deinem Depot.",
-      "b_about2d": "In den Kapiteln 4 und 5 (Buchten 61 bis 100) gibt es versiegelte Kisten: Eine Kiste mit Wachssiegel öffnet sich erst, wenn du zuerst den Lkw in der Siegelfarbe losschickst. \"Daily\", \"Rush Hour\" und \"Specials\" sind jetzt in einem Hafen-Hub vereint, dein Depot ist nur einen Tipp entfernt, und du wählst Himmel, Kai und Lichter deines Hafens. Die zwei Unterstützer-Pakete Hafen-Unterstützer und Kapitäns-Paket sind optional und ganz deine Entscheidung."
+      "b_about2d": "In den Kapiteln 4 und 5 (Buchten 61 bis 100) gibt es versiegelte Kisten: Eine Kiste mit Wachssiegel öffnet sich erst, wenn du zuerst den Lkw in der Siegelfarbe losschickst. \"Daily\", \"Rush Hour\" und \"Specials\" sind jetzt in einem Hafen-Hub vereint, dein Depot ist nur einen Tipp entfernt, und du wählst Himmel, Kai und Lichter deines Hafens. Die zwei Unterstützer-Pakete Hafen-Unterstützer und Kapitäns-Paket sind optional und ganz deine Entscheidung.",
+      "w_learning": "Lern-Apps",
+      "w_freeLine": "Kostenlos spielbar, mit Werbung und optionalen Käufen.",
+      "w_buyH": "Kostenloses, Werbung, Käufe",
+      "mpr_buy1": "Das Spiel ist kostenlos spielbar. Looks für Fahrrad und Fahrer kaufst du mit Münzen, die du im Spiel verdienst.",
+      "mpr_buy2": "Werbung: Zwischen den Tagen kann eine kurze Anzeige laufen. Ein Video während der Fahrt läuft nur, wenn du es für eine Belohnung auswählst.",
+      "mpr_buy3": "Käufe: „Werbung entfernen“ schaltet die Anzeigen zwischen den Tagen ab; die freiwilligen Belohnungsvideos bleiben verfügbar. Weitere Städte gibt es einzeln oder zusammen im World-Tour-Paket.",
+      "rv_buy1": "54 Level in 5 Distrikten und das erste Prism-Level sind kostenlos.",
+      "rv_buy2": "Werbung: Belohnungsvideos sind freiwillig. Gelegentlich kann zwischen Leveln eine Anzeige erscheinen, erst nach dem Tippen auf „Weiter“, nie in der ersten Sitzung und nicht nach einem hart erkämpften Level.",
+      "rv_buy3": "Käufe: Remove Auto Ads entfernt die Anzeigen zwischen den Leveln. RayVane Supporter bringt das Design Night Sky und ein Unterstützer-Zeichen, ohne automatische Werbung. Night Sky Pack ist ein reines Design. Prism Pack schaltet die 11 weiteren Prism-Level frei."
     },
     "fragments": {
       "ninely.about.h2": "Warum Ninely erklärt statt nur zu prüfen",
@@ -459,7 +468,16 @@
       "b_ben5": "Le Pilote : un colis blanc avec une ancre qui entre dans n'importe quel camion contenant déjà un colis, à trouver sur l'étagère \"Specials\" de 12 baies supplémentaires.",
       "b_about2b": "Une fois la baie 15 terminée, il reste de quoi jouer. \"Rush Hour\" est un mode de score avec un tapis sans fin : la partie s'arrête quand la palette est pleine, et votre meilleur score est enregistré avec votre progression. L'étagère \"Specials\" ajoute 12 baies supplémentaires autour du Pilote, un colis blanc avec une ancre qui entre dans n'importe quel camion contenant déjà un colis. Les deux sont optionnels, et chaque baie normale peut toujours être terminée sans booster.",
       "b_about2c": "À partir de la baie 4, certaines baies affichent un objectif optionnel, comme garder une place de palette libre, terminer sans Annuler, expédier une couleur en premier ou terminer sans booster. Un objectif ne fait jamais échouer une baie et ne donne aucune récompense. Certaines baies cachent aussi un colis cadeau noué d'un ruban : terminez cette baie et vous trouverez une carte postale dans votre dépôt.",
-      "b_about2d": "Aux chapitres 4 et 5 (baies 61 à 100) arrivent les caisses scellées : une caisse portant un sceau de cire ne s'ouvre qu'une fois le camion de la couleur du sceau expédié en premier. \"Quotidien\", \"Rush Hour\" et \"Specials\" sont désormais réunis dans un seul hub du port, avec votre dépôt à portée de doigt, et vous choisissez le ciel, le quai et les lumières de votre port. Les deux packs de soutien facultatifs, Soutien du port et Pack du capitaine, sont entièrement votre choix."
+      "b_about2d": "Aux chapitres 4 et 5 (baies 61 à 100) arrivent les caisses scellées : une caisse portant un sceau de cire ne s'ouvre qu'une fois le camion de la couleur du sceau expédié en premier. \"Quotidien\", \"Rush Hour\" et \"Specials\" sont désormais réunis dans un seul hub du port, avec votre dépôt à portée de doigt, et vous choisissez le ciel, le quai et les lumières de votre port. Les deux packs de soutien facultatifs, Soutien du port et Pack du capitaine, sont entièrement votre choix.",
+      "w_learning": "Applications éducatives",
+      "w_freeLine": "Jeu gratuit, avec publicités et achats facultatifs.",
+      "w_buyH": "Gratuit, publicités, achats",
+      "mpr_buy1": "Le jeu est gratuit. Les looks du vélo et du coursier s’achètent avec les pièces gagnées en jouant.",
+      "mpr_buy2": "Publicités : une courte annonce peut s’afficher entre deux journées. Pendant une tournée, une vidéo ne démarre que si vous la choisissez pour obtenir une récompense.",
+      "mpr_buy3": "Achats : « Supprimer les publicités » retire les annonces entre les journées ; les vidéos à récompense facultatives restent disponibles. Les villes supplémentaires sont vendues à l’unité ou réunies dans le pack World Tour.",
+      "rv_buy1": "54 niveaux répartis dans 5 quartiers et le premier niveau Prism sont gratuits.",
+      "rv_buy2": "Publicités : les vidéos à récompense sont facultatives. Une annonce peut parfois apparaître entre deux niveaux, seulement après avoir touché « Suivant », jamais pendant la première session ni après un niveau difficilement réussi.",
+      "rv_buy3": "Achats : Remove Auto Ads retire les annonces entre les niveaux. RayVane Supporter ajoute le thème Night Sky et un insigne de soutien, sans publicités automatiques. Night Sky Pack est un thème décoratif. Prism Pack débloque les 11 autres niveaux Prism."
     },
     "fragments": {
       "ninely.about.h2": "Pourquoi Ninely explique au lieu de seulement vérifier",
@@ -721,7 +739,16 @@
       "b_ben5": "El Piloto: un paquete blanco con ancla que entra en cualquier camión que ya tenga un paquete, y se encuentra en el estante \"Specials\" de 12 muelles extra.",
       "b_about2b": "Cuando superas el muelle 15 hay más por jugar. \"Rush Hour\" es un modo de puntuación con una cinta sin fin: la partida termina cuando el palé se llena, y tu mejor puntuación se guarda con tu progreso. El estante \"Specials\" añade 12 muelles extra construidos en torno al Piloto, un paquete blanco con ancla que entra en cualquier camión que ya tenga un paquete. Ambos son opcionales, y todos los muelles normales se pueden superar sin potenciadores.",
       "b_about2c": "Desde el muelle 4, algunos muelles muestran un objetivo opcional, como mantener libre un hueco del palé, superar el muelle sin Deshacer, enviar primero un color o superarlo sin potenciador. Un objetivo nunca hace fallar un muelle y no da recompensa. Algunos muelles también esconden un paquete de regalo atado con un lazo: supera ese muelle y encontrarás una postal en tu almacén.",
-      "b_about2d": "En los capítulos 4 y 5 (muelles 61 a 100) llegan las cajas selladas: una caja con sello de cera solo se abre cuando envías primero el camión del color del sello. \"Diario\", \"Rush Hour\" y \"Specials\" están ahora juntos en un solo centro del puerto, con tu almacén a un toque, y puedes elegir el cielo, el muelle y las luces de tu puerto. Los dos packs opcionales para apoyar, Mecenas del puerto y Lote del capitán, son totalmente decisión tuya."
+      "b_about2d": "En los capítulos 4 y 5 (muelles 61 a 100) llegan las cajas selladas: una caja con sello de cera solo se abre cuando envías primero el camión del color del sello. \"Diario\", \"Rush Hour\" y \"Specials\" están ahora juntos en un solo centro del puerto, con tu almacén a un toque, y puedes elegir el cielo, el muelle y las luces de tu puerto. Los dos packs opcionales para apoyar, Mecenas del puerto y Lote del capitán, son totalmente decisión tuya.",
+      "w_learning": "Aplicaciones educativas",
+      "w_freeLine": "Gratis para jugar, con anuncios y compras opcionales.",
+      "w_buyH": "Gratis, anuncios y compras",
+      "mpr_buy1": "El juego es gratuito. Los diseños de la bici y del repartidor se compran con las monedas que ganas jugando.",
+      "mpr_buy2": "Anuncios: puede aparecer un anuncio corto entre un día y otro. Durante un recorrido, un vídeo solo se reproduce si lo eliges a cambio de una recompensa.",
+      "mpr_buy3": "Compras: «Quitar anuncios» elimina los anuncios entre días y los vídeos con recompensa opcionales siguen disponibles. Las ciudades adicionales se venden por separado o juntas en el paquete World Tour.",
+      "rv_buy1": "54 niveles en 5 distritos y el primer nivel Prism son gratis.",
+      "rv_buy2": "Anuncios: los vídeos con recompensa son opcionales. De vez en cuando puede aparecer un anuncio entre niveles, solo después de tocar «Siguiente», nunca en la primera sesión ni tras un nivel muy reñido.",
+      "rv_buy3": "Compras: Remove Auto Ads quita los anuncios entre niveles. RayVane Supporter añade el tema Night Sky y una insignia de apoyo, sin anuncios automáticos. Night Sky Pack es un tema estético. Prism Pack desbloquea los otros 11 niveles Prism."
     },
     "fragments": {
       "ninely.about.h2": "Por qué Ninely enseña en lugar de solo comprobar",
@@ -983,7 +1010,16 @@
       "b_ben5": "Il Pilota: un pacco bianco con un'ancora che entra in qualsiasi camion che contenga già un pacco, e si trova sullo scaffale \"Specials\" con 12 baie extra.",
       "b_about2b": "Dopo aver completato la baia 15 c'è ancora da giocare. \"Rush Hour\" è una modalità a punteggio con un nastro senza fine: la partita finisce quando il pallet è pieno e il tuo punteggio migliore viene salvato insieme ai tuoi progressi. Lo scaffale \"Specials\" aggiunge 12 baie extra costruite attorno al Pilota, un pacco bianco con un'ancora che entra in qualsiasi camion che contenga già un pacco. Entrambi sono opzionali e ogni baia normale si può ancora completare senza potenziamenti.",
       "b_about2c": "Dalla baia 4 alcune baie mostrano un obiettivo opzionale, come tenere libero un posto sul pallet, completare senza Annulla, spedire prima un colore o completare senza potenziamenti. Un obiettivo non fa mai fallire una baia e non dà ricompense. Alcune baie nascondono anche un pacco regalo legato con un nastro: completa quella baia e troverai una cartolina nel tuo deposito.",
-      "b_about2d": "Nei capitoli 4 e 5 (baie da 61 a 100) arrivano le casse sigillate: una cassa con sigillo di ceralacca si apre solo dopo aver spedito per primo il camion del colore del sigillo. \"Giornaliero\", \"Rush Hour\" e \"Specials\" ora sono insieme in un unico hub del porto, con il deposito a un tocco, e puoi scegliere cielo, molo e luci del tuo porto. I due pacchetti facoltativi per sostenerci, Sostenitore del porto e Pacchetto del capitano, sono una scelta tutta tua."
+      "b_about2d": "Nei capitoli 4 e 5 (baie da 61 a 100) arrivano le casse sigillate: una cassa con sigillo di ceralacca si apre solo dopo aver spedito per primo il camion del colore del sigillo. \"Giornaliero\", \"Rush Hour\" e \"Specials\" ora sono insieme in un unico hub del porto, con il deposito a un tocco, e puoi scegliere cielo, molo e luci del tuo porto. I due pacchetti facoltativi per sostenerci, Sostenitore del porto e Pacchetto del capitano, sono una scelta tutta tua.",
+      "w_learning": "App per imparare",
+      "w_freeLine": "Gratis da giocare, con annunci e acquisti facoltativi.",
+      "w_buyH": "Gratis, annunci, acquisti",
+      "mpr_buy1": "Il gioco è gratuito. I look di bici e ciclista si comprano con le monete guadagnate giocando.",
+      "mpr_buy2": "Annunci: tra un giorno e l’altro può comparire un breve annuncio. Durante una corsa un video parte solo se lo scegli in cambio di un premio.",
+      "mpr_buy3": "Acquisti: «Rimuovi annunci» elimina gli annunci tra i giorni, mentre i video premio facoltativi restano disponibili. Le città extra si comprano singolarmente o insieme nel pacchetto World Tour.",
+      "rv_buy1": "54 livelli in 5 distretti e il primo livello Prism sono gratuiti.",
+      "rv_buy2": "Annunci: i video premio sono facoltativi. Ogni tanto può comparire un annuncio tra i livelli, solo dopo aver toccato «Avanti», mai nella prima sessione né dopo un livello vinto a fatica.",
+      "rv_buy3": "Acquisti: Remove Auto Ads toglie gli annunci tra i livelli. RayVane Supporter aggiunge il tema Night Sky e un segno da sostenitore, senza annunci automatici. Night Sky Pack è un tema estetico. Prism Pack sblocca gli altri 11 livelli Prism."
     },
     "fragments": {
       "ninely.about.h2": "Perché Ninely insegna invece di limitarsi a controllare",
@@ -1245,7 +1281,16 @@
       "b_ben5": "De Loods: een wit pakket met een anker dat in elke truck past die al een pakket bevat, te vinden op een \"Specials\"-plank met 12 extra perrons.",
       "b_about2b": "Als je perron 15 hebt gehaald, is er nog meer te spelen. \"Rush Hour\" is een scoremodus met een eindeloze band: de run eindigt als de pallet vol is, en je topscore wordt met je voortgang opgeslagen. De \"Specials\"-plank voegt 12 extra perrons toe rond de Loods, een wit pakket met een anker dat in elke truck past die al een pakket bevat. Beide zijn optioneel, en elk gewoon perron kun je nog steeds zonder boosters halen.",
       "b_about2c": "Vanaf perron 4 tonen sommige perrons een optioneel doel, zoals een plek op de pallet vrijhouden, halen zonder Ongedaan maken, eerst één kleur verzenden of halen zonder booster. Een doel laat een perron nooit mislukken en geeft geen beloning. Sommige perrons verbergen ook een cadeaupakket met een strik: haal dat perron en je vindt een ansichtkaart in je depot.",
-      "b_about2d": "In hoofdstuk 4 en 5 (perron 61 tot en met 100) zitten verzegelde kisten: een kist met een lakzegel gaat pas open als je eerst de vrachtwagen in de zegelkleur wegstuurt. \"Dagelijks\", \"Rush Hour\" en \"Specials\" staan nu samen in één havenhub, met je depot een tik verderop, en je kiest de lucht, de kade en de lampen van je haven. De twee optionele supporterpakketten, Havensupporter en Kapiteinspakket, zijn helemaal aan jou."
+      "b_about2d": "In hoofdstuk 4 en 5 (perron 61 tot en met 100) zitten verzegelde kisten: een kist met een lakzegel gaat pas open als je eerst de vrachtwagen in de zegelkleur wegstuurt. \"Dagelijks\", \"Rush Hour\" en \"Specials\" staan nu samen in één havenhub, met je depot een tik verderop, en je kiest de lucht, de kade en de lampen van je haven. De twee optionele supporterpakketten, Havensupporter en Kapiteinspakket, zijn helemaal aan jou.",
+      "w_learning": "Leerapps",
+      "w_freeLine": "Gratis te spelen, met advertenties en optionele aankopen.",
+      "w_buyH": "Gratis, advertenties, aankopen",
+      "mpr_buy1": "Het spel is gratis te spelen. Looks voor de fiets en de bezorger koop je met munten die je in het spel verdient.",
+      "mpr_buy2": "Advertenties: tussen twee dagen kan een korte advertentie verschijnen. Tijdens een rit speelt een video alleen als je die zelf kiest voor een beloning.",
+      "mpr_buy3": "Aankopen: ‘Advertenties verwijderen’ zet de advertenties tussen de dagen uit; de optionele beloningsvideo’s blijven beschikbaar. Extra steden zijn los te koop of samen in het World Tour-pakket.",
+      "rv_buy1": "54 levels in 5 wijken en het eerste Prism-level zijn gratis.",
+      "rv_buy2": "Advertenties: beloningsvideo’s zijn optioneel. Af en toe kan er tussen levels een advertentie verschijnen, pas nadat je op ‘Volgende’ tikt, nooit in je eerste sessie en niet na een zwaarbevochten level.",
+      "rv_buy3": "Aankopen: Remove Auto Ads verwijdert de advertenties tussen levels. RayVane Supporter voegt het thema Night Sky en een supporterteken toe, zonder automatische advertenties. Night Sky Pack is een cosmetisch thema. Prism Pack ontgrendelt de 11 andere Prism-levels."
     },
     "fragments": {
       "ninely.about.h2": "Waarom Ninely uitlegt in plaats van alleen controleert",
@@ -1507,7 +1552,16 @@
       "b_ben5": "O Piloto: uma encomenda branca com uma âncora que entra em qualquer caminhão que já tenha uma encomenda, encontrada em uma prateleira \"Specials\" com 12 baias extras.",
       "b_about2b": "Depois de limpar a baia 15, há mais para jogar. \"Rush Hour\" é um modo de pontuação com uma esteira sem fim: a partida termina quando o palete fica cheio, e sua melhor pontuação é salva junto com o seu progresso. A prateleira \"Specials\" acrescenta 12 baias extras construídas em torno do Piloto, uma encomenda branca com uma âncora que entra em qualquer caminhão que já tenha uma encomenda. Ambos são opcionais, e toda baia normal ainda pode ser limpa sem boosters.",
       "b_about2c": "A partir da baia 4, algumas baias mostram uma meta opcional, como manter um espaço do palete livre, limpar sem Desfazer, enviar uma cor primeiro ou limpar sem booster. Uma meta nunca faz você perder a baia e não dá recompensa. Algumas baias também escondem uma encomenda de presente amarrada com uma fita: limpe essa baia e você encontra um cartão-postal no seu depósito.",
-      "b_about2d": "Nos capítulos 4 e 5 (baias 61 a 100) entram as caixas lacradas: uma caixa com lacre de cera só abre depois que você despacha primeiro o caminhão da cor do lacre. \"Diária\", \"Rush Hour\" e \"Specials\" agora ficam juntas em um só hub do porto, com o depósito a um toque, e você escolhe o céu, o cais e as luzes do seu porto. Os dois pacotes opcionais de apoio, Apoiador do Porto e Pacote do Capitão, são uma escolha totalmente sua."
+      "b_about2d": "Nos capítulos 4 e 5 (baias 61 a 100) entram as caixas lacradas: uma caixa com lacre de cera só abre depois que você despacha primeiro o caminhão da cor do lacre. \"Diária\", \"Rush Hour\" e \"Specials\" agora ficam juntas em um só hub do porto, com o depósito a um toque, e você escolhe o céu, o cais e as luzes do seu porto. Os dois pacotes opcionais de apoio, Apoiador do Porto e Pacote do Capitão, são uma escolha totalmente sua.",
+      "w_learning": "Aplicativos educativos",
+      "w_freeLine": "Grátis para jogar, com anúncios e compras opcionais.",
+      "w_buyH": "Grátis, anúncios e compras",
+      "mpr_buy1": "O jogo é gratuito. Os visuais da bicicleta e do entregador são comprados com moedas que você ganha no jogo.",
+      "mpr_buy2": "Anúncios: um anúncio curto pode aparecer entre um dia e outro. Durante o percurso, um vídeo só toca se você escolher assistir para ganhar uma recompensa.",
+      "mpr_buy3": "Compras: “Remover anúncios” desliga os anúncios entre os dias, e os vídeos com recompensa opcionais continuam disponíveis. Cidades extras são vendidas uma a uma ou juntas no pacote World Tour.",
+      "rv_buy1": "54 fases em 5 distritos e a primeira fase Prism são gratuitas.",
+      "rv_buy2": "Anúncios: os vídeos com recompensa são opcionais. De vez em quando pode aparecer um anúncio entre as fases, só depois de tocar em “Próxima”, nunca na primeira sessão nem depois de uma fase vencida com esforço.",
+      "rv_buy3": "Compras: Remove Auto Ads remove os anúncios entre as fases. RayVane Supporter adiciona o tema Night Sky e uma marca de apoiador, sem anúncios automáticos. Night Sky Pack é um tema visual. Prism Pack libera as outras 11 fases Prism."
     },
     "fragments": {
       "ninely.about.h2": "Por que Ninely ensina em vez de apenas conferir",
@@ -1769,7 +1823,16 @@
       "b_ben5": "Pilot: çapası olan beyaz bir paket; içinde zaten paket bulunan herhangi bir kamyona girer ve 12 ek peronluk bir \"Specials\" rafında bulunur.",
       "b_about2b": "15. peronu temizledikten sonra oynayacak daha çok şey var. \"Rush Hour\", sonsuz bantlı bir skor modudur: palet dolunca oyun biter ve en iyi skorunuz ilerlemenizle birlikte kaydedilir. \"Specials\" rafı, içinde zaten paket bulunan herhangi bir kamyona giren, çapalı beyaz bir paket olan Pilot etrafında kurulmuş 12 ek peron ekler. İkisi de isteğe bağlıdır ve her normal peron yine güçlendirici olmadan temizlenebilir.",
       "b_about2c": "4. peronda başlayarak bazı peronlarda isteğe bağlı bir hedef görünür; örneğin bir palet yerini boş tutmak, Geri Al kullanmadan temizlemek, önce bir rengi göndermek veya güçlendirici kullanmadan temizlemek. Bir hedef peronu asla başarısız yapmaz ve ödül vermez. Bazı peronlar ayrıca kurdeleyle bağlanmış bir hediye paketi saklar: o peronu temizleyin ve deponuzda bir kartpostal bulun.",
-      "b_about2d": "4. ve 5. bölümlerde (61. ile 100. peron arası) mühürlü sandıklar var: mum mühürlü bir sandık, ancak önce mühür rengindeki kamyonu yolladığınızda açılır. \"Günlük\", \"Rush Hour\" ve \"Specials\" artık tek bir Liman merkezinde bir arada, deponuz da tek dokunuş uzakta; limanınızın gökyüzünü, iskelesini ve ışıklarını seçebilirsiniz. İki isteğe bağlı destek paketi, Liman Destekçisi ve Kaptan Paketi, tamamen sizin seçiminizdir."
+      "b_about2d": "4. ve 5. bölümlerde (61. ile 100. peron arası) mühürlü sandıklar var: mum mühürlü bir sandık, ancak önce mühür rengindeki kamyonu yolladığınızda açılır. \"Günlük\", \"Rush Hour\" ve \"Specials\" artık tek bir Liman merkezinde bir arada, deponuz da tek dokunuş uzakta; limanınızın gökyüzünü, iskelesini ve ışıklarını seçebilirsiniz. İki isteğe bağlı destek paketi, Liman Destekçisi ve Kaptan Paketi, tamamen sizin seçiminizdir.",
+      "w_learning": "Öğrenme uygulamaları",
+      "w_freeLine": "Ücretsiz oynanır; reklam ve isteğe bağlı satın alma içerir.",
+      "w_buyH": "Ücretsiz içerik, reklamlar, satın almalar",
+      "mpr_buy1": "Oyun ücretsiz oynanır. Bisiklet ve sürücü görünümleri, oyunda kazandığınız paralarla alınır.",
+      "mpr_buy2": "Reklamlar: günler arasında kısa bir reklam gösterilebilir. Sürüş sırasında video, yalnızca ödül için izlemeyi seçerseniz oynatılır.",
+      "mpr_buy3": "Satın almalar: “Reklamları Kaldır” günler arasındaki reklamları kapatır; isteğe bağlı ödüllü videolar kullanılmaya devam eder. Ek şehirler tek tek ya da World Tour paketiyle birlikte satılır.",
+      "rv_buy1": "5 bölgedeki 54 seviye ve ilk Prism seviyesi ücretsizdir.",
+      "rv_buy2": "Reklamlar: ödüllü videolar isteğe bağlıdır. Seviyeler arasında ara sıra reklam gösterilebilir; yalnızca “İleri”ye dokunduktan sonra, ilk oturumda asla ve zorlukla geçilen bir seviyeden sonra gösterilmez.",
+      "rv_buy3": "Satın almalar: Remove Auto Ads seviyeler arasındaki reklamları kaldırır. RayVane Supporter, Night Sky temasını ve bir destekçi işareti ekler; otomatik reklam göstermez. Night Sky Pack görsel bir temadır. Prism Pack diğer 11 Prism seviyesinin kilidini açar."
     },
     "fragments": {
       "ninely.about.h2": "Ninely neden sadece kontrol etmek yerine öğretir",
@@ -2031,7 +2094,16 @@
       "b_ben5": "Пилот: белая посылка с якорем, которая помещается в любой грузовик, где уже есть посылка. Её можно найти на полке \"Specials\" с 12 дополнительными доками.",
       "b_about2b": "Когда вы очистите док 15, играть можно дальше. \"Rush Hour\" - режим на очки с бесконечной лентой: заход заканчивается, когда палета заполнена, а ваш лучший результат сохраняется вместе с прогрессом. Полка \"Specials\" добавляет 12 дополнительных доков вокруг Пилота - белой посылки с якорем, которая помещается в любой грузовик, где уже есть посылка. И то и другое необязательно, а каждый обычный док по-прежнему можно очистить без бустеров.",
       "b_about2c": "Начиная с дока 4, в некоторых доках есть необязательная цель: например, оставить свободным место на палете, очистить без Отмены, сначала отправить один цвет или очистить без бустера. Цель никогда не проваливает док и не даёт награды. В некоторых доках также спрятана подарочная посылка с ленточкой: очистите этот док, и в вашем складе появится открытка.",
-      "b_about2d": "В главах 4 и 5 (доки с 61 по 100) появляются пломбированные ящики: ящик с восковой пломбой открывается, только когда вы сначала отправите грузовик цвета пломбы. «Ежедневный», \"Rush Hour\" и \"Specials\" теперь собраны в одном хабе «Гавань», склад в одно касание, а небо, причал и огни своей гавани можно выбрать самим. Два необязательных набора поддержки, «Покровитель гавани» и «Набор капитана», - целиком ваш выбор."
+      "b_about2d": "В главах 4 и 5 (доки с 61 по 100) появляются пломбированные ящики: ящик с восковой пломбой открывается, только когда вы сначала отправите грузовик цвета пломбы. «Ежедневный», \"Rush Hour\" и \"Specials\" теперь собраны в одном хабе «Гавань», склад в одно касание, а небо, причал и огни своей гавани можно выбрать самим. Два необязательных набора поддержки, «Покровитель гавани» и «Набор капитана», - целиком ваш выбор.",
+      "w_learning": "Обучающие приложения",
+      "w_freeLine": "Бесплатная игра с рекламой и покупками по желанию.",
+      "w_buyH": "Что бесплатно, реклама и покупки",
+      "mpr_buy1": "Игра бесплатна. Образы для велосипеда и курьера покупаются за монеты, заработанные в игре.",
+      "mpr_buy2": "Реклама: между днями может показываться короткий ролик. Во время заезда видео запускается, только если вы сами решите посмотреть его ради награды.",
+      "mpr_buy3": "Покупки: «Убрать рекламу» отключает рекламу между днями, а видео за награду по желанию остаются доступны. Дополнительные города продаются по одному или вместе в наборе World Tour.",
+      "rv_buy1": "54 уровня в 5 районах и первый уровень главы Prism бесплатны.",
+      "rv_buy2": "Реклама: видео за награду смотрят по желанию. Иногда между уровнями может появиться реклама: только после нажатия «Далее», никогда в первый запуск и не после трудной победы.",
+      "rv_buy3": "Покупки: Remove Auto Ads убирает рекламу между уровнями. RayVane Supporter добавляет тему Night Sky и значок поддержки, без автоматической рекламы. Night Sky Pack - это тема оформления. Prism Pack открывает ещё 11 уровней Prism."
     },
     "fragments": {
       "ninely.about.h2": "Почему Ninely объясняет, а не просто проверяет",
@@ -2293,7 +2365,16 @@
       "b_ben5": "パイロット：錨のついた白い荷物で、すでに荷物が入っているどのトラックにも入ります。12の追加ドックがある「Specials」の棚で見つかります。",
       "b_about2b": "ドック15をクリアすると、さらに遊べます。「Rush Hour」は終わりのないベルトのスコアモードで、パレットがいっぱいになるとプレイが終わり、自己ベストは進行状況と一緒に保存されます。「Specials」の棚には、パイロットを中心にした12の追加ドックがあります。パイロットは錨のついた白い荷物で、すでに荷物が入っているどのトラックにも入ります。どちらも任意で、通常のドックはどれもブースターなしでクリアできます。",
       "b_about2c": "ドック4以降、一部のドックには任意の目標が表示されます。たとえば、パレットの空きを1つ保つ、元に戻すを使わずにクリアする、1つの色を先に出荷する、ブースターなしでクリアする、などです。目標を達成できなくてもドックは失敗にならず、報酬もありません。リボンで結ばれたギフトの荷物が隠れているドックもあり、そのドックをクリアすると倉庫にポストカードが届きます。",
-      "b_about2d": "チャプター4〜5（ドック61〜100）には封印された箱が登場します。蝋の封印がついた箱は、封印と同じ色のトラックを先に出荷すると開きます。「デイリー」「Rush Hour」「Specials」はひとつのハーバーにまとまり、倉庫もワンタップで開けます。港の空、桟橋、照明も選べます。任意のサポートパック2種、ハーバーサポーターとキャプテンバンドルは、購入するかどうかをお好みで選べます。"
+      "b_about2d": "チャプター4〜5（ドック61〜100）には封印された箱が登場します。蝋の封印がついた箱は、封印と同じ色のトラックを先に出荷すると開きます。「デイリー」「Rush Hour」「Specials」はひとつのハーバーにまとまり、倉庫もワンタップで開けます。港の空、桟橋、照明も選べます。任意のサポートパック2種、ハーバーサポーターとキャプテンバンドルは、購入するかどうかをお好みで選べます。",
+      "w_learning": "学習アプリ",
+      "w_freeLine": "基本プレイ無料。広告と任意のアプリ内購入があります。",
+      "w_buyH": "無料の内容・広告・購入",
+      "mpr_buy1": "基本プレイは無料です。自転車とライダーの見た目は、ゲーム内で集めたコインで購入します。",
+      "mpr_buy2": "広告：日と日の間に短い広告が表示されることがあります。走行中の動画は、報酬を受け取るために自分で選んだ場合にのみ再生されます。",
+      "mpr_buy3": "購入：「広告を削除」で日と日の間の広告が表示されなくなります。任意の報酬動画は引き続き利用できます。追加の街は1つずつ、またはWorld Tourパックでまとめて購入できます。",
+      "rv_buy1": "5つの地区の54レベルと、Prismの最初のレベルは無料です。",
+      "rv_buy2": "広告：報酬動画の視聴は任意です。レベルの合間にときどき広告が表示されることがありますが、「次へ」をタップした後だけで、初回のプレイ中や苦労してクリアしたレベルの直後には表示されません。",
+      "rv_buy3": "購入：Remove Auto Adsはレベル間の広告を削除します。RayVane SupporterはNight Skyテーマとサポーターマークが付き、自動広告が表示されなくなります。Night Sky Packは見た目のテーマです。Prism Packは残り11のPrismレベルを解放します。"
     },
     "fragments": {
       "ninely.about.h2": "Ninelyが正誤判定だけでなく理由を教える理由",
@@ -2555,7 +2636,16 @@
       "b_ben5": "파일럿: 닻이 달린 흰색 소포로, 이미 소포가 들어 있는 어떤 트럭에도 들어갑니다. 추가 도크 12개가 있는 \"Specials\" 선반에서 찾을 수 있습니다.",
       "b_about2b": "도크 15를 클리어하면 더 즐길 거리가 있습니다. \"Rush Hour\"는 끝없는 벨트가 있는 점수 모드로, 팔레트가 가득 차면 플레이가 끝나고 최고 점수는 진행 상황과 함께 저장됩니다. \"Specials\" 선반에는 파일럿을 중심으로 한 추가 도크 12개가 있습니다. 파일럿은 닻이 달린 흰색 소포로, 이미 소포가 들어 있는 어떤 트럭에도 들어갑니다. 둘 다 선택 사항이며, 일반 도크는 모두 부스터 없이도 클리어할 수 있습니다.",
       "b_about2c": "도크 4부터 일부 도크에는 선택형 목표가 나타납니다. 예를 들면 팔레트 자리 하나 비워 두기, 실행 취소 없이 클리어하기, 한 가지 색상을 먼저 출고하기, 부스터 없이 클리어하기 등입니다. 목표를 달성하지 못해도 도크가 실패하지 않으며 보상도 없습니다. 일부 도크에는 리본으로 묶은 선물 소포도 숨어 있으며, 그 도크를 클리어하면 창고에서 엽서를 찾을 수 있습니다.",
-      "b_about2d": "챕터 4~5(도크 61~100)에는 봉인 상자가 등장합니다. 밀랍 봉인이 붙은 상자는 봉인 색 트럭을 먼저 출고해야 열립니다. \"데일리\", \"Rush Hour\", \"Specials\"는 이제 하나의 항구 허브에 모여 있고 창고도 한 번에 갈 수 있으며, 항구의 하늘, 부두, 조명을 고를 수 있습니다. 선택형 서포터 팩 2종, 항구 서포터와 선장 번들은 구매 여부를 자유롭게 정하면 됩니다."
+      "b_about2d": "챕터 4~5(도크 61~100)에는 봉인 상자가 등장합니다. 밀랍 봉인이 붙은 상자는 봉인 색 트럭을 먼저 출고해야 열립니다. \"데일리\", \"Rush Hour\", \"Specials\"는 이제 하나의 항구 허브에 모여 있고 창고도 한 번에 갈 수 있으며, 항구의 하늘, 부두, 조명을 고를 수 있습니다. 선택형 서포터 팩 2종, 항구 서포터와 선장 번들은 구매 여부를 자유롭게 정하면 됩니다.",
+      "w_learning": "학습 앱",
+      "w_freeLine": "무료 플레이이며 광고와 선택 구매가 있습니다.",
+      "w_buyH": "무료 콘텐츠, 광고, 구매",
+      "mpr_buy1": "게임은 무료입니다. 자전거와 라이더 꾸미기는 게임에서 모은 코인으로 구매합니다.",
+      "mpr_buy2": "광고: 하루와 하루 사이에 짧은 광고가 나올 수 있습니다. 주행 중 동영상은 보상을 받으려고 직접 선택할 때만 재생됩니다.",
+      "mpr_buy3": "구매: ‘광고 제거’를 구매하면 하루 사이 광고가 사라지고, 선택형 보상 동영상은 계속 이용할 수 있습니다. 추가 마을은 하나씩 또는 World Tour 묶음으로 판매합니다.",
+      "rv_buy1": "5개 구역의 54개 레벨과 첫 번째 Prism 레벨은 무료입니다.",
+      "rv_buy2": "광고: 보상 동영상은 선택 사항입니다. 레벨 사이에 가끔 광고가 나올 수 있지만 ‘다음’을 누른 뒤에만 나오며, 첫 세션이나 어렵게 깬 레벨 뒤에는 나오지 않습니다.",
+      "rv_buy3": "구매: Remove Auto Ads는 레벨 사이 광고를 없앱니다. RayVane Supporter는 Night Sky 테마와 후원자 표시를 제공하며 자동 광고가 없습니다. Night Sky Pack은 꾸미기 테마입니다. Prism Pack은 나머지 Prism 레벨 11개를 엽니다."
     },
     "fragments": {
       "ninely.about.h2": "Ninely가 단순 채점 대신 원리를 설명하는 이유",
@@ -2817,7 +2907,16 @@
       "b_ben5": "領航員：帶有船錨的白色包裹，可放入任何已裝有包裹的貨車，位於有 12 個額外月台的「Specials」架上。",
       "b_about2b": "清空第 15 個月台後，還有更多內容可玩。「Rush Hour」是搭配無盡輸送帶的計分模式：棧板裝滿時遊戲結束，你的最高分會隨遊戲進度一起儲存。「Specials」架增加了 12 個圍繞領航員設計的額外月台，領航員是帶有船錨的白色包裹，可放入任何已裝有包裹的貨車。兩者皆為選用，所有一般月台仍可不用道具清空。",
       "b_about2c": "從第 4 個月台起，部分月台會顯示選用目標，例如保留一個棧板空位、不使用復原就清空、先出貨一種顏色，或不用道具清空。目標不會讓月台失敗，也沒有獎勵。有些月台還藏著繫著緞帶的禮物包裹：清空該月台，就能在你的倉庫中找到一張明信片。",
-      "b_about2d": "第 4 至 5 章（第 61 至 100 個月台）新增封條箱：帶有封條的箱子，要先發走封條同色的卡車才能開啟。「每日」、「Rush Hour」與「Specials」現在集中在同一個港口中心，倉庫一點即達，你也可以自選港口的天空、碼頭和燈光。兩款可選支持禮包，港口支持者和船長禮盒，是否購買完全隨你。"
+      "b_about2d": "第 4 至 5 章（第 61 至 100 個月台）新增封條箱：帶有封條的箱子，要先發走封條同色的卡車才能開啟。「每日」、「Rush Hour」與「Specials」現在集中在同一個港口中心，倉庫一點即達，你也可以自選港口的天空、碼頭和燈光。兩款可選支持禮包，港口支持者和船長禮盒，是否購買完全隨你。",
+      "w_learning": "學習類 App",
+      "w_freeLine": "可免費遊玩，含廣告與自選購買項目。",
+      "w_buyH": "免費內容、廣告與購買",
+      "mpr_buy1": "遊戲可免費遊玩。單車與騎士造型使用遊戲中賺到的金幣購買。",
+      "mpr_buy2": "廣告：兩天之間可能出現一則短廣告。騎行途中只有在你主動選擇觀看以換取獎勵時，才會播放影片。",
+      "mpr_buy3": "購買：「移除廣告」可關閉兩天之間的廣告，自選的獎勵影片仍可觀看。額外的城鎮可單獨購買，或以 World Tour 組合包一次取得。",
+      "rv_buy1": "5 個區域的 54 個關卡與第一個 Prism 關卡免費。",
+      "rv_buy2": "廣告：獎勵影片可自由選擇。關卡之間偶爾會出現廣告，只在點按「下一關」之後出現，第一次遊玩時以及辛苦過關之後不會出現。",
+      "rv_buy3": "購買：Remove Auto Ads 移除關卡之間的廣告。RayVane Supporter 提供 Night Sky 主題與支持者標記，且不顯示自動廣告。Night Sky Pack 是外觀主題。Prism Pack 解鎖另外 11 個 Prism 關卡。"
     },
     "fragments": {
       "ninely.about.h2": "為什麼 Ninely 不只檢查對錯，更教導解法",
@@ -3079,7 +3178,16 @@
       "b_ben5": "引航员：一个带锚的白色包裹，可放入任何已装有包裹的货车，位于 \"Specials\" 货架，共 12 个额外月台。",
       "b_about2b": "通过第 15 个月台后，还有更多内容可玩。\"Rush Hour\" 是计分模式，传送带无尽延伸：栈板装满时本局结束，你的最高分会随游戏进度一起保存。\"Specials\" 货架新增 12 个围绕引航员设计的额外月台，引航员是一个带锚的白色包裹，可放入任何已装有包裹的货车。两者都是可选的，所有常规月台不使用道具也能清空。",
       "b_about2c": "从第 4 个月台起，部分月台会显示可选目标，例如保持一个栈板位置空闲、不使用撤销清空、先运送一种颜色，或不使用道具清空。目标不会让月台失败，也没有奖励。有些月台还藏着系着丝带的礼物包裹：清空该月台，就能在你的仓库里找到一张明信片。",
-      "b_about2d": "第 4 至 5 章（第 61 至 100 个月台）新增封条箱：带有封条的箱子，要先发走封条同色的卡车才能打开。\"每日\"、\"Rush Hour\" 与 \"Specials\" 现在集中在同一个港口中心，仓库一点即达，你也可以自选港口的天空、码头和灯光。两款可选支持礼包，港口支持者和船长礼盒，是否购买完全随你。"
+      "b_about2d": "第 4 至 5 章（第 61 至 100 个月台）新增封条箱：带有封条的箱子，要先发走封条同色的卡车才能打开。\"每日\"、\"Rush Hour\" 与 \"Specials\" 现在集中在同一个港口中心，仓库一点即达，你也可以自选港口的天空、码头和灯光。两款可选支持礼包，港口支持者和船长礼盒，是否购买完全随你。",
+      "w_learning": "学习类应用",
+      "w_freeLine": "可免费游玩，含广告和自选购买项目。",
+      "w_buyH": "免费内容、广告与购买",
+      "mpr_buy1": "游戏可免费游玩。自行车和骑手外观使用游戏中赚到的金币购买。",
+      "mpr_buy2": "广告：两天之间可能出现一则短广告。骑行途中只有当你主动选择观看以换取奖励时，才会播放视频。",
+      "mpr_buy3": "购买：“移除广告”可关闭两天之间的广告，自选的奖励视频仍可观看。额外的城镇可单独购买，或通过 World Tour 组合包一次获得。",
+      "rv_buy1": "5 个区域的 54 个关卡和第一个 Prism 关卡免费。",
+      "rv_buy2": "广告：奖励视频可自由选择。关卡之间偶尔会出现广告，只在点按“下一关”之后出现，首次游玩时以及艰难过关之后不会出现。",
+      "rv_buy3": "购买：Remove Auto Ads 移除关卡之间的广告。RayVane Supporter 提供 Night Sky 主题和支持者标记，且不显示自动广告。Night Sky Pack 是外观主题。Prism Pack 解锁另外 11 个 Prism 关卡。"
     },
     "fragments": {
       "ninely.about.h2": "为什么 Ninely 不只检查对错，更教导解法",
@@ -3341,7 +3449,16 @@
       "b_ben5": "Lotsen: ett vitt paket med ett ankare som får plats i vilken lastbil som helst som redan har ett paket, på en \"Specials\"-hylla med 12 extra kajer.",
       "b_about2b": "När du har klarat kaj 15 finns det mer att spela. \"Rush Hour\" är ett poängläge med ett oändligt band: rundan tar slut när pallen är full, och ditt bästa resultat sparas tillsammans med dina framsteg. \"Specials\"-hyllan lägger till 12 extra kajer kring Lotsen, ett vitt paket med ett ankare som får plats i vilken lastbil som helst som redan har ett paket. Båda är valfria, och varje vanlig kaj går fortfarande att klara utan boosters.",
       "b_about2c": "Från kaj 4 visar vissa kajer ett valfritt mål, till exempel att hålla en pallplats ledig, klara utan Ångra, skicka en färg först eller klara utan booster. Ett mål gör aldrig att en kaj misslyckas och ger ingen belöning. Vissa kajer döljer också ett presentpaket med rosett: klara kajen så hittar du ett vykort i din depå.",
-      "b_about2d": "I kapitel 4 och 5 (kaj 61 till 100) finns förseglade lådor: en låda med vaxsigill öppnas först när du skickar lastbilen i sigillets färg. \"Dagligen\", \"Rush Hour\" och \"Specials\" ligger nu samlade i en hamnhubb, med depån ett tryck bort, och du väljer himmel, kaj och ljus för din hamn. De två valfria stödpaketen, Hamnstödjare och Kaptenspaket, är helt ditt val."
+      "b_about2d": "I kapitel 4 och 5 (kaj 61 till 100) finns förseglade lådor: en låda med vaxsigill öppnas först när du skickar lastbilen i sigillets färg. \"Dagligen\", \"Rush Hour\" och \"Specials\" ligger nu samlade i en hamnhubb, med depån ett tryck bort, och du väljer himmel, kaj och ljus för din hamn. De två valfria stödpaketen, Hamnstödjare och Kaptenspaket, är helt ditt val.",
+      "w_learning": "Lärappar",
+      "w_freeLine": "Gratis att spela, med annonser och valfria köp.",
+      "w_buyH": "Gratis, annonser och köp",
+      "mpr_buy1": "Spelet är gratis att spela. Utseenden för cykeln och budet köps med mynt som du tjänar i spelet.",
+      "mpr_buy2": "Annonser: en kort annons kan visas mellan dagarna. Under en runda spelas en video bara om du själv väljer den för en belöning.",
+      "mpr_buy3": "Köp: ”Ta bort annonser” stänger av annonserna mellan dagarna, och de valfria belöningsvideorna finns kvar. Extra städer säljs en och en eller tillsammans i paketet World Tour.",
+      "rv_buy1": "54 banor i 5 distrikt och den första Prism-banan är gratis.",
+      "rv_buy2": "Annonser: belöningsvideor är frivilliga. Ibland kan en annons visas mellan banor, först efter att du tryckt på ”Nästa”, aldrig under den första spelomgången och inte efter en svårvunnen bana.",
+      "rv_buy3": "Köp: Remove Auto Ads tar bort annonserna mellan banorna. RayVane Supporter ger temat Night Sky och ett supportermärke, utan automatiska annonser. Night Sky Pack är ett utseendetema. Prism Pack låser upp de 11 övriga Prism-banorna."
     },
     "fragments": {
       "ninely.about.h2": "Varför Ninely lär ut i stället för att bara kontrollera",
@@ -3603,7 +3720,16 @@
       "b_ben5": "Lodsen: en hvid pakke med et anker, der kan komme i enhver lastbil, som allerede har en pakke, på en \"Specials\"-hylde med 12 ekstra ramper.",
       "b_about2b": "Når du har klaret rampe 15, er der mere at spille. \"Rush Hour\" er en pointtilstand med et endeløst bånd: runden slutter, når pallen er fuld, og din bedste score gemmes sammen med dine fremskridt. \"Specials\"-hylden tilføjer 12 ekstra ramper bygget omkring Lodsen, en hvid pakke med et anker, der kan komme i enhver lastbil, som allerede har en pakke. Begge dele er valgfrie, og enhver almindelig rampe kan stadig klares uden boosters.",
       "b_about2c": "Fra rampe 4 viser nogle ramper et valgfrit mål, for eksempel at holde en pallplads fri, klare uden Fortryd, sende én farve først eller klare uden en booster. Et mål får aldrig en rampe til at fejle og giver ingen belønning. Nogle ramper skjuler også en gavepakke med sløjfe: klar rampen, så finder du et postkort i dit depot.",
-      "b_about2d": "I kapitel 4 og 5 (rampe 61 til 100) er der forseglede kasser: en kasse med voksforsegl åbner først, når du har sendt lastbilen i forseglingens farve af sted. \"Daglig\", \"Rush Hour\" og \"Specials\" er nu samlet i ét havnecenter, med dit depot et tryk væk, og du vælger himmel, kaj og lys til din havn. De to valgfrie støttepakker, Havnestøtte og Kaptajnens pakke, er helt op til dig."
+      "b_about2d": "I kapitel 4 og 5 (rampe 61 til 100) er der forseglede kasser: en kasse med voksforsegl åbner først, når du har sendt lastbilen i forseglingens farve af sted. \"Daglig\", \"Rush Hour\" og \"Specials\" er nu samlet i ét havnecenter, med dit depot et tryk væk, og du vælger himmel, kaj og lys til din havn. De to valgfrie støttepakker, Havnestøtte og Kaptajnens pakke, er helt op til dig.",
+      "w_learning": "Læringsapps",
+      "w_freeLine": "Gratis at spille, med reklamer og valgfrie køb.",
+      "w_buyH": "Gratis, reklamer og køb",
+      "mpr_buy1": "Spillet er gratis at spille. Udseender til cyklen og budet købes med mønter, du tjener i spillet.",
+      "mpr_buy2": "Reklamer: der kan komme en kort reklame mellem dagene. Undervejs på en tur afspilles en video kun, hvis du selv vælger den for en belønning.",
+      "mpr_buy3": "Køb: »Fjern reklamer« slår reklamerne mellem dagene fra, og de valgfrie belønningsvideoer er stadig tilgængelige. Ekstra byer sælges enkeltvis eller samlet i pakken World Tour.",
+      "rv_buy1": "54 baner i 5 distrikter og den første Prism-bane er gratis.",
+      "rv_buy2": "Reklamer: belønningsvideoer er frivillige. Der kan af og til komme en reklame mellem banerne, først når du har trykket på »Næste«, aldrig i din første session og ikke efter en svært vundet bane.",
+      "rv_buy3": "Køb: Remove Auto Ads fjerner reklamerne mellem banerne. RayVane Supporter giver temaet Night Sky og et støttemærke, uden automatiske reklamer. Night Sky Pack er et udseendetema. Prism Pack låser de 11 øvrige Prism-baner op."
     },
     "fragments": {
       "ninely.about.h2": "Hvorfor Ninely lærer fra sig i stedet for blot at tjekke",
@@ -3865,7 +3991,16 @@
       "b_ben5": "Losen: en hvit pakke med et anker som kan legges i enhver lastebil som allerede har en pakke, på en \"Specials\"-hylle med 12 ekstra ramper.",
       "b_about2b": "Når du har klart rampe 15, er det mer å spille. \"Rush Hour\" er en poengmodus med et endeløst bånd: runden slutter når pallen er full, og beste score lagres sammen med fremgangen din. \"Specials\"-hyllen legger til 12 ekstra ramper bygget rundt Losen, en hvit pakke med et anker som kan legges i enhver lastebil som allerede har en pakke. Begge deler er valgfrie, og alle vanlige ramper kan fortsatt klares uten boosters.",
       "b_about2c": "Fra rampe 4 viser noen ramper et valgfritt mål, for eksempel å holde en pallplass ledig, klare uten Angre, sende én farge først eller klare uten en booster. Et mål får aldri en rampe til å mislykkes og gir ingen belønning. Noen ramper skjuler også en gavepakke med sløyfe: klar rampen, så finner du et postkort i depotet ditt.",
-      "b_about2d": "I kapittel 4 og 5 (rampe 61 til 100) finnes forseglede kasser: en kasse med voksforsegl åpnes først når du har sendt lastebilen i forseglingens farge. \"Daglig\", \"Rush Hour\" og \"Specials\" er nå samlet i ett havnesenter, med depotet ditt ett trykk unna, og du velger himmel, kai og lys for havnen din. De to valgfrie støttepakkene, Havnestøtte og Kapteinens pakke, er helt opp til deg."
+      "b_about2d": "I kapittel 4 og 5 (rampe 61 til 100) finnes forseglede kasser: en kasse med voksforsegl åpnes først når du har sendt lastebilen i forseglingens farge. \"Daglig\", \"Rush Hour\" og \"Specials\" er nå samlet i ett havnesenter, med depotet ditt ett trykk unna, og du velger himmel, kai og lys for havnen din. De to valgfrie støttepakkene, Havnestøtte og Kapteinens pakke, er helt opp til deg.",
+      "w_learning": "Læringsapper",
+      "w_freeLine": "Gratis å spille, med annonser og valgfrie kjøp.",
+      "w_buyH": "Gratis, annonser og kjøp",
+      "mpr_buy1": "Spillet er gratis å spille. Utseender til sykkelen og budet kjøpes med mynter du tjener i spillet.",
+      "mpr_buy2": "Annonser: en kort annonse kan vises mellom dagene. Underveis på en tur spilles en video bare hvis du selv velger den for en belønning.",
+      "mpr_buy3": "Kjøp: «Fjern annonser» slår av annonsene mellom dagene, og de valgfrie belønningsvideoene er fortsatt tilgjengelige. Ekstra byer selges enkeltvis eller samlet i pakken World Tour.",
+      "rv_buy1": "54 brett i 5 distrikter og det første Prism-brettet er gratis.",
+      "rv_buy2": "Annonser: belønningsvideoer er frivillige. Av og til kan det vises en annonse mellom brettene, først etter at du har trykket «Neste», aldri i den første økten og ikke etter et brett du vant med nød og neppe.",
+      "rv_buy3": "Kjøp: Remove Auto Ads fjerner annonsene mellom brettene. RayVane Supporter gir temaet Night Sky og et støttemerke, uten automatiske annonser. Night Sky Pack er et utseendetema. Prism Pack låser opp de 11 andre Prism-brettene."
     },
     "fragments": {
       "ninely.about.h2": "Hvorfor Ninely lærer bort i stedet for å bare sjekke",
@@ -4127,7 +4262,16 @@
       "b_ben5": "Luotsi: valkoinen paketti ankkurilla, joka mahtuu mihin tahansa rekkaan, jossa on jo paketti. Se löytyy \"Specials\"-hyllyltä, jossa on 12 lisälaituria.",
       "b_about2b": "Kun olet läpäissyt laiturin 15, pelattavaa riittää enemmän. \"Rush Hour\" on pistetila loputtomalla hihnalla: kierros päättyy, kun kuormalava on täynnä, ja paras tuloksesi tallennetaan etenemisesi mukana. \"Specials\"-hylly lisää 12 lisälaituria Luotsin ympärille. Luotsi on valkoinen paketti ankkurilla, joka mahtuu mihin tahansa rekkaan, jossa on jo paketti. Molemmat ovat valinnaisia, ja jokaisen tavallisen laiturin voi yhä läpäistä ilman tehostimia.",
       "b_about2c": "Laiturista 4 alkaen joillakin laitureilla on valinnainen tavoite, esimerkiksi pitää yksi kuormalavan paikka vapaana, läpäistä ilman Kumoa-toimintoa, lähettää yksi väri ensin tai läpäistä ilman tehostinta. Tavoite ei koskaan kaada laituria eikä anna palkintoa. Joillakin laitureilla on myös rusetilla sidottu lahjapaketti: läpäise laituri, niin löydät postikortin varastostasi.",
-      "b_about2d": "Luvuissa 4 ja 5 (laiturit 61-100) on sinetöityjä laatikoita: vahasinetillä varustettu laatikko aukeaa vasta, kun lähetät ensin sinetin värisen rekan. \"Päivittäinen\", \"Rush Hour\" ja \"Specials\" ovat nyt yhdessä satamanäkymässä, varastosi on vain napautuksen päässä, ja voit valita satamasi taivaan, laiturin ja valot. Kaksi vapaaehtoista tukipakettia, Sataman tukija ja Kapteenin paketti, ovat täysin sinun valintasi."
+      "b_about2d": "Luvuissa 4 ja 5 (laiturit 61-100) on sinetöityjä laatikoita: vahasinetillä varustettu laatikko aukeaa vasta, kun lähetät ensin sinetin värisen rekan. \"Päivittäinen\", \"Rush Hour\" ja \"Specials\" ovat nyt yhdessä satamanäkymässä, varastosi on vain napautuksen päässä, ja voit valita satamasi taivaan, laiturin ja valot. Kaksi vapaaehtoista tukipakettia, Sataman tukija ja Kapteenin paketti, ovat täysin sinun valintasi.",
+      "w_learning": "Oppimissovellukset",
+      "w_freeLine": "Ilmainen pelata, sisältää mainoksia ja valinnaisia ostoja.",
+      "w_buyH": "Ilmaiset sisällöt, mainokset ja ostot",
+      "mpr_buy1": "Peli on ilmainen pelata. Pyörän ja lähetin ulkoasut ostetaan pelissä ansaituilla kolikoilla.",
+      "mpr_buy2": "Mainokset: päivien välissä voi näkyä lyhyt mainos. Ajon aikana video näytetään vain, jos itse valitset sen palkintoa vastaan.",
+      "mpr_buy3": "Ostot: ”Poista mainokset” poistaa päivien väliset mainokset, ja valinnaiset palkintovideot ovat edelleen käytettävissä. Lisäkaupungit myydään yksitellen tai yhdessä World Tour -paketissa.",
+      "rv_buy1": "54 tasoa viidessä kaupunginosassa ja ensimmäinen Prism-taso ovat ilmaisia.",
+      "rv_buy2": "Mainokset: palkintovideot ovat vapaaehtoisia. Tasojen välissä voi joskus näkyä mainos, vasta kun olet napauttanut ”Seuraava”, ei koskaan ensimmäisellä pelikerralla eikä tiukasti voitetun tason jälkeen.",
+      "rv_buy3": "Ostot: Remove Auto Ads poistaa tasojen väliset mainokset. RayVane Supporter tuo Night Sky -teeman ja tukijamerkin, ilman automaattisia mainoksia. Night Sky Pack on ulkoasuteema. Prism Pack avaa 11 muuta Prism-tasoa."
     },
     "fragments": {
       "ninely.about.h2": "Miksi Ninely opettaa pelkän tarkistamisen sijaan",

@@ -16,6 +16,8 @@
 <meta property="og:description" content="Play a Baylight dock in your browser, then get the game on Google Play or the App Store.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
+<script src="/assets/i18n.js"></script>
+<script src="strings.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -274,6 +276,7 @@
     color: #f8fafc;
     border: 1px solid var(--dock-border);
     border-radius: 6px;
+    min-height: 44px;
     padding: 8px 16px;
     font-size: 0.95rem;
     font-weight: bold;
@@ -298,7 +301,7 @@
   /* Status message */
   .status-banner {
     background: #0f172a;
-    border-left: 4px solid #38bdf8;
+    border-inline-start: 4px solid #38bdf8;
     padding: 10px 14px;
     margin-top: 16px;
     font-size: 0.95rem;
@@ -323,6 +326,17 @@
   .end-card:focus { outline: 2px solid #38bdf8; outline-offset: 3px; }
   .end-card p { margin: 0 0 12px; color: #f8fafc; }
 
+  /* Translations: no flash of English, no broken letter joining, long words may wrap. */
+  html.i18n-wait body { visibility: hidden; }
+  main { overflow-wrap: break-word; }
+  .stats-strip { flex-wrap: wrap; }
+  .btn-dock, .level-picker button { max-width: 100%; }
+  :lang(ar) .belt-label, :lang(he) .belt-label, :lang(ja) .belt-label, :lang(ko) .belt-label, :lang(zh) .belt-label { letter-spacing: 0; }
+  #solution { margin-top: 14px; }
+  #solution summary { cursor: pointer; font-weight: bold; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+  #solution summary::before { content: "+"; }
+  #solution[open] summary::before { content: "-"; }
+
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -330,30 +344,30 @@
 </style>
 </head>
 <body data-game="baylight">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="d_skip">Skip to content</a>
 <main id="main">
 <nav class="lang" style="margin-bottom: 12px;">
-  <a href="../">Baylight Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../../">All Games</a>
+  <a href="../" data-nav="hub" data-i18n="d_home">Baylight Home</a> · <a href="../privacy.html" data-i18n="d_privacy">Privacy</a> · <a href="../../" data-nav="all" data-i18n="d_allGames">All Games</a>
 </nav>
 
 <header>
-  <h1>Baylight: Parcel Sort Puzzle</h1>
-  <p class="sub">Depot sorting puzzle - load a dock in your browser</p>
+  <h1><bdi lang="en">Baylight: Parcel Sort Puzzle</bdi></h1>
+  <p class="sub" data-i18n="d_sub">Depot sorting puzzle - load a dock in your browser</p>
 </header>
 
 <div class="notice-box">
-  ℹ️ <strong>Good to know:</strong> <em>Baylight</em> is available on Google Play for Android and the App Store for iPhone. This is a short browser version that runs the same depot rules right here in your browser. All puzzle levels and move sequences are solver-verified.
+  ℹ️ <strong data-i18n="d_noteLabel">Good to know:</strong> <span data-i18n="d_notice">Baylight is available on Google Play for Android and the App Store for iPhone. This is a short browser version that runs the same depot rules right here in your browser. All puzzle levels and move sequences are solver-verified.</span>
 </div>
 
 <article class="dock-card">
   <div class="dock-header">
-    <div class="level-picker" role="group" aria-label="Select Level">
-      <button type="button" id="btn-lvl-5" class="active">Dock 5 (Locked Lane)</button>
-      <button type="button" id="btn-lvl-6">Dock 6 (Pallet Decision)</button>
+    <div class="level-picker" id="level-picker" role="group" aria-label="Select Level">
+      <button type="button" id="btn-lvl-5" class="active" data-i18n="d_lvl5">Dock 5 (Locked Lane)</button>
+      <button type="button" id="btn-lvl-6" data-i18n="d_lvl6">Dock 6 (Pallet Decision)</button>
     </div>
     <div class="stats-strip">
-      <span>🚚 Shipped: <span id="stat-ships">0</span></span>
-      <span>📦 On Belt: <span id="stat-belt">0</span></span>
+      <span>🚚 <span data-i18n="d_shipped">Shipped:</span> <span id="stat-ships">0</span></span>
+      <span>📦 <span data-i18n="d_onBelt">On Belt:</span> <span id="stat-belt">0</span></span>
     </div>
   </div>
 
@@ -361,15 +375,15 @@
 
   <!-- Conveyor Belt -->
   <div class="belt-section">
-    <div class="belt-label">Conveyor Belt (Front Parcel Plays ➔)</div>
+    <div class="belt-label" data-i18n="d_beltLabel">Conveyor Belt (Front Parcel Plays)</div>
     <div id="belt-display" class="belt-queue" tabindex="0" role="region" aria-label="Conveyor belt parcel queue"></div>
   </div>
 
   <!-- Pallet Section (if level has pallet) -->
   <div id="pallet-section" class="pallet-container" style="display: none;" role="button" tabindex="0" aria-label="Pallet Parking Spot (Press P)">
     <div class="pallet-info">
-      🅿️ Pallet Parking (<span id="pallet-count">0</span>/<span id="pallet-max">1</span>)
-      <div style="font-size: 0.78rem; color: #94a3b8; font-weight: normal;">Park front parcel here. Pulls into matching bay automatically!</div>
+      🅿️ <span data-i18n="d_palletTitle">Pallet Parking</span> (<bdi dir="ltr"><span id="pallet-count">0</span>/<span id="pallet-max">1</span></bdi>)
+      <div data-i18n="d_palletHelp" style="font-size: 0.78rem; color: #94a3b8; font-weight: normal;">Park front parcel here. Pulls into matching bay automatically!</div>
     </div>
     <div id="pallet-slot" class="pallet-slot"></div>
   </div>
@@ -378,53 +392,55 @@
   <div id="bays-display" class="bays-grid"></div>
 
   <!-- Status / Win Banner -->
-  <div id="status-banner" class="status-banner" aria-live="polite">
+  <div id="status-banner" class="status-banner" aria-live="polite" data-i18n="d_statusStart">
     Select an empty bay or a bay matching the front parcel's color.
   </div>
 
   <!-- End-of-dock card: shown only after a hand-played win -->
   <div id="end-card" class="end-card" role="region" aria-labelledby="end-card-text" tabindex="-1" hidden>
-    <p id="end-card-text">Baylight on Google Play and the App Store is the same game: tap a bay, match the colors, ship the truck, in short rounds you can play with one thumb.</p>
+    <p id="end-card-text" data-i18n="d_endText">Baylight on Google Play and the App Store is the same game: tap a bay, match the colors, ship the truck, in short rounds you can play with one thumb.</p>
     <div class="stores" data-slot="playable-win" style="justify-content:center">
       <a class="appstore-badge" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-playable-win&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
       <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=playable-win&amp;utm_campaign=baylight-playable-win" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="170" height="66"></a>
     </div>
-    <button type="button" id="btn-play-again" class="btn-dock btn-primary">Play again</button>
+    <button type="button" id="btn-play-again" class="btn-dock btn-primary" data-i18n="d_playAgain">Play again</button>
   </div>
 
   <!-- Interactive Controls -->
   <div class="dock-controls">
-    <button type="button" id="btn-step-solver" class="btn-dock btn-primary">▶ Step Solver Move</button>
-    <button type="button" id="btn-replay-all" class="btn-dock">⏩ Replay Full Sequence</button>
-    <button type="button" id="btn-undo" class="btn-dock">↶ Undo</button>
-    <button type="button" id="btn-reset" class="btn-dock">↺ Reset Dock</button>
+    <button type="button" id="btn-step-solver" class="btn-dock btn-primary" data-i18n="d_step">▶ Step Solver Move</button>
+    <button type="button" id="btn-replay-all" class="btn-dock" data-i18n="d_replay">⏩ Replay Full Sequence</button>
+    <button type="button" id="btn-undo" class="btn-dock" data-i18n="d_undo">↶ Undo</button>
+    <button type="button" id="btn-reset" class="btn-dock" data-i18n="d_reset">↺ Reset Dock</button>
   </div>
 </article>
 
 <section class="dock-card" style="font-size: 0.95rem;">
-  <h2 style="font-size: 1.25rem; color: #38bdf8; margin-top: 0;">How to Play the Depot Puzzle</h2>
+  <h2 style="font-size: 1.25rem; color: #38bdf8; margin-top: 0;" data-i18n="d_howH">How to Play the Depot Puzzle</h2>
   <ul>
-    <li><strong>Only the front parcel on the conveyor belt plays:</strong> Tap any open dock bay (or press keys <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) that is either empty or holds that same color.</li>
-    <li><strong>3 of a kind ships the truck:</strong> The 3rd parcel completes the load and ships the truck, immediately clearing the bay.</li>
-    <li><strong>Locked Lanes (Dock 5):</strong> Certain docks feature locked bays (<code>🔒</code>) that open only after you successfully ship your first truck.</li>
-    <li><strong>The Pallet (Dock 6):</strong> When no bay has room, park the front parcel on the pallet (press <code>P</code>). Whenever a bay of that color is placed or freed, the parked parcel jumps in automatically!</li>
-    <li><strong>Colorblind Symbols:</strong> Blue <code>[≡]</code>, Yellow <code>[●]</code>, Red <code>[✚]</code>, Green <code>[◎]</code>, Purple <code>[╱]</code>, Orange <code>[■]</code>.</li>
+    <li><strong data-i18n="d_how1b">Only the front parcel on the conveyor belt plays:</strong> <span data-i18n="d_how1">Tap any open dock bay (or press keys 1, 2, 3, 4) that is either empty or holds that same color.</span></li>
+    <li><strong data-i18n="d_how2b">3 of a kind ships the truck:</strong> <span data-i18n="d_how2">The 3rd parcel completes the load and ships the truck, immediately clearing the bay. In the game, trucks hold two to four parcels; on these two browser docks every truck holds three.</span></li>
+    <li><strong data-i18n="d_how3b">Locked Lanes (Dock 5):</strong> <span data-i18n="d_how3">Certain docks feature locked bays (🔒) that open only after you successfully ship your first truck.</span></li>
+    <li><strong data-i18n="d_how4b">The Pallet (Dock 6):</strong> <span data-i18n="d_how4">When no bay has room, park the front parcel on the pallet (press P). Whenever a bay of that color is placed or freed, the parked parcel jumps in automatically!</span></li>
+    <li><strong data-i18n="d_how5b">Colorblind Symbols:</strong> <span data-i18n="d_cB">Blue</span> <code dir="ltr">B [≡]</code>, <span data-i18n="d_cY">Yellow</span> <code dir="ltr">Y [●]</code>, <span data-i18n="d_cR">Red</span> <code dir="ltr">R [✚]</code>, <span data-i18n="d_cG">Green</span> <code dir="ltr">G [◎]</code>, <span data-i18n="d_cP">Purple</span> <code dir="ltr">P [╱]</code>, <span data-i18n="d_cO">Orange</span> <code dir="ltr">O [■]</code>.</li>
   </ul>
 
   <noscript>
-    <div style="background: #334155; padding: 12px; border-radius: 6px; margin-top: 14px;">
-      <strong>Static View:</strong> JavaScript is required to play in your browser. Below is the solver-verified winning move sequence:
-      <ul>
-        <li><strong>Dock 5 (12 moves):</strong> Bay 1 (B), Bay 2 (Y), Bay 1 (B), Bay 1 (B - Ships &amp; Unlocks Bay 3!), Bay 1 (R), Bay 2 (Y), Bay 3 (G), Bay 1 (R), Bay 3 (G), Bay 2 (Y - Ships!), Bay 1 (R - Ships!), Bay 3 (G - Ships!).</li>
-        <li><strong>Dock 6 (15 moves):</strong> Bay 1 (Y), Bay 1 (Y), Bay 2 (R), Bay 2 (R), Pallet (G), Bay 3 (B), Bay 3 (B), Bay 4 (P), Bay 4 (P), Bay 3 (B - Ships!), Bay 1 (Y - Ships!), Bay 1 (G - Pulls Pallet G!), Bay 4 (P - Ships!), Bay 2 (R - Ships!), Bay 1 (G - Ships!).</li>
-      </ul>
-    </div>
+    <p style="background: #334155; padding: 12px; border-radius: 6px; margin-top: 14px;">JavaScript is required to play in your browser.</p>
   </noscript>
+
+  <details id="solution">
+    <summary data-i18n="d_solutionH">Show the winning move sequence</summary>
+    <ul>
+      <li id="solution-5"><strong>Dock 5 (12 moves):</strong> Bay 1 (B), Bay 2 (Y), Bay 1 (B), Bay 1 (B - Ships and unlocks Bay 3!), Bay 1 (R), Bay 2 (Y), Bay 3 (G), Bay 1 (R), Bay 3 (G), Bay 2 (Y - Ships!), Bay 1 (R - Ships!), Bay 3 (G - Ships!).</li>
+      <li id="solution-6"><strong>Dock 6 (15 moves):</strong> Bay 1 (Y), Bay 1 (Y), Bay 2 (R), Bay 2 (R), Pallet (G), Bay 3 (B), Bay 3 (B), Bay 4 (P), Bay 4 (P), Bay 3 (B - Ships!), Bay 1 (Y - Ships!), Bay 1 (G - Pulls Pallet G!), Bay 4 (P - Ships!), Bay 2 (R - Ships!), Bay 1 (G - Ships!).</li>
+    </ul>
+  </details>
 </section>
 
 <p class="store-text" data-slot="end" style="justify-content:center"><a class="store-link" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-playable&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="App Store: Baylight">App Store</a> <a class="store-link" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=playable&amp;utm_campaign=baylight-playable" target="_blank" rel="noopener noreferrer" aria-label="Google Play: Baylight">Google Play</a></p>
 <footer style="margin-top: 30px; text-align: center; font-size: 0.9rem; color: #a3b1c2;">
-  <a href="../">Baylight Home</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="mailto:aviisr@aviisrgames.com">Contact</a>
+  <a href="../" data-nav="hub" data-i18n="d_home">Baylight Home</a> · <a href="../privacy.html" data-i18n="d_privacyPolicy">Privacy Policy</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="d_contact">Contact</a>
 </footer>
 </main>
 
@@ -493,6 +509,36 @@
     }
   };
 
+  // Text comes from strings.js; the puzzle data and solver above and below are language independent.
+  var STRINGS = window.BAYLIGHT_DOCK_STRINGS;
+  var L = STRINGS.en;
+  var deadEnd = false;
+  function t(key, vars) {
+    return L['d_' + key].replace(/\{(\w+)\}/g, function(m, name) { return vars[name]; });
+  }
+  // Keeps numbers, key ranges and codes in left-to-right order inside Hebrew and Arabic text.
+  function ltr(text) { return '\u2066' + text + '\u2069'; }
+
+  // The winning sequences, written out. Each step: bay number (0 = pallet), parcel colour, note.
+  var SOLUTION = {
+    5: '1B 2Y 1B 1Bu 1R 2Y 3G 1R 3G 2Ys 1Rs 3Gs',
+    6: '1Y 1Y 2R 2R 0G 3B 3B 4P 4P 3Bs 1Ys 1Gp 4Ps 2Rs 1Gs'
+  };
+
+  function renderSolution() {
+    var notes = { s: 'ships', u: 'shipsUnlock', p: 'pulls' };
+    [5, 6].forEach(function(id) {
+      var li = document.getElementById('solution-' + id);
+      var steps = SOLUTION[id].split(' ').map(function(code) {
+        var where = code[0] === '0' ? t('palletMove') : t('bay', { n: code[0] });
+        return where + ' (' + ltr(code[1]) + (code[2] ? ' - ' + t(notes[code[2]]) : '') + ')';
+      });
+      var head = document.createElement('strong');
+      head.textContent = t('sol' + id);
+      li.replaceChildren(head, ' ' + steps.join(', ') + '.');
+    });
+  }
+
   var currentLevelId = 5;
   var state = null;
   var history = [];
@@ -535,7 +581,6 @@
     hideEndCard();
     document.getElementById('btn-lvl-5').classList.toggle('active', lvlId === 5);
     document.getElementById('btn-lvl-6').classList.toggle('active', lvlId === 6);
-    document.getElementById('tip-text').textContent = "💡 " + lvl.tip;
     var palletSection = document.getElementById('pallet-section');
     palletSection.style.display = lvl.pallet > 0 ? 'flex' : 'none';
     document.getElementById('pallet-max').textContent = lvl.pallet;
@@ -681,6 +726,8 @@
 
   function render() {
     var lvl = LEVELS[currentLevelId];
+    deadEnd = false;
+    document.getElementById('tip-text').textContent = '💡 ' + t('tip' + currentLevelId);
     document.getElementById('stat-ships').textContent = state.ships;
     document.getElementById('stat-belt').textContent = Math.max(0, lvl.belt.length - state.i);
 
@@ -691,7 +738,7 @@
       var emptyMsg = document.createElement('div');
       emptyMsg.style.color = '#94a3b8';
       emptyMsg.style.fontStyle = 'italic';
-      emptyMsg.textContent = 'Conveyor belt empty!';
+      emptyMsg.textContent = t('beltEmpty');
       beltEl.appendChild(emptyMsg);
     } else {
       for (var idx = state.i; idx < Math.min(lvl.belt.length, state.i + 6); idx++) {
@@ -711,7 +758,7 @@
         var moreEl = document.createElement('div');
         moreEl.style.color = '#94a3b8';
         moreEl.style.fontSize = '0.9rem';
-        moreEl.textContent = '+' + (lvl.belt.length - state.i - 6) + ' more';
+        moreEl.textContent = t('more', { n: lvl.belt.length - state.i - 6 });
         beltEl.appendChild(moreEl);
       }
     }
@@ -731,6 +778,12 @@
         p.textContent = c;
         pSlot.appendChild(p);
       });
+      palletSection.onkeydown = function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          palletSection.onclick();
+        }
+      };
       palletSection.onclick = function() {
         if (state.i < lvl.belt.length && state.pallet.length < lvl.pallet) {
           executeMove('pallet', null);
@@ -750,7 +803,7 @@
 
       var name = document.createElement('div');
       name.className = 'bay-name';
-      name.textContent = 'Bay ' + (k + 1) + ' [' + (k + 1) + ']';
+      name.textContent = t('bay', { n: k + 1 }) + ' ' + ltr('[' + (k + 1) + ']');
 
       var stack = document.createElement('div');
       stack.className = 'bay-stack';
@@ -767,7 +820,7 @@
 
       var ind = document.createElement('div');
       ind.className = 'bay-indicator';
-      ind.textContent = bay[0] ? (bay[1] + '/3 ' + bay[0]) : 'Empty';
+      ind.textContent = bay[0] ? ltr(bay[1] + '/3 ' + bay[0]) : t('empty');
 
       cell.appendChild(name);
       cell.appendChild(stack);
@@ -788,9 +841,11 @@
     for (var l = 0; l < state.locked; l++) {
       var lockedCell = document.createElement('div');
       lockedCell.className = 'bay-cell locked';
-      lockedCell.innerHTML = '<div class="bay-name">🔒 Locked Lane</div>' +
+      lockedCell.innerHTML = '<div class="bay-name"></div>' +
         '<div style="font-size:1.8rem; margin:16px 0;">🔒</div>' +
-        '<div class="bay-indicator">Opens after 1 ship</div>';
+        '<div class="bay-indicator"></div>';
+      lockedCell.firstChild.textContent = '🔒 ' + t('locked');
+      lockedCell.lastChild.textContent = t('opens');
       baysEl.appendChild(lockedCell);
     }
 
@@ -798,14 +853,14 @@
     var banner = document.getElementById('status-banner');
     if (isWon()) {
       banner.className = 'status-banner win-banner';
-      banner.textContent = '🎉 DOCK CLEARED! All parcels shipped successfully.';
+      banner.textContent = '🎉 ' + t('win');
     } else {
       banner.className = 'status-banner';
       if (state.i < lvl.belt.length) {
         var fColor = lvl.belt[state.i];
-        banner.textContent = 'Front parcel: ' + fColor + ' (' + (SYMBOLS[fColor] || '') + '). Tap a matching or empty bay (or press 1-' + state.bays.length + ').';
+        banner.textContent = t('status', { color: L['d_c' + fColor], sym: SYMBOLS[fColor] || '', keys: ltr('1-' + state.bays.length) });
       } else {
-        banner.textContent = 'Belt finished. Board clearing...';
+        banner.textContent = t('clearing');
       }
     }
 
@@ -886,6 +941,13 @@
     return null;
   }
 
+  function showDeadEnd() {
+    var banner = document.getElementById('status-banner');
+    deadEnd = true;
+    banner.className = 'status-banner';
+    banner.textContent = '⚠️ ' + t('deadend', { undo: L.d_undo, reset: L.d_reset });
+  }
+
   // Controls
   document.getElementById('btn-lvl-5').addEventListener('click', function() { initLevel(5); });
   document.getElementById('btn-lvl-6').addEventListener('click', function() { initLevel(6); });
@@ -910,9 +972,7 @@
     if (state.i >= lvl.belt.length) return;
     var nextMove = findNextWinningMove(lvl, state);
     if (!nextMove) {
-      var banner = document.getElementById('status-banner');
-      banner.className = 'status-banner';
-      banner.textContent = '⚠️ Dead-end state reached! Click "↶ Undo" or "↺ Reset Dock" to recover.';
+      showDeadEnd();
       return;
     }
     executeMove(nextMove.action, nextMove.target, true);
@@ -941,21 +1001,66 @@
   });
 
   window.addEventListener('keydown', function(e) {
-    if (e.key >= '1' && e.key <= '4') {
+    // Typing in the language menu is not a move; browser shortcuts are left alone.
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName || '')) return;
+    // e.code names the physical key, so P, U and R also work on Hebrew, Arabic and Russian layouts.
+    var code = e.code || '';
+    var key = /^Key[PUR]$/.test(code) ? code.slice(3).toLowerCase() : e.key;
+    if (key >= '1' && key <= '4') {
       stopReplayTimer();
-      var idx = parseInt(e.key, 10) - 1;
+      var idx = parseInt(key, 10) - 1;
       if (idx < state.bays.length) executeMove('bay', idx);
-    } else if (e.key === 'p' || e.key === 'P') {
+    } else if (key === 'p' || key === 'P') {
       stopReplayTimer();
       executeMove('pallet', null);
-    } else if (e.key === 'u' || e.key === 'U') {
+    } else if (key === 'u' || key === 'U') {
       stopReplayTimer();
       if (history.length > 0) { state = history.pop(); hideEndCard(); render(); }
-    } else if (e.key === 'r' || e.key === 'R') {
+    } else if (key === 'r' || key === 'R') {
       initLevel(currentLevelId);
     }
   });
 
+  function onLanguageChange(lang) {
+    L = STRINGS[lang] || STRINGS.en;
+    document.title = L.d_title;
+    document.querySelector('meta[name="description"]').setAttribute('content', L.d_metaDesc);
+    var folder = lang === 'en' ? '' : lang.toLowerCase() + '/';
+    var links = document.querySelectorAll('a[data-nav]');
+    for (var i = 0; i < links.length; i++) {
+      var hub = links[i].getAttribute('data-nav') === 'hub';
+      // English keeps the page-relative links of the static HTML.
+      links[i].setAttribute('href', folder ? '/' + folder + (hub ? 'baylight/' : '') : (hub ? '../' : '../../'));
+    }
+    var labels = [['nav.lang', 'mainNav'], ['#lang-switcher', 'lang'], ['#level-picker', 'levelAria'],
+      ['#belt-display', 'beltAria'], ['#pallet-section', 'palletAria'],
+      ['#end-card .appstore-badge', 'appStoreAria'], ['#end-card .play-badge', 'playAria']];
+    labels.forEach(function(pair) {
+      var el = document.querySelector(pair[0]);
+      if (el) el.setAttribute('aria-label', L['d_' + pair[1]]);
+    });
+    // A ?lang= in the address wins on reload, so it must follow the menu. Other parameters stay.
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.get('lang') && url.searchParams.get('lang') !== lang) {
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch (e) {}
+    renderSolution();
+    if (state) {
+      var wasDeadEnd = deadEnd;
+      render();
+      if (wasDeadEnd) showDeadEnd();
+    }
+  }
+
+  window.AviisrI18n.init({
+    supported: Object.keys(STRINGS),
+    defaultLang: 'en',
+    translations: STRINGS,
+    onLanguageChange: onLanguageChange
+  });
   initLevel(5);
 })();
 </script>

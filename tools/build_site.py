@@ -2686,7 +2686,7 @@ def render_about(reg):
 
 
 # The "Copy address" button beside the support email (assets/copy-mail.js shows it).
-COPY_STYLE = ('min-height:44px;min-width:44px;margin-inline-start:12px;padding:8px 14px;font:inherit;font-weight:600;'
+COPY_STYLE = ('min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;'
               'color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer')
 
 

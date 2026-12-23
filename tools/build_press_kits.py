@@ -182,7 +182,7 @@ def section(g):
     <p>{escape(description(g))}</p>
     <p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">{''.join(links)}</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px">{shots}</div>
-    <p><a href="kits/{g['id']}.zip" download>Download press kit (zip, {size_label(build_kit(g))})</a> - 1024 px icon, {len(screenshots(g))} App Store screenshots, share image and a facts sheet.</p>
+    <p><a href="kits/{g['id']}.zip" download>Download press kit (zip, {size_label(build_kit(g))})</a><br>1024 px icon, {len(screenshots(g))} App Store screenshots, share image and a facts sheet.</p>
   </section>
 '''
 
@@ -260,7 +260,7 @@ def page():
   <section class="card" id="logo">
     <h2>Studio logo</h2>
     <p>The name is always written in lower case: aviisr games. Do not recolour or stretch the logo.</p>
-    <p><a href="kits/studio.zip" download>Download the logo kit (zip, {size_label(build_studio_kit())})</a> - SVG and large transparent PNG files for light and dark backgrounds, with usage notes.</p>
+    <p><a href="kits/studio.zip" download>Download the logo kit (zip, {size_label(build_studio_kit())})</a><br>SVG and large transparent PNG files for light and dark backgrounds, with usage notes.</p>
     <ul>{logos}</ul>
   </section>
 

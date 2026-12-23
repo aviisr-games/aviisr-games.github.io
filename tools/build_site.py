@@ -8,6 +8,8 @@ Usage:
 
 import html as htmllib
 import json
+from datetime import date, datetime, time, timezone
+from email.utils import format_datetime
 from pathlib import Path
 import sys
 from urllib.parse import parse_qs, urlsplit
@@ -2641,10 +2643,17 @@ def render_about(reg):
 '''
 
 
+# The "Copy address" button beside the support email (assets/copy-mail.js shows it).
+COPY_STYLE = ('min-height:44px;min-width:44px;margin-inline-start:12px;padding:8px 14px;font:inherit;font-weight:600;'
+              'color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer')
+
+
 def render_support(reg):
     header, footer = studio_header_and_footer(has_lang=True)
     translations = {
         'en': {
+            'copy_btn': 'Copy address', 'copy_done': 'Copied',
+            'copy_fail': 'Could not copy. The address is selected, copy it from there.',
             'w_skip': 'Skip to content', 'w_games': 'Games', 'w_guides': 'Guides', 'w_notes': 'Notes',
             'w_about': 'About', 'navSupport': 'Support', 'navPrivacy': 'Privacy Policy', 'w_lang': 'Language',
             'h1': 'Support',
@@ -2655,6 +2664,8 @@ def render_support(reg):
             'write2': 'Purchases are made through Google Play or the App Store. To restore an eligible purchase after reinstalling or switching devices, use Restore purchases inside the app Settings screen.',
         },
         'he': {
+            'copy_btn': 'העתקת הכתובת', 'copy_done': 'הכתובת הועתקה',
+            'copy_fail': 'ההעתקה לא הצליחה. הכתובת מסומנת, אפשר להעתיק אותה משם.',
             'w_skip': 'דלגו לתוכן', 'w_games': 'משחקים', 'w_guides': 'מדריכים', 'w_notes': 'רשימות',
             'w_about': 'אודות', 'navSupport': 'תמיכה', 'navPrivacy': 'מדיניות פרטיות', 'w_lang': 'שפה',
             'h1': 'תמיכה ועזרה',
@@ -2665,6 +2676,8 @@ def render_support(reg):
             'write2': 'רכישות מתבצעות דרך Google Play או App Store. לשחזור רכישה אחרי התקנה מחדש או החלפת מכשיר, השתמשו באפשרות שחזור רכישות (Restore purchases) במסך ההגדרות באפליקציה.',
         },
         'ar': {
+            'copy_btn': 'نسخ العنوان', 'copy_done': 'تم النسخ',
+            'copy_fail': 'تعذّر النسخ. العنوان محدَّد، انسخه من مكانه.',
             'w_skip': 'تخطَّ إلى المحتوى', 'w_games': 'الألعاب', 'w_guides': 'الأدلة', 'w_notes': 'الملاحظات',
             'w_about': 'عن الاستوديو', 'navSupport': 'الدعم', 'navPrivacy': 'سياسة الخصوصية', 'w_lang': 'اللغة',
             'h1': 'الدعم',
@@ -2709,7 +2722,10 @@ def render_support(reg):
 
   <section class="card">
     <h2 data-i18n="writeH">Write to us</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>
+      <button type="button" data-copy="aviisr@aviisrgames.com" data-i18n="copy_btn" style="{COPY_STYLE}" hidden>Copy address</button>
+      <span role="status" style="display:block;min-height:1.5em"></span>
+      <span data-copy-done data-i18n="copy_done" hidden>Copied</span><span data-copy-fail data-i18n="copy_fail" hidden>Could not copy. The address is selected, copy it from there.</span></p>
     <p data-i18n="write1">{esc(translations["en"]["write1"])}</p>
     <p data-i18n="write2">{esc(translations["en"]["write2"])}</p>
   </section>
@@ -2772,6 +2788,7 @@ def render_support(reg):
   }});
 </script>
 <script src="../assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>
 '''
@@ -2841,6 +2858,68 @@ def render_privacy(reg):
 '''
 
 
+# The notes, newest first: (slug, publication date, title, summary). The notes index and notes/feed.xml are built
+# from this list; titles and summaries are HTML text.
+NOTES = [
+    ('ninely-technique-ladder', '2026-12-04',
+     'The Ninely technique ladder: how difficulty is graded',
+     'Why Ninely grades a sudoku by the hardest technique it needs, and which technique belongs to which of the five levels, from Easy to Master.'),
+    ('rayvane-light-puzzles', '2026-12-04',
+     "How RayVane's light puzzles are designed and checked",
+     'How a beam, mirrors and numbered lamps become a level, and how a solver sweeps every aim angle to prove each level can be won.'),
+    ('morning-paper-route-design', '2026-12-04',
+     'Designing Morning Paper Route: one thumb to steer, one to throw',
+     'The ride-and-throw loop, the controls, the seven days that speed up, and how stars and a looping week keep a short game going.'),
+    ('ninely-daily-puzzle', '2026-11-24',
+     'How the Ninely daily puzzle is made',
+     "How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier."),
+    ('baylight-dock-solver', '2026-11-24',
+     'Building a solver-checked puzzle for the browser',
+     'How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.'),
+    ('middle-east-2030-design', '2026-11-24',
+     'Designing Middle East 2030: one decision a month and a morning paper',
+     'Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.'),
+]
+FEED_URL = 'https://aviisrgames.com/notes/feed.xml'
+
+
+def note_items():
+    out = []
+    for slug, iso, title, summary in NOTES:
+        d = date.fromisoformat(iso)
+        out.append(f'      <li><a href="./{slug}/"><b>{title}</b></a> <small>({d.day} {d:%b %Y})</small><br>{summary}</li>\n')
+    return ''.join(out)
+
+
+def render_feed():
+    """RSS 2.0. Dates are the notes' publication dates, so the output never depends on the clock."""
+    def when(iso):
+        return format_datetime(datetime.combine(date.fromisoformat(iso), time(), timezone.utc))
+    items = ''
+    for slug, iso, title, summary in sorted(NOTES, key=lambda n: n[1], reverse=True):
+        url = f'https://aviisrgames.com/notes/{slug}/'
+        items += f"""  <item>
+    <title>{esc(htmllib.unescape(title))}</title>
+    <link>{url}</link>
+    <guid isPermaLink="true">{url}</guid>
+    <pubDate>{when(iso)}</pubDate>
+    <description>{esc(htmllib.unescape(summary))}</description>
+  </item>
+"""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Notes from aviisr games</title>
+  <link>https://aviisrgames.com/notes/</link>
+  <description>Devlogs and design notes from aviisr games: how our puzzles are made, checked and designed.</description>
+  <language>en</language>
+  <lastBuildDate>{when(max(n[1] for n in NOTES))}</lastBuildDate>
+  <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml"/>
+{items}</channel>
+</rss>
+"""
+
+
 def render_notes(reg):
     header, footer = studio_header_and_footer(has_lang=False)
     return f'''<!doctype html>
@@ -2854,6 +2933,7 @@ def render_notes(reg):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/notes/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="aviisr games RSS" href="{FEED_URL}">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/pilot-2.css">
 </head>
@@ -2862,6 +2942,7 @@ def render_notes(reg):
 <main id="main" class="col studio" style="max-width:920px;padding-block:32px 48px">
   <h1 style="font-size:clamp(2rem,4.5vw,3.1rem)">Notes from aviisr games</h1>
   <p class="lead" style="margin-bottom:24px">Devlogs and design notes from a small studio.</p>
+  <p style="margin:-16px 0 16px"><a href="/notes/feed.xml" type="application/rss+xml" hreflang="en" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600">RSS</a></p>
 
   <section class="card">
     <h2>About these notes</h2>
@@ -2873,13 +2954,7 @@ def render_notes(reg):
   <section class="card">
     <h2>Notes</h2>
     <ul>
-      <li><a href="./ninely-technique-ladder/"><b>The Ninely technique ladder: how difficulty is graded</b></a> <small>(4 Dec 2026)</small><br>Why Ninely grades a sudoku by the hardest technique it needs, and which technique belongs to which of the five levels, from Easy to Master.</li>
-      <li><a href="./rayvane-light-puzzles/"><b>How RayVane's light puzzles are designed and checked</b></a> <small>(4 Dec 2026)</small><br>How a beam, mirrors and numbered lamps become a level, and how a solver sweeps every aim angle to prove each level can be won.</li>
-      <li><a href="./morning-paper-route-design/"><b>Designing Morning Paper Route: one thumb to steer, one to throw</b></a> <small>(4 Dec 2026)</small><br>The ride-and-throw loop, the controls, the seven days that speed up, and how stars and a looping week keep a short game going.</li>
-      <li><a href="./ninely-daily-puzzle/"><b>How the Ninely daily puzzle is made</b></a> <small>(24 Nov 2026)</small><br>How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</li>
-      <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a> <small>(24 Nov 2026)</small><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
-      <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a> <small>(24 Nov 2026)</small><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
-    </ul>
+{note_items()}    </ul>
   </section>
 
   <section class="card" data-en-only>
@@ -2929,6 +3004,7 @@ def main():
     # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
     outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
     outputs += tier1_localize.targets(renderers, reg)
+    outputs.append(('notes/feed.xml', render_feed()))
     for rel, rendered in outputs:
         path = ROOT / rel
         if check_mode:

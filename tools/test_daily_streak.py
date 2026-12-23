@@ -63,6 +63,9 @@ class StreakLogicTests(unittest.TestCase):
         self.check('blocked', [None, 1, True])
         self.check('quota', 1)
 
+    def test_old_days_are_dropped_and_the_streak_kept(self):
+        self.check('pruned', [[], '2026-12-04', None, 1, '2026-12-04'])
+
     def test_resume_keeps_only_todays_daily(self):
         out = self.results['UTC']
         saved, other_day, other_puzzle = out['resume']
@@ -77,6 +80,10 @@ class StreakLogicTests(unittest.TestCase):
 
 
 class PlayPageWiringTests(unittest.TestCase):
+
+    def test_old_day_is_pruned_on_load_and_at_midnight(self):
+        self.assertIn('currentDateKey = getTodayKey();\n  store.prune(currentDateKey);', PAGE)
+        self.assertIn('store.prune(nowKey);', PAGE)
 
     def test_page_loads_the_store_and_sends_nothing_new(self):
         self.assertIn('<script src="daily-state.js"></script>', PAGE)

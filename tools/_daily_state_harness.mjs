@@ -54,4 +54,13 @@ out.kept = [store.load().day.date, store.load().day.secs, store.load().day.solve
 out.keys = [...mem.data.keys()];
 store.clear();
 out.cleared = [...mem.data.keys()];
+// An old day is dropped on the next visit, today's is left alone, and an idle first visit stores nothing.
+const aged = memory(), agedStore = D.createStore(() => aged);
+agedStore.prune('2026-12-05');
+const untouched = [...aged.data.keys()];
+agedStore.save(day('2026-12-04'));
+agedStore.prune('2026-12-04');
+const today = agedStore.load().day.date;
+agedStore.prune('2026-12-05');
+out.pruned = [untouched, today, agedStore.load().day, agedStore.load().streak.current, agedStore.load().streak.last];
 console.log(JSON.stringify(out));

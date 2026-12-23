@@ -88,6 +88,13 @@
     }
     return {
       load: load,
+      // Drops a saved day from before today; the streak stays. Writes only if there was something to drop.
+      prune: function (today) {
+        var state = load();
+        if (!state.day || dayNumber(state.day.date) >= dayNumber(today)) return;
+        state.day = null;
+        write(state);
+      },
       // Saves the day's progress and, when solved, credits the streak. Returns the state as it now stands.
       save: function (day) {
         var state = load(), old = state.day;

@@ -491,6 +491,7 @@
           }
           if (isUntouched) {
             currentDateKey = nowKey;
+            store.prune(nowKey);
             setupBoard(loadedPackData.days[nowKey], true);
             resumeSaved();
           }
@@ -1013,6 +1014,7 @@
   });
 
   currentDateKey = getTodayKey();
+  store.prune(currentDateKey);
   fetch('daily-pack.json')
     .then(function (res) {
       if (!res.ok) throw new Error('Failed to fetch daily-pack.json: ' + res.status);

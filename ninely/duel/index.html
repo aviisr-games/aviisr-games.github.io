@@ -46,11 +46,16 @@
   .action-btn.aux-btn { background: #1e293b; color: #f8fafc; border: 1px solid #475569; font-size: 0.95rem; }
   .action-btn.aux-btn:hover { background: #334155; opacity: 1; }
 </style>
+<link rel="stylesheet" href="/assets/studiobar.css">
 </head>
 <body data-game="ninely">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-dark.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="/ninely/"><img src="/assets/icons/ninely.webp" alt="" width="32" height="32"><span>Ninely</span></a>
+  <nav class="lang" aria-label="Main"><a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../../" data-i18n="navAll">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
 
 <div class="duel-container">
   <div class="duel-badge" data-i18n="badge">Ninely Friend Challenge</div>
@@ -103,7 +108,7 @@
 </div>
 
 <footer>
-  <a href="../">Ninely Hub</a> · <a href="../strategy/">Strategy</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com">Support</a>
+  <a href="../" data-i18n="footHub">Ninely Hub</a> · <a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../privacy.html" data-i18n="footPrivacy">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="footSupport">Support</a>
 </footer>
 </main>
 
@@ -125,6 +130,7 @@
       duelNote: "Open this challenge in the Ninely app to play your friend's exact board against their time. No app yet? Install it, then open this link again.",
       browserPractice: "Browser practice board (same difficulty, not your friend's board):",
       copyLink: "🔗 Copy Challenge Link",
+      skip: "Skip to content", navStrategy: "Strategy", navAll: "All Games", footHub: "Ninely Hub", footPrivacy: "Privacy", footSupport: "Support",
       copiedLink: "✓ Link Copied!",
       boardInfo: "{diff} board",
       friendTime: "Your friend's time on their board (in the app): {time}",
@@ -144,6 +150,7 @@
       duelNote: "פתחו את האתגר באפליקציית Ninely כדי לשחק בדיוק בלוח של החבר מול הזמן שלו. אין לכם את האפליקציה? התקינו אותה ופתחו את הקישור שוב.",
       browserPractice: "לוח תרגול בדפדפן (באותה רמת קושי, לא הלוח של החבר):",
       copyLink: "🔗 העתקת קישור לאתגר",
+      skip: "דילוג לתוכן", navStrategy: "אסטרטגיה", navAll: "כל המשחקים", footHub: "דף הבית של Ninely", footPrivacy: "פרטיות", footSupport: "תמיכה",
       copiedLink: "✓ הקישור הועתק!",
       boardInfo: "רמה: {diff}",
       friendTime: "הזמן של החבר בלוח שלו (באפליקציה): {time}",
@@ -163,6 +170,7 @@
       duelNote: "افتح هذا التحدي في تطبيق Ninely لتلعب لوح صديقك نفسه أمام وقته. ليس لديك التطبيق؟ ثبّته ثم افتح هذا الرابط مرة أخرى.",
       browserPractice: "لوح تدريب في المتصفح (بمستوى الصعوبة نفسه، وليس لوح صديقك):",
       copyLink: "🔗 نسخ رابط التحدي",
+      skip: "تخطَّ إلى المحتوى", navStrategy: "الاستراتيجيات", navAll: "كل الألعاب", footHub: "صفحة Ninely", footPrivacy: "الخصوصية", footSupport: "الدعم",
       copiedLink: "✓ تم نسخ الرابط!",
       boardInfo: "لوح بمستوى {diff}",
       friendTime: "وقت صديقك على لوحه (في التطبيق): {time}",

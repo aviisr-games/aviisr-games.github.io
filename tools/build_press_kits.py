@@ -80,7 +80,16 @@ PURCHASES = {
 }
 
 
+# Where the hub copy no longer matches the live listings, the press text says it this way.
+DESCRIPTIONS = {
+    'paper-route': 'Deliver before sunrise. Ride your morning route: steer with one thumb, throw with the other and '
+                   'deliver before sunrise. A bike arcade game with no forced ads during rides.',
+}
+
+
 def description(g):
+    if g['id'] in DESCRIPTIONS:
+        return DESCRIPTIONS[g['id']]
     c = g['copy']['en']
     return f"{c['headline']} {c['lead']}"
 

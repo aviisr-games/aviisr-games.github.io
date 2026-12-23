@@ -66,10 +66,12 @@
 
   <section class="card">
     <h2>写信给我们</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <button type="button" data-copy="aviisr@aviisrgames.com" style="min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer" hidden>复制地址</button>
-      <span role="status" style="display:block;min-height:1.5em"></span>
-      <span data-copy-done hidden>已复制</span><span data-copy-fail hidden>无法复制。地址已选中，请直接复制。</span></p>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done hidden>已复制</span><span data-copy-fail hidden>无法复制。地址已选中，请直接复制。</span>
+    </div>
     <p>请提供应用名称、设备型号、系统版本与发生情况，我们会以电子邮件回复。</p>
     <p>购买通过 Google Play 或 App Store 完成。若要恢复购买，请在应用设置中使用 Restore purchases。</p>
   </section>

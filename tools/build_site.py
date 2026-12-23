@@ -2764,10 +2764,12 @@ def render_support(reg):
 
   <section class="card">
     <h2 data-i18n="writeH">Write to us</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <button type="button" data-copy="aviisr@aviisrgames.com" data-i18n="copy_btn" style="{COPY_STYLE}" hidden>Copy address</button>
-      <span role="status" style="display:block;min-height:1.5em"></span>
-      <span data-copy-done data-i18n="copy_done" hidden>Copied</span><span data-copy-fail data-i18n="copy_fail" hidden>Could not copy. The address is selected, copy it from there.</span></p>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done data-i18n="copy_done" hidden>Copied</span><span data-copy-fail data-i18n="copy_fail" hidden>Could not copy. The address is selected, copy it from there.</span>
+    </div>
     <p data-i18n="write1">{esc(translations["en"]["write1"])}</p>
     <p data-i18n="write2">{esc(translations["en"]["write2"])}</p>
   </section>

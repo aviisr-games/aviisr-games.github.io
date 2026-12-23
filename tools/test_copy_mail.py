@@ -27,7 +27,7 @@ class CopyAddress(unittest.TestCase):
                 text = read(rel)
                 count = 2 if rel == 'middle-east-2030/support/index.html' else 1
                 self.assertEqual(len(BUTTON.findall(text)), count)
-                self.assertRegex(text, r'<p class="mail"><a href="mailto:aviisr@aviisrgames\.com[^"]*">')
+                self.assertRegex(text, r'<p class="mail"><a href="mailto:aviisr@aviisrgames\.com[^"]*">(?:<bdi>)?[^<]+(?:</bdi>)?</a></p>')
                 self.assertEqual(text.count('src="/assets/copy-mail.js"'), 1)
                 self.assertIn('min-height:44px', text)
 

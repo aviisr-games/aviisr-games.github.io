@@ -39,8 +39,8 @@ APPS = {
 # package -> {exact live Google Play title: why the site still uses another name}. Any other title still fails.
 ACCEPTED_PLAY_TITLES = {
     'com.aviisrgames.beamwise': {
-        'RayVane: Laser & Mirror Puzzle': 'Google Play was renamed first (seen 2026-12-21); the App Store and the site '
-                                          'still say Light Puzzle. Remove this when the site takes the new name.',
+        'RayVane: Laser & Mirror Puzzle': 'The owner chose the App Store name, Light Puzzle (2026-12-24); the Google '
+                                          'Play page may show the old one until the rename is live. Remove this then.',
     },
 }
 

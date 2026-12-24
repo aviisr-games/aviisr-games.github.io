@@ -52,3 +52,8 @@ Kotlin for Google Play), and for every session, agent and outside tool that work
 per store when that version is ready. Swift does not wait for Kotlin, or the other way round. Rule 3 is for features.
 A fix for a crash, lost purchase, lost progress or privacy problem that exists on one platform only may be proposed for
 that store alone; the owner decides.
+
+## Simulators live on the DevSSD (owner rule 2026-12-24)
+Every iOS simulator and Android emulator, for every app, session and tool, is created and run on `/Volumes/DevSSD`, never on the
+internal disk. Before starting one, check that `readlink ~/Library/Developer/CoreSimulator/Devices` points to the DevSSD. If the
+DevSSD is not mounted, do not start a simulator: tell the owner. Shut it down when the check is finished.

@@ -18,6 +18,48 @@
   ],
   "studioAssets": [
     {
+      "path": "assets/og/note-baylight-dock-solver.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "89a7807277dcd0ced9be7887c4d6b51f6df97b351612bd4e84d47a739dac5c00"
+    },
+    {
+      "path": "assets/og/note-middle-east-2030-design.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "06d75458c062787ce95a8e13a8142eb07346dfe0527ccbcf1364fcd96af6dd5c"
+    },
+    {
+      "path": "assets/og/note-morning-paper-route-design.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "ef08daec83b5699b378e81d3aa8814c5112c7917b6b7b342d8c633546bc30ab9"
+    },
+    {
+      "path": "assets/og/note-ninely-daily-puzzle.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "e16e9f96de6374279545c9789e9b9674c100e6642aee3a412de6e5c79102ebf1"
+    },
+    {
+      "path": "assets/og/note-ninely-technique-ladder.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "068f720f5a34b1167f4b28c50021deea4b523884f232d203981b5b83dc62f0c9"
+    },
+    {
+      "path": "assets/og/note-rayvane-light-puzzles.jpg",
+      "kind": "og",
+      "sourceType": "site",
+      "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
+      "sha256": "5045acb2286e05ed0250ad7f785afd5819e1c4cadbce7682edbbc9cb3fc4e4f9"
+    },
+    {
       "path": "assets/og/studio.jpg",
       "kind": "og",
       "sourceType": "site",
@@ -537,9 +579,9 @@
             "height": 960,
             "origin": "Website gameplay capture (baylight-1)",
             "alt": {
-              "en": "Bay 4: stack three matching parcels to fill a truck",
-              "he": "רציף 4: ערמו שלושה משלוחים תואמים למילוי המשאית",
-              "ar": "الرصيف 4: كدّس ثلاثة طرود متطابقة لملء الشاحنة"
+              "en": "Bay 14: match the colors and ship the truck",
+              "he": "רציף 14: התאימו צבעים ושלחו את המשאית",
+              "ar": "الرصيف 14: طابق الألوان وأرسل الشاحنة"
             }
           },
           {
@@ -579,7 +621,7 @@
           "kind": "og",
           "sourceType": "site",
           "source": "Site-authored share image (1200x630); no store master",
-          "sha256": "e23436f8208aa1e5f2d3d04130051cd216af16523273a05065abacaf27963c1a"
+          "sha256": "ab957d1ac8b22861574182ef32720cdf0de277670f99d781006deffca9852573"
         },
         {
           "path": "assets/screens/baylight-1.webp",
@@ -690,24 +732,24 @@
         "en": {
           "tag": "Sorting puzzle",
           "shortCategory": "Sorting puzzle",
-          "headline": "Stack three. Ship the truck.",
-          "lead": "Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.",
+          "headline": "Match colors. Ship the truck.",
+          "lead": "Tap a bay, match the colors, ship the truck. A one-thumb sorting puzzle in short rounds.",
           "ctaBrowser": "Load a dock in your browser",
           "storeStatus": "Google Play & App Store"
         },
         "he": {
           "tag": "פאזל מיון",
           "shortCategory": "משחק מיון",
-          "headline": "ערמו שלושה. שלחו את המשאית.",
-          "lead": "הקישו על רציף, ערמו שלושה זהים ושלחו את המשאית. פאזל מיון באגודל אחת בסבבים קצרים.",
+          "headline": "התאימו צבעים. שלחו את המשאית.",
+          "lead": "הקישו על רציף, התאימו צבעים ושלחו את המשאית. פאזל מיון באגודל אחת בסבבים קצרים.",
           "ctaBrowser": "לנסות רציף בדפדפן",
           "storeStatus": "Google Play ו-App Store"
         },
         "ar": {
           "tag": "لغز فرز",
           "shortCategory": "لغز فرز",
-          "headline": "كدّس ثلاثة. أرسل الشاحنة.",
-          "lead": "انقر على رصيف، كدّس ثلاثة متطابقة وأرسل الشاحنة. لغز فرز بإبهام واحد في جولات قصيرة.",
+          "headline": "طابق الألوان. أرسل الشاحنة.",
+          "lead": "انقر على رصيف، طابق الألوان وأرسل الشاحنة. لغز فرز بإبهام واحد في جولات قصيرة.",
           "ctaBrowser": "جرّب رصيفاً في المتصفح",
           "storeStatus": "Google Play و App Store"
         }
@@ -930,14 +972,10 @@
       "posterLetter": "Aa",
       "languages": ["he", "en"],
       "assets": {
-        "icon": "mila/assets/icon-apple-il.jpg",
-        "iconWidth": 512,
-        "iconHeight": 512,
+        "icon": "mila/assets/icon-apple-il-128.webp",
+        "iconWidth": 128,
+        "iconHeight": 128,
         "iconOrigin": "Apple App Store Israel (id6827490842) — owner-approved reading-children artwork",
-        "iconGapNote": {
-          "he": "האיור המוצג הוא האיור שאושר בחנות Apple בישראל (id6827490842). ב-Google Play מופיע כיום איור סגול עם כתר — הפער פתוח ליישור מול חנות Google Play.",
-          "en": "Icon source: approved artwork published on Apple App Store Israel (id6827490842). Google Play (com.aviisr.mila) currently shows a purple crowned character; store creative alignment is tracked on the release checklist."
-        },
         "screenshots": [
           {
             "src": "mila/assets/screen-story.webp",
@@ -1117,8 +1155,23 @@
     },
     {
       "id": "rayvane",
-      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Light Puzzle", "acceptedTitles": [{"title": "RayVane: Licht-Puzzle", "reason": "The German App Store storefront shows the localized title; the brand is RayVane."}]},
-      "storeTitle": "RayVane: Light Puzzle",
+      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Laser & Mirror Puzzle", "acceptedTitles": [{"title": "RayVane: Licht-Puzzle", "reason": "The German App Store storefront shows the localized title; the brand is RayVane."}]},
+      "storeTitle": "RayVane: Laser & Mirror Puzzle",
+      "localizedStoreTitles": {
+        "he": "RayVane: פאזל לייזר ומראות",
+        "ar": "RayVane: لغز الضوء",
+        "de": "RayVane: Licht-Puzzle",
+        "es": "RayVane: Puzle de Luz",
+        "fr": "RayVane: Puzzle Lumière",
+        "it": "RayVane: Puzzle di Luce",
+        "nl": "RayVane: Lichtpuzzel",
+        "pt-br": "RayVane: Puzzle de Luz",
+        "tr": "RayVane: Işık Bulmacası",
+        "ru": "RayVane: Головоломка света",
+        "ja": "RayVane: 光のパズル",
+        "ko": "RayVane: 빛 퍼즐",
+        "zh-tw": "RayVane: 光影解謎"
+      },
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",
       "promote": true,

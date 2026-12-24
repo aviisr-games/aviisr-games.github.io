@@ -10,9 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/ninely/duel/">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/ninely.jpg">
-<meta property="og:description" content="A friend challenged you to a Ninely Sudoku board. Beat their time in your browser or in the app!">
+<meta property="og:description" content="A friend sent you a Ninely Sudoku challenge. Play their exact board in the app, or try a practice board of the same difficulty here.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A friend challenged you to a Ninely Sudoku board. Beat their time in your browser or in the app!">
+<meta name="description" content="A friend sent you a Ninely Sudoku challenge. Play their exact board in the app, or try a practice board of the same difficulty here.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
 <meta name="apple-itunes-app" content="app-id=6824055538, app-argument=https://aviisrgames.com/ninely/duel/">
@@ -39,39 +39,45 @@
   .action-btn:hover { opacity: 0.9; }
   .hint-box { background: rgba(15, 23, 42, 0.7); border: 1px solid #38bdf8; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.95rem; text-align: left; display: none; }
   [dir="rtl"] .hint-box { text-align: right; }
-  .store-links { margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .store-btn { display: inline-block; background: #000; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: bold; text-decoration: none; border: 1px solid #334155; }
   .store-btn:hover { background: #1e293b; text-decoration: none; }
-  .appstore-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 8px; background: #000; border: 1px solid #64748b; color: #fff; text-decoration: none; font: 700 0.95rem/1.2 sans-serif; box-sizing: border-box; }
-  .appstore-badge:hover { background: #1e293b; text-decoration: none; }
   .duel-callout { background: rgba(2, 132, 199, 0.15); border: 1px solid rgba(2, 132, 199, 0.35); border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.92rem; line-height: 1.5; color: #bae6fd; }
   .duel-actions { margin-top: 10px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; align-items: center; }
   .action-btn.aux-btn { background: #1e293b; color: #f8fafc; border: 1px solid #475569; font-size: 0.95rem; }
   .action-btn.aux-btn:hover { background: #334155; opacity: 1; }
 </style>
+<link rel="stylesheet" href="/assets/studiobar.css">
 </head>
 <body data-game="ninely">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-dark.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="/ninely/"><img src="/assets/icons/ninely.webp" alt="" width="32" height="32"><span>Ninely</span></a>
+  <nav class="lang" aria-label="Main"><a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../../" data-i18n="navAll">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
 
 <div class="duel-container">
   <div class="duel-badge" data-i18n="badge">Ninely Friend Challenge</div>
   <h1 data-i18n="title">Ninely Sudoku Duel</h1>
-  <p class="sub" data-i18n="sub">A friend challenged you to beat their Sudoku time. Play right here or launch the app!</p>
+  <p class="sub" data-i18n="sub">A friend sent you a Ninely challenge. In the app you get their exact board; here in the browser you get a practice board of the same difficulty.</p>
   
   <p id="info" style="font-weight: bold; color: var(--gold);"></p>
   
   <div class="duel-callout">
-    <span data-i18n="duelNote">This challenge link was shared from the Ninely mobile game. Tap below to launch Ninely on your phone with the exact challenge seed and target time:</span>
+    <span data-i18n="duelNote">Open this challenge in the Ninely app to play your friend's exact board against their time. No app yet? Install it, then open this link again.</span>
     <div class="duel-actions">
       <a id="open" class="store-btn" style="background: #0369a1; border-color: #38bdf8;" href="#">⚡ <span data-i18n="openApp">Open Challenge in Ninely App</span></a>
       <button type="button" id="btn-copy-duel-link" class="action-btn aux-btn" data-i18n="copyLink">🔗 Copy Challenge Link</button>
     </div>
+    <div class="stores" data-slot="hero" style="justify-content:center">
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538?pt=129578315&amp;ct=ninely-duel&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=duel&amp;utm_campaign=ninely-duel" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="170" height="66"></a>
+    </div>
   </div>
 
   <div class="card" style="padding: 16px;">
-    <div style="font-size: 0.95rem; color: var(--dim); margin-bottom: 8px;" data-i18n="browserPractice">Browser Practice Board (Verified Unique Solution · Matching Difficulty):</div>
+    <div style="font-size: 0.95rem; color: var(--dim); margin-bottom: 8px;" data-i18n="browserPractice">Browser practice board (same difficulty, not your friend's board):</div>
     <div class="timer-box">⏱️ <span id="game-timer">00:00</span></div>
     <div id="board" class="sudoku-board"></div>
     
@@ -95,18 +101,14 @@
 
     <div id="hint-box" class="hint-box"></div>
     <div id="win-box" style="display: none; margin-top: 14px; padding: 14px; background: rgba(242, 201, 76, 0.14); border: 1px solid #F2C94C; color: #fff; border-radius: 8px; font-weight: bold;">
-      🎉 <span data-i18n="won">Board Cleared!</span> <span id="win-time"></span>
+      🎉 <span data-i18n="won">Board Cleared!</span> <span id="win-time" style="display:block; font-weight:normal;"></span>
     </div>
   </div>
 
-  <div class="store-links">
-    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=duel&amp;utm_campaign=ninely-duel" target="_blank" rel="noopener noreferrer">Google Play</a>
-    <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
-  </div>
 </div>
 
 <footer>
-  <a href="../">Ninely Hub</a> · <a href="../strategy/">Strategy</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com">Support</a>
+  <a href="../" data-i18n="footHub">Ninely Hub</a> · <a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../privacy.html" data-i18n="footPrivacy">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="footSupport">Support</a>
 </footer>
 </main>
 
@@ -119,52 +121,64 @@
     en: {
       badge: "Ninely Friend Challenge",
       title: "Ninely Sudoku Duel",
-      sub: "A friend challenged you to beat their Sudoku time. Play right here or launch the app!",
+      sub: "A friend sent you a Ninely challenge. In the app you get their exact board; here in the browser you get a practice board of the same difficulty.",
       openApp: "Open Challenge in Ninely App",
       smartHint: "Smart Hint",
       restart: "↺ Restart",
       erase: "⌫",
       won: "Board Cleared!",
-      duelNote: "This challenge was created in the Ninely mobile game. Tap below to launch the app with the exact challenge seed and timer:",
-      browserPractice: "Browser Practice Board (Verified Unique Solution · Matching Difficulty):",
+      duelNote: "Open this challenge in the Ninely app to play your friend's exact board against their time. No app yet? Install it, then open this link again.",
+      browserPractice: "Browser practice board (same difficulty, not your friend's board):",
       copyLink: "🔗 Copy Challenge Link",
-      copiedLink: "✓ Link Copied!"
+      skip: "Skip to content", navStrategy: "Strategy", navAll: "All Games", footHub: "Ninely Hub", footPrivacy: "Privacy", footSupport: "Support",
+      copiedLink: "✓ Link Copied!",
+      boardInfo: "{diff} board",
+      friendTime: "Your friend's time on their board (in the app): {time}",
+      diffs: ["Easy", "Medium", "Hard", "Expert", "Master"],
+      winResult: "Practice board solved in {time}. To race your friend, play their exact board in the app.",
+      hintText: "Smart Hint: Row {row}, Column {col} is {val}. The Ninely app highlights candidates step by step."
     },
     he: {
       badge: "אתגר חברים Ninely",
       title: "דו-קרב סודוקו ב-Ninely",
-      sub: "חבר אתגר אותך לנצח את הזמן שלו! פתחו באפליקציה או שחקו כאן בדפדפן:",
+      sub: "חבר שלח לכם אתגר Ninely. באפליקציה תקבלו בדיוק את הלוח שלו; כאן בדפדפן תקבלו לוח תרגול באותה רמת קושי.",
       openApp: "פתיחת האתגר באפליקציית Ninely",
       smartHint: "רמז חכם",
       restart: "↺ התחלה מחדש",
       erase: "⌫ מחק",
       won: "הלוח הושלם בהצלחה!",
-      duelNote: "האתגר נוצר במשחק Ninely למובייל. לחצו כאן כדי לפתוח את האתגר עם הלוח והזמן המדויק באפליקציה:",
-      browserPractice: "לוח תרגול בדפדפן (פתרון יחיד מאומת ברמת הקושי שנבחרה):",
+      duelNote: "פתחו את האתגר באפליקציית Ninely כדי לשחק בדיוק בלוח של החבר מול הזמן שלו. אין לכם את האפליקציה? התקינו אותה ופתחו את הקישור שוב.",
+      browserPractice: "לוח תרגול בדפדפן (באותה רמת קושי, לא הלוח של החבר):",
       copyLink: "🔗 העתקת קישור לאתגר",
-      copiedLink: "✓ הקישור הועתק!"
+      skip: "דילוג לתוכן", navStrategy: "אסטרטגיה", navAll: "כל המשחקים", footHub: "דף הבית של Ninely", footPrivacy: "פרטיות", footSupport: "תמיכה",
+      copiedLink: "✓ הקישור הועתק!",
+      boardInfo: "רמה: {diff}",
+      friendTime: "הזמן של החבר בלוח שלו (באפליקציה): {time}",
+      diffs: ["קל", "בינוני", "קשה", "מומחה", "מאסטר"],
+      winResult: "לוח התרגול נפתר בתוך {time}. כדי להתחרות בחבר, שחקו בלוח שלו באפליקציה.",
+      hintText: "רמז חכם: בשורה {row}, בעמודה {col}, הספרה היא {val}. באפליקציית Ninely המועמדים מודגשים שלב אחר שלב."
     },
     ar: {
       badge: "تحدي الأصدقاء Ninely",
       title: "تحدي سودوكو في Ninely",
-      sub: "صديقك يتحداك في لوح سودوكو! افتح التطبيق أو العب في المتصفح:",
+      sub: "أرسل لك صديق تحديًا في Ninely. في التطبيق تحصل على لوحه نفسه، وهنا في المتصفح تحصل على لوح تدريب بمستوى الصعوبة نفسه.",
       openApp: "فتح التحدي في تطبيق Ninely",
       smartHint: "تلميح ذكي",
       restart: "↺ إعادة البدء",
       erase: "⌫ مسح",
       won: "تم حل اللوح بنجاح!",
-      duelNote: "تمت مشاركة هذا التحدي من تطبيق Ninely. اضغط لفتح اللعبة باللوح والوقت المحددين:",
-      browserPractice: "لوح تدريب في المتصفح (حل وحيد موثق بنفس مستوى الصعوبة):",
+      duelNote: "افتح هذا التحدي في تطبيق Ninely لتلعب لوح صديقك نفسه أمام وقته. ليس لديك التطبيق؟ ثبّته ثم افتح هذا الرابط مرة أخرى.",
+      browserPractice: "لوح تدريب في المتصفح (بمستوى الصعوبة نفسه، وليس لوح صديقك):",
       copyLink: "🔗 نسخ رابط التحدي",
-      copiedLink: "✓ تم نسخ الرابط!"
+      skip: "تخطَّ إلى المحتوى", navStrategy: "الاستراتيجيات", navAll: "كل الألعاب", footHub: "صفحة Ninely", footPrivacy: "الخصوصية", footSupport: "الدعم",
+      copiedLink: "✓ تم نسخ الرابط!",
+      boardInfo: "لوح بمستوى {diff}",
+      friendTime: "وقت صديقك على لوحه (في التطبيق): {time}",
+      diffs: ["سهل", "متوسط", "صعب", "خبير", "محترف"],
+      winResult: "حللت لوح التدريب خلال {time}. لمنافسة صديقك، العب لوحه نفسه في التطبيق.",
+      hintText: "تلميح ذكي: في الصف {row}، العمود {col}، الرقم هو {val}. يبرز تطبيق Ninely المرشحين خطوة بخطوة."
     }
   };
-
-  AviisrI18n.init({
-    supported: ['en', 'he', 'ar'],
-    translations: translations,
-    defaultLang: 'en'
-  });
 
   var q = new URLSearchParams(window.location.search);
   var s = q.get('s') || '20261108';
@@ -173,13 +187,34 @@
 
   if (!/^\d{1,10}$/.test(s)) s = '20261108';
   if (!/^[0-4]$/.test(d)) d = '1';
-  if (!/^\d{1,6}$/.test(t)) t = '180';
+  // A friend's time is shown only when the link carries one; the default is for the app link only.
+  var hasFriendTime = /^\d{1,6}$/.test(q.get('t') || '');
+  if (!hasFriendTime) t = '180';
 
-  var diffNames = ['Easy', 'Medium', 'Hard', 'Expert', 'Master'];
   var targetSecs = parseInt(t, 10);
-  var tMin = Math.floor(targetSecs / 60), tSec = targetSecs % 60;
   var infoEl = document.getElementById('info');
-  infoEl.textContent = diffNames[+d] + ' Board · Time to beat: ' + tMin + ':' + (tSec < 10 ? '0' : '') + tSec;
+  var solvedSecs = null;
+  var lastHint = null;
+
+  function clock(secs) {
+    var m = Math.floor(secs / 60), rest = secs % 60;
+    return m + ':' + (rest < 10 ? '0' : '') + rest;
+  }
+  function fill(text, values) {
+    return text.replace(/\{(\w+)\}/g, function (all, key) { return values[key]; });
+  }
+  // Lines built in script; re-rendered on every language change. No line compares against the friend:
+  // the board here is not the friend's board.
+  function renderText() {
+    var dict = getDict();
+    var line = fill(dict.boardInfo, { diff: dict.diffs[+d] });
+    if (hasFriendTime) line += ' · ' + fill(dict.friendTime, { time: '\u2066' + clock(targetSecs) + '\u2069' });
+    infoEl.textContent = line;
+    if (solvedSecs !== null) {
+      document.getElementById('win-time').textContent = fill(dict.winResult, { time: '\u2066' + clock(solvedSecs) + '\u2069' });
+    }
+    if (lastHint) document.getElementById('hint-box').textContent = fill(dict.hintText, lastHint);
+  }
 
   var appUrl = 'ninely://duel?s=' + encodeURIComponent(s) + '&d=' + encodeURIComponent(d) + '&t=' + encodeURIComponent(t);
   var openBtn = document.getElementById('open');
@@ -195,6 +230,14 @@
     var lang = document.documentElement.getAttribute('lang') || 'en';
     return translations[lang] || translations.en;
   }
+
+  AviisrI18n.init({
+    supported: ['en', 'he', 'ar'],
+    translations: translations,
+    defaultLang: 'en',
+    onLanguageChange: renderText
+  });
+  renderText();
 
   var copyBtn = document.getElementById('btn-copy-duel-link');
   if (copyBtn) {
@@ -425,12 +468,8 @@
 
     clearInterval(timerInterval);
     var winBox = document.getElementById('win-box');
-    var winTime = document.getElementById('win-time');
-    var m = Math.floor(secondsElapsed / 60), s = secondsElapsed % 60;
-    var timeStr = m + 'm ' + s + 's';
-    if (winTime) {
-      winTime.textContent = timeStr + (secondsElapsed <= targetSecs ? ' — ⚡ You beat your friend\'s time!' : ' — Solved!');
-    }
+    solvedSecs = secondsElapsed;
+    renderText();
     if (winBox) winBox.style.display = 'block';
   }
 
@@ -448,7 +487,8 @@
         }
         updateConflicts();
         hintBox.style.display = 'block';
-        hintBox.textContent = 'Smart Hint: Row ' + row + ', Column ' + col + ' is ' + correctVal + '. Open the full Ninely app for step-by-step candidate highlights!';
+        lastHint = { row: row, col: col, val: correctVal };
+        renderText();
         checkWin();
         return;
       }
@@ -457,6 +497,8 @@
 
   document.getElementById('restart-btn').addEventListener('click', function () {
     currentBoard = puzzle.slice();
+    solvedSecs = null;
+    lastHint = null;
     renderBoard();
     var hintBox = document.getElementById('hint-box');
     if (hintBox) hintBox.style.display = 'none';
@@ -467,6 +509,7 @@
   renderBoard();
 })();
 </script>
+<script src="/assets/play-badge.js"></script>
 <script src="/assets/count.js" defer></script>
 </body>
 </html>

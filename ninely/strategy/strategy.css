@@ -17,7 +17,17 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 .strategy-layout {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
+}
+
+/* Flex margins do not collapse: the layout gap is the only space between its children. */
+.strategy-layout > :not(footer) { margin-block: 0; }
+
+/* One type scale for the hub, the guides and the daily puzzle page. */
+.strategy-layout h1, .guide-main h1, .play-container h1 {
+  font-size: clamp(1.65rem, 6.4vw, 2.2rem);
+  line-height: 1.25;
+  margin: 0 0 8px;
 }
 
 .guide-main {
@@ -150,6 +160,7 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 /* Step controls */
 .step-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 12px;
@@ -165,6 +176,11 @@ a, li, code, td, th { overflow-wrap: anywhere; }
   font-weight: bold;
   cursor: pointer;
   transition: background 0.15s;
+  /* Labels never break into single letters; 44px touch target. */
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .step-btn:hover:not(:disabled) {
@@ -180,6 +196,17 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 .step-indicator {
   font-size: 0.9rem;
   color: var(--dim);
+}
+
+/* Phones: the step text takes its own row above the two buttons. */
+@media (max-width: 600px) {
+  .step-indicator { order: -1; flex-basis: 100%; }
+}
+
+/* In-text links are underlined, not told apart by colour alone. Buttons are excluded. */
+.guide-main a:not(.cta-btn):not(.store-link),
+.practice-cta p a {
+  text-decoration: underline;
 }
 
 /* Callout Box */
@@ -257,3 +284,6 @@ a, li, code, td, th { overflow-wrap: anywhere; }
 .practice-details summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: #C9D2F5; }
 .practice-details pre { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; overflow-x: auto; }
 .practice-details summary + p, .practice-details summary + ol { margin-top: 0; }
+
+/* Text cards on the hub and the daily puzzle page underline their links, like the guides. */
+.guide-section p a, .guide-section li a { text-decoration: underline; }

@@ -18,7 +18,15 @@ HUBS = {
     'ninely/index.html': 'Ninely: Sudoku & Logic Puzzle',
     'baylight/index.html': 'Baylight: Parcel Sort Puzzle',
     'paper-route/index.html': 'Morning Paper Route: Bike Game',
-    'rayvane/index.html': 'RayVane: Light Puzzle',
+    'rayvane/index.html': 'RayVane: Laser & Mirror Puzzle',
+}
+# RayVane's store name per language (owner, 2026-12-24). Languages without a store listing keep the English one.
+RAYVANE_NAMES = {
+    'en': 'RayVane: Laser & Mirror Puzzle', 'he': 'RayVane: פאזל לייזר ומראות', 'ar': 'RayVane: لغز الضوء',
+    'de': 'RayVane: Licht-Puzzle', 'es': 'RayVane: Puzle de Luz', 'fr': 'RayVane: Puzzle Lumière',
+    'it': 'RayVane: Puzzle di Luce', 'nl': 'RayVane: Lichtpuzzel', 'pt-br': 'RayVane: Puzzle de Luz',
+    'tr': 'RayVane: Işık Bulmacası', 'ru': 'RayVane: Головоломка света', 'ja': 'RayVane: 光のパズル',
+    'ko': 'RayVane: 빛 퍼즐', 'zh-tw': 'RayVane: 光影解謎',
 }
 ENGLISH_BODY_SENTINELS = [
     'Small mobile games, made with care',
@@ -32,6 +40,26 @@ ENGLISH_BODY_SENTINELS = [
 
 class AllLanguagesTests(unittest.TestCase):
 
+    def test_rayvane_is_named_as_in_the_store_of_each_language(self):
+        reg = build_site.load_registry()
+        for lang in ('en',) + T.LANGS:
+            prefix = '' if lang == 'en' else lang + '/'
+            name = RAYVANE_NAMES.get(lang, RAYVANE_NAMES['en'])
+            pages = [prefix + 'index.html', prefix + 'support/index.html']
+            if lang in T.langs_for('rayvane/index.html', reg):
+                pages.append(prefix + 'rayvane/index.html')
+            for rel in pages:
+                raw = (ROOT / rel).read_text(encoding='utf-8')
+                text = htmllib.unescape(re.sub(r'</?bdi>', '', raw))
+                self.assertIn(name, text, rel)
+                self.assertNotIn('RayVane: Light Puzzle', text, rel)
+                if name != RAYVANE_NAMES['en']:
+                    self.assertNotIn(RAYVANE_NAMES['en'], text, rel)
+                if rel.endswith('rayvane/index.html'):
+                    self.assertIn(f'<meta property="og:title" content="{htmllib.escape(name)}">', raw, rel)
+                    self.assertIn(f'"name": "{name}"', raw, rel)
+                    self.assertTrue(T.english_meta(raw)['title'].startswith(name), rel)
+
     def test_expected_pages_exist_and_unsupported_hubs_do_not(self):
         reg = build_site.load_registry()
         for rel in T.TIER1:
@@ -44,8 +72,8 @@ class AllLanguagesTests(unittest.TestCase):
                     self.assertFalse(p.exists(), f'Unsupported hub should not exist: {lang}/{rel}')
 
     def test_hub_store_line_matches_the_game(self):
-        """Each localized hub states that game's own platforms and verifiedOn date (games.json),
-        never another game's."""
+        """Each localized hub states that game's own platforms, never another game's. The verification date
+        (games.json) stays as a data attribute and is not shown."""
         reg = build_site.load_registry()
         games = {g['id']: g for g in reg['games']}
         for rel in HUBS:
@@ -55,10 +83,11 @@ class AllLanguagesTests(unittest.TestCase):
                 if lang in ('en', 'he', 'ar'):
                     continue
                 page = (ROOT / lang / rel).read_text(encoding='utf-8')
-                m = re.search(r'<p class="note">([^<]*Google Play[^<]*)</p>', page)
+                m = re.search(r'<p class="note" data-verified="([^"]*)">([^<]*Google Play[^<]*)</p>', page)
                 self.assertIsNotNone(m, f'{lang}/{rel}: store line')
-                line = htmllib.unescape(m.group(1))
-                self.assertIn(game['verifiedOn'], line, f'{lang}/{rel}: {line}')
+                line = htmllib.unescape(m.group(2))
+                self.assertEqual(m.group(1), game['verifiedOn'], f'{lang}/{rel}')
+                self.assertNotRegex(line, r'\d{4}', f'{lang}/{rel}: visible date: {line}')
                 self.assertEqual('App Store' in line, on_app_store, f'{lang}/{rel}: {line}')
 
     def test_translated_text_is_not_marked_english(self):

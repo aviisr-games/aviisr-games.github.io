@@ -33,8 +33,18 @@ APPS = {
     'com.aviisrgames.middleeast2030': ('Middle East 2030: Politics Sim', 'middle-east-2030/index.html'),
     'com.aviisrgames.baylight': ('Baylight: Parcel Sort Puzzle', 'baylight/index.html'),
     'com.aviisr.paperroute': ('Morning Paper Route: Bike Game', 'paper-route/index.html'),
-    'com.aviisrgames.beamwise': ('RayVane: Light Puzzle', 'rayvane/index.html'),
+    'com.aviisrgames.beamwise': ('RayVane: Laser & Mirror Puzzle', 'rayvane/index.html'),
 }
+
+# package -> {exact live Google Play title: why the site still uses another name}. Any other title still fails.
+ACCEPTED_PLAY_TITLES = {}
+
+
+def play_problem(pkg, title, name):
+    """A drift message, or None when the live title is the site's name or an accepted one."""
+    if title == name or title in ACCEPTED_PLAY_TITLES.get(pkg, {}):
+        return None
+    return f'Google Play {pkg} is now "{title}"; the site says "{name}"'
 
 
 def site_problems():
@@ -136,10 +146,10 @@ def main():
             title, err = play_title(pkg)
             if err:
                 problems.append(f'Google Play {pkg}: {err}')
-            elif title != name:
-                problems.append(f'Google Play {pkg} is now "{title}"; the site says "{name}"')
+            elif play_problem(pkg, title, name):
+                problems.append(play_problem(pkg, title, name))
             else:
-                print(f'play  {pkg}: "{title}" matches')
+                print(f'play  {pkg}: "{title}" ' + ('matches' if title == name else f'accepted; the site says "{name}"'))
     if '--offline' not in sys.argv:
         for game_id, entry in apple_entries():
             lookups = {}

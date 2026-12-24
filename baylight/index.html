@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
+<script data-early-lang>
 (function () {
   try {
     var d = document.documentElement, p = new URLSearchParams(location.search), h = location.hash.replace(/^#/, '');
@@ -13,15 +13,13 @@
     var explicit = (q && ok.test(q)) || ok.test(h);
     var nav = String(navigator.language || '').toLowerCase();
     var stored = null;
-    try { stored = localStorage.getItem('aviisr_lang'); } catch (e) {}
-    var campaign = p.get('utm_source') === 'meta' && p.get('utm_campaign') === 'baylight_meta_pilot_001_il';
-    if (!explicit && (campaign || (!stored && /^(he|iw)(-|$)/.test(nav)))) {
-      p.set('lang', 'he');
-      try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
-      q = 'he';
-    }
+    try { stored = localStorage.getItem('aviisr_lang_en_page') || localStorage.getItem('aviisr_lang'); } catch (e) {}
     var lang = ok.test(q || '') ? q : (ok.test(h) ? h : (ok.test(stored || '') ? stored : (/^(he|iw)(-|$)/.test(nav) ? 'he' : 'en')));
     if (lang === 'he') {
+      if (!explicit) {
+        p.set('lang', 'he');
+        try { history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash); } catch (e) {}
+      }
       d.lang = 'he'; d.dir = 'rtl'; d.classList.add('i18n-wait');
       document.addEventListener('DOMContentLoaded', function () { d.classList.remove('i18n-wait'); });
     }
@@ -50,14 +48,14 @@
 <link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/baylight/">
 <link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/baylight/">
 <link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/baylight/">
-<meta name="description" content="Baylight: Parcel Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
+<meta name="description" content="Baylight: Parcel Sort Puzzle. Tap a bay, match the colors, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Baylight: Parcel Sort Puzzle">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/baylight/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/baylight.jpg">
-<meta property="og:description" content="Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.">
+<meta property="og:description" content="Tap a bay, match the colors, ship the truck. A one-thumb sorting puzzle in short rounds.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/hub.css">
@@ -67,7 +65,7 @@
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Baylight: Parcel Sort Puzzle",
-  "description": "Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.",
+  "description": "Tap a bay, match the colors, ship the truck. A one-thumb sorting puzzle in short rounds.",
   "url": "https://aviisrgames.com/baylight/",
   "genre": ["Puzzle", "Casual"],
   "gamePlatform": ["Android", "iOS"],
@@ -95,23 +93,27 @@
       <div class="copy">
         <span class="tag" data-i18n="w_tagBay">Sorting puzzle</span>
         <div class="id"><img src="/assets/icons/baylight.webp" alt="" width="128" height="128"><h1 id="h-hub">Baylight: Parcel Sort Puzzle</h1></div>
-        <p class="hl" data-i18n="w_bayH">Stack three. Ship the truck.</p>
-        <p class="lead" data-i18n="baylightDesc">Tap a bay, stack three of a kind, ship the truck. A one-thumb sorting puzzle in short rounds.</p>
-        <p class="note" data-i18n="b_note">Google Play &amp; App Store · Verified 2026-11-24</p>
+        <p class="hl" data-i18n="w_bayH">Match colors. Ship the truck.</p>
+        <p class="lead" data-i18n="baylightDesc">Tap a bay, match the colors, ship the truck. A one-thumb sorting puzzle in short rounds.</p>
+        <p class="note" data-i18n="b_note" data-verified="2026-11-24">Google Play &amp; App Store</p>
+        <div class="stores" data-slot="hero">
+          <a class="appstore-badge" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-hub&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="170" height="66"></a>
+        </div>
+        <p class="note" data-i18n="w_freeLine">Free to play, with ads and optional purchases.</p>
         <div class="acts">
-          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="150" height="58"></a>
-          <a class="appstore-badge" href="https://apps.apple.com/app/id6826672657" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
-          <a class="link" href="dock/" data-i18n="b_dockCta">Load a dock in your browser</a>
+          <a class="btn" href="dock/" data-i18n="b_dockCta">Load a dock in your browser</a>
         </div>
       </div>
       <div class="shots">
-        <div class="screens" role="region" aria-label="Baylight screenshots" tabindex="0"><img src="/assets/screens/baylight-1.webp" width="480" height="960" fetchpriority="high" decoding="async" alt="Bay 4: stack three matching parcels to fill a truck"><img src="/assets/screens/baylight-2.webp" width="480" height="960" loading="lazy" decoding="async" alt="Watch the next parcels and plan where each one goes"><img src="/assets/screens/baylight-3.webp" width="480" height="960" loading="lazy" decoding="async" alt="Tap the pallet to park a parcel until a bay frees up"></div>
+        <div class="screens" role="region" aria-label="Baylight screenshots" tabindex="0"><img src="/assets/screens/baylight-1.webp" width="480" height="960" fetchpriority="high" decoding="async" alt="Bay 14: match the colors and ship the truck"><img src="/assets/screens/baylight-2.webp" width="480" height="960" loading="lazy" decoding="async" alt="Watch the next parcels and plan where each one goes"><img src="/assets/screens/baylight-3.webp" width="480" height="960" loading="lazy" decoding="async" alt="Tap the pallet to park a parcel until a bay frees up"></div>
       </div>
     </div>
   </div>
 </section>
 
 <div class="col hubbody">
+  <p class="store-text" data-slot="mid"><a class="store-link" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-hub&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="App Store: Baylight">App Store</a> <a class="store-link" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub" aria-label="Google Play: Baylight">Google Play</a></p>
   <ul class="benefits"><li data-i18n="b_ben1">No timers, no lives, no pressure: a calm puzzle you play with one thumb.</li><li data-i18n="b_ben2">Clean colors by default, with optional Shape marks in Settings that give every color its own pattern, so the game is fully playable with colorblindness.</li><li data-i18n="b_ben3">Plays offline with no account or sign-in, across more than 100 short levels.</li><li data-i18n="b_ben4">Rush Hour: after Bay 15, an endless belt where you chase your own best score. One optional video lets you continue a run once.</li><li data-i18n="b_ben5">The Pilot: a white parcel with an anchor that goes into any truck that already holds a parcel, found on a Specials shelf of 12 extra bays.</li></ul>
   <ul class="hublinks"><li><a href="dock/" data-i18n="b_link1">Load a dock in your browser</a></li><li><a href="tips/" data-i18n="b_tips">Baylight tips</a></li></ul>
   <div class="qr-handoff"><img src="/assets/qr/baylight.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
@@ -130,7 +132,7 @@
     <p><span data-i18n="b_mail1">Email </span><a href="mailto:aviisr@aviisrgames.com?subject=Baylight%20support">aviisr@aviisrgames.com</a><span data-i18n="b_mail2">. Tell us your device model, your operating system version and what happened. We reply by email.</span></p>
     <h2 data-i18n="b_faqH">Common questions</h2>
     <p><b data-i18n="b_q1h">A bay jammed.</b> <span data-i18n="b_q1b">Nothing is lost. Undo is free twice at first, then once after ads start, or restart the level.</span></p>
-    <p><b data-i18n="b_q2h">Ads.</b> <span data-i18n="b_q2b">After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads.</span></p>
+    <p><b data-i18n="b_q2h">Ads.</b> <span data-i18n="b_q2b">After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads. The Captain&#x27;s Bundle does the same.</span></p>
     <p><b data-i18n="b_q3h">I want to stop the usage data.</b> <span data-i18n="b_q3a">Turn off </span><b data-i18n="b_q3s">Settings &gt; Share usage data</b><span data-i18n="b_q3z">.</span></p>
     <p><b data-i18n="b_q4h">I want my data deleted.</b> <span data-i18n="b_q4b">Delete the game to remove everything on your device. For data held by Unity, email us and we will help.</span></p>
     <h2 data-i18n="b_privH">Privacy</h2>
@@ -139,13 +141,15 @@
   <section class="about" style="margin-top:32px" aria-labelledby="h-about">
     <h2 id="h-about" data-i18n="b_aboutH">What makes Baylight different</h2>
     <p data-i18n="b_about1">Many sorting puzzles reward speed or punish a single mistake. Baylight was designed to feel like tidying a loading dock at the end of a shift: slow, satisfying and forgiving. There are no timers and no lives, so you can stop mid-level, think, and come back without losing anything.</p>
-    <p data-i18n="b_about2">The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and three matching parcels fill a truck that drives away. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.</p>
-    <p data-i18n="b_about2b">Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score stays on your device. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.</p>
+    <p data-i18n="b_about2">The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and parcels of one color fill a truck that drives away. Most trucks hold three parcels, some hold two or four. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.</p>
+    <p data-i18n="b_about2b">Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score is saved with your progress. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.</p>
     <p data-i18n="b_about2c">From Bay 4 some bays show an optional goal, such as keeping a pallet spot free, clearing without Undo, shipping one color first or clearing without a booster. A goal never fails a bay and gives no reward. Some bays also hide a gift parcel tied with a ribbon: clear that bay and you find a postcard in your depot.</p>
+    <p data-i18n="b_about2d">Chapters 4 and 5 (Bays 61 to 100) add sealed crates: a crate with a wax seal opens only after you ship the truck in the seal&#x27;s color first. Daily, Rush Hour and Specials now sit together in one Harbor hub, with your depot a tap away, and you can pick the sky, dock and lights of your harbor. Two optional supporter packs, Harbor Supporter and Captain&#x27;s Bundle, are entirely your choice.</p>
     <p data-i18n="b_about3">A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.</p>
     <p data-i18n="b_about4">Accessibility shaped the design from the start. Turn on Shape marks in Settings and every color carries its own pattern, so players with color blindness can tell parcels apart by shape alone. Nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.</p>
     <p><span data-i18n="b_about5a">If you want a taste first, the </span><a href="dock/" data-i18n="b_about5b">browser dock</a><span data-i18n="b_about5c"> lets you load a puzzle without installing anything. For strategy, read </span><a href="tips/" data-i18n="b_about5d">Baylight tips: how to clear a dock</a><span data-i18n="b_about5e">.</span></p>
   </section>
+  <p class="store-text" data-slot="end"><a class="store-link" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-hub&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="App Store: Baylight">App Store</a> <a class="store-link" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=hub&amp;utm_campaign=baylight-hub" aria-label="Google Play: Baylight">Google Play</a></p>
 </div>
 
 <footer>
@@ -158,12 +162,12 @@
 <script src="../assets/i18n.js"></script>
 <script>
   (function () {
-    var A = {"en": {"title": "Baylight: Parcel Sort Puzzle · One-thumb sorting puzzle", "desc": "Baylight: Parcel Sort Puzzle. Tap a bay, stack three of a kind, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.", "appStore": "Download Baylight on the App Store", "shots": "Baylight screenshots", "qr": "QR code that opens this page on your phone", "alts": ["Bay 4: stack three matching parcels to fill a truck", "Watch the next parcels and plan where each one goes", "Tap the pallet to park a parcel until a bay frees up"]}, "he": {"title": "Baylight: Parcel Sort Puzzle · פאזל מיון באגודל אחד", "desc": "Baylight: Parcel Sort Puzzle. הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.", "appStore": "הורדת Baylight מ-App Store", "shots": "צילומי מסך של Baylight", "qr": "קוד QR שפותח את הדף הזה בטלפון", "alts": ["עמדה 4: ערמו שלוש חבילות זהות כדי למלא משאית", "צפו בחבילות הבאות ותכננו לאן כל אחת תלך", "הקישו על המשטח כדי להחנות חבילה עד שתתפנה עמדה"]}};
+    var A = {"en": {"title": "Baylight: Parcel Sort Puzzle · One-thumb sorting puzzle", "desc": "Baylight: Parcel Sort Puzzle. Tap a bay, match the colors, ship the truck. Get it on Google Play, the App Store, or load a dock in your browser.", "appStore": "Download Baylight on the App Store", "shots": "Baylight screenshots", "qr": "QR code that opens this page on your phone", "alts": ["Bay 14: match the colors and ship the truck", "Watch the next parcels and plan where each one goes", "Tap the pallet to park a parcel until a bay frees up"]}, "he": {"title": "Baylight: Parcel Sort Puzzle · פאזל מיון באגודל אחד", "desc": "Baylight: Parcel Sort Puzzle. הקישו על עמדה, התאימו צבעים ושלחו את המשאית. פאזל מיון רגוע באגודל אחד. חינם ב-Google Play וב-App Store, או לנסות רציף בדפדפן.", "appStore": "הורדת Baylight מ-App Store", "shots": "צילומי מסך של Baylight", "qr": "קוד QR שפותח את הדף הזה בטלפון", "alts": ["עמדה 14: התאימו צבעים ושלחו את המשאית", "צפו בחבילות הבאות ותכננו לאן כל אחת תלך", "הקישו על המשטח כדי להחנות חבילה עד שתתפנה עמדה"]}};
     function labels(lang) {
       var t = A[lang] || A.en, q;
       document.title = t.title;
       q = document.querySelector('meta[name="description"]'); if (q) q.setAttribute('content', t.desc);
-      q = document.querySelector('.appstore-badge'); if (q) q.setAttribute('aria-label', t.appStore);
+      q = document.querySelector('.stores .appstore-badge'); if (q) q.setAttribute('aria-label', t.appStore);
       q = document.querySelector('.screens'); if (q) q.setAttribute('aria-label', t.shots);
       q = document.querySelector('.qr-handoff img'); if (q) q.setAttribute('alt', t.qr);
       var imgs = document.querySelectorAll('.screens img');
@@ -182,8 +186,8 @@
       b_tips: "Baylight tips",
       w_lang: "Language",
       w_tagBay: "Sorting puzzle",
-      w_bayH: "Stack three. Ship the truck.",
-      b_note: "Google Play & App Store · Verified 2026-11-24",
+      w_bayH: "Match colors. Ship the truck.",
+      b_note: "Google Play & App Store",
       b_dockCta: "Load a dock in your browser",
       b_ben1: "No timers, no lives, no pressure: a calm puzzle you play with one thumb.",
       b_ben2: "Clean colors by default, with optional Shape marks in Settings that give every color its own pattern, so the game is fully playable with colorblindness.",
@@ -201,7 +205,7 @@
       b_q1h: "A bay jammed.",
       b_q1b: "Nothing is lost. Undo is free twice at first, then once after ads start, or restart the level.",
       b_q2h: "Ads.",
-      b_q2b: "After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads.",
+      b_q2b: "After Bay 5: a small banner on the result screen, never during play. After Bay 15: an occasional full-screen ad after Next, never in your first session and at least three minutes apart. Optional videos for bonuses, and one optional video to continue a Rush Hour run. No Ads in the shop removes the banner and the full-screen ads. The Captain's Bundle does the same.",
       b_q3h: "I want to stop the usage data.",
       b_q3a: "Turn off ",
       b_q3s: "Settings > Share usage data",
@@ -214,16 +218,18 @@
       b_priv2: ".",
       b_aboutH: "What makes Baylight different",
       b_about1: "Many sorting puzzles reward speed or punish a single mistake. Baylight was designed to feel like tidying a loading dock at the end of a shift: slow, satisfying and forgiving. There are no timers and no lives, so you can stop mid-level, think, and come back without losing anything.",
-      b_about2: "The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and three matching parcels fill a truck that drives away. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.",
-      b_about2b: "Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score stays on your device. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.",
+      b_about2: "The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and parcels of one color fill a truck that drives away. Most trucks hold three parcels, some hold two or four. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.",
+      b_about2b: "Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score is saved with your progress. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.",
       b_about2c: "From Bay 4 some bays show an optional goal, such as keeping a pallet spot free, clearing without Undo, shipping one color first or clearing without a booster. A goal never fails a bay and gives no reward. Some bays also hide a gift parcel tied with a ribbon: clear that bay and you find a postcard in your depot.",
+      b_about2d: "Chapters 4 and 5 (Bays 61 to 100) add sealed crates: a crate with a wax seal opens only after you ship the truck in the seal's color first. Daily, Rush Hour and Specials now sit together in one Harbor hub, with your depot a tap away, and you can pick the sky, dock and lights of your harbor. Two optional supporter packs, Harbor Supporter and Captain's Bundle, are entirely your choice.",
       b_about3: "A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.",
       b_about4: "Accessibility shaped the design from the start. Turn on Shape marks in Settings and every color carries its own pattern, so players with color blindness can tell parcels apart by shape alone. Nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.",
       b_about5a: "If you want a taste first, the ",
       b_about5b: "browser dock",
       b_about5c: " lets you load a puzzle without installing anything. For strategy, read ",
       b_about5d: "Baylight tips: how to clear a dock",
-      b_about5e: "."
+      b_about5e: ".",
+      w_freeLine: "Free to play, with ads and optional purchases."
         },
         he: {
       w_skip: "דילוג לתוכן",
@@ -231,8 +237,8 @@
       b_tips: "טיפים ל-Baylight",
       w_lang: "שפה",
       w_tagBay: "פאזל מיון",
-      w_bayH: "ערמו שלושה. שלחו את המשאית.",
-      b_note: "חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android. נבדק ב-24.11.2026",
+      w_bayH: "התאימו צבעים. שלחו את המשאית.",
+      b_note: "חינם להורדה ב-App Store ל-iPhone וב-Google Play ל-Android.",
       b_dockCta: "לנסות רציף בדפדפן",
       b_ben1: "בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.",
       b_ben2: "צבעים נקיים כברירת מחדל, ובהגדרות אפשר להפעיל \"סימוני צורה\" שנותנים לכל צבע דוגמה משלו, כך שאפשר לשחק בנוחות מלאה גם עם עיוורון צבעים.",
@@ -250,7 +256,7 @@
       b_q1h: "עמדה נתקעה.",
       b_q1b: "שום דבר לא אובד. ביטול חינם פעמיים בהתחלה, ואחר כך פעם אחת אחרי שהפרסומות מתחילות, או שאפשר להתחיל את השלב מחדש.",
       b_q2h: "פרסומות.",
-      b_q2b: "אחרי עמדה 5: באנר קטן במסך התוצאה, אף פעם לא בזמן המשחק. אחרי עמדה 15: מדי פעם פרסומת במסך מלא אחרי \"הבא\", אף פעם לא בהפעלה הראשונה ולפחות שלוש דקות בין פרסומת לפרסומת. סרטונים אופציונליים לבונוסים, וסרטון אופציונלי אחד כדי להמשיך ריצה בשעת השיא. הרכישה ״בלי פרסומות״ בחנות מסירה את הבאנר ואת הפרסומות במסך מלא.",
+      b_q2b: "אחרי עמדה 5: באנר קטן במסך התוצאה, אף פעם לא בזמן המשחק. אחרי עמדה 15: מדי פעם פרסומת במסך מלא אחרי \"הבא\", אף פעם לא בהפעלה הראשונה ולפחות שלוש דקות בין פרסומת לפרסומת. סרטונים אופציונליים לבונוסים, וסרטון אופציונלי אחד כדי להמשיך ריצה בשעת השיא. הרכישה ״בלי פרסומות״ בחנות מסירה את הבאנר ואת הפרסומות במסך מלא. חבילת הקפטן עושה את אותו הדבר.",
       b_q3h: "אני רוצה להפסיק את שליחת נתוני השימוש.",
       b_q3a: "כבו את ",
       b_q3s: "הגדרות > שיתוף נתוני שימוש",
@@ -263,9 +269,10 @@
       b_priv2: ".",
       b_aboutH: "מה מייחד את Baylight",
       b_about1: "הרבה פאזלי מיון מתגמלים מהירות או מענישים על טעות אחת. את Baylight תכננו כך שירגיש כמו לסדר רציף טעינה בסוף משמרת: לאט, מספק ומסלחני. אין טיימרים ואין חיים, אז אפשר לעצור באמצע שלב, לחשוב ולחזור בלי לאבד כלום.",
-      b_about2: "הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, ושלוש חבילות זהות ממלאות משאית שיוצאת לדרך. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.",
-      b_about2b: "אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשאר במכשיר. מדף \"מיוחדות\" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים.",
+      b_about2: "הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, וחבילות באותו צבע ממלאות משאית שיוצאת לדרך. ברוב המשאיות יש מקום לשלוש חבילות, ובחלקן לשתיים או לארבע. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.",
+      b_about2b: "אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשמר יחד עם ההתקדמות. מדף \"מיוחדות\" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים.",
       b_about2c: "מעמדה 4 בחלק מהעמדות מופיעה מטרה אופציונלית, למשל להשאיר מקום פנוי על המשטח, לנקות בלי ביטול, לשלוח קודם משאית בצבע מסוים או לנקות בלי בוסטר. מטרה לא מכשילה עמדה ולא נותנת פרס. בחלק מהעמדות מסתתרת גם חבילת מתנה קשורה בסרט: מנקים את העמדה ומקבלים גלויה במחסן.",
+      b_about2d: "בפרקים 4 ו-5 (עמדות 61 עד 100) מופיעים ארגזים חתומים: ארגז עם חותם שעווה נפתח רק אחרי ששולחים קודם את המשאית בצבע החותם. היומי, שעת השיא והמיוחדות נמצאים עכשיו יחד במרכז אחד, והמחסן במרחק הקשה, ואפשר לבחור שמיים, רציף ותאורה למראה של הרציף שלכם. שתי חבילות תמיכה אופציונליות, חבילת התומך וחבילת הקפטן, הן בחירה שלכם לגמרי.",
       b_about3: "כמה הרגלים מקלים על השלבים. הסתכלו על תור החבילות הבאות לפני שאתם מקישים, והחליטו לאן תלכנה שתיים או שלוש החבילות הבאות. שמרו עמדה אחת לצבע שאתם רואים הכי הרבה. השתמשו במשטח כדי להחנות חבילה רק כשזה משפר את המהלך הבא, כי הוא משאב מוגבל, ועמדה שנתקעה קשה יותר להחזיר מעמדה שהשארתם פנויה.",
       b_about4: "נגישות עיצבה את המשחק כבר מההתחלה. הפעילו \"סימוני צורה\" בהגדרות ולכל צבע תהיה דוגמה משלו, כך ששחקנים עם עיוורון צבעים יכולים להבדיל בין חבילות לפי הצורה בלבד. שום דבר בשלב לא תלוי במהירות תגובה. הסבבים קצרים והמשחק עובד גם בלי אינטרנט, ולכן הוא מתאים לנסיעה או לחדר המתנה.",
       b_about5a: "אם רוצים לטעום קודם, ",
@@ -273,8 +280,9 @@
       b_about5c: " מאפשר לטעון חידה בלי להתקין כלום. לאסטרטגיה, קראו את ",
       b_about5d: "טיפים ל-Baylight: איך מפנים רציף (באנגלית)",
       b_about5e: ".",
-      baylightDesc: "הקישו על עמדה, ערמו שלוש חבילות זהות ושלחו את המשאית. פאזל מיון רגוע באגודל אחד, בסבבים קצרים.",
-      qrText: "במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף בטלפון, ואז הקישו על Google Play או על App Store."
+      baylightDesc: "הקישו על עמדה, התאימו צבעים ושלחו את המשאית. פאזל מיון רגוע באגודל אחד, בסבבים קצרים.",
+      qrText: "במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף בטלפון, ואז הקישו על Google Play או על App Store.",
+      w_freeLine: "חינם לשחק, עם פרסומות ורכישות אופציונליות."
         }
       }
     });

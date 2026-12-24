@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-ALLOWED = {'store_click', 'qr_land', 'yt_land', 'card_click', 'play_start', 'play_complete', 'lang', 'contact_click'}
+ALLOWED = {'store_click', 'store_pos', 'qr_land', 'yt_land', 'card_click', 'play_start', 'play_complete', 'lang', 'contact_click'}
 PLAYABLES = {
     'ninely/play/index.html': True,
     'middle-east-2030/briefing/index.html': True,

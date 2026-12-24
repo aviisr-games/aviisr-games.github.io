@@ -7,6 +7,7 @@ pages themselves. Pages of non-allowlisted titles are out of scope and never edi
 """
 
 from pathlib import Path
+import json
 import re
 import sys
 import unittest
@@ -86,7 +87,8 @@ class AllowlistTests(unittest.TestCase):
     def test_structured_data_names_only_the_studio(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
-        self.assertIn('developer?id=Aviisr', ld)
+        same = json.loads(ld)['sameAs']
+        self.assertEqual(same, ['https://www.youtube.com/@aviisrgames'])  # the developer?id=Aviisr page is a 404
         self.assertNotIn('apps.apple.com', ld)
 
     def test_language_switcher_offers_only_translated_languages(self):

@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -151,6 +152,25 @@ class RatingsFixtureTests(unittest.TestCase):
                     self.assertEqual(set(x), {'rating', 'count', 'fetchedOn'}, app_id)
                     self.assertRegex(x['fetchedOn'], r'^\d{4}-\d{2}-\d{2}$')
                     self.assertEqual(x['rating'] is None, x['count'] is None)
+
+
+class PlayTitleTest(unittest.TestCase):
+    def test_only_the_exact_accepted_title_passes(self):
+        pkg = 'com.aviisrgames.beamwise'
+        name = csl.APPS[pkg][0]
+        other = 'RayVane: Former Name'
+        with mock.patch.dict(csl.ACCEPTED_PLAY_TITLES, {pkg: {other: 'why'}}):
+            self.assertIsNone(csl.play_problem(pkg, name, name))
+            self.assertIsNone(csl.play_problem(pkg, other, name))
+            self.assertIn('is now "RayVane: Other"', csl.play_problem(pkg, 'RayVane: Other', name))
+            self.assertIsNotNone(csl.play_problem('com.aviisrgames.ninely', other, 'Ninely'))
+
+    def test_accepted_titles_have_a_reason_and_a_known_app(self):
+        for pkg, titles in csl.ACCEPTED_PLAY_TITLES.items():
+            self.assertIn(pkg, csl.APPS)
+            for title, reason in titles.items():
+                self.assertNotEqual(title, csl.APPS[pkg][0])
+                self.assertTrue(reason)
 
 
 if __name__ == '__main__':

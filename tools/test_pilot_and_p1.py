@@ -68,7 +68,8 @@ class PilotAndP1Tests(unittest.TestCase):
         games = json.loads(read('site/games.json'))['games']
         mila_cfg = next(g for g in games if g['id'] == 'mila')
         mila_html = read('mila/index.html')
-        self.assertIn('assets/icon-apple-il.jpg', mila_html)
+        self.assertIn('assets/icon-apple-il-128.webp', mila_html)
+        self.assertNotIn('icon-apple-il.jpg', mila_html)  # 90 KB master is not loaded for a 50px icon
         self.assertTrue((ROOT / 'mila/assets/icon-apple-il.jpg').is_file())
         self.assertIn('Google Play', mila_html)
         self.assertIn('id6827490842', mila_html)

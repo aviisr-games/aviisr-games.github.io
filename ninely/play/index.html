@@ -15,6 +15,8 @@
 <meta property="og:description" content="Solve the daily puzzle with Smart Hints that explain each move.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../strategy/strategy.css">
+<link rel="stylesheet" href="/assets/studiobar.css">
 <style>
   .play-container { max-width: 540px; margin: 0 auto; text-align: center; }
   .badge-pill { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 999px; font-weight: 700; margin-bottom: 12px; font-size: 0.9rem; }
@@ -45,24 +47,33 @@
   .hint-tech { font-weight: bold; color: #38bdf8; display: block; margin-bottom: 4px; }
   .hint-link { display: inline-block; margin-top: 8px; color: var(--gold); font-weight: 600; text-decoration: underline; }
   .win-card { display: none; margin-top: 16px; padding: 18px; background: rgba(242, 201, 76, 0.14); border: 1px solid #F2C94C; color: #fff; border-radius: 10px; font-size: 1rem; }
+  .win-card:focus { outline: 2px solid #38bdf8; outline-offset: 3px; }
   .win-card h2 { color: #F2C94C; margin: 0 0 8px; font-size: 1.35rem; }
   .win-card .group-line { margin: 14px 0 0; color: #d1fae5; }
-  .store-links { margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .store-btn { display: inline-block; background: #000; color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: bold; text-decoration: none; border: 1px solid #334155; transition: background 0.15s; }
-  .store-btn:hover { background: #1e293b; text-decoration: none; }
-  .appstore-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 8px; background: #000; border: 1px solid #64748b; color: #fff; text-decoration: none; font: 700 0.95rem/1.2 sans-serif; box-sizing: border-box; }
-  .appstore-badge:hover { background: #1e293b; text-decoration: none; }
+  .daily-result { margin: 4px 0 0; }
+  .daily-result[hidden], .daily-result [hidden] { display: none; }
+  .daily-result p { margin: 8px 0; }
+  .daily-result .streak-line { font-weight: 700; font-size: 1.05rem; }
+  .daily-result .action-btn, .data-row .clear-btn { min-height: 44px; }
+  .daily-result textarea { width: 100%; font: inherit; font-size: 0.9rem; border-radius: 6px; padding: 8px; }
+  .data-row { margin: 8px 0 0; }
+  .data-row .clear-btn { background: none; border: 0; color: var(--dim); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.9rem; padding: 0 12px; }
+  .data-row p { margin: 4px 0; color: var(--dim); font-size: 0.9rem; }
 </style>
 </head>
 <body data-game="ninely">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-dark.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="/ninely/"><img src="/assets/icons/ninely.webp" alt="" width="32" height="32"><span>Ninely</span></a>
+  <nav class="lang" aria-label="Main"><a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../../" data-i18n="navAll">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
 
 <div class="play-container">
   <div class="badge-pill" data-i18n="badge">Daily Sudoku Warmup</div>
   <div id="date-label" class="date-pill">Loading puzzle...</div>
-  <h1 data-i18n="title">Ninely: Daily Web Puzzle</h1>
+  <h1 data-i18n="title">Ninely: Daily Web Sudoku</h1>
   <p id="daily-notice" class="daily-notice" role="status" data-i18n="noDaily" hidden>Today's daily is not available yet. Here is a practice puzzle.</p>
   <p class="sub" data-i18n="sub">Train your logic with smart hints. Clear the board in your browser, or download the full game for thousands of puzzles!</p>
 
@@ -91,44 +102,54 @@
 
     <div id="hint-box" class="hint-box"></div>
     
-    <div id="win-box" class="win-card" role="status" aria-live="polite">
-      <h2>🎉 <span data-i18n="won">Board cleared in</span> <span id="win-time"></span>!</h2>
+    <div id="win-box" class="win-card" role="region" aria-labelledby="win-title" tabindex="-1">
+      <h2 id="win-title">🎉 <span data-i18n="won">Board cleared in</span> <span id="win-time"></span>!</h2>
       <p style="margin: 8px 0 14px; color: #d1fae5;" data-i18n="practiseMore">Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.</p>
-      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable-win&amp;utm_campaign=ninely-playable-win" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="150" height="58"></a>
-        <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
+      <div class="stores" data-slot="playable-win" style="justify-content:center">
+        <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538?pt=129578315&amp;ct=ninely-playable-win&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable-win&amp;utm_campaign=ninely-playable-win" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="170" height="66"></a>
+      </div>
+      <div id="daily-result" class="daily-result" hidden>
+        <p class="streak-line" id="streak-line"></p>
+        <p id="next-line"></p>
+        <p id="next-ready" hidden><a href="/ninely/play/" data-i18n="nextReady">A new puzzle is ready</a></p>
+        <button type="button" id="share-btn" class="action-btn" data-i18n="share">Share result</button>
+        <p id="share-status" role="status"></p>
+        <textarea id="share-text" rows="4" readonly hidden aria-labelledby="share-btn"></textarea>
       </div>
       <p class="group-line">If you want company on the techniques, there is a small public group here: <a href="/go/nfb-en-playable/">Learn Sudoku Techniques</a>.</p>
     </div>
   </div>
 
-  <div class="store-links">
-    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable&amp;utm_campaign=ninely-playable" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
-    <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
+  <div class="data-row">
+    <button type="button" id="clear-data-btn" class="clear-btn" data-i18n="clearData">Clear my data on this device</button>
+    <p id="clear-status" role="status"></p>
   </div>
+
+  <p class="store-text" data-slot="end" style="justify-content:center"><a class="store-link" href="https://apps.apple.com/app/id6824055538?pt=129578315&amp;ct=ninely-playable&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="App Store: Ninely">App Store</a> <a class="store-link" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable&amp;utm_campaign=ninely-playable" target="_blank" rel="noopener noreferrer" aria-label="Google Play: Ninely">Google Play</a></p>
 </div>
 
 <div lang="en" dir="ltr" style="text-align:left">
-<section class="card" aria-labelledby="how-play">
-  <h2 id="how-play" style="margin-top:0">How to play</h2>
+<section class="guide-section" aria-labelledby="how-play">
+  <h2 id="how-play">How to play</h2>
   <p>Select an empty cell by tapping or clicking it, then choose a digit on the number pad under the board. You can also type 1 to 9 on a keyboard, and move between cells with the arrow keys. To clear a cell you filled, select it and use the erase key on the pad, or press Backspace, Delete or 0. The digits that came with the puzzle are fixed and cannot be changed. A timer runs while you solve, and a cell turns red when its digit clashes with another in the same row, column or box.</p>
   <p>The Smart Hint button looks at the board as it stands and explains one safe next move. It names the technique, points at the cell and says why the move works. Hints that use a named technique also link to the matching guide. Restart puts the board back to its starting position. When you fill the last cell correctly, the page shows your time.</p>
 </section>
 
-<section class="card" aria-labelledby="sudoku-rules">
-  <h2 id="sudoku-rules" style="margin-top:0">The rules of sudoku</h2>
+<section class="guide-section" aria-labelledby="sudoku-rules">
+  <h2 id="sudoku-rules">The rules of sudoku</h2>
   <p>A sudoku is a 9 by 9 grid divided into nine 3 by 3 boxes. Every row, every column and every box must contain the digits 1 to 9 exactly once. Some cells are filled in at the start, and your job is to fill the rest. A well-made puzzle has exactly one solution, so there is always a logical path to it and you never need to guess. There is no arithmetic either: the digits could be nine different symbols and the puzzle would be the same.</p>
   <p>To find a move, look at one digit at a time. Every copy of that digit already on the board rules out the rest of its row, column and box. When all but one cell in a unit is ruled out for a digit, that digit goes in the remaining cell. If you get stuck, the Smart Hint shows which idea you were missing. For a slower, step-by-step introduction, read <a href="../strategy/how-to-solve-sudoku/">how to solve a sudoku, from easy to master</a>, and use the <a href="../strategy/glossary/">sudoku glossary</a> when a word is unfamiliar.</p>
 </section>
 
-<section class="card" aria-labelledby="daily-tiers">
-  <h2 id="daily-tiers" style="margin-top:0">The daily puzzle and the difficulty tiers</h2>
+<section class="guide-section" aria-labelledby="daily-tiers">
+  <h2 id="daily-tiers">The daily puzzle and the difficulty tiers</h2>
   <p>The warmup shows one puzzle per calendar day, the same for everyone, chosen from your device's local date. The browser version follows a weekly rhythm: Monday is Easy, Tuesday and Wednesday are Medium, and Thursday to Sunday are Hard. If today's puzzle is not available, the page says so and gives you a practice puzzle instead. The note on <a href="../../notes/ninely-daily-puzzle/">how the daily puzzle is made</a> explains how each board is generated and checked for a single solution.</p>
   <p>Ninely grades a puzzle by the hardest technique a person would need to finish it, not by how many cells are empty. Easy boards need only full houses and hidden singles. Medium boards need naked singles. Hard boards need naked pairs or hidden pairs. The full app also has Expert, which needs pointing pairs or naked triples, and Master, which needs an X-Wing or a Swordfish. The note on the <a href="../../notes/ninely-technique-ladder/">technique ladder</a> explains the grading in detail.</p>
 </section>
 
-<section class="card" aria-labelledby="guides-links">
-  <h2 id="guides-links" style="margin-top:0">Guides for each technique</h2>
+<section class="guide-section" aria-labelledby="guides-links">
+  <h2 id="guides-links">Guides for each technique</h2>
   <p>When a hint names a technique, these guides show it on a worked board:</p>
   <ul>
     <li><a href="../strategy/hidden-singles/">Hidden singles</a> and <a href="../strategy/naked-singles/">naked singles</a>, the basis of Easy and Medium.</li>
@@ -141,11 +162,12 @@
 </div>
 
 <footer>
-  <a href="../">Ninely Hub</a> · <a href="../strategy/">Strategy Guides</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../../">All Games</a>
+  <a href="../" data-i18n="footHub">Ninely Hub</a> · <a href="../strategy/" data-i18n="footGuides">Strategy Guides</a> · <a href="../privacy.html" data-i18n="footPrivacy">Privacy Policy</a> · <a href="../../" data-i18n="navAll">All Games</a>
 </footer>
 </main>
 
 <script src="../../assets/i18n.js"></script>
+<script src="daily-state.js"></script>
 <script>
 (function () {
   'use strict';
@@ -153,7 +175,7 @@
   var translations = {
     en: {
       badge: "Daily Sudoku Warmup",
-      title: "Ninely: Daily Web Puzzle",
+      title: "Ninely: Daily Web Sudoku",
       sub: "Train your logic with smart hints. Clear the board in your browser, or download the full game for thousands of puzzles!",
       smartHint: "Smart Hint",
       restart: "↺ Restart",
@@ -161,11 +183,26 @@
       won: "Board cleared in",
       practiseMore: "Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.",
       learnGuide: "Learn this technique ➔",
-      noDaily: "Today's daily is not available yet. Here is a practice puzzle."
+      noDaily: "Today's daily is not available yet. Here is a practice puzzle.",
+      skip: "Skip to content",
+      navStrategy: "Strategy",
+      navAll: "All Games",
+      footHub: "Ninely Hub",
+      footGuides: "Strategy Guides",
+      footPrivacy: "Privacy Policy",
+      streakLine: "Streak: {current} · Best: {best}",
+      nextIn: "Next puzzle in {time}",
+      nextReady: "A new puzzle is ready",
+      share: "Share result",
+      copied: "Copied to the clipboard",
+      copyManual: "Copy this text:",
+      clearData: "Clear my data on this device",
+      clearConfirm: "Remove your saved progress and streak from this device?",
+      cleared: "Saved progress and streak removed."
     },
     he: {
       badge: "חימום סודוקו יומי",
-      title: "Ninely: פאזל יומי בדפדפן",
+      title: "Ninely: סודוקו יומי בדפדפן",
       sub: "אימון חשיבה עם רמזים חכמים שמסבירים כל צעד. פתרו בדפדפן או הורידו את המשחק המלא לאלפי לוחות נוספים!",
       smartHint: "רמז חכם",
       restart: "↺ התחלה מחדש",
@@ -173,11 +210,26 @@
       won: "הלוח הושלם תוך",
       practiseMore: "ממשיכים ב-Ninely: רמזים שמסבירים כל צעד, תרגילים קצרים לכל טכניקה, אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר. בחינם ב-Google Play וב-App Store.",
       learnGuide: "ללמוד את הטכניקה ➔",
-      noDaily: "האתגר היומי של היום עדיין לא זמין. הנה לוח אימון."
+      noDaily: "האתגר היומי של היום עדיין לא זמין. הנה לוח אימון.",
+      skip: "דילוג לתוכן",
+      navStrategy: "אסטרטגיה",
+      navAll: "כל המשחקים",
+      footHub: "דף הבית של Ninely",
+      footGuides: "מדריכי אסטרטגיה",
+      footPrivacy: "מדיניות פרטיות",
+      streakLine: "רצף: {current} · שיא: {best}",
+      nextIn: "החידה הבאה בעוד {time}",
+      nextReady: "יש חידה חדשה",
+      share: "שיתוף התוצאה",
+      copied: "הועתק ללוח",
+      copyManual: "אפשר להעתיק את הטקסט:",
+      clearData: "מחיקת הנתונים שלי מהמכשיר",
+      clearConfirm: "למחוק מהמכשיר את ההתקדמות השמורה ואת הרצף?",
+      cleared: "ההתקדמות השמורה והרצף נמחקו."
     },
     ar: {
       badge: "لغز سودوكو اليومي",
-      title: "Ninely: لغز الويب اليومي",
+      title: "Ninely: سودوكو يومي على الويب",
       sub: "درّب تفكيرك المنطقي مع تلميحات ذكية. حل اللوح في المتصفح أو نزّل التطبيق لآلاف الألغاز الإضافية!",
       smartHint: "تلميح ذكي",
       restart: "↺ إعادة البدء",
@@ -185,7 +237,22 @@
       won: "تم حل اللوح في",
       practiseMore: "تابع في Ninely: تلميحات تشرح كل خطوة، تمارين قصيرة لكل تقنية، تحدٍّ يومي جديد وخمسة مستويات من السهل إلى الخبير. مجاني على Google Play وApp Store.",
       learnGuide: "تعلّم هذه التقنية ➔",
-      noDaily: "تحدي اليوم غير متاح بعد. إليك لغزًا للتدريب."
+      noDaily: "تحدي اليوم غير متاح بعد. إليك لغزًا للتدريب.",
+      skip: "تخطَّ إلى المحتوى",
+      navStrategy: "الاستراتيجيات",
+      navAll: "كل الألعاب",
+      footHub: "صفحة Ninely",
+      footGuides: "أدلة الاستراتيجيات",
+      footPrivacy: "سياسة الخصوصية",
+      streakLine: "التتابع: {current} · الأفضل: {best}",
+      nextIn: "اللغز التالي بعد {time}",
+      nextReady: "هناك لغز جديد",
+      share: "مشاركة النتيجة",
+      copied: "تم النسخ إلى الحافظة",
+      copyManual: "انسخ هذا النص:",
+      clearData: "مسح بياناتي من هذا الجهاز",
+      clearConfirm: "هل تريد حذف التقدم المحفوظ والتتابع من هذا الجهاز؟",
+      cleared: "تم حذف التقدم المحفوظ والتتابع."
     }
   };
 
@@ -261,12 +328,110 @@
     for (var i = 0; i < cells.length; i++) updateCellA11y(i);
   }
 
+  var DATE_I18N = {
+    en: { daily: 'Daily Puzzle', practice: 'Practice Board', loading: 'Loading puzzle...', diff: { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard', Expert: 'Expert', Master: 'Master' } },
+    he: { daily: 'החידה היומית', practice: 'לוח אימון', loading: 'טוענים את הלוח...', diff: { Easy: 'קל', Medium: 'בינוני', Hard: 'קשה', Expert: 'מומחה', Master: 'מאסטר' } },
+    ar: { daily: 'لغز اليوم', practice: 'لوح تدريب', loading: 'جارٍ تحميل اللغز...', diff: { Easy: 'سهل', Medium: 'متوسط', Hard: 'صعب', Expert: 'خبير', Master: 'محترف' } }
+  };
+  var activeIsDaily = false;
+  var puzzleLoaded = false;
+
+  var SHARE_I18N = {
+    en: { head: 'Ninely Daily Sudoku', time: 'Time', hints: 'Hints', streak: 'Streak' },
+    he: { head: 'הסודוקו היומי של Ninely', time: 'זמן', hints: 'רמזים', streak: 'רצף' },
+    ar: { head: 'سودوكو Ninely اليومي', time: 'الوقت', hints: 'التلميحات', streak: 'التتابع' }
+  };
+  var store = NinelyDaily.createStore(function () { return window.localStorage; });
+  var hintsUsed = 0;
+  var dirty = false;       // the visitor has played this board: only then is anything written
+  var result = null;       // the solved daily shown on the win card
+  var countdownInterval = null;
+
+  function saveProgress() {
+    if (!dirty || !activeIsDaily) return null;
+    var hinted = [];
+    for (var i = 0; i < cells.length; i++) if (cells[i].classList.contains('hinted')) hinted.push(i);
+    return store.save({ date: activePuzzle.date, puzzle: activePuzzle.puzzle, cells: currentBoard.join(''),
+                        secs: secondsElapsed, hints: hintsUsed, solved: gameWon, hinted: hinted });
+  }
+
+  function formatTime(secs) { return pad(Math.floor(secs / 60)) + ':' + pad(secs % 60); }
+
+  function fill(text, values) {
+    return text.replace(/\{(\w+)\}/g, function (all, key) { return values[key]; });
+  }
+
+  function shareText() {
+    var w = SHARE_I18N[getActiveLang()];
+    return w.head + ' · ' + result.date + '\n' +
+      difficultyName(activePuzzle) + ' · ' + w.time + ' ' + formatTime(result.secs) + ' · ' + w.hints + ' ' + result.hints +
+      ' · ' + w.streak + ' ' + result.current + '\n' +
+      'https://aviisrgames.com/ninely/play/';
+  }
+
+  function renderResult() {
+    var box = document.getElementById('daily-result');
+    if (!box) return;
+    box.hidden = !result;
+    if (!result) return;
+    var t = translations[getActiveLang()];
+    document.getElementById('streak-line').textContent = fill(t.streakLine, { current: result.current, best: result.best });
+    var left = NinelyDaily.msUntilNext(result.date, new Date());
+    var next = document.getElementById('next-line');
+    next.hidden = left === 0;
+    next.textContent = fill(t.nextIn, { time: '\u2066' + NinelyDaily.clock(left) + '\u2069' });
+    document.getElementById('next-ready').hidden = left !== 0;
+  }
+
+  function hideResult() {
+    result = null;
+    if (countdownInterval) clearInterval(countdownInterval);
+    document.getElementById('share-status').textContent = '';
+    document.getElementById('share-text').hidden = true;
+    renderResult();
+  }
+
+  // `saved` is the stored state after this solve; the share text quotes the day's first solve.
+  function showResult(saved) {
+    var day = saved.day && saved.day.date === activePuzzle.date ? saved.day : { secs: secondsElapsed, hints: hintsUsed };
+    result = { date: activePuzzle.date, secs: day.secs, hints: day.hints,
+               current: NinelyDaily.shownStreak(saved.streak, getTodayKey()), best: saved.streak.best };
+    renderResult();
+    countdownInterval = setInterval(renderResult, 1000);
+  }
+
+  // Put today's saved board back. A solved board only shows its card: no new event, no focus move, no scroll.
+  function resumeSaved() {
+    if (!activeIsDaily) return;
+    var saved = store.load();
+    var day = NinelyDaily.resumable(saved, activePuzzle.date, activePuzzle.puzzle, activePuzzle.solution);
+    if (!day) return;
+    for (var i = 0; i < 81; i++) {
+      currentBoard[i] = +day.cells.charAt(i);
+      if (puzzleGivens[i] === 0) cells[i].textContent = currentBoard[i] ? String(currentBoard[i]) : '';
+    }
+    for (var h = 0; h < day.hinted.length; h++) cells[day.hinted[h]].classList.add('hinted');
+    hintsUsed = day.hints;
+    secondsElapsed = day.secs;
+    document.getElementById('game-timer').textContent = formatTime(secondsElapsed);
+    updateConflicts();
+    if (!day.solved) { dirty = true; return; }
+    gameWon = true;
+    if (timerInterval) clearInterval(timerInterval);
+    document.getElementById('win-time').textContent = formatTime(day.secs);
+    document.getElementById('win-box').style.display = 'block';
+    showResult(saved);
+  }
+
   AviisrI18n.init({
     supported: ['en', 'he', 'ar'],
     translations: translations,
     defaultLang: 'en',
     onLanguageChange: function () {
       refreshBoardA11y();
+      renderDateLabel();
+      renderResult();
+      document.getElementById('clear-status').textContent = '';
     }
   });
 
@@ -314,6 +479,7 @@
       secondsElapsed++;
       var m = Math.floor(secondsElapsed / 60), s = secondsElapsed % 60;
       if (timerEl) timerEl.textContent = pad(m) + ':' + pad(s);
+      saveProgress();
 
       // Midnight rollover check every 15 seconds if board is untouched
       if (secondsElapsed % 15 === 0) {
@@ -325,14 +491,31 @@
           }
           if (isUntouched) {
             currentDateKey = nowKey;
+            store.prune(nowKey);
             setupBoard(loadedPackData.days[nowKey], true);
+            resumeSaved();
           }
         }
       }
     }, 1000);
   }
 
+  function difficultyName(entry) {
+    var t = DATE_I18N[getActiveLang()];
+    var d = entry.difficulty || 'Medium';
+    return t.diff[d] || d;
+  }
+
+  function renderDateLabel() {
+    if (!dateLabel) return;
+    var t = DATE_I18N[getActiveLang()];
+    if (!puzzleLoaded) { dateLabel.textContent = t.loading; return; }
+    var head = activeIsDaily ? t.daily + ' · \u2066' + activePuzzle.date + '\u2069' : t.practice + ' ·';
+    dateLabel.textContent = head + (activeIsDaily ? ' (' + difficultyName(activePuzzle) + ')' : ' ' + difficultyName(activePuzzle));
+  }
+
   function setupBoard(entry, isDaily) {
+    puzzleLoaded = true;
     activePuzzle = entry;
     gameWon = false;
     selectedCell = -1;
@@ -345,13 +528,12 @@
       currentBoard.push(v);
     }
 
-    if (dateLabel) {
-      if (isDaily && entry.date) {
-        dateLabel.textContent = 'Daily Puzzle · ' + entry.date + ' (' + (entry.difficulty || 'Medium') + ')';
-      } else {
-        dateLabel.textContent = 'Practice Board · ' + (entry.difficulty || 'Medium');
-      }
-    }
+    activeIsDaily = !!(isDaily && entry.date);
+    var before = activeIsDaily ? NinelyDaily.resumable(store.load(), entry.date, entry.puzzle, entry.solution) : null;
+    hintsUsed = before ? before.hints : 0;
+    dirty = false;
+    hideResult();
+    renderDateLabel();
     var noticeEl = document.getElementById('daily-notice');
     if (noticeEl) noticeEl.hidden = !!isDaily;
 
@@ -460,6 +642,8 @@
     cells[selectedCell].classList.remove('hinted');
     clearHighlights();
     updateConflicts();
+    dirty = true;
+    saveProgress();
     if (boardStatusEl && cells[selectedCell]) {
       boardStatusEl.textContent = cellLabel(selectedCell);
     }
@@ -503,9 +687,21 @@
     if (timerInterval) clearInterval(timerInterval);
     var winBox = document.getElementById('win-box');
     var winTime = document.getElementById('win-time');
-    var m = Math.floor(secondsElapsed / 60), s = secondsElapsed % 60;
-    if (winTime) winTime.textContent = pad(m) + ':' + pad(s);
-    if (winBox) winBox.style.display = 'block';
+    if (winTime) winTime.textContent = formatTime(secondsElapsed);
+    dirty = true;
+    var saved = saveProgress();
+    if (saved) showResult(saved);
+    if (winBox) {
+      winBox.style.display = 'block';
+      showWinCard(winBox);
+    }
+  }
+
+  // Focus announces the card once (it is not a live region); then bring all of it into view.
+  function showWinCard(card) {
+    card.focus({ preventScroll: true });
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: card.offsetHeight > window.innerHeight ? 'start' : 'center' });
   }
 
   // Dynamic in-browser SmartHint solver (Naked Single & Hidden Single in Box/Row/Col)
@@ -729,6 +925,9 @@
     }
 
     updateConflicts();
+    hintsUsed++;
+    dirty = true;
+    saveProgress();
 
     var techSlug = TECHNIQUE_GUIDES[hint.technique];
 
@@ -761,10 +960,61 @@
   });
 
   document.getElementById('restart-btn').addEventListener('click', function () {
-    setupBoard(activePuzzle, activePuzzle.date !== undefined);
+    var played = dirty;
+    var keptHints = hintsUsed;
+    setupBoard(activePuzzle, activeIsDaily);
+    hintsUsed = keptHints;
+    dirty = played;
+    saveProgress();
+  });
+
+  document.getElementById('share-btn').addEventListener('click', function () {
+    if (!result) return;
+    var text = shareText();
+    var status = document.getElementById('share-status');
+    var box = document.getElementById('share-text');
+    status.textContent = '';
+    box.hidden = true;
+    function manual() {
+      status.textContent = translations[getActiveLang()].copyManual;
+      box.value = text;
+      box.hidden = false;
+      box.select();
+    }
+    function copy() {
+      if (!navigator.clipboard) { manual(); return; }
+      navigator.clipboard.writeText(text).then(function () {
+        status.textContent = translations[getActiveLang()].copied;
+      }, manual);
+    }
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function (err) {
+        if (!err || err.name !== 'AbortError') copy(); // AbortError: the visitor closed the share sheet
+      });
+    } else {
+      copy();
+    }
+  });
+
+  document.getElementById('clear-data-btn').addEventListener('click', function () {
+    var t = translations[getActiveLang()];
+    if (!window.confirm(t.clearConfirm)) return;
+    store.clear();
+    if (puzzleLoaded) setupBoard(activePuzzle, activeIsDaily);
+    document.getElementById('clear-status').textContent = t.cleared;
+  });
+
+  window.addEventListener('pagehide', saveProgress);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') saveProgress();
+  });
+  // Cleared in another tab: this one must not write the old state back.
+  window.addEventListener('storage', function (e) {
+    if (e.key === NinelyDaily.KEY && e.newValue === null) dirty = false;
   });
 
   currentDateKey = getTodayKey();
+  store.prune(currentDateKey);
   fetch('daily-pack.json')
     .then(function (res) {
       if (!res.ok) throw new Error('Failed to fetch daily-pack.json: ' + res.status);
@@ -774,6 +1024,7 @@
       loadedPackData = data;
       if (data && data.days && data.days[currentDateKey]) {
         setupBoard(data.days[currentDateKey], true);
+        resumeSaved();
       } else {
         // Visible, never silent: the notice shows whenever today's daily is not in the pack.
         console.warn('Daily pack has no entry for ' + currentDateKey + (data && data.lastDate ? ' (pack ends ' + data.lastDate + ')' : '') + '; showing the practice puzzle with a notice');

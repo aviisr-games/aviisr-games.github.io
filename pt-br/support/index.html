@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/pt-br/support/">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/pt-br/support/">
@@ -57,13 +59,19 @@
       <li><a href="/middle-east-2030/support/">Middle East 2030: Politics Sim</a></li>
       <li><a href="/pt-br/paper-route/">Morning Paper Route: Bike Game</a></li>
       <li><a href="/pt-br/baylight/">Baylight: Parcel Sort Puzzle</a></li>
+      <li><a href="/pt-br/rayvane/">RayVane: Puzzle de Luz</a></li>
       <li><a href="/mila/support/" lang="he" dir="rtl">מילה · Mila (תמיכה בעברית)</a></li>
     </ul>
   </section>
 
   <section class="card">
     <h2>Fale conosco</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <button type="button" data-copy="aviisr@aviisrgames.com" style="min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer" hidden>Copiar endereço</button>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done hidden>Endereço copiado</span><span data-copy-fail hidden>Não foi possível copiar. O endereço está selecionado, copie dali.</span>
+    </div>
     <p>Informe o app, modelo do dispositivo, versão do sistema e o ocorrido. Respondemos por e-mail.</p>
     <p>Compras são feitas pelo Google Play ou App Store. Use Restore purchases nos ajustes do app.</p>
   </section>
@@ -123,5 +131,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>

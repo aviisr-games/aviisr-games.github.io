@@ -12,9 +12,14 @@
  * are not counted.
  *
  * Incoming ?utm_source=&utm_medium=&utm_campaign= on a landing page are
- * forwarded onto .play-badge and .appstore-badge hrefs only. Without a
- * valid utm_campaign the buttons are left unchanged. This is not counting
- * and still runs when the counter is off or the visitor has DNT/GPC set.
+ * forwarded onto the store links (badges and text links) and onto same-origin
+ * page links, so the campaign survives moving between pages. Nothing is stored:
+ * the tags only travel in the URL. Never forwarded to Mila, PageTease, privacy
+ * or support pages, anchors, mail links or files, and never from or to a page
+ * that carries ads, so no tag reaches an ad page address.
+ * Without a valid utm_campaign
+ * every link is left unchanged. This is not counting and still runs when the
+ * counter is off or the visitor has DNT/GPC set.
  */
 (function () {
   'use strict';
@@ -66,7 +71,8 @@
       var medium = utmValue('utm_medium');
       var camp = campaign();
       if (!camp) return;
-      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"]');
+      var playLinks = document.querySelectorAll('a.play-badge[href*="play.google.com/store/apps/details"], ' +
+        'a.store-link[href*="play.google.com/store/apps/details"], .guide-store a[href*="play.google.com/store/apps/details"]');
       for (var i = 0; i < playLinks.length; i++) {
         if (isExcludedLink(playLinks[i])) continue;
         try {
@@ -82,7 +88,7 @@
           playLinks[i].setAttribute('href', u.toString());
         } catch (err) { /* ignore one link */ }
       }
-      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"]');
+      var appleLinks = document.querySelectorAll('a.appstore-badge[href*="apps.apple.com/"], a.store-link[href*="apps.apple.com/"], .guide-store a[href*="apps.apple.com/"]');
       for (var j = 0; j < appleLinks.length; j++) {
         if (isExcludedLink(appleLinks[j])) continue;
         try {
@@ -96,6 +102,41 @@
     } catch (e) { /* never throw into the page */ }
   }
   applyIncomingUtm();
+
+  // Carry the campaign to the next page of this site, in the URL only.
+  var NO_FORWARD_RE = /(^|\/)(mila|pagetease|privacy|support)(\.html|\/|$)/i;
+  // The pages that carry ads (tools/test_phase2_play.py keeps this list exact).
+  var AD_PAGE_RE = /^\/(ninely\/strategy\/[a-z0-9-]+|middle-east-2030\/guide)(\/(index\.html)?)?$/;
+  function forwardToPage(a) {
+    try {
+      var camp = campaign();
+      if (!camp || !a || a.getAttribute('download') !== null) return;
+      var raw = a.getAttribute('href');
+      if (!raw || raw.charAt(0) === '#' || isExcludedLink(a)) return;
+      var u = new URL(raw, location.href);
+      if ((u.protocol !== 'https:' && u.protocol !== 'http:') || u.origin !== location.origin) return;
+      if (NO_FORWARD_RE.test(u.pathname) || AD_PAGE_RE.test(u.pathname)) return;
+      var file = /\.([A-Za-z0-9]+)$/.exec(u.pathname);
+      if (file && file[1].toLowerCase() !== 'html') return;
+      if (/[?&]utm_[a-z]+=/i.test(u.search)) return;
+      var source = utmValue('utm_source');
+      var medium = utmValue('utm_medium');
+      if (source) u.searchParams.set('utm_source', source);
+      if (medium) u.searchParams.set('utm_medium', medium);
+      u.searchParams.set('utm_campaign', camp);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    } catch (e) { /* never throw into the page */ }
+  }
+  if (campaign() && !AD_PAGE_RE.test(location.pathname)) {
+    var pageLinks = document.querySelectorAll('a[href]');
+    for (var n = 0; n < pageLinks.length; n++) forwardToPage(pageLinks[n]);
+    // Links that a page script adds or changes later are handled when they are used.
+    var forwardOnUse = function (e) {
+      forwardToPage(e.target && e.target.closest ? e.target.closest('a[href]') : null);
+    };
+    document.addEventListener('click', forwardOnUse, true);
+    document.addEventListener('auxclick', forwardOnUse, true);
+  }
 
   if (!ENDPOINT) return;
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
@@ -165,7 +206,43 @@
     send(path, true);
   }, true);
 
-  // card_click/<game>/<play|hub>: home page cards, derived from the link target (never /mila/).
+  // store_pos/<app>/<page>/<slot>: which Google Play badge position was clicked, once per slot per page view.
+  // Separate from store_click so that event stays comparable. Google Play only: the privacy page names
+  // "Google Play outbound clicks", so App Store clicks get no new event.
+  // The slot comes from data-slot, else from the surrounding block; order matters (a win card also has a store class).
+  var APPS = {
+    'com.aviisrgames.ninely': 'ninely', 'com.aviisrgames.middleeast2030': 'me2030',
+    'com.aviisrgames.baylight': 'baylight', 'com.aviisr.paperroute': 'paper-route',
+    'com.aviisrgames.beamwise': 'rayvane'
+  };
+  var SLOTS = [
+    ['#end-card, #win-box', 'playable-win'],
+    ['.mast', 'hero'],
+    ['.practice-cta, .store-cta, .store-banner, .store-links', 'end']
+  ];
+  function slotOf(a) {
+    var marked = a.closest('[data-slot]');
+    if (marked) {
+      var v = marked.getAttribute('data-slot');
+      return /^(hero|mid|end|card|playable-win)$/.test(v) ? v : 'other';
+    }
+    for (var i = 0; i < SLOTS.length; i++) {
+      if (a.closest(SLOTS[i][0])) return SLOTS[i][1];
+    }
+    return 'other';
+  }
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="play.google.com/store/apps/details"]') : null;
+      if (!a || isExcludedLink(a)) return;
+      var m = /[?&]id=([\w.]+)/.exec(a.href || a.getAttribute('href') || '');
+      if (!m || !APPS.hasOwnProperty(m[1])) return;
+      var page = location.pathname.replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '').replace(/[^A-Za-z0-9_-]+/g, '-');
+      count('store_pos/' + APPS[m[1]] + '/' + (page || 'home') + '/' + slotOf(a));
+    } catch (err) { /* ignore */ }
+  }, true);
+
+  // card_click/<game>/<play|hub>[/<lang>]: home page cards, derived from the link target (never /mila/).
   var CARDS = {
     '/ninely/play/': ['ninely', 'play'], '/ninely/': ['ninely', 'hub'],
     '/middle-east-2030/briefing/': ['me2030', 'play'], '/middle-east-2030/': ['me2030', 'hub'],
@@ -173,7 +250,14 @@
     '/paper-route/': ['paper-route', 'hub'],
     '/rayvane/': ['rayvane', 'hub']
   };
-  var onHome = /^\/(index\.html)?$/.test(location.pathname);
+  // Home pages: "/" (English, names unchanged) and one folder per language, whose code is appended to the event.
+  var HOME_LANGS = '(ar|da|de|es|fi|fr|he|it|ja|ko|nb|nl|pt-br|ru|sv|tr|zh-cn|zh-tw)';
+  var home = new RegExp('^/(?:' + HOME_LANGS + '/)?(?:index\\.html)?$').exec(location.pathname);
+  var onHome = !!home;
+  var homeLang = home && home[1] ? home[1] : '';
+  // /he/ninely/ and /middle-east-2030/he/ are the same cards as /ninely/ and /middle-east-2030/.
+  var LANG_PREFIX = new RegExp('^/' + HOME_LANGS + '(?=/)');
+  var ME2030_LANG = new RegExp('^/middle-east-2030/' + HOME_LANGS + '/$');
 
   // contact_click/<page>: a mailto: link was clicked (page = path without slashes, "home" for /).
   document.addEventListener('click', function (e) {
@@ -191,8 +275,9 @@
       if (u.origin !== location.origin) return;
       var path = u.pathname.replace(/index\.html$/, '');
       if (/^\/mila(\/|$)/.test(path)) return;
-      var hit = CARDS[path];
-      if (hit) count('card_click/' + hit[0] + '/' + hit[1]);
+      if (homeLang) path = path.replace(LANG_PREFIX, '').replace(ME2030_LANG, '/middle-east-2030/');
+      var hit = CARDS.hasOwnProperty(path) ? CARDS[path] : null;
+      if (hit) count('card_click/' + hit[0] + '/' + hit[1] + (homeLang ? '/' + homeLang : ''));
     } catch (err) { /* ignore */ }
   }, true);
 })();

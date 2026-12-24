@@ -572,6 +572,16 @@ def hub_store_status(rel, lang, reg):
     return {'w_storeStatus': template, 'b_note': template}
 
 
+def localize_store_titles(html, lang, reg):
+    """Where site/games.json records the store name in this language (localizedStoreTitles), show it instead
+    of the English one. Languages without a store listing keep the English name."""
+    for game in reg['games']:
+        local = game.get('localizedStoreTitles', {}).get(lang)
+        if local:
+            html = html.replace(esc(game['storeTitle']), esc(local))
+    return html
+
+
 def localize(rel, en_html, lang, missing, reg, common=None):
     """The static page for `lang`, from the rendered English source."""
     own = page_translations(en_html)
@@ -608,6 +618,7 @@ def localize(rel, en_html, lang, missing, reg, common=None):
     html = generic_attributes(html, lang, reg)
     html = ensure_og(html, rel)
     html = set_meta(html, lang, derived_meta(reg, rel, lang, en_html), rel, reg)
+    html = localize_store_titles(html, lang, reg)
     if lang in RTL_LANGS:
         html = wrap_names(html)
     return html.replace('\u2013', '-').replace('\u2014', '-')   # plain hyphens only

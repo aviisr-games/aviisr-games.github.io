@@ -20,6 +20,15 @@ HUBS = {
     'paper-route/index.html': 'Morning Paper Route: Bike Game',
     'rayvane/index.html': 'RayVane: Light Puzzle',
 }
+# RayVane's store name per language (the owner chose the App Store names, 2026-12-24). Languages without a
+# store listing keep the English one.
+RAYVANE_NAMES = {
+    'en': 'RayVane: Light Puzzle', 'he': 'RayVane: פאזל אור', 'ar': 'RayVane: لغز الضوء',
+    'de': 'RayVane: Licht-Puzzle', 'es': 'RayVane: Puzle de Luz', 'fr': 'RayVane: Puzzle Lumière',
+    'it': 'RayVane: Puzzle di Luce', 'nl': 'RayVane: Lichtpuzzel', 'pt-br': 'RayVane: Puzzle de Luz',
+    'tr': 'RayVane: Işık Bulmacası', 'ru': 'RayVane: Головоломка света', 'ja': 'RayVane: 光のパズル',
+    'ko': 'RayVane: 빛 퍼즐', 'zh-tw': 'RayVane: 光影解謎',
+}
 ENGLISH_BODY_SENTINELS = [
     'Small mobile games, made with care',
     'Why Ninely teaches instead of just checking',
@@ -31,6 +40,25 @@ ENGLISH_BODY_SENTINELS = [
 
 
 class AllLanguagesTests(unittest.TestCase):
+
+    def test_rayvane_is_named_as_in_the_store_of_each_language(self):
+        reg = build_site.load_registry()
+        for lang in ('en',) + T.LANGS:
+            prefix = '' if lang == 'en' else lang + '/'
+            name = RAYVANE_NAMES.get(lang, RAYVANE_NAMES['en'])
+            pages = [prefix + 'index.html']
+            if lang in T.langs_for('rayvane/index.html', reg):
+                pages.append(prefix + 'rayvane/index.html')
+            for rel in pages:
+                page = htmllib.unescape((ROOT / rel).read_text(encoding='utf-8'))
+                text = re.sub(r'</?bdi>', '', page)
+                self.assertIn(name, text, rel)
+                if name != RAYVANE_NAMES['en']:
+                    self.assertNotIn(RAYVANE_NAMES['en'], text, rel)
+                if rel.endswith('rayvane/index.html'):
+                    self.assertIn(f'<meta property="og:title" content="{name}">', page, rel)
+                    self.assertIn(f'"name": "{name}"', page, rel)
+                    self.assertTrue(T.english_meta(page)['title'].startswith(name), rel)
 
     def test_expected_pages_exist_and_unsupported_hubs_do_not(self):
         reg = build_site.load_registry()

@@ -36,6 +36,7 @@
   <p><strong>Last updated:</strong> December 26, 2026</p>
   <p>Firebase works differently in versions 1.2.3 and 1.2.4 and from version 1.2.5. This page names the version wherever they differ; where no version is named, it applies to both.</p>
   <p>This Privacy Policy explains how "Morning Paper Route" (the "Game"), developed and published by Aviisr ("we", "us", or "our"), handles your information. Morning Paper Route has no user accounts, no sign-in requirements, no chat functionality, and operates without custom remote game servers.</p>
+  <p>From version [V] on iPhone and iPad, the Game no longer uses Unity Analytics, Unity Remote Config or Chartboost. Where this page describes them, it means earlier versions and the Android versions that still use them.</p>
 
   <h2>1. Information Stored Locally on Your Device</h2>
   <p>The Game stores only gameplay progress and local preferences directly on your device storage (such as in local JSON save files or player preferences). This data is never sent to our own servers:</p>
@@ -60,7 +61,7 @@
     <li><strong>Meta Audience Network</strong> (ad network by Meta Platforms)</li>
     <li><strong>Liftoff Monetize</strong> (ad network by Liftoff, formerly Vungle)</li>
     <li><strong>InMobi</strong> (ad network by InMobi)</li>
-    <li><strong>Chartboost</strong> (ad network by Chartboost, part of LoopMe; used in earlier releases and available again through Google AdMob mediation from version 2.0.0)</li>
+    <li><strong>Chartboost</strong> (ad network by Chartboost, part of LoopMe; used in earlier releases and available again through Google AdMob mediation from version 2.0.0; not used from version [V] on iPhone and iPad)</li>
     <li><strong>Moloco Inc. (Moloco Ads)</strong> (an advertising network that may receive your advertising identifier, IP address and ad interaction data to deliver and measure ads)</li>
   </ul>
   <p>Earlier versions use Unity LevelPlay, which works with Google AdMob, Unity Ads, Meta Audience Network, InMobi, Chartboost, Moloco and Liftoff Monetize. Each network's use is governed by its own privacy policy (links below).</p>
@@ -90,6 +91,7 @@
 
   <h2>Remote configuration</h2>
   <p>The Game uses <strong>Unity Remote Config</strong> (Unity Technologies) to switch a small number of finished game features on or off without requiring an app update. Once per launch, after your first-launch privacy choice (and from version 1.2.5 also between rides, at most once a minute), it connects with an anonymous Unity installation identifier (and an anonymous Unity sign-in) to retrieve these settings. This configuration request is not used to collect gameplay analytics. One of these settings is a switch that tells the Game whether it may start the Google Firebase services described below; it has the same value for every player and the request sends no player attributes, so it cannot be used to single out or target a player. If the switch cannot be read, the Game does not start those services.</p>
+  <p>From version [V] on iPhone and iPad, the Game uses Firebase Remote Config (Google) instead of Unity Remote Config, to switch finished features on or off and to decide whether Firebase Analytics and Crashlytics may collect data. It is contacted only while "Share gameplay statistics" is on. It uses a random Firebase installation ID, and Google receives your IP address and basic device and app details like any web request. It is not used for advertising. If the setting cannot be read and no recent one is stored, Analytics and Crashlytics stay off.</p>
 
   <h2>Update check</h2>
   <p>From version 1.2.5, on iPhone and iPad, the Game checks Apple's public App Store listing (itunes.apple.com) for a newer version, at most once per session. The request contains only the Game's public store ID, no player data and no advertising ID, but Apple receives your IP address and device user agent like any web request and handles them under Apple's privacy policy. This check does not depend on "Share gameplay statistics". On Android, the Game uses Google Play's in-app update feature, which runs through the Play Store on your device and is covered by Google's privacy policy. Updating is always your choice; the Game never forces an update.</p>
@@ -98,6 +100,7 @@
   <p>The Game has one switch, "Share gameplay statistics", on the first-launch privacy screen and in Settings &gt; Privacy and data. You can turn it off at any time. On the first-launch screen the switch starts on where Google's consent check says no consent is needed, and off in the EEA, the UK and Switzerland or when the region is unknown. In versions 1.2.3 and 1.2.4, Google Firebase (below) starts only if you have turned the switch on yourself. From version 1.2.5, Google Firebase follows this same switch, with the age rules described under Google Firebase Analytics below.</p>
   <p>When it is on, the Game sends limited gameplay events to <strong>Unity Analytics</strong> (Unity Technologies): for example day start and end, tutorial completion, ad offers and in-app purchase attempts. This can include device or other identifiers and app interaction data. Unity keeps this data for 13 months. It is optional and not used to personalize ads.</p>
   <p>Unity Analytics is not used for a player whom the app store has identified as under 13 (today Google Play only), even if the switch is on.</p>
+  <p>From version [V] on iPhone and iPad, the "Share gameplay statistics" switch controls Google Firebase only. No gameplay events are sent to Unity Analytics.</p>
 
   <h2>Google Firebase Analytics (Google)</h2>
   <p>When Firebase is allowed to start (see "When it starts" below), the Game also sends gameplay events to <strong>Firebase Analytics</strong>, a service of Google LLC and its group, to help us understand how the Game is used and to fix problems.</p>
@@ -140,7 +143,7 @@
 
   <h2>What happens when you turn "Share gameplay statistics" off</h2>
   <ul>
-    <li>Unity Analytics: collection stops and the Game asks Unity to delete the data collected for your installation.</li>
+    <li>Unity Analytics: collection stops and the Game asks Unity to delete the data collected for your installation. Statistics that an earlier version sent to Unity Analytics are not deleted by turning the switch off in version [V]. They expire 13 months after they were collected. To ask for earlier deletion, email <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a> and we will ask Unity to delete the data it can identify as yours.</li>
     <li>Firebase Analytics and Crashlytics: collection stops at once and the Game resets Firebase's analytics ID on your device. Data already sent is not deleted by turning the switch off: it expires on its own (2 months for events in Google Analytics, 60 days in BigQuery, 90 days for crash reports). You can ask us to delete it sooner, see <a href="#delete-your-data">Delete Your Data</a>.</li>
   </ul>
 
@@ -190,7 +193,7 @@
   <p>To delete your data from Morning Paper Route, use whichever of these applies to you:</p>
   <ol>
     <li><strong>Data stored on your device</strong> (saves, settings, reminders): delete the app. We do not keep a copy on our servers.</li>
-    <li><strong>Gameplay statistics and crash reports</strong> (if "Share gameplay statistics" was on): turn "Share gameplay statistics" off in Settings. For Unity Analytics this also requests deletion. For Firebase it stops collection and the data expires as described above. To have Firebase data deleted sooner, email <a href="mailto:aviisr@aviisrgames.com?subject=Delete%20my%20data">aviisr@aviisrgames.com</a> with the subject "Delete my data" and the Support ID shown in Settings &gt; Privacy and data (tap Copy). We delete the Firebase Analytics data for each ID in your Support ID, and the matching rows in our BigQuery export, and reply to confirm. Google processes deletion requests in its own time and we cannot make it faster. Crash reports are not deleted individually: they expire after 90 days.</li>
+    <li><strong>Gameplay statistics and crash reports</strong> (if "Share gameplay statistics" was on): turn "Share gameplay statistics" off in Settings. For Unity Analytics this also requests deletion. For Firebase it stops collection and the data expires as described above. To have Firebase data deleted sooner, email <a href="mailto:aviisr@aviisrgames.com?subject=Delete%20my%20data">aviisr@aviisrgames.com</a> with the subject "Delete my data" and the Support ID shown in Settings &gt; Privacy and data (tap Copy). We delete the Firebase Analytics data for each ID in your Support ID, and the matching rows in our BigQuery export, and reply to confirm. Google processes deletion requests in its own time and we cannot make it faster. Crash reports are not deleted individually: they expire after 90 days. Statistics that an earlier version sent to Unity Analytics are not deleted by turning the switch off in version [V]. They expire 13 months after they were collected. To ask for earlier deletion, email <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a> and we will ask Unity to delete the data it can identify as yours.</li>
     <li><strong>Feedback you sent</strong> (your message, the optional email address, device details and a random support ID): email <a href="mailto:aviisr@aviisrgames.com?subject=Delete%20my%20data">aviisr@aviisrgames.com</a> with the subject "Delete my data" and tell us which feedback to delete (for example, the email address you wrote in it). We delete that feedback and reply to confirm.</li>
     <li><strong>Advertising data held by ad partners:</strong> reset or delete your Advertising ID in your device settings (see section 6). If you want us to ask an ad provider to delete data, email us at the address above and we will coordinate with the provider.</li>
     <li><strong>Leaderboard scores and purchases</strong> are held by Google Play Games or Game Center, and by Google Play or the App Store, under your platform account. Manage or delete them in your Google or Apple account settings.</li>

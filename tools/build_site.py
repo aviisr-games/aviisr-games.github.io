@@ -1951,7 +1951,7 @@ def render_rayvane(reg):
 {{
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  "name": "RayVane: Light Puzzle",
+  "name": "RayVane: Laser & Mirror Puzzle",
   "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.",
   "url": "https://aviisrgames.com/rayvane/",
   "genre": ["Puzzle"],
@@ -2797,7 +2797,7 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/">Morning Paper Route: Bike Game</a></li>
       <li><a href="../baylight/">Baylight: Parcel Sort Puzzle</a></li>
-      <li><a href="../rayvane/">RayVane: Light Puzzle</a></li>
+      <li><a href="../rayvane/">RayVane: Laser &amp; Mirror Puzzle</a></li>
       <li><a href="../mila/support/" lang="he" dir="rtl">מילה · Mila (תמיכה בעברית)</a></li>
     </ul>
   </section>

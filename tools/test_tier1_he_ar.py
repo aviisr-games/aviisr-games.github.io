@@ -26,9 +26,14 @@ HUBS = {
     'ninely/index.html': 'Ninely: Sudoku & Logic Puzzle',
     'baylight/index.html': 'Baylight: Parcel Sort Puzzle',
     'paper-route/index.html': 'Morning Paper Route: Bike Game',
-    'rayvane/index.html': 'RayVane: Light Puzzle',
+    'rayvane/index.html': 'RayVane: Laser & Mirror Puzzle',
 }
 LANGS = ('en', 'he', 'ar')
+# Hubs whose store name is different in a language: (rel, lang) -> (name, the h1 markup inside the heading).
+LOCAL_NAMES = {
+    ('rayvane/index.html', 'he'): ('RayVane: פאזל לייזר ומראות', '<bdi>RayVane</bdi>: פאזל לייזר ומראות'),
+    ('rayvane/index.html', 'ar'): ('RayVane: لغز الضوء', '<bdi>RayVane</bdi>: لغز الضوء'),
+}
 
 
 def served(rel, lang):
@@ -110,9 +115,10 @@ class Tier1Tests(unittest.TestCase):
                 h1s = [htmllib.unescape(re.sub(r'<[^>]+>', '', h)).strip() for h in re.findall(r'<h1[^>]*>(.*?)</h1>', html, re.S)]
                 self.assertEqual(len(h1s), 1, f'{served(rel, lang)}: {h1s}')
                 if rel in HUBS:
-                    self.assertEqual(h1s[0], HUBS[rel], served(rel, lang))
+                    name, markup = LOCAL_NAMES.get((rel, lang), (HUBS[rel], f'<bdi>{htmllib.escape(HUBS[rel])}</bdi>'))
+                    self.assertEqual(h1s[0], name, served(rel, lang))
                     if lang != 'en':
-                        self.assertIn(f'<h1 id="h-hub"><bdi>{htmllib.escape(HUBS[rel])}</bdi></h1>', html, served(rel, lang))
+                        self.assertIn(f'<h1 id="h-hub">{markup}</h1>', html, served(rel, lang))
 
     def test_pages_render_without_javascript(self):
         for rel in T.TIER1:

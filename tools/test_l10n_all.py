@@ -18,7 +18,15 @@ HUBS = {
     'ninely/index.html': 'Ninely: Sudoku & Logic Puzzle',
     'baylight/index.html': 'Baylight: Parcel Sort Puzzle',
     'paper-route/index.html': 'Morning Paper Route: Bike Game',
-    'rayvane/index.html': 'RayVane: Light Puzzle',
+    'rayvane/index.html': 'RayVane: Laser & Mirror Puzzle',
+}
+# RayVane's store name per language (owner, 2026-12-24). Languages without a store listing keep the English one.
+RAYVANE_NAMES = {
+    'en': 'RayVane: Laser & Mirror Puzzle', 'he': 'RayVane: פאזל לייזר ומראות', 'ar': 'RayVane: لغز الضوء',
+    'de': 'RayVane: Licht-Puzzle', 'es': 'RayVane: Puzle de Luz', 'fr': 'RayVane: Puzzle Lumière',
+    'it': 'RayVane: Puzzle di Luce', 'nl': 'RayVane: Lichtpuzzel', 'pt-br': 'RayVane: Puzzle de Luz',
+    'tr': 'RayVane: Işık Bulmacası', 'ru': 'RayVane: Головоломка света', 'ja': 'RayVane: 光のパズル',
+    'ko': 'RayVane: 빛 퍼즐', 'zh-tw': 'RayVane: 光影解謎',
 }
 ENGLISH_BODY_SENTINELS = [
     'Small mobile games, made with care',
@@ -31,6 +39,26 @@ ENGLISH_BODY_SENTINELS = [
 
 
 class AllLanguagesTests(unittest.TestCase):
+
+    def test_rayvane_is_named_as_in_the_store_of_each_language(self):
+        reg = build_site.load_registry()
+        for lang in ('en',) + T.LANGS:
+            prefix = '' if lang == 'en' else lang + '/'
+            name = RAYVANE_NAMES.get(lang, RAYVANE_NAMES['en'])
+            pages = [prefix + 'index.html', prefix + 'support/index.html']
+            if lang in T.langs_for('rayvane/index.html', reg):
+                pages.append(prefix + 'rayvane/index.html')
+            for rel in pages:
+                raw = (ROOT / rel).read_text(encoding='utf-8')
+                text = htmllib.unescape(re.sub(r'</?bdi>', '', raw))
+                self.assertIn(name, text, rel)
+                self.assertNotIn('RayVane: Light Puzzle', text, rel)
+                if name != RAYVANE_NAMES['en']:
+                    self.assertNotIn(RAYVANE_NAMES['en'], text, rel)
+                if rel.endswith('rayvane/index.html'):
+                    self.assertIn(f'<meta property="og:title" content="{htmllib.escape(name)}">', raw, rel)
+                    self.assertIn(f'"name": "{name}"', raw, rel)
+                    self.assertTrue(T.english_meta(raw)['title'].startswith(name), rel)
 
     def test_expected_pages_exist_and_unsupported_hubs_do_not(self):
         reg = build_site.load_registry()

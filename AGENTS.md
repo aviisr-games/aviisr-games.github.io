@@ -23,6 +23,8 @@ Kotlin for Google Play), and for every session, agent and outside tool that work
 3. **A feature ships only when it is ready in both.** Ready = built, tested and checked on a real phone on each platform.
    Until then it stays off in the version that is ahead. Store-only differences (billing, sign-in, system screens) are
    listed in the spec as deliberate.
+**The split itself is not covered (owner, 2026-12-24):** the first native release that replaces the Unity version goes out
+per store when that version is ready. Swift does not wait for Kotlin, or the other way round. Rule 3 is for features.
 A fix for a crash, lost purchase, lost progress or privacy problem that exists on one platform only may be proposed for
 that store alone; the owner decides.
 

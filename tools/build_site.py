@@ -2196,8 +2196,8 @@ def render_me2030_en(reg):
         <div class="acts">
           <a class="btn" href="briefing/">Play the 3-month briefing</a>
         </div>
-        <p class="lead">Pick one of eight capitals, take the chair, and govern one month at a time through a term of six to eight months. Each month one decision is enough (a second is optional), then one tap prints the morning paper and tomorrow's front page shows what your choices did.</p>
-        <p class="lead">New players get a short guided first term that ends at their first paper, and every finished term builds a career: Rising Leader, Negotiator, Strategist, Veteran, Statesman.</p>
+        <p class="lead">Pick one of eight capitals, take the chair, and govern one month at a time through a term of three to ten months. Each month one decision is enough (a second is optional), then one tap prints the morning paper and tomorrow's front page shows what your choices did.</p>
+        <p class="lead">New players get a short, guided first term of three months (the tour ends at their first paper), and every finished term builds a career: Rising Leader, Negotiator, Strategist, Veteran, Statesman.</p>
         <p class="note" data-verified="{esc(me["verifiedOn"])}">Google Play &amp; App Store</p>
         <p class="guide"><a class="link" href="guide/">Coalition Strategy &amp; Chair Guide</a></p>
       </div>
@@ -2229,7 +2229,7 @@ def render_me2030_en(reg):
     <h2 id="h-about">About the game and how to play it well</h2>
     <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about, and its tone fits an Everyone 10+ rating: the consequences are shown through newspaper headlines and numbers, not through graphic scenes.</p>
     <p>We chose a morning newspaper as the main screen because it makes cause and effect easy to see. You act in the evening, and the next front page tells you what happened. That loop teaches the central lesson of the game: a choice that helps one group can cost you trust with another, and the bill often arrives a month later.</p>
-    <p>Each term is short, six to eight months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
+    <p>Each term is short, three to ten months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
     <p>To do well, avoid chasing a single measure. Check every gauge before you commit, notice which problem is growing fastest and deal with it early, and keep the optional second decision for the month when you can afford it. Losing a term is useful, because the paper explains why. The <a href="briefing/">3-month briefing</a> runs in your browser, and the <a href="guide/">chair guide</a> describes each starting position.</p>
   </section>
   <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-turn">
@@ -2352,7 +2352,7 @@ def render_me2030_he(reg):
           <a class="btn" href="/middle-east-2030/briefing/">שחקו בתדרוך המשברים</a>
         </div>
         <p class="lead">בחרו אחת משמונה בירות, שבו בכיסא המנהיג והובילו את המדינה חודש אחר חודש לאורך קדנציה מלאה. בכל חודש מספיקה החלטה אחת (השנייה רשות), ואז הקשה אחת מדפיסה את עיתון הבוקר, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
-        <p class="lead">שחקנים חדשים מקבלים קדנציה ראשונה מודרכת וקצרה שמסתיימת בעיתון הראשון, וכל קדנציה שמסתיימת בונה קריירה: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p>
+        <p class="lead">שחקנים חדשים מקבלים קדנציה ראשונה קצרה של שלושה חודשים, עם הדרכה שמסתיימת בעיתון הראשון, וכל קדנציה שמסתיימת בונה קריירה: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p>
         <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> ו-<bdi>App Store</bdi></p>
         <p class="guide"><a class="link" href="/middle-east-2030/guide/">מדריך אסטרטגיה וכיסאות (<bdi>EN</bdi>)</a></p>
       </div>
@@ -2385,7 +2385,7 @@ def render_me2030_he(reg):
     <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג <bdi>Everyone 10+</bdi>: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
     <p>בחרנו בעיתון בוקר כמסך המרכזי כי הוא הופך את הקשר בין פעולה לתוצאה לברור. אתם מחליטים בערב, והשער של למחרת מספר לכם מה קרה. הלולאה הזו מלמדת את הלקח המרכזי של המשחק: בחירה שמסייעת לקבוצה אחת עלולה לעלות לכם באמון של קבוצה אחרת, והחשבון מגיע לא פעם רק חודש אחר כך.</p>
     <h3>איך נראית קדנציה</h3>
-    <p>קדנציה נמשכת שישה עד שמונה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
+    <p>קדנציה נמשכת שלושה עד עשרה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
     <p>הקדנציה הראשונה מודרכת. סיור קצר עם כפתור "הבא" ומונה שלבים מלווה אתכם עד לעיתון הראשון, ואפשר לדלג עליו בכל רגע. אחרי זה המשחק משאיר אתכם לבד, פרט לכמה טיפים חד-פעמיים.</p>
     <h3>שמונה בירות וקריירה</h3>
     <p>אתם בוחרים אחת משמונה בירות. לכולן אותם כללי ליבה, אבל לכל אחת מערכת פוליטית אחרת, מדדי פתיחה אחרים ולחצים אחרים. לכן אותה החלטה יכולה לעבוד היטב בכיסא אחד ולהיכשל בכיסא אחר.</p>
@@ -2507,7 +2507,7 @@ def render_me2030_ar(reg):
           <a class="btn" href="/middle-east-2030/briefing/">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
         </div>
         <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
-        <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مُرشَدة تنتهي بالصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
+        <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مدتها ثلاثة أشهر، تبدأ بإرشاد ينتهي عند الصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
         <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> و<bdi>App Store</bdi></p>
         <p class="guide"><a class="link" href="/middle-east-2030/guide/">دليل الاستراتيجية والكراسي (<bdi>EN</bdi>)</a></p>
       </div>
@@ -2540,7 +2540,7 @@ def render_me2030_ar(reg):
     <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير، ونبرتها تناسب تصنيف <bdi>Everyone 10+</bdi>: تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
     <p>اخترنا صحيفة الصباح شاشةً رئيسية لأنها توضح الصلة بين الفعل ونتيجته. تقرر في المساء، وتخبرك الصفحة الأولى في اليوم التالي بما حدث. وتعلّمك هذه الحلقة الدرس الأساسي في اللعبة: القرار الذي يساعد فئة قد يكلّفك ثقة فئة أخرى، وكثيرًا ما يصل الحساب بعد شهر.</p>
     <h3>كيف تبدو الولاية</h3>
-    <p>تستمر الولاية من ستة إلى ثمانية أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
+    <p>تستمر الولاية من ثلاثة إلى عشرة أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
     <p>الولاية الأولى مُرشَدة. جولة قصيرة بزر «التالي» وعدّاد للخطوات ترافقك حتى الصحيفة الأولى، ويمكنك تخطّيها في أي لحظة. بعدها تتركك اللعبة وحدك، باستثناء بعض النصائح التي تظهر مرة واحدة.</p>
     <h3>ثماني عواصم ومسيرة</h3>
     <p>تختار إحدى العواصم الثماني. للعواصم كلها القواعد الأساسية نفسها، لكن لكل منها نظامًا سياسيًا مختلفًا ومؤشرات بداية مختلفة وضغوطًا مختلفة. لذلك قد ينجح القرار نفسه على كرسي ويفشل على كرسي آخر.</p>
@@ -2688,7 +2688,7 @@ def render_about(reg):
     <h2>How the games are made and tested</h2>
     <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane levels are validated for sensible geometry and then swept across every aim angle in steps of one hundredth of a degree, which tells us how wide the winning window is. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
     <p>Those checks are written as automated tests, and when a rule is broken the tests fail. Hand-made content gets the same treatment: the example boards in our sudoku guides are verified by a solver, and the Middle East 2030 briefing routes into a fixed set of eight outcomes that we can list and test. Judgement still matters, especially for game feel and difficulty, which no test can fully capture.</p>
-    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is six to eight months of play.</p>
+    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is three to ten months of play.</p>
   </section>
 
   <section class="card" data-en-only lang="en" dir="ltr">

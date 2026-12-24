@@ -64,3 +64,8 @@ that store alone; the owner decides.
   repositories: use `bootstrap TARGET --kind KIND --name NAME` from this toolkit.
   GitHub accounts do not automatically propagate these files to new repositories.
 <!-- /aviisr-agent-workflow:v1 -->
+
+## Simulators live on the DevSSD (owner rule 2026-12-24)
+Every iOS simulator and Android emulator, for every app, session and tool, is created and run on `/Volumes/DevSSD`, never on the
+internal disk. Before starting one, check that `readlink ~/Library/Developer/CoreSimulator/Devices` points to the DevSSD. If the
+DevSSD is not mounted, do not start a simulator: tell the owner. Shut it down when the check is finished.

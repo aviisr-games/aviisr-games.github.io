@@ -26,6 +26,7 @@ EXCLUDED_PAGES = {
     'baylight/privacy.html': 'privacy page',
     'ninely/privacy.html': 'privacy page',
     'rayvane/privacy.html': 'privacy page',
+    'teahouse/privacy.html': 'privacy page',
 }
 REQUIRED = ('og:title', 'og:description', 'og:url', 'og:type', 'og:image', 'twitter:card')
 

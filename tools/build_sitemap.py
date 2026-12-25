@@ -24,7 +24,7 @@ ALLOWLIST = [
     ('Baylight: Parcel Sort Puzzle', ['baylight']),
     ('Morning Paper Route: Bike Game', ['paper-route', 'morning-route']),
     ('מילה · Mila', ['mila']),
-    ('RayVane: Light Puzzle', ['rayvane']),
+    ('RayVane: Laser & Mirror Puzzle', ['rayvane']),
 ]
 STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html', 'press/index.html']
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.

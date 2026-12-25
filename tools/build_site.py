@@ -164,13 +164,13 @@ RV_BUY = {
 ME_BUY = {
     'en': ('The game is free to play, and no ad interrupts your first term.',
            'Ads: later play can include automatic ads. Reward videos are optional.',
-           'Purchases: "Remove ads" is a one-time purchase that removes the automatic ads and leaves the optional reward videos. Cabinet Edition includes ad removal, newspaper styles and first-year scenario packs. Scenario packs are also sold separately.'),
+           'Purchases: "Remove ads" is a one-time purchase that removes all ads, including reward videos: lifelines and bonuses then need no video, within the same limits. Cabinet Edition includes ad removal, newspaper styles and first-year scenario packs. Scenario packs are also sold separately.'),
     'he': ('המשחק חינמי, ואף פרסומת לא קוטעת את הקדנציה הראשונה.',
            'פרסומות: בהמשך המשחק עשויות להופיע פרסומות אוטומטיות. סרטוני תגמול הם אופציונליים.',
-           'רכישות: "הסרת פרסומות" היא רכישה חד-פעמית שמסירה את הפרסומות האוטומטיות ומשאירה את סרטוני התגמול האופציונליים. <bdi>Cabinet Edition</bdi> כוללת הסרת פרסומות, סגנונות עיתון וחבילות תרחישים של השנה הראשונה. חבילות תרחישים נמכרות גם בנפרד.'),
+           'רכישות: "הסרת פרסומות" היא רכישה חד-פעמית שמסירה את כל הפרסומות, כולל סרטוני התגמול: העזרה והבונוסים זמינים בלי סרטון, באותן מגבלות. <bdi>Cabinet Edition</bdi> כוללת הסרת פרסומות, סגנונות עיתון וחבילות תרחישים של השנה הראשונה. חבילות תרחישים נמכרות גם בנפרד.'),
     'ar': ('اللعبة مجانية، ولا يقطع أي إعلان ولايتك الأولى.',
            'الإعلانات: قد تظهر إعلانات تلقائية في اللعب اللاحق. فيديوهات المكافآت اختيارية.',
-           'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل الإعلانات التلقائية وتبقي فيديوهات المكافآت الاختيارية. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
+           'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل كل الإعلانات، بما فيها فيديوهات المكافآت: تصبح أطواق النجاة والمكافآت متاحة بلا فيديو، ضمن الحدود نفسها. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
 }
 
 
@@ -1959,7 +1959,7 @@ def render_rayvane(reg):
 {{
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  "name": "RayVane: Light Puzzle",
+  "name": "RayVane: Laser & Mirror Puzzle",
   "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.",
   "url": "https://aviisrgames.com/rayvane/",
   "genre": ["Puzzle"],
@@ -2805,7 +2805,7 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/">Morning Paper Route: Bike Game</a></li>
       <li><a href="../baylight/">Baylight: Parcel Sort Puzzle</a></li>
-      <li><a href="../rayvane/">RayVane: Light Puzzle</a></li>
+      <li><a href="../rayvane/">RayVane: Laser &amp; Mirror Puzzle</a></li>
       <li><a href="../mila/support/" lang="he" dir="rtl">מילה · Mila (תמיכה בעברית)</a></li>
     </ul>
   </section>

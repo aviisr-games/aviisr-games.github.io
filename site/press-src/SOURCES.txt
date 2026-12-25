@@ -3,3 +3,4 @@ through https://itunes.apple.com/lookup?id=6824055538,6820597256,6826672657,6821
 Icons: the store artwork at 1024x1024 PNG. Screenshots: the first six iPhone screenshots of each listing (five for
 Baylight) at full size, converted to JPEG quality 80 with sips.
 studio/: PNG renders of assets/logo/*.svg (node tools/render_og_cards.js logos).
+baylight/ screenshots were replaced 2026-12-25 with the five English iPhone store screenshots of version 2.1.1.

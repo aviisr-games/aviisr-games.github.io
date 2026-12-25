@@ -577,33 +577,33 @@
             "src": "assets/screens/baylight-1.webp",
             "width": 480,
             "height": 960,
-            "origin": "Website gameplay capture (baylight-1)",
+            "origin": "Google Play screenshot, English, version 2.1.1 (baylight-1)",
             "alt": {
-              "en": "Bay 14: match the colors and ship the truck",
-              "he": "רציף 14: התאימו צבעים ושלחו את המשאית",
-              "ar": "الرصيف 14: طابق الألوان وأرسل الشاحنة"
+              "en": "Bay 17: match the colors and ship the truck",
+              "he": "עמדה 17: התאימו צבעים ושלחו את המשאית",
+              "ar": "الرصيف 17: طابق الألوان وأرسل الشاحنة"
             }
           },
           {
             "src": "assets/screens/baylight-2.webp",
             "width": 480,
             "height": 960,
-            "origin": "Website gameplay capture (baylight-2)",
+            "origin": "Google Play screenshot, English, version 2.1.1 (baylight-2)",
             "alt": {
-              "en": "Watch the next parcels and plan where each one goes",
-              "he": "צפו במשלוחים הבאים ותכננו לאן כל אחד ילך",
-              "ar": "راقب الطرود القادمة وخطّط لمكان كل منها"
+              "en": "Bay 13: no truck fits, so park the parcel on the pallet",
+              "he": "עמדה 13: אין משאית מתאימה, אז מחנים את החבילה על המשטח",
+              "ar": "الرصيف 13: لا شاحنة مناسبة، فأوقف الطرد على المنصّة"
             }
           },
           {
             "src": "assets/screens/baylight-3.webp",
             "width": 480,
             "height": 960,
-            "origin": "Website gameplay capture (baylight-3)",
+            "origin": "Google Play screenshot, English, version 2.1.1 (baylight-3)",
             "alt": {
-              "en": "Tap the pallet to park a parcel until a bay frees up",
-              "he": "הקישו על המשטח כדי להחנות משלוח עד שיתפנה רציף",
-              "ar": "انقر على المنصّة لإيقاف طرد مؤقتاً حتى يتفرّغ رصيف"
+              "en": "Bay 61: sealed crates, ship the seal color first",
+              "he": "עמדה 61: ארגזים חתומים, שולחים קודם את צבע החותם",
+              "ar": "الرصيف 61: صناديق مختومة، اشحن لون الختم أولاً"
             }
           }
         ]
@@ -627,22 +627,22 @@
           "path": "assets/screens/baylight-1.webp",
           "kind": "screenshot",
           "sourceType": "site",
-          "source": "Website gameplay capture (baylight-1)",
-          "sha256": "cd907063462cc9098b3f631b77e815717d10116e8a7aa8b9a630f36a666110da"
+          "source": "Google Play screenshot, English, version 2.1.1 (baylight-1)",
+          "sha256": "4c7e57ce2b655e9779becfcedfe325f4793c74a880ec1d63bc9d1aa34db2146b"
         },
         {
           "path": "assets/screens/baylight-2.webp",
           "kind": "screenshot",
           "sourceType": "site",
-          "source": "Website gameplay capture (baylight-2)",
-          "sha256": "ee07c41bf5ae9c31320d641cd3aac3ec2edced17e4470a91b2b05265fe73b082"
+          "source": "Google Play screenshot, English, version 2.1.1 (baylight-2)",
+          "sha256": "b2bc95d66ae06e237d5b4a547bd9910d9d06e735a8649eab787feeee5ed66447"
         },
         {
           "path": "assets/screens/baylight-3.webp",
           "kind": "screenshot",
           "sourceType": "site",
-          "source": "Website gameplay capture (baylight-3)",
-          "sha256": "88a9d0dd2f15bfc5fec3f75cf2e39e40c25dd13a3c0518207f0450fb7ef7472f"
+          "source": "Google Play screenshot, English, version 2.1.1 (baylight-3)",
+          "sha256": "42ab2789b6a1cc58e3aa3bc792b6e7e491e5c920db54d6b90041222b6dfba4ca"
         }
       ],
       "inAppLanguages": [
@@ -1155,8 +1155,23 @@
     },
     {
       "id": "rayvane",
-      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Light Puzzle", "acceptedTitles": [{"title": "RayVane: Licht-Puzzle", "reason": "The German App Store storefront shows the localized title; the brand is RayVane."}]},
-      "storeTitle": "RayVane: Light Puzzle",
+      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Laser & Mirror Puzzle", "acceptedTitles": [{"title": "RayVane: Licht-Puzzle", "reason": "The German App Store storefront shows the localized title; the brand is RayVane."}]},
+      "storeTitle": "RayVane: Laser & Mirror Puzzle",
+      "localizedStoreTitles": {
+        "he": "RayVane: פאזל לייזר ומראות",
+        "ar": "RayVane: لغز الضوء",
+        "de": "RayVane: Licht-Puzzle",
+        "es": "RayVane: Puzle de Luz",
+        "fr": "RayVane: Puzzle Lumière",
+        "it": "RayVane: Puzzle di Luce",
+        "nl": "RayVane: Lichtpuzzel",
+        "pt-br": "RayVane: Puzzle de Luz",
+        "tr": "RayVane: Işık Bulmacası",
+        "ru": "RayVane: Головоломка света",
+        "ja": "RayVane: 光のパズル",
+        "ko": "RayVane: 빛 퍼즐",
+        "zh-tw": "RayVane: 光影解謎"
+      },
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",
       "promote": true,

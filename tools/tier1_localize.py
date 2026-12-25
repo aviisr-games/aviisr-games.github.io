@@ -78,7 +78,7 @@ LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {'/mi
 # Latin names that stay Latin inside Hebrew and Arabic text; the build wraps them in <bdi>.
 WRAPPED = [
     'Middle East 2030: Politics Sim', 'Morning Paper Route: Bike Game', 'Ninely: Sudoku & Logic Puzzle',
-    'Baylight: Parcel Sort Puzzle', 'RayVane: Light Puzzle',
+    'Baylight: Parcel Sort Puzzle', 'RayVane: Laser & Mirror Puzzle',
     'Middle East 2030', 'Morning Paper Route', 'Ninely', 'Baylight', 'RayVane', 'Beamwise', 'aviisr games',
     'World Tour', 'Remove Auto Ads', 'RayVane Supporter', 'Night Sky Pack', 'Night Sky', 'Prism Pack',
     'aviisr@aviisrgames.com', '2.5D', 'X-Wing', 'Y-Wing', 'Swordfish', 'BFS', 'Daily Shot', 'Night Shift', 'Google AdSense', 'Global Privacy Control', 'Restore purchases', 'Do Not Track', 'Learn Sudoku Techniques',
@@ -572,6 +572,17 @@ def hub_store_status(rel, lang, reg):
     return {'w_storeStatus': template, 'b_note': template}
 
 
+def localize_store_titles(html, lang, reg):
+    """Where site/games.json records the store name in this language (localizedStoreTitles), show it instead
+    of the English one, both HTML-escaped and as written in JSON-LD. Other languages keep the English name."""
+    for game in reg['games']:
+        local = game.get('localizedStoreTitles', {}).get(lang)
+        if local:
+            title = game['storeTitle']
+            html = html.replace(esc(title), esc(local)).replace(title, local)
+    return html
+
+
 def localize(rel, en_html, lang, missing, reg, common=None):
     """The static page for `lang`, from the rendered English source."""
     own = page_translations(en_html)
@@ -608,6 +619,7 @@ def localize(rel, en_html, lang, missing, reg, common=None):
     html = generic_attributes(html, lang, reg)
     html = ensure_og(html, rel)
     html = set_meta(html, lang, derived_meta(reg, rel, lang, en_html), rel, reg)
+    html = localize_store_titles(html, lang, reg)
     if lang in RTL_LANGS:
         html = wrap_names(html)
     return html.replace('\u2013', '-').replace('\u2014', '-')   # plain hyphens only

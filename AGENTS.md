@@ -13,6 +13,21 @@
 <!-- aviisr-agent-workflow:v1 -->
 - **App updates ship in every language (owner rule 2026-12-14):** when an app gets an update, update its pages here (hub, features, what's new) in every language the site offers for that app, in the same release cycle as the store update. Store listings, What's New and screenshots are updated in every app language too (done outside this repo). Privacy wording changes still need owner approval.
 
+## Split apps: one spec, same calculation tests, release together (owner rule 2026-12-24)
+Studio rule for every app, current and future, that has separate native versions per store (Swift for the App Store,
+Kotlin for Google Play), and for every session, agent and outside tool that works on it:
+1. **One shared spec.** Game rules, numbers, texts, prices, event names and behaviour are written once, in one place both
+   versions follow. A change goes into the spec first, then into both versions.
+2. **The same calculation tests for both versions.** Both run the same reference files (inputs and expected results:
+   economy, scores, rewards, save conversion). A copy per platform is not allowed to drift; a changed value fails both.
+3. **A feature ships only when it is ready in both.** Ready = built, tested and checked on a real phone on each platform.
+   Until then it stays off in the version that is ahead. Store-only differences (billing, sign-in, system screens) are
+   listed in the spec as deliberate.
+**The split itself is not covered (owner, 2026-12-24):** the first native release that replaces the Unity version goes out
+per store when that version is ready. Swift does not wait for Kotlin, or the other way round. Rule 3 is for features.
+A fix for a crash, lost purchase, lost progress or privacy problem that exists on one platform only may be proposed for
+that store alone; the owner decides.
+
 ## Agent execution standard
 - The primary reasoning agent owns architecture, planning, shared contracts, ambiguous bugs,
   security/privacy, monetization, persistence, and final integration. Use a short plan only
@@ -49,3 +64,8 @@
   repositories: use `bootstrap TARGET --kind KIND --name NAME` from this toolkit.
   GitHub accounts do not automatically propagate these files to new repositories.
 <!-- /aviisr-agent-workflow:v1 -->
+
+## Simulators live on the DevSSD (owner rule 2026-12-24)
+Every iOS simulator and Android emulator, for every app, session and tool, is created and run on `/Volumes/DevSSD`, never on the
+internal disk. Before starting one, check that `readlink ~/Library/Developer/CoreSimulator/Devices` points to the DevSSD. If the
+DevSSD is not mounted, do not start a simulator: tell the owner. Shut it down when the check is finished.

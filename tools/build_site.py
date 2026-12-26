@@ -869,8 +869,8 @@ def render_mila(reg):
             'pil1Desc': 'אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.',
             'pil2Title': 'רכישה חד-פעמית (₪69.90)',
             'pil2Desc': 'מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.',
-            'pil3Title': 'פרטיות מלאה במכשיר',
-            'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.',
+            'pil3Title': 'הלמידה נשמרת במכשיר',
+            'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. איננו שולחים אותם לשרתים שלנו. כשהורה מחבר מכשיר נוסף במשפחה, אישור הרכישה ומזהים אקראיים של המכשירים נשלחים לשרת שלנו. החנות מודיעה לנו על רכישות והחזרים. הפרטים במדיניות הפרטיות.',
             'privacyLink': 'לקריאת מדיניות הפרטיות המלאה של מילה ←',
             'printTitle': 'כרטיסיות ודפי עבודה להדפסה בבית',
             'guideLink': 'מדריך להורים: איך לתרגל אנגלית בבית בכיתה ג׳ ←',
@@ -938,8 +938,8 @@ def render_mila(reg):
             'pil1Desc': 'No pop-ups, no video ads, and no cross-promotion to other studio games.',
             'pil2Title': 'One-Time Purchase (₪69.90)',
             'pil2Desc': 'Start free (10 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.',
-            'pil3Title': 'On-Device Privacy',
-            'pil3Desc': 'Practice stays on your device (and optional iCloud/Android backup). Purchases are verified with the store without sending practice data to our servers.',
+            'pil3Title': 'Learning stays on your device',
+            'pil3Desc': 'Practice data is saved on your device and may be included in an iCloud or Android backup. We do not send it to our servers. When a parent links another family device, the purchase receipt and random device IDs are sent to our server. The store notifies us of purchases and refunds. Details are in the privacy policy.',
             'privacyLink': 'Read Mila’s full privacy policy →',
             'printTitle': 'Printable Practice Sheets (Hebrew & English)',
             'guideLink': 'Parents’ guide: English practice at home in grade 3 (in Hebrew) →',
@@ -1177,7 +1177,7 @@ def render_mila(reg):
       <div class="grid-3">
         <div class="card"><h3 data-i18n="pil1Title">בלי פרסומות</h3><p data-i18n="pil1Desc">אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.</p></div>
         <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪69.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
-        <div class="card"><h3 data-i18n="pil3Title">פרטיות מלאה במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.</p></div>
+        <div class="card"><h3 data-i18n="pil3Title">הלמידה נשמרת במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. איננו שולחים אותם לשרתים שלנו. כשהורה מחבר מכשיר נוסף במשפחה, אישור הרכישה ומזהים אקראיים של המכשירים נשלחים לשרת שלנו. החנות מודיעה לנו על רכישות והחזרים. הפרטים במדיניות הפרטיות.</p></div>
       </div>
       <p style="margin-top:16px;"><a href="privacy/" data-i18n="privacyLink">לקריאת מדיניות הפרטיות המלאה של מילה ←</a></p>
     </section>

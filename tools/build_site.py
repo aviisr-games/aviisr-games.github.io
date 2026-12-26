@@ -1572,7 +1572,7 @@ def render_baylight(reg):
 
 
 # Set to True (and rebuild) only once version 2.0.1 is live in both stores.
-MPR_WHATS_NEW_201 = False
+MPR_WHATS_NEW_201 = True
 
 
 def render_paper_route(reg):
@@ -1606,7 +1606,7 @@ def render_paper_route(reg):
             'mprHl': 'Ride the morning route through 10 towns with a new 2.5D look',
             'mprSub': 'Steer, dodge and land every newspaper in the mailbox as Sam or Zoe. The core game plays offline.',
             'mprNewH': "What's New in 2.0.1",
-            'mprNewP': 'Delivered papers now land properly. Clearer streets in all 10 towns. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
+            'mprNewP': 'Delivered papers now land properly. Clearer streets. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
             'w_mprH': p['copy']['en']['headline'],
             'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
@@ -1624,7 +1624,7 @@ def render_paper_route(reg):
             'mprHl': 'רכבו במסלול הבוקר ב-10 עיירות במראה 2.5D חדש',
             'mprSub': 'נווטו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
             'mprNewH': 'מה חדש בגרסה 2.0.1',
-            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. הרחובות ברורים יותר בכל 10 העיירות. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
+            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. רחובות ברורים יותר. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
             'w_mprH': p['copy']['he']['headline'],
             'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
@@ -1642,7 +1642,7 @@ def render_paper_route(reg):
             'mprHl': 'جولة الصباح في 10 بلدات بمظهر 2.5D جديد',
             'mprSub': 'وجّه دراجتك وتفادَ العقبات وأوصل كل جريدة إلى صندوق البريد بشخصية سام أو زوي. اللعب الأساسي يعمل بدون إنترنت.',
             'mprNewH': 'الجديد في الإصدار 2.0.1',
-            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح في البلدات العشر. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
+            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
             'w_mprH': p['copy']['ar']['headline'],
             'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],

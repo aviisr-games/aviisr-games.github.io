@@ -2224,6 +2224,17 @@ def render_me2030_en(reg):
 <div class="col hubbody">
 {store_text(me, me["hubPlayLink"], "mid", "  ")}
   <ul class="hublinks"><li><a href="guide/">Scenario Timeline &amp; Chair Guide</a></li><li><a href="support/">Support &amp; Help</a></li><li><a href="privacy/">Privacy Policy</a></li></ul>
+  <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-new">
+    <h2 id="h-new">What's new in version 4.0</h2>
+    <p>We rebuilt the game from the ground up. Your saved game, Archive and purchases stay with you.</p>
+    <ul>
+      <li>Some of your decisions now come back: a later crisis names the month and your choice.</li>
+      <li>Open a country's Dossier from the map to see relations, agreements, what you can do and why something is blocked.</li>
+      <li>"What I promised" on the month screen shows goals and demands.</li>
+      <li>Back after a break? Get a short recap.</li>
+    </ul>
+    <p>Version 4.0 is out on Google Play. The iPhone and iPad update is waiting for Apple's review.</p>
+  </section>
 {me_buy_block("en")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p>On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -2379,6 +2390,17 @@ def render_me2030_he(reg):
 <div class="col hubbody">
 {store_text(me, me["hubPlayLink"], "mid", "  ")}
   <ul class="hublinks"><li><a href="/middle-east-2030/guide/">מדריך אסטרטגיה</a></li><li><a href="/middle-east-2030/support/#he">תמיכה ושירות</a></li><li><a href="/middle-east-2030/privacy/">מדיניות פרטיות</a></li></ul>
+  <section class="about" style="margin-top:32px" lang="he" dir="rtl" aria-labelledby="h-new">
+    <h2 id="h-new">מה חדש בגרסה <bdi>4.0</bdi></h2>
+    <p>בנינו את המשחק מחדש מהיסוד. המשחק השמור, הארכיון והרכישות נשארים איתכם.</p>
+    <ul>
+      <li>חלק מההחלטות שלכם חוזרות אליכם: משבר בהמשך מזכיר את החודש ואת מה שבחרתם.</li>
+      <li>פותחים מהמפה "תיק מדינה" ורואים יחסים, הסכמים, מה אפשר לעשות ולמה משהו חסום.</li>
+      <li>במסך החודש, "מה הבטחתי" מציג יעדים ודרישות.</li>
+      <li>חוזרים אחרי הפסקה? מחכה לכם תקציר קצר.</li>
+    </ul>
+    <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi>. העדכון לאייפון ולאייפד ממתין לאישור של <bdi>Apple</bdi>.</p>
+  </section>
 {me_buy_block("he")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="קוד QR שפותח את דף המשחק בטלפון" width="112" height="112"><p>במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על <bdi>Google Play</bdi> או על <bdi>App Store</bdi>.</p></div>
 
@@ -2534,6 +2556,17 @@ def render_me2030_ar(reg):
 <div class="col hubbody">
 {store_text(me, me["hubPlayLink"], "mid", "  ")}
   <ul class="hublinks"><li><a href="/middle-east-2030/guide/">دليل الاستراتيجية (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/support/">الدعم والخدمة (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/privacy/">سياسة الخصوصية (<bdi>EN</bdi>)</a></li></ul>
+  <section class="about" style="margin-top:32px" lang="ar" dir="rtl" aria-labelledby="h-new">
+    <h2 id="h-new">الجديد في الإصدار <bdi>4.0</bdi></h2>
+    <p>أعدنا بناء اللعبة من الأساس. تبقى معك لعبتك المحفوظة وأرشيفك ومشترياتك.</p>
+    <ul>
+      <li>بعض قراراتك تعود إليك الآن: أزمة لاحقة تذكّرك بالشهر وبما اخترته.</li>
+      <li>افتح «ملف الدولة» من الخريطة لترى العلاقات والاتفاقيات وما يمكنك فعله، ولماذا يتعذر أمر ما.</li>
+      <li>«ما وعدتُ به» في شاشة الشهر يعرض الأهداف والمطالب.</li>
+      <li>عدت بعد انقطاع؟ ينتظرك ملخص قصير.</li>
+    </ul>
+    <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi>. أما تحديث <bdi>iPhone</bdi> و<bdi>iPad</bdi> فينتظر مراجعة <bdi>Apple</bdi>.</p>
+  </section>
 {me_buy_block("ar")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
 

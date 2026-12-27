@@ -29,7 +29,7 @@ def load_registry():
 def platform_lines(games):
     gp_live = sum(1 for g in games if g.get('googlePlay', {}).get('status') == 'live')
     ios_apps = [g for g in games if g.get('appStore', {}).get('status') == 'live']
-    android_only = gp_live - len(ios_apps)
+    android_only = sum(g['googlePlay']['status'] == 'live' and g not in ios_apps for g in games)
 
     def fmt_ios(g, lang):
         mkts = g.get('appStore', {}).get('markets', [])
@@ -48,7 +48,7 @@ def platform_lines(games):
         return items[0] if len(items) == 1 else sep.join(items[:-1]) + last + items[-1]
 
     if android_only == 0:
-        # Every game is on both stores; name only the ones limited to Israel on the App Store.
+        # Count apps available in both stores. iOS exclusives show their platform on their cards.
         only = [g for g in ios_apps if g['appStore'].get('markets') == ['IL']]
         note = {'en': '', 'he': '', 'ar': ''}
         if only:
@@ -96,7 +96,7 @@ APPLE_PT = '129578315'
 def apple_url(g, play_url):
     """The App Store link with the campaign of `play_url`. Mila (children) is never tagged."""
     url = g['appStore']['url']
-    if g['id'] == 'mila':
+    if g['id'] == 'mila' or not play_url:
         return url
     campaign = parse_qs(urlsplit(play_url).query)['utm_campaign'][0]
     return f'{url}?pt={APPLE_PT}&ct={campaign}&mt=8'
@@ -127,7 +127,8 @@ def store_text(g, play_url, slot, indent, apple_name=None, note=''):
     if g['appStore']['status'] == 'live':
         links.append(f'<a class="store-link" href="{esc(apple_url(g, play_url))}" target="_blank" rel="noopener noreferrer"{private} '
                      f'aria-label="App Store: {esc(apple_name or name)}">App Store</a>')
-    links.append(f'<a class="store-link" href="{esc(play_url)}"{private} aria-label="Google Play: {esc(name)}">Google Play</a>')
+    if g["googlePlay"]["status"] == "live":
+        links.append(f'<a class="store-link" href="{esc(play_url)}"{private} aria-label="Google Play: {esc(name)}">Google Play</a>')
     return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + note + '</p>'
 
 
@@ -3159,6 +3160,8 @@ def main():
     # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
     outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
     outputs += tier1_localize.targets(renderers, reg)
+    import teahouse
+    outputs += teahouse.targets(reg)
     outputs.append(('notes/feed.xml', render_feed()))
     for rel, rendered in outputs:
         path = ROOT / rel

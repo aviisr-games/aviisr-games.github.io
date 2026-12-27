@@ -67,6 +67,7 @@ class SiteDataTests(unittest.TestCase):
 
     def test_no_app_store_link_anywhere_and_statuses_say_none(self):
         expected_ios = {
+            'teahouse': ('6852227508', ['IL', 'US'], 'apps.apple.com/app/id6852227508'),
             'ninely': ('6824055538', ['IL', 'US'], 'apps.apple.com/app/id6824055538'),
             'baylight': ('6826672657', ['IL', 'US'], 'apps.apple.com/app/id6826672657'),
             'mila': ('6827490842', ['IL'], 'apps.apple.com/il/app/id6827490842'),
@@ -75,7 +76,7 @@ class SiteDataTests(unittest.TestCase):
             'rayvane': ('6834879632', ['IL', 'US'], 'apps.apple.com/app/id6834879632'),
         }
         for g in GAMES:
-            self.assertEqual(g['googlePlay'].get('markets'), ['IL', 'US'], g['id'])
+            self.assertEqual(g['googlePlay'].get('markets'), [] if g['id'] == 'teahouse' else ['IL', 'US'], g['id'])
             if g['id'] in expected_ios and g['appStore'].get('status') == 'live':
                 aid, mkts, url_sub = expected_ios[g['id']]
                 self.assertEqual(g['appStore']['id'], aid)

@@ -1,5 +1,5 @@
 {
-  "note": "Single source for the five portfolio products, in home page order. tools/build_site.py generates static HTML from this file and tools/test_site_data.py verifies parity.",
+  "note": "Single source for the portfolio products, in home page order. tools/build_site.py generates static HTML from this file and tools/test_site_data.py verifies parity.",
   "verifiedOn": "2026-11-24",
   "serviceOnly": [
     {
@@ -1378,6 +1378,795 @@
           "storeStatus": "Google Play و App Store"
         }
       }
+    },
+    {
+      "id": "teahouse",
+      "appleLookup": {
+        "bundleId": "com.aviisrgames.teahouse",
+        "countries": [
+          "us",
+          "il"
+        ],
+        "expectedTitle": "Steam & Petals",
+        "acceptedTitles": []
+      },
+      "storeTitle": "Steam & Petals",
+      "shortTitle": "Steam & Petals",
+      "publicVisibility": "portfolio",
+      "promote": true,
+      "verifiedOn": "2026-12-27",
+      "hub": "teahouse/",
+      "browser": null,
+      "support": "support/",
+      "privacy": "teahouse/privacy.html",
+      "playLink": null,
+      "hubPlayLink": null,
+      "googlePlay": {
+        "status": "closed",
+        "markets": [],
+        "package": "com.aviisrgames.teahouse"
+      },
+      "appStore": {
+        "status": "live",
+        "markets": [
+          "IL",
+          "US"
+        ],
+        "id": "6852227508",
+        "url": "https://apps.apple.com/app/id6852227508"
+      },
+      "paperColor": "#fff0dc",
+      "assets": {
+        "icon": "assets/icons/teahouse.webp",
+        "iconWidth": 160,
+        "iconHeight": 160,
+        "screenshots": [
+          {
+            "src": "assets/screens/teahouse-en-1.webp",
+            "lang": "en",
+            "alt": {
+              "en": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-en-2.webp",
+            "lang": "en",
+            "alt": {
+              "en": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-en-6.webp",
+            "lang": "en",
+            "alt": {
+              "en": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-he-1.webp",
+            "lang": "he",
+            "alt": {
+              "en": "",
+              "he": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-he-2.webp",
+            "lang": "he",
+            "alt": {
+              "en": "",
+              "he": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-he-6.webp",
+            "lang": "he",
+            "alt": {
+              "en": "",
+              "he": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-es-1.webp",
+            "lang": "es",
+            "alt": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-es-2.webp",
+            "lang": "es",
+            "alt": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-es-6.webp",
+            "lang": "es",
+            "alt": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-pt-br-1.webp",
+            "lang": "pt-br",
+            "alt": {
+              "en": "",
+              "pt-br": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-pt-br-2.webp",
+            "lang": "pt-br",
+            "alt": {
+              "en": "",
+              "pt-br": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-pt-br-6.webp",
+            "lang": "pt-br",
+            "alt": {
+              "en": "",
+              "pt-br": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-de-1.webp",
+            "lang": "de",
+            "alt": {
+              "en": "",
+              "de": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-de-2.webp",
+            "lang": "de",
+            "alt": {
+              "en": "",
+              "de": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-de-6.webp",
+            "lang": "de",
+            "alt": {
+              "en": "",
+              "de": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-fr-1.webp",
+            "lang": "fr",
+            "alt": {
+              "en": "",
+              "fr": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-fr-2.webp",
+            "lang": "fr",
+            "alt": {
+              "en": "",
+              "fr": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-fr-6.webp",
+            "lang": "fr",
+            "alt": {
+              "en": "",
+              "fr": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-ja-1.webp",
+            "lang": "ja",
+            "alt": {
+              "en": "",
+              "ja": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-ja-2.webp",
+            "lang": "ja",
+            "alt": {
+              "en": "",
+              "ja": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-ja-6.webp",
+            "lang": "ja",
+            "alt": {
+              "en": "",
+              "ja": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-ko-1.webp",
+            "lang": "ko",
+            "alt": {
+              "en": "",
+              "ko": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-ko-2.webp",
+            "lang": "ko",
+            "alt": {
+              "en": "",
+              "ko": ""
+            }
+          },
+          {
+            "src": "assets/screens/teahouse-ko-6.webp",
+            "lang": "ko",
+            "alt": {
+              "en": "",
+              "ko": ""
+            }
+          }
+        ]
+      },
+      "assetManifest": [
+        {
+          "path": "assets/icons/teahouse.webp",
+          "kind": "icon",
+          "sourceType": "repo",
+          "source": "iosApp/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+          "sha256": "07d60a5e99a7e3d7f9f8f43bf120d4c32b871dcdf5dcbc08c084a02695aea1ba"
+        },
+        {
+          "path": "assets/og/teahouse.jpg",
+          "kind": "og",
+          "sourceType": "repo",
+          "source": "iosApp/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+          "sha256": "eba58d3f95f28900bbd5273d76e15f6d2a930a4972e9d442fa7a3e3429ca954e"
+        },
+        {
+          "path": "assets/screens/teahouse-en-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/en-US/phone/phone_01_guest.png",
+          "sha256": "5d8d3125a6c6153057308409647c3d5aa54f118e1d1d5938619a3a9f255b8e81"
+        },
+        {
+          "path": "assets/screens/teahouse-en-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/en-US/phone/phone_02_pouring.png",
+          "sha256": "b6336aa025e2a152cfa89c6a64a075f3a3734a093ebc9b77206734507f1a1e0f"
+        },
+        {
+          "path": "assets/screens/teahouse-en-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/en-US/phone/phone_06_cat.png",
+          "sha256": "f18b8530c1ee1f74335ef9a52b2d9a4a6307aab4153f24d2ea263a650bfede67"
+        },
+        {
+          "path": "assets/screens/teahouse-he-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/he/phone/phone_01_guest.png",
+          "sha256": "69fc1a014070c5a115dabb5d239373c7b43f22f3c6732f6d33e77f19bf084ec3"
+        },
+        {
+          "path": "assets/screens/teahouse-he-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/he/phone/phone_02_pouring.png",
+          "sha256": "68b0a235b15917a6e240c447f075368b9a49f8c930dff840a2819b439e7df354"
+        },
+        {
+          "path": "assets/screens/teahouse-he-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/he/phone/phone_06_cat.png",
+          "sha256": "8b987af5e9facba675bf9f5ac2bcbc16f017f04a692e82fdffee225b6c1406a4"
+        },
+        {
+          "path": "assets/screens/teahouse-es-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/es-ES/phone/phone_01_guest.png",
+          "sha256": "8fd81a6cac05e916e7a3ad12431b79b1a97b193b1996039a2e3b99b03f8ed4d7"
+        },
+        {
+          "path": "assets/screens/teahouse-es-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/es-ES/phone/phone_02_pouring.png",
+          "sha256": "336bf993de41baf893f88dfea5b630009964798f63df5719fa8a7ef3663b8804"
+        },
+        {
+          "path": "assets/screens/teahouse-es-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/es-ES/phone/phone_06_cat.png",
+          "sha256": "295aaac6d7b6c205ff8c11dd7d7cfff23435e42d99718fc5b1f43d150f81fad9"
+        },
+        {
+          "path": "assets/screens/teahouse-pt-br-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/pt-BR/phone/phone_01_guest.png",
+          "sha256": "98033e90b763bc503dadbb6d4369aa09a994203bd5dc77c3f3ae63ae1897f8d6"
+        },
+        {
+          "path": "assets/screens/teahouse-pt-br-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/pt-BR/phone/phone_02_pouring.png",
+          "sha256": "94a6e3f3f8415e82176dc94b4a4cd5161c5ca8cfca3450d74fa25d0fcf7476fd"
+        },
+        {
+          "path": "assets/screens/teahouse-pt-br-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/pt-BR/phone/phone_06_cat.png",
+          "sha256": "0a9f80e794e31c7deb959b55d7fef71d25d615f47d96158d60b2c18a921dd54a"
+        },
+        {
+          "path": "assets/screens/teahouse-de-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/de-DE/phone/phone_01_guest.png",
+          "sha256": "c06153cabb4faf6839cfadb5c573875cba6cef7c60b679c8438a54a10724c4a9"
+        },
+        {
+          "path": "assets/screens/teahouse-de-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/de-DE/phone/phone_02_pouring.png",
+          "sha256": "7fcd2b9a253ddad800f99dee7ab15eae834f6e59647dc7a7675891092fb59508"
+        },
+        {
+          "path": "assets/screens/teahouse-de-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/de-DE/phone/phone_06_cat.png",
+          "sha256": "8b3c21c43ff91bdc4bf30985c1f3f0167db0fbf4fec23d67f0d5cca27835ba90"
+        },
+        {
+          "path": "assets/screens/teahouse-fr-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/fr-FR/phone/phone_01_guest.png",
+          "sha256": "7d80435094a24624710b97a542975761ec20577cb737499f79601814bf19ae41"
+        },
+        {
+          "path": "assets/screens/teahouse-fr-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/fr-FR/phone/phone_02_pouring.png",
+          "sha256": "d906feb40509dc6368f028aaadf3372e165c1ab3132fd3ccce7100484d27f766"
+        },
+        {
+          "path": "assets/screens/teahouse-fr-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/fr-FR/phone/phone_06_cat.png",
+          "sha256": "373455d0d1cd9c9345673e845c63b08f9181d8f98d9e269a02ec210e55e80ca9"
+        },
+        {
+          "path": "assets/screens/teahouse-ja-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/ja/phone/phone_01_guest.png",
+          "sha256": "48130903de3cd846cd5b17f64e7b0885d9e69679c13c46f8ca06b517a2630918"
+        },
+        {
+          "path": "assets/screens/teahouse-ja-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/ja/phone/phone_02_pouring.png",
+          "sha256": "d9a33b51520a4a3b06c039208c4e9bca857294d14d081832f80578645549bd58"
+        },
+        {
+          "path": "assets/screens/teahouse-ja-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/ja/phone/phone_06_cat.png",
+          "sha256": "a3b7abc39f05a304dcf787497cbb2db3a3f6fe02f44d37eacc07c4fc03fd36e8"
+        },
+        {
+          "path": "assets/screens/teahouse-ko-1.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/ko/phone/phone_01_guest.png",
+          "sha256": "ba81a4c161ec4125ce8192cbc063b3eec8f99212b4f2e26cb2a126c3a7b6c194"
+        },
+        {
+          "path": "assets/screens/teahouse-ko-2.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/ko/phone/phone_02_pouring.png",
+          "sha256": "ac3ebdc86bc40944d815ad8a83c076659314a027aa0c47951cc24e4b03e7b1c2"
+        },
+        {
+          "path": "assets/screens/teahouse-ko-6.webp",
+          "kind": "screenshot",
+          "sourceType": "store",
+          "source": "screenshots/ko/phone/phone_06_cat.png",
+          "sha256": "8834e186290af8413b6a28833ff3c9d56081c02dfa5551c6ac63f101449f59d7"
+        }
+      ],
+      "copy": {
+        "en": {
+          "tag": "Cozy tea house story game",
+          "lead": "The house remembers what you chose.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "In a small teahouse on an old pier, each story cup lifts a memory that draws itself in the steam. You decide where to keep it: in the window, on the shelf, by the counter. When your guest comes back, they may mention exactly that.",
+          "sections": [
+            [
+              "WHAT YOU DO",
+              "• Listen to what each guest asks for. If the clue isn't clear, ask.",
+              "• Brew tea: six bases, four aromas, hot or iced. 48 recipes in all.",
+              "• Keep memories and choose a place for each one.",
+              "• Decorate with pieces bought with leaves. Leaves are earned in the game and are never sold for money.",
+              "• Collect postcards, recipes and keepsakes in your album.",
+              "• Keep hosting free visits, at your own pace."
+            ],
+            [
+              "THE PEOPLE OF THE PIER",
+              "Noga, the postwoman, hasn't answered her sister's letter yet. Lev, a retired carpenter, can hardly bring himself to touch an old cracked chair. Mika, a bird illustrator, has been staring at a blank page all week."
+            ],
+            [
+              "WHAT IS FREE",
+              "Story days 1 to 7 are free. So are free visits with Noga, Lev and Mika, all 48 tea recipes, and 12 of the 42 decor pieces to buy with leaves."
+            ],
+            [
+              "THE FULL HOUSE",
+              "Story days 8 to 36 are one optional purchase, paid once. It also opens the garden and the pier, five more guests (Alma, Tom, Sol, Rin and Yuri) and all 42 decor pieces, which you get with leaves. No subscription and no ads."
+            ],
+            [
+              "EXTRA DECOR PACKS",
+              "Two extra decor packs, Cat Corner and Harbor Evening, with six pieces each. Each one is a separate single payment and is not part of the full house. Harbor Evening is offered once you own the full house."
+            ],
+            [
+              "ALSO IN THE HOUSE",
+              "A quiet harbor cat to pet and name, a name for your own teahouse, a picture of your room to share, and a gentle reminder, at most one a day, if you turn it on. You can keep a copy of your progress in iCloud. Purchases are not in the copy."
+            ]
+          ],
+          "languages": "Playable in English, Hebrew, Spanish, Brazilian Portuguese, German, French, Japanese and Korean.",
+          "each": "Each pack",
+          "now": "Now available in English and Hebrew.",
+          "preview": "Coming in 1.2.0",
+          "shots": "Screenshots from 1.2.0"
+        },
+        "he": {
+          "tag": "משחק סיפור חמים בבית תה",
+          "lead": "הבית זוכר את מה שבחרתם.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "בבית תה קטן על מזח ישן, כל כוס של סיפור מעלה זיכרון שמצטייר באדים. בוחרים איפה לשמור אותו: בחלון, על המדף, ליד הדלפק. כשהאורח חוזר, ייתכן שהוא יזכיר בדיוק את זה.",
+          "sections": [
+            [
+              "מה עושים כאן",
+              "• מקשיבים למה שהאורחים מבקשים. כשהרמז לא ברור, אפשר לשאול.",
+              "• מכינים תה: שישה בסיסים, ארבעה ניחוחות, חם או על קרח. 48 מתכונים בסך הכול.",
+              "• שומרים זיכרונות ובוחרים מקום לכל אחד.",
+              "• מעצבים בפריטים שקונים בעלים. את העלים צוברים במשחק, והם לא נמכרים בכסף.",
+              "• אוספים באלבום גלויות, מתכונים ומזכרות.",
+              "• ממשיכים לארח ביקורים חופשיים, בקצב שנוח."
+            ],
+            [
+              "האנשים של המזח",
+              "נגה, הדוורית, עוד לא ענתה למכתב של אחותה. לב, נגר בדימוס, בקושי מצליח לגעת בכיסא ישן וסדוק. מיקה, מאיירת ציפורים, בוהה כל השבוע בדף ריק."
+            ],
+            [
+              "מה בחינם",
+              "ימי הסיפור 1 עד 7 בחינם. גם הביקורים החופשיים של נגה, לב ומיקה, כל 48 מתכוני התה ו־12 מתוך 42 פריטי העיצוב שקונים בעלים."
+            ],
+            [
+              "הבית המלא",
+              "ימים 8 עד 36 נפתחים ברכישה אחת, לפי בחירה, בתשלום חד-פעמי. היא פותחת גם את הגינה ואת המזח, חמישה אורחים נוספים (אלמה, תום, סול, רין ויורי) וגישה לכל 42 פריטי העיצוב, שמקבלים בעלים. בלי מנוי ובלי פרסומות."
+            ],
+            [
+              "חבילות עיצוב נוספות",
+              "שתי חבילות עיצוב נוספות, פינת החתול וערב בנמל, שישה פריטים בכל אחת. כל חבילה היא תשלום אחד נפרד ואינה חלק מהבית המלא. את ערב בנמל אפשר לקנות אחרי שרוכשים את הבית המלא."
+            ],
+            [
+              "ועוד בבית",
+              "חתול שקט מהנמל שאפשר ללטף ולקרוא לו בשם, שם משלכם לבית התה, תמונה של החדר לשיתוף, ותזכורת עדינה, לכל היותר אחת ביום, למי שרוצה. אפשר לשמור עותק של ההתקדמות ב-iCloud. רכישות לא נמצאות בעותק."
+            ]
+          ],
+          "languages": "אפשר לשחק בעברית, אנגלית, ספרדית, פורטוגזית ברזילאית, גרמנית, צרפתית, יפנית וקוריאנית.",
+          "each": "לכל חבילה",
+          "now": "זמין עכשיו בעברית ובאנגלית.",
+          "preview": "בקרוב בגרסה 1.2.0",
+          "shots": "צילומי המסך מגרסה 1.2.0"
+        },
+        "es": {
+          "tag": "Historias acogedoras y té",
+          "lead": "La casa recuerda lo que elegiste.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "En una pequeña casa de té sobre un viejo muelle, cada taza de historia despierta un recuerdo que se dibuja en el vapor. Tú decides dónde guardarlo: en la ventana, en el estante o junto al mostrador. Cuando tu visitante vuelva, quizá lo mencione.",
+          "sections": [
+            [
+              "QUÉ HARÁS",
+              "• Escucha lo que pide cada visitante. Si la pista no está clara, pregunta.",
+              "• Prepara té: seis bases, cuatro aromas, caliente o con hielo. 48 recetas en total.",
+              "• Guarda recuerdos y elige un lugar para cada uno.",
+              "• Decora con piezas que se consiguen con hojas. Las hojas se ganan jugando y nunca se venden por dinero.",
+              "• Reúne postales, recetas y detalles en tu álbum.",
+              "• Sigue recibiendo visitas libres, a tu ritmo."
+            ],
+            [
+              "LA GENTE DEL MUELLE",
+              "Noga, la cartera, aún no ha respondido la carta de su hermana. Lev, carpintero jubilado, casi no se atreve a tocar una vieja silla agrietada. Mika, ilustradora de aves, lleva toda la semana mirando una página en blanco."
+            ],
+            [
+              "QUÉ ES GRATIS",
+              "Los días de historia 1 a 7 son gratis. También las visitas libres de Noga, Lev y Mika, las 48 recetas de té y 12 de las 42 piezas de decoración, que se consiguen con hojas."
+            ],
+            [
+              "LA CASA COMPLETA",
+              "Los días 8 a 36 se abren con una sola compra opcional. También abre el jardín y el muelle, cinco visitantes más (Alma, Tom, Sol, Rin y Yuri) y las 42 piezas de decoración, que se consiguen con hojas. Sin suscripción y sin anuncios."
+            ],
+            [
+              "PAQUETES DE DECORACIÓN ADICIONALES",
+              "Dos paquetes de decoración adicionales, Rincón del Gato y Tarde en el Puerto, con seis piezas cada uno. Cada uno es un pago único aparte y no forma parte de la casa completa. Tarde en el Puerto se ofrece a quienes ya tienen la casa completa."
+            ],
+            [
+              "ADEMÁS",
+              "Un gato del puerto al que acariciar y poner nombre, un nombre para tu casa de té, una imagen de tu sala para compartir y, si quieres, un recordatorio amable, como mucho uno al día. Puedes guardar una copia de tu progreso en iCloud. Las compras no van en la copia."
+            ]
+          ],
+          "languages": "Disponible en español, inglés, hebreo, portugués de Brasil, alemán, francés, japonés y coreano.",
+          "each": "Cada paquete",
+          "now": "Ya disponible en inglés y hebreo.",
+          "preview": "Próximamente en la versión 1.2.0",
+          "shots": "Capturas de la versión 1.2.0"
+        },
+        "pt-br": {
+          "tag": "Histórias aconchegantes e chá",
+          "lead": "A casa lembra o que você escolheu.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "Em uma pequena casa de chá num cais antigo, cada xícara de história desperta uma lembrança que se desenha no vapor. Você decide onde guardá-la: na janela, na prateleira ou perto do balcão. Quando a visita voltar, talvez ela comente exatamente isso.",
+          "sections": [
+            [
+              "O QUE VOCÊ FAZ",
+              "• Ouça o que cada visitante pede. Se a dica não estiver clara, pergunte.",
+              "• Prepare chá: seis bases, quatro aromas, quente ou gelado. São 48 receitas.",
+              "• Guarde lembranças e escolha um lugar para cada uma.",
+              "• Decore com peças trocadas por folhas. As folhas são ganhas no jogo e nunca são vendidas por dinheiro.",
+              "• Junte cartões-postais, receitas e recordações no álbum.",
+              "• Continue recebendo visitas livres, no seu ritmo."
+            ],
+            [
+              "O PESSOAL DO CAIS",
+              "Noga, a carteira, ainda não respondeu à carta da irmã. Lev, um carpinteiro aposentado, mal consegue tocar numa velha cadeira rachada. Mika, ilustradora de aves, passou a semana olhando para uma página em branco."
+            ],
+            [
+              "O QUE É GRÁTIS",
+              "Os dias de história 1 a 7 são grátis. Também são grátis as visitas livres de Noga, Lev e Mika, as 48 receitas de chá e 12 das 42 peças de decoração, trocadas por folhas."
+            ],
+            [
+              "A CASA COMPLETA",
+              "Os dias 8 a 36 são liberados com uma única compra opcional. Ela também abre o jardim e o cais, mais cinco visitantes (Alma, Tom, Sol, Rin e Yuri) e todas as 42 peças de decoração, trocadas por folhas. Sem assinatura e sem anúncios."
+            ],
+            [
+              "PACOTES DE DECORAÇÃO EXTRAS",
+              "Dois pacotes de decoração extras, Cantinho do gato e Noite no porto, com seis peças cada. Cada um é um pagamento único à parte e não faz parte da casa completa. Noite no porto é oferecido a quem já tem a casa completa."
+            ],
+            [
+              "TAMBÉM NA CASA",
+              "Um gato do porto para acariciar e dar nome, um nome para a sua casa de chá, uma imagem da sua sala para compartilhar e, se quiser, um lembrete gentil, no máximo um por dia. Você pode guardar uma cópia do progresso no iCloud. As compras não vão na cópia."
+            ]
+          ],
+          "languages": "Disponível em português do Brasil, inglês, hebraico, espanhol, alemão, francês, japonês e coreano.",
+          "each": "Cada pacote",
+          "now": "Já disponível em inglês e hebraico.",
+          "preview": "Em breve na versão 1.2.0",
+          "shots": "Imagens da versão 1.2.0"
+        },
+        "de": {
+          "tag": "Gemütliche Geschichten am Meer",
+          "lead": "Das Haus merkt sich, was du gewählt hast.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "In einem kleinen Teehaus auf einem alten Steg weckt jede Geschichtentasse eine Erinnerung, die sich im Dampf abzeichnet. Du entscheidest, wo sie bleibt: am Fenster, im Regal oder an der Theke. Wenn dein Gast wiederkommt, spricht er vielleicht genau davon.",
+          "sections": [
+            [
+              "DAS TUST DU",
+              "• Hör zu, was sich deine Gäste wünschen. Ist der Hinweis unklar, frag nach.",
+              "• Brüh Tee: sechs Basen, vier Aromen, heiß oder auf Eis. 48 Rezepte.",
+              "• Bewahre Erinnerungen auf und gib jeder einen Platz.",
+              "• Richte mit Stücken ein, die du für Blätter bekommst. Blätter verdienst du im Spiel, sie werden nie für Geld verkauft.",
+              "• Sammle Postkarten, Rezepte und Andenken im Album.",
+              "• Empfange weiter freie Besuche, in deinem Tempo."
+            ],
+            [
+              "DIE LEUTE VOM STEG",
+              "Noga, die Postbotin, hat den Brief ihrer Schwester noch nicht beantwortet. Lev, Schreiner im Ruhestand, bringt es kaum über sich, einen alten rissigen Stuhl anzufassen. Mika, die Vögel zeichnet, starrt seit einer Woche auf ein leeres Blatt."
+            ],
+            [
+              "DAS IST KOSTENLOS",
+              "Die Geschichtstage 1 bis 7 sind kostenlos. Ebenso die freien Besuche von Noga, Lev und Mika, alle 48 Teerezepte und 12 der 42 Dekostücke, die du für Blätter bekommst."
+            ],
+            [
+              "DAS VOLLSTÄNDIGE HAUS",
+              "Die Tage 8 bis 36 sind ein einmaliger, freiwilliger Kauf. Er öffnet auch Garten und Steg, fünf weitere Gäste (Alma, Tom, Sol, Rin und Yuri) und alle 42 Dekostücke, die du für Blätter bekommst. Kein Abo und keine Werbung."
+            ],
+            [
+              "WEITERE DEKOPAKETE",
+              "Zwei weitere Dekopakete, Katzenecke und Hafenabend, mit je sechs Stücken. Jedes wird einzeln mit einer Zahlung gekauft und gehört nicht zum vollständigen Haus. Hafenabend wird angeboten, sobald du das vollständige Haus besitzt."
+            ],
+            [
+              "AUSSERDEM",
+              "Eine Hafenkatze zum Streicheln und Benennen, ein eigener Name für dein Teehaus, ein Bild deines Raums zum Teilen und, wenn du willst, höchstens eine sanfte Erinnerung am Tag. Du kannst eine Kopie deines Fortschritts in iCloud speichern. Käufe sind nicht in der Kopie."
+            ]
+          ],
+          "languages": "Spielbar auf Deutsch, Englisch, Hebräisch, Spanisch, brasilianischem Portugiesisch, Französisch, Japanisch und Koreanisch.",
+          "each": "Pro Paket",
+          "now": "Jetzt auf Englisch und Hebräisch verfügbar.",
+          "preview": "Demnächst in Version 1.2.0",
+          "shots": "Bilder aus Version 1.2.0"
+        },
+        "fr": {
+          "tag": "Histoires douces au port",
+          "lead": "La maison se souvient de tes choix.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "Dans un petit salon de thé sur une vieille jetée, chaque tasse d'histoire réveille un souvenir qui se dessine dans la vapeur. C'est toi qui décides où le garder : à la fenêtre, sur l'étagère ou près du comptoir. Quand ton invité reviendra, il en parlera peut-être.",
+          "sections": [
+            [
+              "CE QUE TU FAIS",
+              "• Écoute ce que demande chaque invité. Si l'indice n'est pas clair, demande.",
+              "• Prépare le thé : six bases, quatre arômes, chaud ou glacé. 48 recettes en tout.",
+              "• Garde les souvenirs et choisis une place pour chacun.",
+              "• Décore avec des objets obtenus contre des feuilles. Les feuilles se gagnent en jouant et ne sont jamais vendues contre de l'argent.",
+              "• Rassemble cartes postales, recettes et petits trésors dans ton album.",
+              "• Continue à recevoir des visites libres, à ton rythme."
+            ],
+            [
+              "LES GENS DE LA JETÉE",
+              "Noga, la factrice, n'a toujours pas répondu à la lettre de sa sœur. Lev, menuisier à la retraite, ose à peine toucher une vieille chaise fendue. Mika, illustratrice d'oiseaux, fixe une page blanche depuis une semaine."
+            ],
+            [
+              "CE QUI EST GRATUIT",
+              "Les jours d'histoire 1 à 7 sont gratuits. Les visites libres de Noga, Lev et Mika aussi, ainsi que les 48 recettes de thé et 12 des 42 objets déco, à obtenir avec des feuilles."
+            ],
+            [
+              "LA MAISON COMPLÈTE",
+              "Les jours 8 à 36 s'ouvrent avec un seul achat facultatif. Il ouvre aussi le jardin et la jetée, cinq invités de plus (Alma, Tom, Sol, Rin et Yuri) et les 42 objets déco, à obtenir avec des feuilles. Sans abonnement et sans pub."
+            ],
+            [
+              "PACKS DE DÉCORATION SUPPLÉMENTAIRES",
+              "Deux packs de décoration supplémentaires, Coin du chat et Soirée sur le port, de six objets chacun. Chacun se paie à part, en une fois, et ne fait pas partie de la maison complète. Soirée sur le port est proposé à ceux qui ont déjà la maison complète."
+            ],
+            [
+              "ET AUSSI",
+              "Un chat du port à caresser et à nommer, un nom pour ton salon de thé, une image de ta pièce à partager et, si tu veux, un doux rappel, au plus un par jour. Tu peux garder une copie de ta progression dans iCloud. Les achats ne sont pas dans la copie."
+            ]
+          ],
+          "languages": "Jouable en français, anglais, hébreu, espagnol, portugais du Brésil, allemand, japonais et coréen.",
+          "each": "Par pack",
+          "now": "Disponible en anglais et en hébreu.",
+          "preview": "À venir dans la version 1.2.0",
+          "shots": "Captures de la version 1.2.0"
+        },
+        "ja": {
+          "tag": "港の茶屋で紡ぐ物語",
+          "lead": "あなたが選んだことを、茶屋は覚えています。",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "古い桟橋の小さな茶屋。物語の一杯を出すたび、湯気の中に思い出が浮かびます。窓辺、棚、カウンターのそば。どこに残すかはあなた次第。お客様がまた来たとき、そのことを話してくれるかもしれません。",
+          "sections": [
+            [
+              "できること",
+              "• お客様の注文に耳をかたむけます。ヒントがわからなければ、聞き返せます。",
+              "• お茶をいれます。ベース6種、香り4種、ホットかアイス。レシピは全部で48。",
+              "• 思い出を残し、ひとつずつ置き場所を選びます。",
+              "• 葉っぱと交換したインテリアで模様替え。葉っぱはゲーム内で集めるもので、お金では販売しません。",
+              "• 絵はがき、レシピ、記念の品をアルバムに集めます。",
+              "• フリー来店のお客様を、自分のペースで迎えられます。"
+            ],
+            [
+              "桟橋の人たち",
+              "郵便配達のノガは、姉の手紙にまだ返事を書けていません。引退した大工のレフは、ひび割れた古い椅子になかなか手を伸ばせません。鳥の絵を描くミカは、一週間ずっと白いページを見つめています。"
+            ],
+            [
+              "無料で遊べる範囲",
+              "物語の1〜7日目は無料です。ノガ、レフ、ミカのフリー来店、48のお茶のレシピ、葉っぱで交換できるインテリア42個のうち12個も無料で楽しめます。"
+            ],
+            [
+              "茶屋の完全版",
+              "8〜36日目は、任意の買い切り1回で遊べます。庭と桟橋、5人の新しいお客様（アルマ、トム、ソル、リン、ユーリ）、葉っぱで交換する全42個のインテリアも開放されます。サブスクも広告もありません。"
+            ],
+            [
+              "追加インテリアパック",
+              "追加インテリアパック「猫のくつろぎコーナー」と「港の夕暮れ」は各6点。それぞれ別売りの買い切りで、茶屋の完全版には含まれません。「港の夕暮れ」は、茶屋の完全版をお持ちの方が購入できます。"
+            ],
+            [
+              "ほかにも",
+              "なでて名前をつけられる港の猫、茶屋の名前つけ、お部屋の写真の共有、そして希望する方には1日1回までのやさしいお知らせ。進行状況の控えを iCloud に保存できます。購入内容は控えに含まれません。"
+            ]
+          ],
+          "languages": "日本語、英語、ヘブライ語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、韓国語で遊べます。",
+          "each": "各パック",
+          "now": "現在は英語とヘブライ語で遊べます。",
+          "preview": "バージョン1.2.0で登場予定",
+          "shots": "画像はバージョン1.2.0のものです。"
+        },
+        "ko": {
+          "tag": "항구의 찻집에서 펼쳐지는 이야기",
+          "lead": "찻집은 당신의 선택을 기억해요.",
+          "storeStatus": "App Store · iPhone / iPad",
+          "intro": "오래된 부두의 작은 찻집에서, 이야기가 담긴 한 잔마다 추억이 김 속에 그려져요. 창가, 선반, 카운터 옆. 어디에 둘지는 당신이 정해요. 손님이 다시 오면 바로 그 이야기를 꺼낼지도 몰라요.",
+          "sections": [
+            [
+              "이런 걸 해요",
+              "• 손님의 주문에 귀 기울여요. 힌트가 헷갈리면 다시 물어보세요.",
+              "• 차를 우려요. 베이스 6가지, 향 4가지, 따뜻하게 또는 차갑게. 레시피는 모두 48개예요.",
+              "• 추억을 간직하고 하나하나 자리를 골라요.",
+              "• 잎사귀로 얻은 소품으로 꾸며요. 잎사귀는 게임에서 모으며 돈으로 팔지 않아요.",
+              "• 엽서, 레시피, 기념품을 앨범에 모아요.",
+              "• 자유 방문 손님을 원하는 속도로 계속 맞이해요."
+            ],
+            [
+              "부두 사람들",
+              "우편배달부 노가는 아직 언니의 편지에 답장하지 못했어요. 은퇴한 목수 레브는 금 간 낡은 의자에 좀처럼 손대지 못해요. 새를 그리는 미카는 일주일째 빈 종이만 바라보고 있어요."
+            ],
+            [
+              "무료로 즐기는 부분",
+              "이야기 1~7일차는 무료예요. 노가, 레브, 미카의 자유 방문, 차 레시피 48개, 잎사귀로 얻는 소품 42개 중 12개도 무료예요."
+            ],
+            [
+              "풀 티하우스",
+              "8~36일차는 선택 사항인 1회 결제로 열려요. 정원과 부두, 다섯 명의 새 손님(알마, 톰, 솔, 린, 유리), 잎사귀로 얻는 소품 42개 전체도 함께 열려요. 구독도 광고도 없어요."
+            ],
+            [
+              "추가 꾸미기 팩",
+              "추가 꾸미기 팩 '고양이 코너'와 '항구의 저녁'은 각각 소품 6개예요. 팩마다 따로 한 번 결제하며, 풀 티하우스에는 포함되지 않아요. '항구의 저녁'은 풀 티하우스를 구매한 뒤에 살 수 있어요."
+            ],
+            [
+              "그 밖에",
+              "쓰다듬고 이름을 지어 줄 수 있는 항구 고양이, 내 찻집의 이름, 공유할 수 있는 방 사진, 원하면 하루 최대 한 번의 부드러운 알림. 진행 상황의 사본을 iCloud에 보관할 수 있어요. 구매 내역은 사본에 포함되지 않아요."
+            ]
+          ],
+          "languages": "한국어, 영어, 히브리어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 일본어를 지원해요.",
+          "each": "팩당",
+          "now": "현재 영어와 히브리어로 플레이할 수 있어요.",
+          "preview": "1.2.0 버전에서 만나요",
+          "shots": "스크린샷은 1.2.0 버전입니다."
+        },
+        "ar": {
+          "tag": "لعبة قصص في بيت شاي",
+          "lead": "يتذكر البيت ما اخترته.",
+          "storeStatus": "App Store · iPhone / iPad"
+        }
+      },
+      "inAppLanguages": [
+        "en",
+        "he"
+      ],
+      "storeLanguages": {
+        "appStore": [
+          "en",
+          "he"
+        ]
+      },
+      "reviewStatus": "not-documented",
+      "languageSource": {
+        "repo": "aviisr-games/Steam-Petals",
+        "repoSha": "978fdb73572d2c3785831cb0611ba6f7ae0c3dc9",
+        "checkedOn": "2026-12-27",
+        "matrix": "docs/ios/store/1.2",
+        "note": "App Store 1.1.0 (US and IL) has English and Hebrew. Website translations and preview screenshots come from the 1.2.0 store material."
+      },
+      "pageLanguages": [
+        "en",
+        "he",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ja",
+        "ko"
+      ]
     }
   ]
 }

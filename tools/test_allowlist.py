@@ -75,7 +75,7 @@ class AllowlistTests(unittest.TestCase):
                                 'com.aviisrgames.baylight', 'com.aviisr.paperroute', 'com.aviisr.mila',
                                 'com.aviisrgames.beamwise'})
         apple_ids = set(re.findall(r'apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[\w-]+/)?id(\d+)', html))
-        self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256', '6821652517', '6834879632', '6824055538'})
+        self.assertEqual(apple_ids, {'6827490842', '6826672657', '6820597256', '6821652517', '6834879632', '6824055538', '6852227508'})
 
     def test_sitemap_is_generated_from_the_allowlist(self):
         self.assertEqual((ROOT / 'sitemap.xml').read_text(encoding='utf-8'), sm.render(),
@@ -119,7 +119,7 @@ class LinkNameTests(unittest.TestCase):
     def test_homepage_more_links_carry_a_hidden_app_name(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         mores = re.findall(r'<a class="app-more"[^>]*>(.*?)</a>', html, re.S)
-        self.assertEqual(len(mores), 6)
+        self.assertEqual(len(mores), 7)
         for m in mores:
             self.assertIn('class="sr-only"', m)
 

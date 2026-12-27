@@ -115,7 +115,7 @@ def langs_for(rel, reg):
     game = next((g for g in reg['games'] if g['hub'] == hub), None)
     if not game:
         return ('en',)
-    supported = {c.lower() for c in game.get('inAppLanguages', [])}
+    supported = {c.lower() for c in game.get('pageLanguages', game.get('inAppLanguages', []))}
     return ('en',) + tuple(l for l in LANGS if l in supported)
 
 

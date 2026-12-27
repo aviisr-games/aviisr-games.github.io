@@ -66,6 +66,7 @@ def render(reg, game, lang):
 <h1><bdi>Steam &amp; Petals</bdi></h1>
 <strong>{escape(c['lead'])}</strong>
 <p>{desc}</p>
+<p><bdi>1.1.0</bdi> · {escape(c['now'])}<br><small>{escape(c['shots'])}</small></p>
 <a href="{game['appStore']['url']}" aria-label="App Store: Steam &amp; Petals"><img src="/assets/badges/app-store-{lang}.svg" width="{badge}" height="44" alt="App Store"></a>
 </div>
 {shot(0, guests[0])}
@@ -75,17 +76,22 @@ def render(reg, game, lang):
 <div><h2>{escape(actions[0])}</h2><ul>{bullets}</ul>
 {section(guests)}</div>
 </div>
-<div class="row">
-{shot(2, extra[1])}
-<div><small>1.2.0</small>
-{section(extra)}
-<p>{escape(c['languages'])}</p></div>
-</div>
 <div class="prices">
 {section(free)}
 {section(house, '<bdi>$3.99</bdi>')}
-{section(packs, escape(c['each']) + ' <bdi>$2.99</bdi>')}
 </div>
+<section class="preview">
+<h2>{escape(c['preview'])}</h2>
+<div class="row">
+{shot(2, extra[1])}
+<div>
+<p>{escape(extra[1])}</p>
+<p>{escape(c['languages'])}</p>
+<h3>{escape(packs[0])} · {escape(c['each'])} <bdi>$2.99</bdi></h3>
+<p>{escape(packs[1])}</p>
+</div>
+</div>
+</section>
 </main>
 <footer><a href="{home}">aviisr games</a><a href="{home}support/">{support}</a><a href="/teahouse/privacy.html{'#he' if lang == 'he' else ''}">{privacy}</a></footer>
 </body>

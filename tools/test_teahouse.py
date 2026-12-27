@@ -33,6 +33,13 @@ class TeahouseTests(unittest.TestCase):
                     self.assertNotIn('play.google.com', html)
                 for price in ('$3.99', '$2.99'):
                     self.assertIn(price, page)
+                live, preview = page.split('<section class="preview">')
+                self.assertIn('1.1.0', live)
+                self.assertIn('$3.99', live)
+                self.assertNotIn('$2.99', live)
+                self.assertIn('1.2.0', preview)
+                self.assertIn('$2.99', preview)
+                self.assertIn('iCloud', preview)
                 self.assertEqual(page.count('class="shot"'), 3)
                 for src in re.findall(r'src="/([^"]+)"', page):
                     self.assertTrue((ROOT / src).is_file(), src)

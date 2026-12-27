@@ -25,3 +25,9 @@ li {margin:.5em 0}
   .icon {width:60px; height:60px}
   .prices {padding:12px 0}
 }
+
+.preview {background:#f4ecda; border-radius:24px; margin-top:32px; padding-top:24px}
+.preview h2 {margin:0 6%; font-size:1.65rem}
+.preview h3 {color:#24584b; font-size:1.1rem}
+.preview .row {border:0; padding-top:16px}
+.preview bdi {color:#94432e}

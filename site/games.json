@@ -1843,7 +1843,10 @@
             ]
           ],
           "languages": "Playable in English, Hebrew, Spanish, Brazilian Portuguese, German, French, Japanese and Korean.",
-          "each": "Each pack"
+          "each": "Each pack",
+          "now": "Now available in English and Hebrew.",
+          "preview": "Coming in 1.2.0",
+          "shots": "Screenshots from 1.2.0"
         },
         "he": {
           "tag": "משחק סיפור חמים בבית תה",
@@ -1882,7 +1885,10 @@
             ]
           ],
           "languages": "אפשר לשחק בעברית, אנגלית, ספרדית, פורטוגזית ברזילאית, גרמנית, צרפתית, יפנית וקוריאנית.",
-          "each": "לכל חבילה"
+          "each": "לכל חבילה",
+          "now": "זמין עכשיו בעברית ובאנגלית.",
+          "preview": "בקרוב בגרסה 1.2.0",
+          "shots": "צילומי המסך מגרסה 1.2.0"
         },
         "es": {
           "tag": "Historias acogedoras y té",
@@ -1921,7 +1927,10 @@
             ]
           ],
           "languages": "Disponible en español, inglés, hebreo, portugués de Brasil, alemán, francés, japonés y coreano.",
-          "each": "Cada paquete"
+          "each": "Cada paquete",
+          "now": "Ya disponible en inglés y hebreo.",
+          "preview": "Próximamente en la versión 1.2.0",
+          "shots": "Capturas de la versión 1.2.0"
         },
         "pt-br": {
           "tag": "Histórias aconchegantes e chá",
@@ -1960,7 +1969,10 @@
             ]
           ],
           "languages": "Disponível em português do Brasil, inglês, hebraico, espanhol, alemão, francês, japonês e coreano.",
-          "each": "Cada pacote"
+          "each": "Cada pacote",
+          "now": "Já disponível em inglês e hebraico.",
+          "preview": "Em breve na versão 1.2.0",
+          "shots": "Imagens da versão 1.2.0"
         },
         "de": {
           "tag": "Gemütliche Geschichten am Meer",
@@ -1999,7 +2011,10 @@
             ]
           ],
           "languages": "Spielbar auf Deutsch, Englisch, Hebräisch, Spanisch, brasilianischem Portugiesisch, Französisch, Japanisch und Koreanisch.",
-          "each": "Pro Paket"
+          "each": "Pro Paket",
+          "now": "Jetzt auf Englisch und Hebräisch verfügbar.",
+          "preview": "Demnächst in Version 1.2.0",
+          "shots": "Bilder aus Version 1.2.0"
         },
         "fr": {
           "tag": "Histoires douces au port",
@@ -2038,10 +2053,13 @@
             ]
           ],
           "languages": "Jouable en français, anglais, hébreu, espagnol, portugais du Brésil, allemand, japonais et coréen.",
-          "each": "Par pack"
+          "each": "Par pack",
+          "now": "Disponible en anglais et en hébreu.",
+          "preview": "À venir dans la version 1.2.0",
+          "shots": "Captures de la version 1.2.0"
         },
         "ja": {
-          "tag": "癒やしのお茶と猫の物語",
+          "tag": "港の茶屋で紡ぐ物語",
           "lead": "あなたが選んだことを、茶屋は覚えています。",
           "storeStatus": "App Store · iPhone / iPad",
           "intro": "古い桟橋の小さな茶屋。物語の一杯を出すたび、湯気の中に思い出が浮かびます。窓辺、棚、カウンターのそば。どこに残すかはあなた次第。お客様がまた来たとき、そのことを話してくれるかもしれません。",
@@ -2077,10 +2095,13 @@
             ]
           ],
           "languages": "日本語、英語、ヘブライ語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、韓国語で遊べます。",
-          "each": "各パック"
+          "each": "各パック",
+          "now": "現在は英語とヘブライ語で遊べます。",
+          "preview": "バージョン1.2.0で登場予定",
+          "shots": "画像はバージョン1.2.0のものです。"
         },
         "ko": {
-          "tag": "고양이와 함께하는 힐링 스토리",
+          "tag": "항구의 찻집에서 펼쳐지는 이야기",
           "lead": "찻집은 당신의 선택을 기억해요.",
           "storeStatus": "App Store · iPhone / iPad",
           "intro": "오래된 부두의 작은 찻집에서, 이야기가 담긴 한 잔마다 추억이 김 속에 그려져요. 창가, 선반, 카운터 옆. 어디에 둘지는 당신이 정해요. 손님이 다시 오면 바로 그 이야기를 꺼낼지도 몰라요.",
@@ -2116,7 +2137,10 @@
             ]
           ],
           "languages": "한국어, 영어, 히브리어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 일본어를 지원해요.",
-          "each": "팩당"
+          "each": "팩당",
+          "now": "현재 영어와 히브리어로 플레이할 수 있어요.",
+          "preview": "1.2.0 버전에서 만나요",
+          "shots": "스크린샷은 1.2.0 버전입니다."
         },
         "ar": {
           "tag": "لعبة قصص في بيت شاي",
@@ -2126,24 +2150,12 @@
       },
       "inAppLanguages": [
         "en",
-        "he",
-        "es",
-        "pt-BR",
-        "de",
-        "fr",
-        "ja",
-        "ko"
+        "he"
       ],
       "storeLanguages": {
         "appStore": [
           "en",
-          "he",
-          "es",
-          "pt",
-          "de",
-          "fr",
-          "ja",
-          "ko"
+          "he"
         ]
       },
       "reviewStatus": "not-documented",
@@ -2152,8 +2164,18 @@
         "repoSha": "978fdb73572d2c3785831cb0611ba6f7ae0c3dc9",
         "checkedOn": "2026-12-27",
         "matrix": "docs/ios/store/1.2",
-        "note": "iOS 1.2.0 store descriptions and phone screenshots"
-      }
+        "note": "App Store 1.1.0 (US and IL) has English and Hebrew. Website translations and preview screenshots come from the 1.2.0 store material."
+      },
+      "pageLanguages": [
+        "en",
+        "he",
+        "es",
+        "pt-BR",
+        "de",
+        "fr",
+        "ja",
+        "ko"
+      ]
     }
   ]
 }

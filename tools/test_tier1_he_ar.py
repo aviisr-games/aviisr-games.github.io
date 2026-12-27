@@ -32,7 +32,7 @@ LANGS = ('en', 'he', 'ar')
 # Hubs whose store name is different in a language: (rel, lang) -> (name, the h1 markup inside the heading).
 LOCAL_NAMES = {
     ('rayvane/index.html', 'he'): ('RayVane: פאזל לייזר ומראות', '<bdi>RayVane</bdi>: פאזל לייזר ומראות'),
-    ('rayvane/index.html', 'ar'): ('RayVane: لغز الضوء', '<bdi>RayVane</bdi>: لغز الضوء'),
+    ('rayvane/index.html', 'ar'): ('RayVane: لغز الليزر والمرايا', '<bdi>RayVane</bdi>: لغز الليزر والمرايا'),
 }
 
 

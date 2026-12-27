@@ -79,13 +79,9 @@
       "id": "pagetease",
       "storeTitle": "PageTease",
       "note": "Not on the site allowlist; listed only so the weekly store check can watch its App Store listing.",
-      "inAppLanguages": [
-        "en"
-      ],
+      "inAppLanguages": ["en"],
       "storeLanguages": {
-        "appStore": [
-          "en"
-        ]
+        "appStore": ["en"]
       },
       "reviewStatus": "not-documented",
       "languageSource": {
@@ -145,10 +141,7 @@
         "id": "6824055538",
         "url": "https://apps.apple.com/app/id6824055538",
         "status": "live",
-        "markets": [
-          "IL",
-          "US"
-        ],
+        "markets": ["IL", "US"],
         "territoriesCount": 173
       },
       "analytics": true,
@@ -1053,19 +1046,10 @@
           "sha256": "761e3099ba2daa7db028adc5e55eb20d5e180c8c23ccfd90ee8c3879963bf334"
         }
       ],
-      "inAppLanguages": [
-        "he",
-        "en"
-      ],
+      "inAppLanguages": ["he", "en"],
       "storeLanguages": {
-        "play": [
-          "he",
-          "en"
-        ],
-        "appStore": [
-          "en",
-          "he"
-        ]
+        "play": ["he", "en"],
+        "appStore": ["en", "he"]
       },
       "reviewStatus": "not-documented",
       "languageSource": {
@@ -1155,22 +1139,36 @@
     },
     {
       "id": "rayvane",
-      "appleLookup": {"bundleId": "com.aviisrgames.beamwise", "countries": ["de"], "expectedTitle": "RayVane: Laser & Mirror Puzzle", "acceptedTitles": [{"title": "RayVane: Licht-Puzzle", "reason": "The German App Store storefront shows the localized title; the brand is RayVane."}]},
+      "appleLookup": {
+        "bundleId": "com.aviisrgames.beamwise",
+        "countries": ["de"],
+        "expectedTitle": "RayVane: Laser & Mirror Puzzle",
+        "acceptedTitles": [
+          {
+            "title": "RayVane: Licht-Puzzle",
+            "reason": "The German App Store storefront shows the localized title; the brand is RayVane."
+          },
+          {
+            "title": "RayVane: Laser-Spiegel-Puzzle",
+            "reason": "The German App Store name from version 2.0."
+          }
+        ]
+      },
       "storeTitle": "RayVane: Laser & Mirror Puzzle",
       "localizedStoreTitles": {
         "he": "RayVane: פאזל לייזר ומראות",
-        "ar": "RayVane: لغز الضوء",
-        "de": "RayVane: Licht-Puzzle",
-        "es": "RayVane: Puzle de Luz",
-        "fr": "RayVane: Puzzle Lumière",
-        "it": "RayVane: Puzzle di Luce",
-        "nl": "RayVane: Lichtpuzzel",
-        "pt-br": "RayVane: Puzzle de Luz",
-        "tr": "RayVane: Işık Bulmacası",
-        "ru": "RayVane: Головоломка света",
-        "ja": "RayVane: 光のパズル",
-        "ko": "RayVane: 빛 퍼즐",
-        "zh-tw": "RayVane: 光影解謎"
+        "ar": "RayVane: لغز الليزر والمرايا",
+        "de": "RayVane: Laser-Spiegel-Puzzle",
+        "es": "RayVane: Puzle láser y espejos",
+        "fr": "RayVane: Puzzle Laser Miroirs",
+        "it": "RayVane: Laser e specchi",
+        "nl": "RayVane: Laser & Spiegelpuzzel",
+        "pt-br": "RayVane: Laser e Espelhos",
+        "tr": "RayVane: Lazer Ayna Bulmacası",
+        "ru": "RayVane: Лазер и зеркала",
+        "ja": "RayVane: レーザーと鏡のパズル",
+        "ko": "RayVane: 레이저와 거울 퍼즐",
+        "zh-tw": "RayVane: 雷射鏡子解謎"
       },
       "shortTitle": "RayVane",
       "publicVisibility": "portfolio",
@@ -1185,10 +1183,7 @@
       "googlePlay": {
         "package": "com.aviisrgames.beamwise",
         "status": "live",
-        "markets": [
-          "IL",
-          "US"
-        ]
+        "markets": ["IL", "US"]
       },
       "appStore": {
         "id": "6834879632",
@@ -1200,59 +1195,55 @@
       "crossPromo": true,
       "paperColor": "#2ec4b6",
       "posterLetter": "R",
-      "languages": [
-        "en",
-        "he",
-        "ar"
-      ],
+      "languages": ["en", "he", "ar"],
       "assets": {
         "icon": "assets/icons/rayvane.webp",
         "iconWidth": 128,
         "iconHeight": 128,
-        "iconOrigin": "RayVane app icon (aviisr-games/one-spark, release/1.3)",
+        "iconOrigin": "RayVane 2.0.0 app icon",
         "screenshots": [
           {
             "src": "assets/screens/rayvane-1.webp",
             "width": 540,
             "height": 960,
-            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "origin": "RayVane 2.0.0 store screenshot",
             "alt": {
-              "en": "Drag to aim a beam and light every numbered lamp",
-              "he": "\u05d2\u05e8\u05e8\u05d5 \u05db\u05d3\u05d9 \u05dc\u05db\u05d5\u05d5\u05df \u05e7\u05e8\u05df \u05d5\u05dc\u05d4\u05d3\u05dc\u05d9\u05e7 \u05db\u05dc \u05de\u05e0\u05d5\u05e8\u05d4 \u05de\u05de\u05d5\u05e1\u05e4\u05e8\u05ea",
-              "ar": "\u0627\u0633\u062d\u0628 \u0644\u062a\u0648\u062c\u064a\u0647 \u0627\u0644\u0634\u0639\u0627\u0639 \u0648\u0625\u0636\u0627\u0621\u0629 \u0643\u0644 \u0645\u0635\u0628\u0627\u062d \u0645\u0631\u0642\u0651\u0645"
+              "en": "Turning a weather vane on a roof",
+              "he": "סיבוב שבשבת על גג",
+              "ar": "تدوير دوّارة على سطح"
             }
           },
           {
             "src": "assets/screens/rayvane-2.webp",
             "width": 540,
             "height": 960,
-            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "origin": "RayVane 2.0.0 store screenshot",
             "alt": {
-              "en": "Five districts of light puzzles on the sky map",
-              "he": "\u05d7\u05de\u05e9 \u05e9\u05db\u05d5\u05e0\u05d5\u05ea \u05e9\u05dc \u05d7\u05d9\u05d3\u05d5\u05ea \u05d0\u05d5\u05e8 \u05e2\u05dc \u05de\u05e4\u05ea \u05d4\u05e9\u05de\u05d9\u05d9\u05dd",
-              "ar": "\u062e\u0645\u0633\u0629 \u0623\u062d\u064a\u0627\u0621 \u0645\u0646 \u0623\u0644\u063a\u0627\u0632 \u0627\u0644\u0636\u0648\u0621 \u0639\u0644\u0649 \u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u0633\u0645\u0627\u0621"
+              "en": "Every lamp lit",
+              "he": "כל המנורות דולקות",
+              "ar": "كل المصابيح مضاءة"
             }
           },
           {
             "src": "assets/screens/rayvane-3.webp",
             "width": 540,
             "height": 960,
-            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "origin": "RayVane 2.0.0 store screenshot",
             "alt": {
-              "en": "The Prism chapter bends light into new shapes",
-              "he": "\u05e4\u05e8\u05e7 \u05d4\u05e4\u05e8\u05d9\u05d6\u05de\u05d4 \u05de\u05e4\u05e6\u05dc \u05d0\u05ea \u05d4\u05d0\u05d5\u05e8 \u05dc\u05e6\u05d5\u05e8\u05d5\u05ea \u05d7\u05d3\u05e9\u05d5\u05ea",
-              "ar": "\u0641\u0635\u0644 \u0627\u0644\u0645\u0646\u0634\u0648\u0631 \u064a\u0643\u0633\u0631 \u0627\u0644\u0636\u0648\u0621 \u0625\u0644\u0649 \u0623\u0634\u0643\u0627\u0644 \u062c\u062f\u064a\u062f\u0629"
+              "en": "The map with 100 puzzles",
+              "he": "המפה עם 100 שלבים",
+              "ar": "الخريطة مع 100 مرحلة"
             }
           },
           {
             "src": "assets/screens/rayvane-4.webp",
             "width": 540,
             "height": 960,
-            "origin": "RayVane Play listing screenshot (release 1.3)",
+            "origin": "RayVane 2.0.0 store screenshot",
             "alt": {
-              "en": "A new Daily Shot every day",
-              "he": "Daily Shot \u05d7\u05d3\u05e9 \u05d1\u05db\u05dc \u05d9\u05d5\u05dd",
-              "ar": "Daily Shot \u062c\u062f\u064a\u062f \u0643\u0644 \u064a\u0648\u0645"
+              "en": "The Daily puzzle solved",
+              "he": "האתגר היומי נפתר",
+              "ar": "حل لغز اليوم"
             }
           }
         ]
@@ -1262,43 +1253,43 @@
           "path": "assets/icons/rayvane.webp",
           "kind": "icon",
           "sourceType": "repo",
-          "source": "RayVane app icon (aviisr-games/one-spark, release/1.3)",
-          "sha256": "5d91eca89decfd52e600a37bca8d27ef445b44f1d2b1caa2273f28bda35786ae"
+          "source": "RayVane 2.0.0 app icon",
+          "sha256": "724ed8597a63f699675c7d5c582f61f726ede6322d40a932cfdf6cf9a94986fd"
         },
         {
           "path": "assets/og/rayvane.jpg",
           "kind": "og",
           "sourceType": "site",
           "source": "Site-authored share image (1200x630); no store master",
-          "sha256": "392d84416917997eede6e6d7ba814072f74a0ca52481ef8c87aea16fb4adcbee"
+          "sha256": "3c01d2dd20754ec56ecaca7540b848b515e23ed9dcd633285d95cee212306ce4"
         },
         {
           "path": "assets/screens/rayvane-1.webp",
           "kind": "screenshot",
           "sourceType": "repo",
-          "source": "RayVane Play listing screenshot (release 1.3)",
-          "sha256": "f35fd1ab93330e314b87cd29a725273663eef87ac83c82e155f7d8e8ee70cf05"
+          "source": "RayVane 2.0.0 store screenshot",
+          "sha256": "18587c0be5996dd7b85049bba6156f319eccfa528cad9591747914b848b64d9d"
         },
         {
           "path": "assets/screens/rayvane-2.webp",
           "kind": "screenshot",
           "sourceType": "repo",
-          "source": "RayVane Play listing screenshot (release 1.3)",
-          "sha256": "0e07a16d43e56db6eca38a1db8baca1d321c0aedbd44d7e72426d5e6d5d92a0f"
+          "source": "RayVane 2.0.0 store screenshot",
+          "sha256": "7c6ea447d321c2372d10d92f2cc31aec22608e9372e018a1bb0d13705823b3c2"
         },
         {
           "path": "assets/screens/rayvane-3.webp",
           "kind": "screenshot",
           "sourceType": "repo",
-          "source": "RayVane Play listing screenshot (release 1.3)",
-          "sha256": "e8b2df149522ae400b95f301b81c371ec5a7be4bf5452d83d3ff4e6d7be03f95"
+          "source": "RayVane 2.0.0 store screenshot",
+          "sha256": "6132e3ef8836391cdc9fa2d949cf79bac7416eead1424daad54026fbe00b8df0"
         },
         {
           "path": "assets/screens/rayvane-4.webp",
           "kind": "screenshot",
           "sourceType": "repo",
-          "source": "RayVane Play listing screenshot (release 1.3)",
-          "sha256": "11b7ba4de60ad9a82c88518f631fd31f3f07efe3b111cceca55f702eadc76fc6"
+          "source": "RayVane 2.0.0 store screenshot",
+          "sha256": "eec7a644c19df51f9b60ff82a9921bb101e9de326540e9ef5d95a9604319757c"
         }
       ],
       "inAppLanguages": [
@@ -1365,24 +1356,24 @@
         "en": {
           "tag": "Light puzzle",
           "shortCategory": "Light puzzle",
-          "headline": "Aim the beam. Light every lamp.",
-          "lead": "Drag to aim a beam of light that bounces off walls, mirrors, rails and bumpers to light up numbered lamps. 54 free levels, a daily puzzle and 14 languages.",
+          "headline": "Turn the vanes, bounce the beam off the walls and light every lamp.",
+          "lead": "Turn a weather vane on a roof and the beam of light changes direction. 100 puzzles, each one checked to be solvable, in four districts: Morning Coast, Blossom Hill, Lemon Square and Mint Gardens. A new Daily puzzle every day, and 14 languages.",
           "ctaBrowser": null,
           "storeStatus": "Google Play & App Store"
         },
         "he": {
-          "tag": "\u05e4\u05d0\u05d6\u05dc \u05d0\u05d5\u05e8",
-          "shortCategory": "\u05e4\u05d0\u05d6\u05dc \u05d0\u05d5\u05e8",
-          "headline": "\u05db\u05d5\u05d5\u05e0\u05d5 \u05d0\u05ea \u05d4\u05e7\u05e8\u05df. \u05d4\u05d3\u05dc\u05d9\u05e7\u05d5 \u05db\u05dc \u05de\u05e0\u05d5\u05e8\u05d4.",
-          "lead": "\u05d2\u05e8\u05e8\u05d5 \u05db\u05d3\u05d9 \u05dc\u05db\u05d5\u05d5\u05df \u05e7\u05e8\u05df \u05d0\u05d5\u05e8 \u05e9\u05e0\u05d9\u05ea\u05d6\u05ea \u05de\u05e7\u05d9\u05e8\u05d5\u05ea, \u05de\u05e8\u05d0\u05d5\u05ea, \u05de\u05e1\u05d9\u05dc\u05d5\u05ea \u05d5\u05d1\u05d5\u05dc\u05de\u05d9\u05dd \u05d5\u05de\u05d3\u05dc\u05d9\u05e7\u05d4 \u05de\u05e0\u05d5\u05e8\u05d5\u05ea \u05de\u05de\u05d5\u05e1\u05e4\u05e8\u05d5\u05ea. 54 \u05e9\u05dc\u05d1\u05d9\u05dd \u05d7\u05d9\u05e0\u05dd, \u05d7\u05d9\u05d3\u05d4 \u05d9\u05d5\u05de\u05d9\u05ea \u05d5-14 \u05e9\u05e4\u05d5\u05ea.",
+          "tag": "פאזל אור",
+          "shortCategory": "פאזל אור",
+          "headline": "סובבו את השבשבות, הקפיצו קרן מהקירות והאירו כל מנורה.",
+          "lead": "סובבו שבשבת על גג וקרן האור משנה כיוון. 100 שלבים, כולם נבדקו וניתנים לפתרון, בארבעה אזורים: חוף הבוקר, גבעת הפריחה, כיכר הלימון וגני המנטה. אתגר יומי חדש בכל יום ו-14 שפות.",
           "ctaBrowser": null,
           "storeStatus": "Google Play ו-App Store"
         },
         "ar": {
-          "tag": "\u0644\u063a\u0632 \u0627\u0644\u0636\u0648\u0621",
-          "shortCategory": "\u0644\u063a\u0632 \u0627\u0644\u0636\u0648\u0621",
-          "headline": "\u0648\u062c\u0651\u0647 \u0627\u0644\u0634\u0639\u0627\u0639. \u0623\u0636\u0626 \u0643\u0644 \u0645\u0635\u0628\u0627\u062d.",
-          "lead": "\u0627\u0633\u062d\u0628 \u0644\u062a\u0648\u062c\u064a\u0647 \u0634\u0639\u0627\u0639 \u0636\u0648\u0621 \u064a\u0631\u062a\u062f \u0639\u0646 \u0627\u0644\u062c\u062f\u0631\u0627\u0646 \u0648\u0627\u0644\u0645\u0631\u0627\u064a\u0627 \u0648\u0627\u0644\u0633\u0643\u0643 \u0648\u0627\u0644\u0645\u0635\u062f\u0627\u062a \u0644\u064a\u0636\u064a\u0621 \u0627\u0644\u0645\u0635\u0627\u0628\u064a\u062d \u0627\u0644\u0645\u0631\u0642\u0651\u0645\u0629. 54 \u0645\u0633\u062a\u0648\u0649 \u0645\u062c\u0627\u0646\u064a\u0627\u064b\u060c \u0644\u063a\u0632 \u064a\u0648\u0645\u064a \u064814 \u0644\u063a\u0629.",
+          "tag": "لغز الضوء",
+          "shortCategory": "لغز الضوء",
+          "headline": "أديروا الدوّارات، اجعلوا الشعاع يرتد عن الجدران وأضِيئوا كل مصباح.",
+          "lead": "أديروا دوّارة على سطح، فيتغير اتجاه شعاع الضوء. 100 مرحلة، كل واحدة مؤكدة قابلة للحل، في أربعة أحياء: ساحل الصباح وتل الزهر وساحة الليمون وحدائق النعناع. لغز اليوم جديد كل يوم و14 لغة.",
           "ctaBrowser": null,
           "storeStatus": "Google Play و App Store"
         }

@@ -47,7 +47,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Lichtreflexions-Rätsel für Android und iPhone",
         "desc": "RayVane ist ein helles, ruhiges Rätsel, bei dem ein kluger Dreh das Licht über die Dächer schickt. 100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten. 14 Sprachen, darunter Hebräisch und Arabisch.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Dreh die Windfahnen, lenk den Strahl und bring jede Lampe zum Leuchten."
+        "og_desc": "Dreh die Pfeile, lenk den Strahl und bring jede Lampe zum Leuchten."
       }
     },
     "generic": {
@@ -66,7 +66,7 @@
       "shot_mpr_1": "Morgenzeitung austragen: mit einem Daumen lenken, mit dem anderen werfen",
       "shot_mpr_2": "Hunden, Autos und Drohnen ausweichen - jeden Wochentag etwas Neues",
       "shot_mpr_3": "Vier lebendige Städte befahren: London, Tokio, New York und San Francisco",
-      "shot_rv_1": "Windfahne auf einem Dach drehen",
+      "shot_rv_1": "Pfeil auf einem Dach drehen",
       "shot_rv_2": "Jede Lampe leuchtet",
       "shot_rv_3": "Die Karte mit 100 Rätseln",
       "shot_rv_4": "Das Tagesrätsel gelöst"
@@ -121,7 +121,7 @@
       "card_lead_paper-route": "Fahre deine Morgenrunde, wirf die Zeitung und liefere vor Sonnenaufgang. Einhändiges Fahrrad-Arcade-Spiel ohne erzwungene Werbung während der Fahrt.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Lichträtsel",
-      "card_lead_rayvane": "Dreh eine Windfahne auf einem Dach, und der Lichtstrahl ändert seine Richtung. 100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten. 14 Sprachen, darunter Hebräisch und Arabisch.",
+      "card_lead_rayvane": "Dreh einen Pfeil auf einem Dach, und der Lichtstrahl ändert seine Richtung. 100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten. 14 Sprachen, darunter Hebräisch und Arabisch.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Mehr",
       "moreAbout": "Über uns, Hilfe und Datenschutz",
@@ -153,12 +153,12 @@
       "w_tagBay": "Sortier-Rätsel",
       "w_bayH": "Farben sortieren. Lkw abfertigen.",
       "w_mprH": "Liefere vor Sonnenaufgang.",
-      "w_rvH": "Dreh die Windfahnen, lenk den Strahl und bring jede Lampe zum Leuchten.",
+      "w_rvH": "Dreh die Pfeile, lenk den Strahl und bring jede Lampe zum Leuchten.",
       "w_tagMpr": "Bike-Arcade",
       "w_tagRv": "Lichträtsel",
       "baylightDesc": "Ladebucht antippen, Farben passend stapeln, Lkw abfertigen. Einhändiges Sortier-Rätsel in kurzen Runden.",
       "mprDesc": "Fahre deine Morgenrunde, wirf die Zeitung und liefere vor Sonnenaufgang. Einhändiges Fahrrad-Arcade-Spiel ohne erzwungene Werbung während der Fahrt.",
-      "rvDesc": "Dreh eine Windfahne auf einem Dach, und der Lichtstrahl ändert seine Richtung. 100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten. 14 Sprachen, darunter Hebräisch und Arabisch.",
+      "rvDesc": "Dreh einen Pfeil auf einem Dach, und der Lichtstrahl ändert seine Richtung. 100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten. 14 Sprachen, darunter Hebräisch und Arabisch.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Laderampe im Browser öffnen",
       "b_ben1": "Keine Timer, keine Leben, kein Druck: ein ruhiges Rätsel für einen Daumen.",
@@ -219,7 +219,7 @@
       "mprNewH": "Neu in Version 2.0.1",
       "mprNewP": "Zugestellte Zeitungen landen jetzt richtig. Übersichtlichere Straßen in allen 10 Städten. Briefkästen reagieren jetzt auf Treffer. Werfen-Knopf und Ziel sind besser lesbar. Der Startbildschirm wechselt jetzt zu deiner gewählten Stadt. Die Stadtansicht ist leichter zu lesen.",
       "rvNewH": "Neu in Version 2.0",
-      "rvNewP1": "RayVane ist ganz neu! Dreh die Windfahnen, lenk das Licht und bring Farbe in die Stadt. 100 neue Rätsel, jeden Tag ein neues Tagesrätsel und ein frischer, heller Look. Dein Glow ist noch da, und aus deinen alten Sternen wurde Glow.",
+      "rvNewP1": "RayVane ist ganz neu! Dreh die Pfeile, lenk das Licht und bring Farbe in die Stadt. 100 neue Rätsel, jeden Tag ein neues Tagesrätsel und ein frischer, heller Look. Dein Glow ist noch da, und aus deinen alten Sternen wurde Glow.",
       "rvNewP2": "Auto-Werbung entfernen, Nachthimmel und Supporter gehören dir weiterhin."
     },
     "fragments": {
@@ -234,7 +234,7 @@
       "ninely.help": "<p>Fragen, Probleme oder Ideen? Schreib uns:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Tipp: In der App schreibt <b>Settings &gt; Send feedback</b> die E-Mail automatisch und kann ein technisches Protokoll anhängen.</p><h2>Werbung und Datenschutz</h2><p>Wähle personalisierte oder nicht personalisierte Werbung in den <b>Einstellungen</b>. Nutzungsstatistiken lassen sich dort ebenfalls abschalten. Lies die <a href=\"privacy.html\">Datenschutzerklärung</a>.</p><h2>Käufe</h2><p>Ninely Pro (oder in früheren Versionen Remove Ads bzw. VIP) auf einem anderen Gerät oder vor einer Neuinstallation gekauft? Nutze <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Über das Spiel</h2><p>Mit einem Daumen lenken, mit dem anderen werfen und die Morgenzeitung in jeden Briefkasten treffen.</p><h3>10 Städte im neuen 2.5D-Look</h3><p>Jede Stadt hat eigene Hausfassaden und Bäume: Sonnige Vorstadt, San Francisco, Tokio, New York, London, Rosh HaAyin, Haifa, Tel Aviv, Seoul, Amsterdam. Der neue Look gilt ab der ersten Fahrt.</p><h3>Sam oder Zoe, und dein Blickwinkel</h3><p>Wähle, wer austrägt. Wenn du lieber geradeaus die Straße entlang blickst, aktiviere die Klassische Kamera in den Optionen.</p><h3>Mehr Gründe zu fahren</h3><p>Jeden Montag neue Auswahl im Münz-Shop, Stadtwochen-Events in manchen Wochen und eine optionale Werbung für eine Fahrt pro Tag in einer gesperrten Stadt.</p><ul class=\"benefits\"><li>7 Tage, die schneller und belebter werden: Hunde, rückwärtsfahrende Autos, Drohnen, Skater</li><li>Briefkasten oder Veranda, Kombos, Wheelie-Würfe, knappe Treffer und Bonuslauf am Tagesende</li><li>3 Sterne pro Tag, persönliche Bestleistungen, Tagesmissionen und eine Endloswoche mit höherem Tempo</li><li>Wurfbahn-Vorschau, Einhand- und Linkshänder-Steuerung, Haptik, reduzierte Bewegung, 14 Sprachen</li></ul>",
       "mpr.help": "<h2>Fragen</h2><p><strong>Gibt es Werbung?</strong> Optionale Videoanzeigen können dich wiederbeleben, Zeitungen auffüllen oder Münzen verdoppeln; zwischen Tagen kann ein kurzer Spot laufen, niemals während der Fahrt. Mit einem freiwilligen Video kannst du außerdem einmal am Tag durch eine gesperrte Stadt fahren.</p><p><strong>Wie entferne ich Werbung?</strong> Kaufe einmalig „Werbung entfernen“ in den Optionen oder im Shop; optionale Belohnungsvideos bleiben verfügbar.</p><p><strong>Neu installiert oder Handy gewechselt?</strong> Öffne die Optionen und tippe auf „Käufe wiederherstellen“ im selben Store-Konto.</p><p><strong>Wie deaktiviere ich personalisierte Werbung?</strong> Optionen &gt; Werbe-Datenschutz &gt; Nicht personalisierte Werbung.</p><p><strong>Braucht das Spiel Internet?</strong> Nein, offline spielbar. Werbung und Käufe benötigen eine Verbindung.</p><p><strong>Unangemessene Anzeige gesehen?</strong> Nutze „Werbung melden“ in den Optionen oder schreib uns.</p><h2>Support und Kontakt</h2><p>Problem gefunden oder Idee? Nutze „Feedback senden“ in den Optionen oder schreib uns:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Datenschutzerklärung lesen →</a></p>",
-      "rv.about": "<h2>Über das Spiel</h2><p>RayVane ist ein helles, ruhiges Rätsel, bei dem ein kluger Dreh das Licht über die Dächer schickt. Dreh eine Windfahne auf einem Dach, und der Lichtstrahl ändert seine Richtung. Der Strahl springt von den Windfahnen und den Wänden ab und zeichnet mit jedem Schritt einen neuen Weg durch die Stadt. Finde die wenigen Drehs, die jede Lampe erreichen, und sieh zu, wie die Straße Farbe bekommt.</p><ul class=\"benefits\"><li>Windfahnen drehen: tippe auf eine Seite für einen Schritt oder zieh für mehrere Schritte</li><li>Bring jede Lampe mit so wenigen Drehs wie möglich zum Leuchten</li><li>100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten</li><li>Jeden Tag ein neues Tagesrätsel, mit einer Bestenliste für deine tägliche Serie</li><li>Ein Tipp, wenn du feststeckst, und Rückgängig für jeden Dreh</li><li>Kein Zeitlimit und keine begrenzten Versuche. Nimm dir Zeit und plane deine Drehs</li><li>Windfahnen-Designs für Glow, die du beim Spielen verdienst</li><li>Läuft offline, und ein Konto brauchst du nicht</li><li>14 Sprachen, darunter Hebräisch und Arabisch</li><li>Eine optionale tägliche Erinnerung, aus, bis du sie einschaltest</li><li>Spielt sich auf dem iPad und auf Android-Tablets im Vollbild, mit einem Layout für größere Bildschirme</li><li>Kostenlos spielbar auf Android und iPhone</li></ul>",
+      "rv.about": "<h2>Über das Spiel</h2><p>RayVane ist ein helles, ruhiges Rätsel, bei dem ein kluger Dreh das Licht über die Dächer schickt. Dreh einen Pfeil auf einem Dach, und der Lichtstrahl ändert seine Richtung. Der Strahl springt von den Pfeilen und den Wänden ab und zeichnet mit jedem Schritt einen neuen Weg durch die Stadt. Finde die wenigen Drehs, die jede Lampe erreichen, und sieh zu, wie die Straße Farbe bekommt.</p><ul class=\"benefits\"><li>Pfeile drehen: tippe auf eine Seite für einen Schritt oder zieh für mehrere Schritte</li><li>Bring jede Lampe mit so wenigen Drehs wie möglich zum Leuchten</li><li>100 Rätsel, jedes nachweislich lösbar, in vier Vierteln: Morgenküste, Blütenhügel, Zitronenplatz und Minzgärten</li><li>Jeden Tag ein neues Tagesrätsel, mit einer Bestenliste für deine tägliche Serie</li><li>Ein Tipp, wenn du feststeckst, und Rückgängig für jeden Dreh</li><li>Kein Zeitlimit und keine begrenzten Versuche. Nimm dir Zeit und plane deine Drehs</li><li>Pfeil-Designs für Glow, die du beim Spielen verdienst</li><li>Läuft offline, und ein Konto brauchst du nicht</li><li>14 Sprachen, darunter Hebräisch und Arabisch</li><li>Eine optionale tägliche Erinnerung, aus, bis du sie einschaltest</li><li>Spielt sich auf dem iPad und auf Android-Tablets im Vollbild, mit einem Layout für größere Bildschirme</li><li>Kostenlos spielbar auf Android und iPhone</li></ul>",
       "rv.help": "<h2>Support und Kontakt</h2><p>Problem gefunden oder Idee? Schreib uns mit deinem Gerätemodell und was passiert ist:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Datenschutzerklärung lesen →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudoku-Anleitungen</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030-Leitfaden</a> · <a href=\"../notes/\">Studio-Notizen</a>",
       "support.report.h2": "Was in eine Meldung gehört",
@@ -332,7 +332,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Casse-tête de réflexion lumineuse",
         "desc": "RayVane est un puzzle calme et lumineux : un geste malin et la lumière file sur les toits. 100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe. 14 langues, dont l'hébreu et l'arabe.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Tourne les girouettes, le rayon rebondit sur les murs et allume chaque lampe."
+        "og_desc": "Tourne les flèches, le rayon rebondit sur les murs et allume chaque lampe."
       }
     },
     "generic": {
@@ -351,7 +351,7 @@
       "shot_mpr_1": "Livrez le journal du matin : dirigez d'un pouce, lancez de l'autre",
       "shot_mpr_2": "Évitez chiens, voitures et drones avec des défis chaque jour",
       "shot_mpr_3": "Parcourez quatre villes : Londres, Tokyo, New York et San Francisco",
-      "shot_rv_1": "On tourne une girouette sur un toit",
+      "shot_rv_1": "On tourne une flèche sur un toit",
       "shot_rv_2": "Toutes les lampes allumées",
       "shot_rv_3": "La carte aux 100 niveaux",
       "shot_rv_4": "Le Puzzle du jour résolu"
@@ -406,7 +406,7 @@
       "card_lead_paper-route": "Parcourez votre tournée matinale, lancez le journal et livrez avant l'aube. Sans pub forcée en pleine course.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Casse-tête lumineux",
-      "card_lead_rayvane": "Tourne une girouette sur un toit et le rayon de lumière change de direction. 100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe. 14 langues, dont l'hébreu et l'arabe.",
+      "card_lead_rayvane": "Tourne une flèche sur un toit et le rayon de lumière change de direction. 100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe. 14 langues, dont l'hébreu et l'arabe.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Plus",
       "moreAbout": "À propos, aide et confidentialité",
@@ -438,12 +438,12 @@
       "w_tagBay": "Puzzle de tri",
       "w_bayH": "Assortissez les couleurs. Expédiez le camion.",
       "w_mprH": "Livrez avant l'aube.",
-      "w_rvH": "Tourne les girouettes, le rayon rebondit sur les murs et allume chaque lampe.",
+      "w_rvH": "Tourne les flèches, le rayon rebondit sur les murs et allume chaque lampe.",
       "w_tagMpr": "Arcade vélo",
       "w_tagRv": "Casse-tête lumineux",
       "baylightDesc": "Touchez une baie, assortissez les couleurs, expédiez le camion. Un puzzle calme à un pouce.",
       "mprDesc": "Parcourez votre tournée matinale, lancez le journal et livrez avant l'aube. Sans pub forcée en pleine course.",
-      "rvDesc": "Tourne une girouette sur un toit et le rayon de lumière change de direction. 100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe. 14 langues, dont l'hébreu et l'arabe.",
+      "rvDesc": "Tourne une flèche sur un toit et le rayon de lumière change de direction. 100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe. 14 langues, dont l'hébreu et l'arabe.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Charger un quai en ligne",
       "b_ben1": "Sans chrono, sans vies, sans pression : un puzzle calme à un pouce.",
@@ -504,7 +504,7 @@
       "mprNewH": "Nouveautés de la version 2.0.1",
       "mprNewP": "Les journaux livrés se posent enfin comme il faut. Des rues plus dégagées dans les 10 villes. Les boîtes aux lettres réagissent quand vous les touchez. Bouton Lancer et objectif plus lisibles. L'accueil suit désormais la ville que vous choisissez. La fiche de ville est plus lisible.",
       "rvNewH": "Nouveautés de la version 2.0",
-      "rvNewP1": "RayVane fait peau neuve. Tourne les girouettes, guide la lumière et colore la ville. 100 nouveaux niveaux, un nouveau Puzzle du jour chaque jour et un style plus lumineux. Ton Glow est toujours là, et tes anciennes étoiles sont devenues du Glow.",
+      "rvNewP1": "RayVane fait peau neuve. Tourne les flèches, guide la lumière et colore la ville. 100 nouveaux niveaux, un nouveau Puzzle du jour chaque jour et un style plus lumineux. Ton Glow est toujours là, et tes anciennes étoiles sont devenues du Glow.",
       "rvNewP2": "Retirer les pubs auto, Ciel nocturne et Supporter restent à toi."
     },
     "fragments": {
@@ -519,7 +519,7 @@
       "ninely.help": "<p>Questions, problèmes ou idées ? Écrivez-nous :</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Astuce : <b>Settings &gt; Send feedback</b> rédige l'e-mail avec journal technique.</p><h2>Publicité et confidentialité</h2><p>Choisissez les pubs personnalisées ou non dans <b>Paramètres</b>. Lisez la <a href=\"privacy.html\">politique de confidentialité</a>.</p><h2>Achats</h2><p>Vous avez acheté Ninely Pro (ou, dans les versions précédentes, Remove Ads ou VIP) sur un autre appareil ou avant une réinstallation ? Utilisez <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>À propos du jeu</h2><p>Dirigez d'un pouce, lancez de l'autre et livrez le journal du matin dans chaque boîte aux lettres.</p><h3>10 villes, un nouveau look 2.5D</h3><p>Chaque ville a ses façades et ses arbres : Banlieue ensoleillée, San Francisco, Tokyo, New York, Londres, Rosh HaAyin, Haïfa, Tel Aviv, Séoul, Amsterdam. Le nouveau look est actif dès la première course.</p><h3>Sam ou Zoé, et votre point de vue</h3><p>Choisissez qui fait la tournée. Pour voir la rue bien en face, activez la Caméra classique dans les Réglages.</p><h3>De nouvelles raisons de rouler</h3><p>Une nouvelle sélection dans la boutique chaque lundi, des semaines spéciales comme la Semaine Tokyo et une pub facultative pour rouler une fois par jour dans une ville verrouillée.</p><ul class=\"benefits\"><li>7 jours de plus en plus rapides : chiens, voitures, drones, skateurs</li><li>Boîtes ou porches, combos, lancers en roue arrière et manche bonus</li><li>3 étoiles par jour, records, missions quotidiennes et semaine en boucle</li><li>Aperçu de trajectoire, commandes gaucher/droitier, haptique, mouvement réduit, 14 langues</li></ul>",
       "mpr.help": "<h2>Questions</h2><p><strong>Y a-t-il des publicités ?</strong> Des vidéos optionnelles réaniment ou doublent les pièces; une courte pub peut passer entre les jours, jamais pendant la course. Une vidéo facultative permet aussi de rouler une fois par jour dans une ville verrouillée.</p><p><strong>Supprimer les pubs ?</strong> Achetez « Supprimer les pubs » dans les Réglages ou la boutique.</p><p><strong>Réinstallation ?</strong> Touchez « Restaurer les achats » avec le même compte store.</p><p><strong>Pubs personnalisées ?</strong> Réglages &gt; Choix de confidentialité des pubs &gt; Pubs non personnalisées.</p><p><strong>Hors ligne ?</strong> Oui, sauf pubs et achats.</p><p><strong>Pub inappropriée ?</strong> Utilisez « Signaler une pub » ou écrivez-nous.</p><h2>Assistance et contact</h2><p>Écrivez-nous :</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Lire la politique de confidentialité →</a></p>",
-      "rv.about": "<h2>À propos du jeu</h2><p>RayVane est un puzzle calme et lumineux : un geste malin et la lumière file sur les toits. Tourne une girouette sur un toit et le rayon de lumière change de direction. Il rebondit sur les girouettes et sur les murs, et chaque pas dessine un nouveau chemin. Trouve les quelques tours qui allument toutes les lampes.</p><ul class=\"benefits\"><li>Tourne les girouettes : touche un côté pour avancer d'un pas ou glisse pour tourner de plusieurs pas</li><li>Allume toutes les lampes avec le moins de tours possible</li><li>100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe</li><li>Un nouveau Puzzle du jour chaque jour, avec un classement pour ta série quotidienne</li><li>Un indice quand tu bloques, et annuler pour chaque tour</li><li>Pas de limite de temps ni de vies. Prends ton temps et prépare tes tours</li><li>Des styles de girouette achetés avec du Glow, gagné en jouant</li><li>Se joue hors ligne, sans compte</li><li>14 langues, dont l'hébreu et l'arabe</li><li>Un rappel quotidien facultatif, éteint tant que tu ne l'allumes pas</li><li>Se joue en plein écran sur iPad et sur les tablettes Android, avec une mise en page pensée pour les grands écrans</li><li>Gratuit sur Android et iPhone</li></ul>",
+      "rv.about": "<h2>À propos du jeu</h2><p>RayVane est un puzzle calme et lumineux : un geste malin et la lumière file sur les toits. Tourne une flèche sur un toit et le rayon de lumière change de direction. Il rebondit sur les flèches et sur les murs, et chaque pas dessine un nouveau chemin. Trouve les quelques tours qui allument toutes les lampes.</p><ul class=\"benefits\"><li>Tourne les flèches : touche un côté pour avancer d'un pas ou glisse pour tourner de plusieurs pas</li><li>Allume toutes les lampes avec le moins de tours possible</li><li>100 niveaux, chacun vérifié comme résoluble, dans quatre quartiers : Côte du matin, Colline en fleurs, Place du citron et Jardins de menthe</li><li>Un nouveau Puzzle du jour chaque jour, avec un classement pour ta série quotidienne</li><li>Un indice quand tu bloques, et annuler pour chaque tour</li><li>Pas de limite de temps ni de vies. Prends ton temps et prépare tes tours</li><li>Des styles de flèche achetés avec du Glow, gagné en jouant</li><li>Se joue hors ligne, sans compte</li><li>14 langues, dont l'hébreu et l'arabe</li><li>Un rappel quotidien facultatif, éteint tant que tu ne l'allumes pas</li><li>Se joue en plein écran sur iPad et sur les tablettes Android, avec une mise en page pensée pour les grands écrans</li><li>Gratuit sur Android et iPhone</li></ul>",
       "rv.help": "<h2>Assistance et contact</h2><p>Écrivez-nous avec votre modèle d'appareil :</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Lire la politique de confidentialité →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Guides Sudoku</a> · <a href=\"../middle-east-2030/guide/\">Guide Middle East 2030</a> · <a href=\"../notes/\">Notes du studio</a>",
       "support.report.h2": "Que mettre dans un signalement",
@@ -617,7 +617,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Rompecabezas de reflexión de luz",
         "desc": "RayVane es un juego tranquilo y luminoso: un giro ingenioso y la luz cruza los tejados. 100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta. 14 idiomas, entre ellos hebreo y árabe.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Gira las veletas, haz rebotar la luz en las paredes y enciende cada lámpara."
+        "og_desc": "Gira las flechas, haz rebotar la luz en las paredes y enciende cada lámpara."
       }
     },
     "generic": {
@@ -636,7 +636,7 @@
       "shot_mpr_1": "Reparte el periódico: dirige con un pulgar, lanza con el otro",
       "shot_mpr_2": "Esquiva perros, coches y drones cada día de la semana",
       "shot_mpr_3": "Recorre cuatro ciudades: Londres, Tokio, Nueva York y San Francisco",
-      "shot_rv_1": "Girando una veleta en un tejado",
+      "shot_rv_1": "Girando una flecha en un tejado",
       "shot_rv_2": "Todas las lámparas encendidas",
       "shot_rv_3": "El mapa con 100 niveles",
       "shot_rv_4": "El Puzle diario resuelto"
@@ -691,7 +691,7 @@
       "card_lead_paper-route": "Recorre tu ruta matinal, lanza el periódico y reparte antes del amanecer. Sin anuncios forzados durante el recorrido.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Rompecabezas de luz",
-      "card_lead_rayvane": "Gira una veleta en un tejado y el haz de luz cambia de dirección. 100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta. 14 idiomas, entre ellos hebreo y árabe.",
+      "card_lead_rayvane": "Gira una flecha en un tejado y el haz de luz cambia de dirección. 100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta. 14 idiomas, entre ellos hebreo y árabe.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Más",
       "moreAbout": "Acerca de, ayuda y privacidad",
@@ -723,12 +723,12 @@
       "w_tagBay": "Clasificación",
       "w_bayH": "Combina colores. Despacha el camión.",
       "w_mprH": "Reparte antes del amanecer.",
-      "w_rvH": "Gira las veletas, haz rebotar la luz en las paredes y enciende cada lámpara.",
+      "w_rvH": "Gira las flechas, haz rebotar la luz en las paredes y enciende cada lámpara.",
       "w_tagMpr": "Arcade en bici",
       "w_tagRv": "Rompecabezas de luz",
       "baylightDesc": "Toca un muelle, combina los colores, despacha el camión. Rompecabezas tranquilo con un pulgar.",
       "mprDesc": "Recorre tu ruta matinal, lanza el periódico y reparte antes del amanecer. Sin anuncios forzados durante el recorrido.",
-      "rvDesc": "Gira una veleta en un tejado y el haz de luz cambia de dirección. 100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta. 14 idiomas, entre ellos hebreo y árabe.",
+      "rvDesc": "Gira una flecha en un tejado y el haz de luz cambia de dirección. 100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta. 14 idiomas, entre ellos hebreo y árabe.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Cargar un muelle en el navegador",
       "b_ben1": "Sin temporizadores, sin vidas, sin presión: un rompecabezas tranquilo con un pulgar.",
@@ -789,7 +789,7 @@
       "mprNewH": "Novedades de la versión 2.0.1",
       "mprNewP": "Los periódicos entregados ahora caen como deben. Calles más despejadas en las 10 ciudades. Los buzones reaccionan cuando aciertas. El botón Lanzar y tu objetivo se leen mejor. La pantalla de inicio ahora cambia a la ciudad que elijas. La ficha de cada ciudad se lee mejor.",
       "rvNewH": "Novedades de la versión 2.0",
-      "rvNewP1": "RayVane es completamente nuevo. Gira las veletas, guía la luz y dale color a la ciudad. 100 niveles nuevos, un Puzle diario nuevo cada día y un aspecto más luminoso. Tu Glow sigue aquí y tus estrellas de antes se convirtieron en Glow.",
+      "rvNewP1": "RayVane es completamente nuevo. Gira las flechas, guía la luz y dale color a la ciudad. 100 niveles nuevos, un Puzle diario nuevo cada día y un aspecto más luminoso. Tu Glow sigue aquí y tus estrellas de antes se convirtieron en Glow.",
       "rvNewP2": "Quitar anuncios automáticos, Cielo nocturno y Supporter siguen siendo tuyos."
     },
     "fragments": {
@@ -804,7 +804,7 @@
       "ninely.help": "<p>¿Dudas o ideas? Escríbenos:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Consejo: <b>Settings &gt; Send feedback</b> redacta el correo con registro técnico.</p><h2>Anuncios y privacidad</h2><p>Elige anuncios personalizados o no en <b>Ajustes</b>. Lee la <a href=\"privacy.html\">política de privacidad</a>.</p><h2>Compras</h2><p>¿Compraste Ninely Pro (o, en versiones anteriores, Remove Ads o VIP) en otro dispositivo o antes de reinstalar? Usa <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Acerca del juego</h2><p>Dirige con un pulgar, lanza con el otro y lleva el periódico matinal a cada buzón.</p><h3>10 ciudades con nuevo look 2.5D</h3><p>Cada ciudad tiene sus fachadas y árboles: Suburbio soleado, San Francisco, Tokio, Nueva York, Londres, Rosh HaAyin, Haifa, Tel Aviv, Seúl, Ámsterdam. El nuevo look está activo desde el primer recorrido.</p><h3>Sam o Zoe, y tu cámara</h3><p>Elige quién reparte. Si prefieres ver la calle de frente, activa la Cámara clásica en Ajustes.</p><h3>Más razones para pedalear</h3><p>Novedades en la tienda de monedas cada lunes, semanas especiales como la Semana de Tokio y un anuncio opcional para recorrer una vez al día una ciudad bloqueada.</p><ul class=\"benefits\"><li>7 días cada vez más rápidos: perros, coches, drones, patinadores</li><li>Buzón o porche, combos, lanzamientos en caballito y ronda extra</li><li>3 estrellas al día, récords, misiones diarias y semana en bucle</li><li>Vista previa del lanzamiento, controles para zurdos, háptica, movimiento reducido, 14 idiomas</li></ul>",
       "mpr.help": "<h2>Preguntas</h2><p><strong>¿Hay anuncios?</strong> Vídeos opcionales reviven o duplican monedas; puede aparecer un anuncio breve entre días, nunca en marcha. Un vídeo opcional también permite recorrer una vez al día una ciudad bloqueada.</p><p><strong>¿Quitar anuncios?</strong> Compra «Quitar anuncios» en Ajustes o en la tienda.</p><p><strong>¿Reinstalaste?</strong> Pulsa «Restaurar compras» con la misma cuenta.</p><p><strong>¿Anuncios personalizados?</strong> Ajustes &gt; Privacidad de anuncios &gt; Anuncios no personalizados.</p><p><strong>¿Sin conexión?</strong> Sí, salvo anuncios y compras.</p><p><strong>¿Anuncio inapropiado?</strong> Usa «Denunciar un anuncio» o escríbenos.</p><h2>Soporte y contacto</h2><p>Escríbenos:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Leer política de privacidad →</a></p>",
-      "rv.about": "<h2>Acerca del juego</h2><p>RayVane es un juego tranquilo y luminoso: un giro ingenioso y la luz cruza los tejados. Gira una veleta en un tejado y el haz de luz cambia de dirección. La luz rebota en las veletas y en las paredes y dibuja un camino nuevo por la ciudad a cada paso que das. Busca los pocos giros que encienden todas las lámparas y mira cómo la calle se llena de color.</p><ul class=\"benefits\"><li>Gira las veletas: toca un lado para avanzar un paso o desliza para girar varios de una vez</li><li>Enciende todas las lámparas con los menos giros que puedas</li><li>100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta</li><li>Un Puzle diario nuevo cada día, con una tabla de líderes para tu racha diaria</li><li>Una pista si te atascas y deshacer para cada giro</li><li>Sin límite de tiempo y sin vidas. Tómate tu tiempo y planea tus giros</li><li>Diseños de veleta comprados con Glow, que se gana jugando</li><li>Se juega sin conexión y no hace falta cuenta</li><li>14 idiomas, entre ellos hebreo y árabe</li><li>Un recordatorio diario opcional, apagado hasta que lo actives</li><li>Se juega a pantalla completa en iPad y en tabletas Android, con un diseño pensado para pantallas grandes</li><li>Gratis en Android y iPhone</li></ul>",
+      "rv.about": "<h2>Acerca del juego</h2><p>RayVane es un juego tranquilo y luminoso: un giro ingenioso y la luz cruza los tejados. Gira una flecha en un tejado y el haz de luz cambia de dirección. La luz rebota en las flechas y en las paredes y dibuja un camino nuevo por la ciudad a cada paso que das. Busca los pocos giros que encienden todas las lámparas y mira cómo la calle se llena de color.</p><ul class=\"benefits\"><li>Gira las flechas: toca un lado para avanzar un paso o desliza para girar varios de una vez</li><li>Enciende todas las lámparas con los menos giros que puedas</li><li>100 niveles, cada uno comprobado como resoluble, en cuatro distritos: Costa de la Mañana, Colina Florida, Plaza del Limón y Jardines de Menta</li><li>Un Puzle diario nuevo cada día, con una tabla de líderes para tu racha diaria</li><li>Una pista si te atascas y deshacer para cada giro</li><li>Sin límite de tiempo y sin vidas. Tómate tu tiempo y planea tus giros</li><li>Diseños de flecha comprados con Glow, que se gana jugando</li><li>Se juega sin conexión y no hace falta cuenta</li><li>14 idiomas, entre ellos hebreo y árabe</li><li>Un recordatorio diario opcional, apagado hasta que lo actives</li><li>Se juega a pantalla completa en iPad y en tabletas Android, con un diseño pensado para pantallas grandes</li><li>Gratis en Android y iPhone</li></ul>",
       "rv.help": "<h2>Soporte y contacto</h2><p>Escríbenos con el modelo de tu dispositivo:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Leer política de privacidad →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Guías de Sudoku</a> · <a href=\"../middle-east-2030/guide/\">Guía de Middle East 2030</a> · <a href=\"../notes/\">Notas del estudio</a>",
       "support.report.h2": "Qué incluir en un aviso",
@@ -902,7 +902,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Puzzle di riflessione della luce",
         "desc": "RayVane è un puzzle calmo e luminoso: una mossa arguta e la luce corre sui tetti. 100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta. 14 lingue, tra cui ebraico e arabo.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Gira le banderuole, fai rimbalzare il raggio sui muri e accendi ogni lampione."
+        "og_desc": "Gira le frecce, fai rimbalzare il raggio sui muri e accendi ogni lampione."
       }
     },
     "generic": {
@@ -921,7 +921,7 @@
       "shot_mpr_1": "Consegna il giornale: sterza con un pollice, lancia con l'altro",
       "shot_mpr_2": "Schiva cani, auto e droni con novità ogni giorno",
       "shot_mpr_3": "Pedala in quattro città: Londra, Tokyo, New York e San Francisco",
-      "shot_rv_1": "Si gira una banderuola sul tetto",
+      "shot_rv_1": "Si gira una freccia sul tetto",
       "shot_rv_2": "Tutti i lampioni accesi",
       "shot_rv_3": "La mappa con 100 livelli",
       "shot_rv_4": "Il Puzzle del giorno risolto"
@@ -976,7 +976,7 @@
       "card_lead_paper-route": "Pedala sul giro mattutino, lancia il giornale e consegna prima dell'alba. Nessuna pubblicità forzata in corsa.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Puzzle luminoso",
-      "card_lead_rayvane": "Gira una banderuola su un tetto e il raggio di luce cambia direzione. 100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta. 14 lingue, tra cui ebraico e arabo.",
+      "card_lead_rayvane": "Gira una freccia su un tetto e il raggio di luce cambia direzione. 100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta. 14 lingue, tra cui ebraico e arabo.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Altro",
       "moreAbout": "Info, supporto e privacy",
@@ -1008,12 +1008,12 @@
       "w_tagBay": "Smistamento",
       "w_bayH": "Abbina i colori. Fai partire il camion.",
       "w_mprH": "Consegna prima dell'alba.",
-      "w_rvH": "Gira le banderuole, fai rimbalzare il raggio sui muri e accendi ogni lampione.",
+      "w_rvH": "Gira le frecce, fai rimbalzare il raggio sui muri e accendi ogni lampione.",
       "w_tagMpr": "Arcade bici",
       "w_tagRv": "Puzzle luminoso",
       "baylightDesc": "Tocca una baia, abbina i colori, fai partire il camion. Un puzzle calmo a un pollice.",
       "mprDesc": "Pedala sul giro mattutino, lancia il giornale e consegna prima dell'alba. Nessuna pubblicità forzata in corsa.",
-      "rvDesc": "Gira una banderuola su un tetto e il raggio di luce cambia direzione. 100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta. 14 lingue, tra cui ebraico e arabo.",
+      "rvDesc": "Gira una freccia su un tetto e il raggio di luce cambia direzione. 100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta. 14 lingue, tra cui ebraico e arabo.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Carica una baia nel browser",
       "b_ben1": "Nessun timer, nessuna vita, nessuna pressione: un puzzle calmo a un pollice.",
@@ -1074,7 +1074,7 @@
       "mprNewH": "Novità della versione 2.0.1",
       "mprNewP": "I giornali consegnati ora si posano come si deve. Strade più leggibili in tutte le 10 città. Le cassette della posta reagiscono quando le colpisci. Il pulsante Lancia e l'obiettivo si leggono meglio. La schermata principale ora segue la città che scegli. La scheda della città è più leggibile.",
       "rvNewH": "Novità della versione 2.0",
-      "rvNewP1": "RayVane è tutto nuovo. Gira le banderuole, guida la luce e colora la città. 100 nuovi livelli, un nuovo Puzzle del giorno ogni giorno e un aspetto più luminoso. Il tuo Glow è ancora qui e le tue vecchie stelle sono diventate Glow.",
+      "rvNewP1": "RayVane è tutto nuovo. Gira le frecce, guida la luce e colora la città. 100 nuovi livelli, un nuovo Puzzle del giorno ogni giorno e un aspetto più luminoso. Il tuo Glow è ancora qui e le tue vecchie stelle sono diventate Glow.",
       "rvNewP2": "Rimuovi annunci auto, Cielo notturno e Supporter restano tuoi."
     },
     "fragments": {
@@ -1089,7 +1089,7 @@
       "ninely.help": "<p>Domande o idee? Scrivici:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Suggerimento: <b>Settings &gt; Send feedback</b> prepara l'e-mail con registro tecnico.</p><h2>Pubblicità e privacy</h2><p>Gestisci gli annunci nelle <b>Impostazioni</b>. Leggi la <a href=\"privacy.html\">privacy policy</a>.</p><h2>Acquisti</h2><p>Hai comprato Ninely Pro (o, nelle versioni precedenti, Remove Ads o VIP) su un altro dispositivo o prima di reinstallare? Usa <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Informazioni sul gioco</h2><p>Sterza con un pollice, lancia con l'altro e consegna il giornale in ogni cassetta.</p><h3>10 città, un nuovo look 2.5D</h3><p>Ogni città ha le sue facciate e i suoi alberi: Quartiere Sole, San Francisco, Tokyo, New York, Londra, Rosh HaAyin, Haifa, Tel Aviv, Seul, Amsterdam. Il nuovo look è attivo fin dal primo giro.</p><h3>Sam o Zoe, e la tua visuale</h3><p>Scegli chi consegna. Se preferisci guardare la strada di fronte, attiva la Visuale classica nelle Impostazioni.</p><h3>Altri motivi per pedalare</h3><p>Nuovi articoli nel negozio ogni lunedì, settimane speciali come la Settimana di Tokyo e un annuncio facoltativo per girare una volta al giorno in una città bloccata.</p><ul class=\"benefits\"><li>7 giorni sempre più veloci: cani, auto, droni, skater</li><li>Cassette o portici, combo, lanci in impennata e giro bonus</li><li>3 stelle al giorno, record, missioni e settimana in loop</li><li>Anteprima lancio, comandi per mancini, aptica, movimento ridotto, 14 lingue</li></ul>",
       "mpr.help": "<h2>Domande</h2><p><strong>Ci sono annunci?</strong> Video opzionali per rianimare o raddoppiare le monete; brevi annunci tra un giorno e l'altro, mai durante la corsa. Un video facoltativo permette anche di girare una volta al giorno in una città bloccata.</p><p><strong>Rimuovere gli annunci?</strong> Acquista «Rimuovi annunci» in Impostazioni o negozio.</p><p><strong>Reinstallazione?</strong> Tocca «Ripristina acquisti» con lo stesso account.</p><p><strong>Annunci personalizzati?</strong> Impostazioni &gt; Scelte sulla privacy degli annunci &gt; Annunci non personalizzati.</p><p><strong>Offline?</strong> Sì, tranne annunci e acquisti.</p><p><strong>Annuncio inappropriato?</strong> Usa «Segnala un annuncio» o scrivici.</p><h2>Supporto e contatti</h2><p>Scrivici:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Leggi la Privacy Policy →</a></p>",
-      "rv.about": "<h2>Informazioni sul gioco</h2><p>RayVane è un puzzle calmo e luminoso: una mossa arguta e la luce corre sui tetti. Gira una banderuola su un tetto e il raggio di luce cambia direzione. Rimbalza sulle banderuole e sui muri e disegna ogni volta un percorso nuovo. Trova le poche mosse che accendono tutti i lampioni e guarda la strada riempirsi di colore.</p><ul class=\"benefits\"><li>Gira le banderuole: tocca un lato per un passo o trascina per girare più passi insieme</li><li>Accendi tutti i lampioni con il minor numero di mosse</li><li>100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta</li><li>Un nuovo Puzzle del giorno ogni giorno, con una classifica per la tua serie quotidiana</li><li>Un indizio quando resti bloccato e annulla per ogni mossa</li><li>Nessun limite di tempo e nessuna vita. Prenditi il tuo tempo e pianifica le mosse</li><li>Stili della banderuola acquistati con Glow, guadagnato giocando</li><li>Si gioca offline e non serve un account</li><li>14 lingue, tra cui ebraico e arabo</li><li>Un promemoria giornaliero facoltativo, spento finché non lo attivi</li><li>Si gioca a schermo intero su iPad e sui tablet Android, con un layout pensato per gli schermi più grandi</li><li>Gratuito su Android e iPhone</li></ul>",
+      "rv.about": "<h2>Informazioni sul gioco</h2><p>RayVane è un puzzle calmo e luminoso: una mossa arguta e la luce corre sui tetti. Gira una freccia su un tetto e il raggio di luce cambia direzione. Rimbalza sulle frecce e sui muri e disegna ogni volta un percorso nuovo. Trova le poche mosse che accendono tutti i lampioni e guarda la strada riempirsi di colore.</p><ul class=\"benefits\"><li>Gira le frecce: tocca un lato per un passo o trascina per girare più passi insieme</li><li>Accendi tutti i lampioni con il minor numero di mosse</li><li>100 livelli, ognuno verificato come risolvibile, in quattro quartieri: Costa del mattino, Collina in fiore, Piazza del limone e Giardini alla menta</li><li>Un nuovo Puzzle del giorno ogni giorno, con una classifica per la tua serie quotidiana</li><li>Un indizio quando resti bloccato e annulla per ogni mossa</li><li>Nessun limite di tempo e nessuna vita. Prenditi il tuo tempo e pianifica le mosse</li><li>Stili della freccia acquistati con Glow, guadagnato giocando</li><li>Si gioca offline e non serve un account</li><li>14 lingue, tra cui ebraico e arabo</li><li>Un promemoria giornaliero facoltativo, spento finché non lo attivi</li><li>Si gioca a schermo intero su iPad e sui tablet Android, con un layout pensato per gli schermi più grandi</li><li>Gratuito su Android e iPhone</li></ul>",
       "rv.help": "<h2>Supporto e contatti</h2><p>Scrivici indicando modello del dispositivo:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Leggi la Privacy Policy →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Guide Sudoku</a> · <a href=\"../middle-east-2030/guide/\">Guida Middle East 2030</a> · <a href=\"../notes/\">Note dello studio</a>",
       "support.report.h2": "Cosa includere nella segnalazione",
@@ -1187,7 +1187,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Lichtreflectiepuzzel",
         "desc": "RayVane is een lichte, rustige puzzel waarin één slimme draai het licht over de daken stuurt. 100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden. 14 talen, waaronder Hebreeuws en Arabisch.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Draai de windvanen, kaats de straal van de muren en laat elke lamp branden."
+        "og_desc": "Draai de pijlen, kaats de straal van de muren en laat elke lamp branden."
       }
     },
     "generic": {
@@ -1206,7 +1206,7 @@
       "shot_mpr_1": "Bezorg de ochtendkrant: stuur met één duim, gooi met de andere",
       "shot_mpr_2": "Ontwijk honden, auto's en drones met elke dag iets nieuws",
       "shot_mpr_3": "Rijd door vier steden: Londen, Tokio, New York en San Francisco",
-      "shot_rv_1": "Een windvaan op een dak draaien",
+      "shot_rv_1": "Een pijl op een dak draaien",
       "shot_rv_2": "Elke lamp brandt",
       "shot_rv_3": "De kaart met 100 puzzels",
       "shot_rv_4": "De Dagpuzzel opgelost"
@@ -1261,7 +1261,7 @@
       "card_lead_paper-route": "Rijd je ochtendronde, gooi de krant en bezorg voor zonsopgang. Geen gedwongen advertenties tijdens het rijden.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Lichtpuzzel",
-      "card_lead_rayvane": "Draai aan een windvaan op een dak en de lichtstraal verandert van richting. 100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden. 14 talen, waaronder Hebreeuws en Arabisch.",
+      "card_lead_rayvane": "Draai aan een pijl op een dak en de lichtstraal verandert van richting. 100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden. 14 talen, waaronder Hebreeuws en Arabisch.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Meer",
       "moreAbout": "Over, hulp en privacy",
@@ -1293,12 +1293,12 @@
       "w_tagBay": "Sorteerpuzzel",
       "w_bayH": "Match de kleuren. Verstuur de truck.",
       "w_mprH": "Bezorg voor zonsopgang.",
-      "w_rvH": "Draai de windvanen, kaats de straal van de muren en laat elke lamp branden.",
+      "w_rvH": "Draai de pijlen, kaats de straal van de muren en laat elke lamp branden.",
       "w_tagMpr": "Fiets-arcade",
       "w_tagRv": "Lichtpuzzel",
       "baylightDesc": "Tik op een perron, match de kleuren, verstuur de truck. Rustige puzzel met één duim.",
       "mprDesc": "Rijd je ochtendronde, gooi de krant en bezorg voor zonsopgang. Geen gedwongen advertenties tijdens het rijden.",
-      "rvDesc": "Draai aan een windvaan op een dak en de lichtstraal verandert van richting. 100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden. 14 talen, waaronder Hebreeuws en Arabisch.",
+      "rvDesc": "Draai aan een pijl op een dak en de lichtstraal verandert van richting. 100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden. 14 talen, waaronder Hebreeuws en Arabisch.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Laad een perron in je browser",
       "b_ben1": "Geen timers, geen levens, geen druk: een rustige puzzel voor één duim.",
@@ -1359,7 +1359,7 @@
       "mprNewH": "Nieuw in versie 2.0.1",
       "mprNewP": "Bezorgde kranten komen nu netjes terecht. Overzichtelijkere straten in alle 10 steden. Brievenbussen reageren als je ze raakt. De knop Gooien en je doel zijn beter leesbaar. Het startscherm volgt nu de stad die je kiest. De stadspagina is beter leesbaar.",
       "rvNewH": "Nieuw in versie 2.0",
-      "rvNewP1": "RayVane is helemaal nieuw. Draai aan de windvanen, leid het licht en kleur de stad. 100 nieuwe puzzels, elke dag een nieuwe Dagpuzzel en een frisse, lichte look. Je Glow is er nog, en je oude sterren zijn Glow geworden.",
+      "rvNewP1": "RayVane is helemaal nieuw. Draai aan de pijlen, leid het licht en kleur de stad. 100 nieuwe puzzels, elke dag een nieuwe Dagpuzzel en een frisse, lichte look. Je Glow is er nog, en je oude sterren zijn Glow geworden.",
       "rvNewP2": "Auto-ads verwijderen, Nachthemel en Supporter blijven van jou."
     },
     "fragments": {
@@ -1374,7 +1374,7 @@
       "ninely.help": "<p>Vragen of ideeën? Schrijf ons:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Tip: <b>Settings &gt; Send feedback</b> maakt de e-mail automatisch aan.</p><h2>Advertenties en privacy</h2><p>Beheer advertenties in <b>Instellingen</b>. Zie het <a href=\"privacy.html\">privacybeleid</a>.</p><h2>Aankopen</h2><p>Ninely Pro (of in eerdere versies Remove Ads of VIP) gekocht op een ander apparaat of vóór een herinstallatie? Gebruik <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Over de game</h2><p>Stuur met één duim, gooi met de andere en bezorg de ochtendkrant in elke brievenbus.</p><h3>10 steden met een nieuwe 2.5D-look</h3><p>Elke stad heeft eigen gevels en bomen: Zonnige Wijk, San Francisco, Tokio, New York, Londen, Rosj HaAjin, Haifa, Tel Aviv, Seoul, Amsterdam. De nieuwe look staat vanaf de eerste rit aan.</p><h3>Sam of Zoë, en jouw blik</h3><p>Kies wie bezorgt. Kijk je liever recht de straat in, zet dan bij Instellingen de Klassieke camera aan.</p><h3>Meer om voor te fietsen</h3><p>Elke maandag nieuw aanbod in de muntenwinkel, Stadsweek-events in sommige weken en een optionele advertentie om één keer per dag door een vergrendelde stad te fietsen.</p><ul class=\"benefits\"><li>7 steeds snellere dagen: honden, auto's, drones, skaters</li><li>Brievenbus of veranda, combo's, wheelie-worpen en bonusronde</li><li>3 sterren per dag, records, dagmissies en een doorlopende week</li><li>Werpboogvoorbeeld, linkshandige besturing, haptiek, minder beweging, 14 talen</li></ul>",
       "mpr.help": "<h2>Vragen</h2><p><strong>Zijn er advertenties?</strong> Optionele video's geven een extra kans; een korte advertentie kan tussen dagen spelen. Met een optionele video kun je ook één keer per dag door een vergrendelde stad fietsen.</p><p><strong>Advertenties verwijderen?</strong> Koop «Geen advertenties» eenmalig in Instellingen.</p><p><strong>Opnieuw geïnstalleerd?</strong> Tik op «Aankopen herstellen».</p><p><strong>Gepersonaliseerde advertenties?</strong> Instellingen &gt; Privacykeuzes voor advertenties &gt; Niet-gepersonaliseerde advertenties.</p><p><strong>Offline?</strong> Ja, behalve advertenties en aankopen.</p><p><strong>Ongepaste advertentie?</strong> Gebruik «Meld een advertentie» of mail ons.</p><h2>Support en contact</h2><p>Schrijf ons:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Lees ons privacybeleid →</a></p>",
-      "rv.about": "<h2>Over de game</h2><p>RayVane is een lichte, rustige puzzel waarin één slimme draai het licht over de daken stuurt. Draai aan een windvaan op een dak en de lichtstraal verandert van richting. De straal kaatst van de windvanen en van de muren en tekent bij elke stap een nieuwe weg door de stad. Zoek de paar draaien die elke lamp laten branden en kijk hoe de straat kleur krijgt.</p><ul class=\"benefits\"><li>Windvanen draaien: tik op één kant voor een stap of sleep om meerdere stappen ineens te draaien</li><li>Laat elke lamp branden met zo weinig draaien als je kunt</li><li>100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden</li><li>Elke dag een nieuwe Dagpuzzel, met een ranglijst voor je dagelijkse reeks</li><li>Een tip als je vastzit, en ongedaan maken voor elke draai</li><li>Geen tijdslimiet en geen levens. Neem je tijd en bedenk je draaien</li><li>Windvaanontwerpen voor Glow, die je verdient door te spelen</li><li>Speelt offline en je hebt geen account nodig</li><li>14 talen, waaronder Hebreeuws en Arabisch</li><li>Een optionele dagelijkse herinnering, uit tot je hem aanzet</li><li>Speelt schermvullend op iPad en Android-tablets, met een indeling die is gemaakt voor grotere schermen</li><li>Gratis op Android en iPhone</li></ul>",
+      "rv.about": "<h2>Over de game</h2><p>RayVane is een lichte, rustige puzzel waarin één slimme draai het licht over de daken stuurt. Draai aan een pijl op een dak en de lichtstraal verandert van richting. De straal kaatst van de pijlen en van de muren en tekent bij elke stap een nieuwe weg door de stad. Zoek de paar draaien die elke lamp laten branden en kijk hoe de straat kleur krijgt.</p><ul class=\"benefits\"><li>Pijlen draaien: tik op één kant voor een stap of sleep om meerdere stappen ineens te draaien</li><li>Laat elke lamp branden met zo weinig draaien als je kunt</li><li>100 puzzels, elk nagekeken op oplosbaarheid, in vier wijken: Ochtendkust, Bloesemheuvel, Citroenplein en Muntgaarden</li><li>Elke dag een nieuwe Dagpuzzel, met een ranglijst voor je dagelijkse reeks</li><li>Een tip als je vastzit, en ongedaan maken voor elke draai</li><li>Geen tijdslimiet en geen levens. Neem je tijd en bedenk je draaien</li><li>Pijlontwerpen voor Glow, die je verdient door te spelen</li><li>Speelt offline en je hebt geen account nodig</li><li>14 talen, waaronder Hebreeuws en Arabisch</li><li>Een optionele dagelijkse herinnering, uit tot je hem aanzet</li><li>Speelt schermvullend op iPad en Android-tablets, met een indeling die is gemaakt voor grotere schermen</li><li>Gratis op Android en iPhone</li></ul>",
       "rv.help": "<h2>Support en contact</h2><p>Schrijf ons met je apparaatmodel:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Lees ons privacybeleid →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudoku-gidsen</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030-gids</a> · <a href=\"../notes/\">Studionotities</a>",
       "support.report.h2": "Wat te vermelden in een melding",
@@ -1472,7 +1472,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Quebra-cabeça de reflexão de luz",
         "desc": "RayVane é um puzzle calmo e luminoso: um giro esperto e a luz corre pelos telhados. 100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta. 14 idiomas, entre eles hebraico e árabe.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Gire os cata-ventos, faça o feixe rebater nas paredes e acenda cada lâmpada."
+        "og_desc": "Gire as setas, faça o feixe rebater nas paredes e acenda cada lâmpada."
       }
     },
     "generic": {
@@ -1491,7 +1491,7 @@
       "shot_mpr_1": "Entregue o jornal: guie com um polegar, arremesse com o outro",
       "shot_mpr_2": "Desvie de cães, carros e drones a cada dia",
       "shot_mpr_3": "Pedale por quatro cidades: Londres, Tóquio, Nova York e São Francisco",
-      "shot_rv_1": "Girando um cata-vento no telhado",
+      "shot_rv_1": "Girando uma seta no telhado",
       "shot_rv_2": "Todas as lâmpadas acesas",
       "shot_rv_3": "O mapa com 100 fases",
       "shot_rv_4": "O Puzzle diário resolvido"
@@ -1546,7 +1546,7 @@
       "card_lead_paper-route": "Faça sua rota matinal, arremesse o jornal e entregue antes do amanhecer. Sem anúncios forçados durante o trajeto.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Puzzle de luz",
-      "card_lead_rayvane": "Gire um cata-vento num telhado e o feixe de luz muda de direção. 100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta. 14 idiomas, entre eles hebraico e árabe.",
+      "card_lead_rayvane": "Gire uma seta num telhado e o feixe de luz muda de direção. 100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta. 14 idiomas, entre eles hebraico e árabe.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Mais",
       "moreAbout": "Sobre, ajuda e privacidade",
@@ -1578,12 +1578,12 @@
       "w_tagBay": "Triagem",
       "w_bayH": "Combine as cores. Despache o caminhão.",
       "w_mprH": "Entregue antes do amanhecer.",
-      "w_rvH": "Gire os cata-ventos, faça o feixe rebater nas paredes e acenda cada lâmpada.",
+      "w_rvH": "Gire as setas, faça o feixe rebater nas paredes e acenda cada lâmpada.",
       "w_tagMpr": "Arcade de bike",
       "w_tagRv": "Puzzle de luz",
       "baylightDesc": "Toque em uma baia, combine as cores e despache o caminhão. Puzzle calmo com um polegar.",
       "mprDesc": "Faça sua rota matinal, arremesse o jornal e entregue antes do amanhecer. Sem anúncios forçados durante o trajeto.",
-      "rvDesc": "Gire um cata-vento num telhado e o feixe de luz muda de direção. 100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta. 14 idiomas, entre eles hebraico e árabe.",
+      "rvDesc": "Gire uma seta num telhado e o feixe de luz muda de direção. 100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta. 14 idiomas, entre eles hebraico e árabe.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Carregar uma doca no navegador",
       "b_ben1": "Sem cronômetro, sem vidas, sem pressão: um puzzle calmo com um polegar.",
@@ -1644,7 +1644,7 @@
       "mprNewH": "Novidades da versão 2.0.1",
       "mprNewP": "Os jornais entregues agora caem do jeito certo. Ruas mais fáceis de enxergar nas 10 cidades. As caixas de correio reagem quando você acerta. O botão de arremesso e a sua meta estão mais fáceis de ler. A tela inicial agora muda para a cidade escolhida. A tela da cidade está mais legível.",
       "rvNewH": "Novidades da versão 2.0",
-      "rvNewP1": "O RayVane está todo novo. Gire os cata-ventos, guie a luz e dê cor à cidade. 100 fases novas, um Puzzle diário novo todo dia e um visual mais vivo. Seu Glow continua aqui, e suas estrelas antigas viraram Glow.",
+      "rvNewP1": "O RayVane está todo novo. Gire as setas, guie a luz e dê cor à cidade. 100 fases novas, um Puzzle diário novo todo dia e um visual mais vivo. Seu Glow continua aqui, e suas estrelas antigas viraram Glow.",
       "rvNewP2": "Remover anúncios automáticos, Céu Noturno e Supporter continuam seus."
     },
     "fragments": {
@@ -1659,7 +1659,7 @@
       "ninely.help": "<p>Dúvidas ou ideias? Escreva:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Dica: <b>Settings &gt; Send feedback</b> prepara o e-mail com registro técnico.</p><h2>Anúncios e privacidade</h2><p>Escolha anúncios em <b>Ajustes</b>. Leia a <a href=\"privacy.html\">política de privacidade</a>.</p><h2>Compras</h2><p>Comprou o Ninely Pro (ou, em versões anteriores, Remove Ads ou VIP) em outro aparelho ou antes de reinstalar? Use <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Sobre o jogo</h2><p>Guie com um polegar, arremesse com o outro e acerte cada caixa de correio.</p><h3>10 cidades com visual 2.5D novo</h3><p>Cada cidade tem suas fachadas e árvores: Subúrbio Ensolarado, San Francisco, Tóquio, Nova York, Londres, Rosh HaAyin, Haifa, Tel Aviv, Seul, Amsterdã. O novo visual vale desde a primeira corrida.</p><h3>Sam ou Zoe, e a sua visão</h3><p>Escolha quem faz as entregas. Se preferir ver a rua de frente, ative a Câmera clássica nos Ajustes.</p><h3>Mais motivos para pedalar</h3><p>Novidades na loja de moedas toda segunda, semanas especiais como a Semana Tóquio e um anúncio opcional para pedalar uma vez por dia em uma cidade bloqueada.</p><ul class=\"benefits\"><li>7 dias mais rápidos e movimentados: cães, carros, drones, skatistas</li><li>Caixa ou varanda, combos, arremessos empinando e rodada bônus</li><li>3 estrelas por dia, recordes, missões e semana em ciclo</li><li>Prévia de arremesso, controles para canhotos, resposta tátil, movimento reduzido, 14 idiomas</li></ul>",
       "mpr.help": "<h2>Perguntas</h2><p><strong>Há anúncios?</strong> Vídeos opcionais revivem ou dobram moedas; um anúncio curto pode passar entre dias, nunca durante o trajeto. Um vídeo opcional também permite pedalar uma vez por dia em uma cidade bloqueada.</p><p><strong>Remover anúncios?</strong> Compre «Remover anúncios» nos Ajustes ou na loja.</p><p><strong>Reinstalou?</strong> Toque em «Restaurar compras» com a mesma conta.</p><p><strong>Anúncios personalizados?</strong> Ajustes &gt; Privacidade dos anúncios &gt; Anúncios não personalizados.</p><p><strong>Offline?</strong> Sim, exceto anúncios e compras.</p><p><strong>Anúncio inadequado?</strong> Use «Denunciar anúncio» ou escreva.</p><h2>Suporte e contato</h2><p>Escreva para nós:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Ler Política de Privacidade →</a></p>",
-      "rv.about": "<h2>Sobre o jogo</h2><p>RayVane é um puzzle calmo e luminoso: um giro esperto e a luz corre pelos telhados. Gire um cata-vento num telhado e o feixe de luz muda de direção. A luz rebate nos cata-ventos e nas paredes e desenha um caminho novo pela cidade a cada passo. Encontre os poucos giros que acendem todas as lâmpadas e veja a rua ganhar cor.</p><ul class=\"benefits\"><li>Gire os cata-ventos: toque num lado para um passo ou arraste para girar vários passos de uma vez</li><li>Acenda todas as lâmpadas com o menor número de giros que conseguir</li><li>100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta</li><li>Um Puzzle diário novo todo dia, com um ranking para a sua sequência diária</li><li>Uma dica quando você trava e desfazer para cada giro</li><li>Sem limite de tempo e sem vidas. Vá com calma e planeje seus giros</li><li>Modelos de cata-vento comprados com Glow, que você ganha jogando</li><li>Funciona offline e não precisa de conta</li><li>14 idiomas, entre eles hebraico e árabe</li><li>Um lembrete diário opcional, desligado até você ativá-lo</li><li>Joga em tela cheia no iPad e em tablets Android, com um layout feito para telas maiores</li><li>Grátis no Android e iPhone</li></ul>",
+      "rv.about": "<h2>Sobre o jogo</h2><p>RayVane é um puzzle calmo e luminoso: um giro esperto e a luz corre pelos telhados. Gire uma seta num telhado e o feixe de luz muda de direção. A luz rebate nas setas e nas paredes e desenha um caminho novo pela cidade a cada passo. Encontre os poucos giros que acendem todas as lâmpadas e veja a rua ganhar cor.</p><ul class=\"benefits\"><li>Gire as setas: toque num lado para um passo ou arraste para girar vários passos de uma vez</li><li>Acenda todas as lâmpadas com o menor número de giros que conseguir</li><li>100 fases, cada uma conferida como solucionável, em quatro bairros: Costa da Manhã, Colina Florida, Praça do Limão e Jardins de Menta</li><li>Um Puzzle diário novo todo dia, com um ranking para a sua sequência diária</li><li>Uma dica quando você trava e desfazer para cada giro</li><li>Sem limite de tempo e sem vidas. Vá com calma e planeje seus giros</li><li>Modelos de seta comprados com Glow, que você ganha jogando</li><li>Funciona offline e não precisa de conta</li><li>14 idiomas, entre eles hebraico e árabe</li><li>Um lembrete diário opcional, desligado até você ativá-lo</li><li>Joga em tela cheia no iPad e em tablets Android, com um layout feito para telas maiores</li><li>Grátis no Android e iPhone</li></ul>",
       "rv.help": "<h2>Suporte e contato</h2><p>Escreva com o modelo do seu aparelho:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Ler Política de Privacidade →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Guias de Sudoku</a> · <a href=\"../middle-east-2030/guide/\">Guia de Middle East 2030</a> · <a href=\"../notes/\">Notas do estúdio</a>",
       "support.report.h2": "O que incluir no relato",
@@ -1757,7 +1757,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Işık yansıtma bulmacası",
         "desc": "RayVane parlak ve sakin bir bulmaca: tek akıllı çevirişle ışık çatılardan geçer. Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri. İbranice ve Arapça dahil 14 dil.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Rüzgârgüllerini çevir, ışını duvarlardan sektir ve her lambayı yak."
+        "og_desc": "Okları çevir, ışını duvarlardan sektir ve her lambayı yak."
       }
     },
     "generic": {
@@ -1776,7 +1776,7 @@
       "shot_mpr_1": "Sabah gazetesini dağıtın: bir başparmakla sürün, diğeriyle fırlatın",
       "shot_mpr_2": "Köpeklerden, arabalardan ve dronelardan kaçının",
       "shot_mpr_3": "Dört canlı şehirde sürün: Londra, Tokyo, New York ve San Francisco",
-      "shot_rv_1": "Çatıdaki rüzgârgülünü çevirme",
+      "shot_rv_1": "Çatıdaki oku çevirme",
       "shot_rv_2": "Bütün lambalar yanıyor",
       "shot_rv_3": "100 bölümlü harita",
       "shot_rv_4": "Günün Bulmacası çözüldü"
@@ -1831,7 +1831,7 @@
       "card_lead_paper-route": "Sabah rotanı sür, gazeteyi fırlat ve gün doğmadan teslim et. Sürüş sırasında zorunlu reklam yok.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Işık bulmacası",
-      "card_lead_rayvane": "Çatıdaki rüzgârgülünü çevir, ışık huzmesi yön değiştirsin. Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri. İbranice ve Arapça dahil 14 dil.",
+      "card_lead_rayvane": "Çatıdaki oku çevir, ışık huzmesi yön değiştirsin. Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri. İbranice ve Arapça dahil 14 dil.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Daha fazla",
       "moreAbout": "Hakkında, yardım ve gizlilik",
@@ -1863,12 +1863,12 @@
       "w_tagBay": "Ayırma bulmacası",
       "w_bayH": "Renkleri eşleştir. Kamyonu gönder.",
       "w_mprH": "Gün doğmadan teslim et.",
-      "w_rvH": "Rüzgârgüllerini çevir, ışını duvarlardan sektir ve her lambayı yak.",
+      "w_rvH": "Okları çevir, ışını duvarlardan sektir ve her lambayı yak.",
       "w_tagMpr": "Bisiklet arcade",
       "w_tagRv": "Işık bulmacası",
       "baylightDesc": "Perona dokun, renkleri eşleştir, kamyonu gönder. Sakin tek başparmak bulmacası.",
       "mprDesc": "Sabah rotanı sür, gazeteyi fırlat ve gün doğmadan teslim et. Sürüş sırasında zorunlu reklam yok.",
-      "rvDesc": "Çatıdaki rüzgârgülünü çevir, ışık huzmesi yön değiştirsin. Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri. İbranice ve Arapça dahil 14 dil.",
+      "rvDesc": "Çatıdaki oku çevir, ışık huzmesi yön değiştirsin. Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri. İbranice ve Arapça dahil 14 dil.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Tarayıcıda peron yükle",
       "b_ben1": "Zamanlayıcı yok, can yok, baskı yok: tek başparmakla sakin bir bulmaca.",
@@ -1929,7 +1929,7 @@
       "mprNewH": "2.0.1 sürümündeki yenilikler",
       "mprNewP": "Teslim edilen gazeteler artık tam yerine düşüyor. 10 kasabanın hepsinde daha net sokaklar. İsabet alan posta kutuları artık tepki veriyor. \"At\" düğmesi ve hedefin artık daha kolay okunuyor. Ana ekran artık seçtiğin kasabaya göre değişiyor. Kasaba sayfası daha okunaklı.",
       "rvNewH": "2.0 sürümündeki yenilikler",
-      "rvNewP1": "RayVane baştan aşağı yeni. Rüzgârgüllerini çevir, ışığı yönlendir ve şehri renklendir. 100 yeni bölüm, her gün yeni bir Günün Bulmacası ve daha canlı bir görünüm. Glow'un hâlâ burada ve eski yıldızların Glow oldu.",
+      "rvNewP1": "RayVane baştan aşağı yeni. Okları çevir, ışığı yönlendir ve şehri renklendir. 100 yeni bölüm, her gün yeni bir Günün Bulmacası ve daha canlı bir görünüm. Glow'un hâlâ burada ve eski yıldızların Glow oldu.",
       "rvNewP2": "Otomatik Reklamları Kaldır, Gece Göğü ve Supporter senin olmaya devam ediyor."
     },
     "fragments": {
@@ -1944,7 +1944,7 @@
       "ninely.help": "<p>Sorularınız için yazın:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>İpucu: <b>Settings &gt; Send feedback</b> teknik günlükle e-posta hazırlar.</p><h2>Reklamlar ve gizlilik</h2><p>Ayarlar'dan reklam tercihini seçin. <a href=\"privacy.html\">Gizlilik politikasını</a> okuyun.</p><h2>Satın almalar</h2><p>Ninely Pro’yu (veya önceki sürümlerde Remove Ads ya da VIP’yi) başka bir cihazda ya da yeniden kurulumdan önce mi satın aldınız? <b>Settings &gt; Restore purchases</b> seçeneğini kullanın.</p>",
       "mpr.about": "<h2>Oyun hakkında</h2><p>Bir başparmakla yönlendirin, diğeriyle fırlatın ve sabah gazetesini her posta kutusuna ulaştırın.</p><h3>Yeni 2.5D görünümlü 10 kasaba</h3><p>Her kasabanın kendi ev cepheleri ve ağaçları var: Güneşli Banliyö, San Francisco, Tokyo, New York, Londra, Rosh HaAyin, Hayfa, Tel Aviv, Seul, Amsterdam. Yeni görünüm ilk sürüşten itibaren açık.</p><h3>Sam ya da Zoe, dilediğin bakış açısı</h3><p>Kuryeni seç. Sokağa dosdoğru bakmayı tercih edersen Ayarlar'dan Klasik kamerayı aç.</p><h3>Sürmek için daha çok neden</h3><p>Her pazartesi jeton mağazasında yeni seçenekler, bazı haftalarda Şehir Haftası etkinlikleri ve kilitli bir kasabada günde bir kez sürmek için isteğe bağlı reklam.</p><ul class=\"benefits\"><li>Gittikçe hızlanan 7 gün: köpekler, arabalar, dronelar, patenciler</li><li>Posta kutusu veya veranda, kombolar ve bonus turu</li><li>Günde 3 yıldız, rekorlar ve günlük görevler</li><li>Atış önizlemesi, solak kontrolü, titreşim, azaltılmış hareket, 14 dil</li></ul>",
       "mpr.help": "<h2>Sorular</h2><p><strong>Reklam var mı?</strong> İsteğe bağlı videolar can verir veya parayı ikiye katlar; gün aralarında kısa reklam çıkabilir, sürüş sırasında çıkmaz. İsteğe bağlı bir video, kilitli bir kasabada günde bir kez sürmeni de sağlar.</p><p><strong>Reklamları kaldırma?</strong> Ayarlar veya mağazadan «Reklamları kaldır» alın.</p><p><strong>Yeniden kurdum.</strong> «Satın alımları geri yükle» düğmesine dokunun.</p><p><strong>Kişiselleştirilmiş reklamlar?</strong> Ayarlar &gt; Reklam gizliliği seçenekleri &gt; Kişiselleştirilmemiş reklamlar.</p><p><strong>Çevrimdışı?</strong> Evet, reklam ve satın alma hariç.</p><p><strong>Uygunsuz reklam?</strong> «Reklamı bildir» kullanın veya yazın.</p><h2>Destek ve iletişim</h2><p>Bize yazın:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Gizlilik Politikasını oku →</a></p>",
-      "rv.about": "<h2>Oyun hakkında</h2><p>RayVane parlak ve sakin bir bulmaca: tek akıllı çevirişle ışık çatılardan geçer. Çatıdaki rüzgârgülünü çevir, ışık huzmesi yön değiştirsin. Işık rüzgârgüllerinden ve duvarlardan sekerek her adımda şehirde yeni bir yol çizer. Her lambayı yakan o birkaç çevirişi bul ve sokağın nasıl renklendiğini izle.</p><ul class=\"benefits\"><li>Rüzgârgüllerini çevir: bir adım için bir kenara dokun ya da sürükleyerek birkaç adımı birden çevir</li><li>Her lambayı olabildiğince az çevirişle yak</li><li>Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri</li><li>Her gün yeni bir Günün Bulmacası ve günlük serin için bir Liderlik Tablosu</li><li>Takıldığında bir ipucu ve her çeviriş için geri al</li><li>Süre sınırı yok, can yok. Acele etme ve çevirişlerini düşün</li><li>Oynayarak kazandığın Glow ile alınan rüzgârgülü tasarımları</li><li>Çevrimdışı oynanır, hesap gerekmez</li><li>İbranice ve Arapça dahil 14 dil</li><li>İsteğe bağlı günlük hatırlatıcı, sen açana kadar kapalı</li><li>iPad ve Android tabletlerde tam ekran oynanır, daha büyük ekranlar için tasarlanmış bir düzenle</li><li>Android ve iPhone'da ücretsiz</li></ul>",
+      "rv.about": "<h2>Oyun hakkında</h2><p>RayVane parlak ve sakin bir bulmaca: tek akıllı çevirişle ışık çatılardan geçer. Çatıdaki oku çevir, ışık huzmesi yön değiştirsin. Işık oklardan ve duvarlardan sekerek her adımda şehirde yeni bir yol çizer. Her lambayı yakan o birkaç çevirişi bul ve sokağın nasıl renklendiğini izle.</p><ul class=\"benefits\"><li>Okları çevir: bir adım için bir kenara dokun ya da sürükleyerek birkaç adımı birden çevir</li><li>Her lambayı olabildiğince az çevirişle yak</li><li>Dört bölgede, her biri çözülebilir diye kontrol edilmiş 100 bölüm: Sabah Kıyısı, Çiçek Tepesi, Limon Meydanı ve Nane Bahçeleri</li><li>Her gün yeni bir Günün Bulmacası ve günlük serin için bir Liderlik Tablosu</li><li>Takıldığında bir ipucu ve her çeviriş için geri al</li><li>Süre sınırı yok, can yok. Acele etme ve çevirişlerini düşün</li><li>Oynayarak kazandığın Glow ile alınan ok tasarımları</li><li>Çevrimdışı oynanır, hesap gerekmez</li><li>İbranice ve Arapça dahil 14 dil</li><li>İsteğe bağlı günlük hatırlatıcı, sen açana kadar kapalı</li><li>iPad ve Android tabletlerde tam ekran oynanır, daha büyük ekranlar için tasarlanmış bir düzenle</li><li>Android ve iPhone'da ücretsiz</li></ul>",
       "rv.help": "<h2>Destek ve iletişim</h2><p>Cihaz modelinizle bize yazın:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Gizlilik Politikasını oku →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudoku rehberleri</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030 rehberi</a> · <a href=\"../notes/\">Stüdyo notları</a>",
       "support.report.h2": "Bildirime neler eklenmeli",
@@ -2042,7 +2042,7 @@
         "title": "RayVane: Laser & Mirror Puzzle · Головоломка с отражением света",
         "desc": "RayVane: тихая и светлая головоломка. Одно точное движение, и луч бежит по крышам. 100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады. 14 языков, включая иврит и арабский.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Поворачивайте флюгеры, пускайте луч по стенам и зажигайте все лампы."
+        "og_desc": "Поворачивайте стрелки, пускайте луч по стенам и зажигайте все лампы."
       }
     },
     "generic": {
@@ -2061,7 +2061,7 @@
       "shot_mpr_1": "Доставляйте утреннюю газету: рулите одним пальцем, бросайте другим",
       "shot_mpr_2": "Уклоняйтесь от собак, машин и дронов каждый день недели",
       "shot_mpr_3": "Прокатитесь по четырём городам: Лондон, Токио, Нью-Йорк и Сан-Франциско",
-      "shot_rv_1": "Поворот флюгера на крыше",
+      "shot_rv_1": "Поворот стрелки на крыше",
       "shot_rv_2": "Все лампы горят",
       "shot_rv_3": "Карта с 100 уровнями",
       "shot_rv_4": "«Пазл дня» решён"
@@ -2116,7 +2116,7 @@
       "card_lead_paper-route": "Проезжайте утренний маршрут, бросайте газеты и успейте до рассвета. Никакой принудительной рекламы во время заезда.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Световая игра",
-      "card_lead_rayvane": "Поверните флюгер на крыше, и луч света изменит направление. 100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады. 14 языков, включая иврит и арабский.",
+      "card_lead_rayvane": "Поверните стрелку на крыше, и луч света изменит направление. 100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады. 14 языков, включая иврит и арабский.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Ещё",
       "moreAbout": "О студии, помощь и конфиденциальность",
@@ -2148,12 +2148,12 @@
       "w_tagBay": "Сортировка",
       "w_bayH": "Подбери цвета. Отправь грузовик.",
       "w_mprH": "Доставь до рассвета.",
-      "w_rvH": "Поворачивайте флюгеры, пускайте луч по стенам и зажигайте все лампы.",
+      "w_rvH": "Поворачивайте стрелки, пускайте луч по стенам и зажигайте все лампы.",
       "w_tagMpr": "Вело-аркада",
       "w_tagRv": "Световая игра",
       "baylightDesc": "Нажмите на док, подберите цвета, отправьте грузовик. Спокойная головоломка одним пальцем.",
       "mprDesc": "Проезжайте утренний маршрут, бросайте газеты и успейте до рассвета. Никакой принудительной рекламы во время заезда.",
-      "rvDesc": "Поверните флюгер на крыше, и луч света изменит направление. 100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады. 14 языков, включая иврит и арабский.",
+      "rvDesc": "Поверните стрелку на крыше, и луч света изменит направление. 100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады. 14 языков, включая иврит и арабский.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Загрузить док в браузере",
       "b_ben1": "Без таймеров, без жизней, без спешки: спокойная головоломка одним пальцем.",
@@ -2214,7 +2214,7 @@
       "mprNewH": "Что нового в версии 2.0.1",
       "mprNewP": "Доставленные газеты теперь ложатся как надо. Улицы во всех 10 городах стало лучше видно. Почтовые ящики реагируют на попадание. Кнопку «Бросок» и цель стало легче читать. Главный экран теперь меняется вслед за выбранным городом. Страницу города стало удобнее читать.",
       "rvNewH": "Что нового в версии 2.0",
-      "rvNewP1": "RayVane полностью обновился. Поворачивайте флюгеры, направляйте свет и раскрашивайте город. 100 новых уровней, новый «Пазл дня» каждый день и яркий новый вид. Ваше Сияние на месте, и старые звёзды стали Сиянием.",
+      "rvNewP1": "RayVane полностью обновился. Поворачивайте стрелки, направляйте свет и раскрашивайте город. 100 новых уровней, новый «Пазл дня» каждый день и яркий новый вид. Ваше Сияние на месте, и старые звёзды стали Сиянием.",
       "rvNewP2": "Отключить авто-рекламу, Ночное небо и Supporter остаются у вас."
     },
     "fragments": {
@@ -2229,7 +2229,7 @@
       "ninely.help": "<p>Вопросы или идеи? Пишите нам:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Совет: <b>Settings &gt; Send feedback</b> создаёт письмо с техническим журналом.</p><h2>Реклама и конфиденциальность</h2><p>Настройте рекламу в <b>Настройках</b>. Прочтите <a href=\"privacy.html\">политику конфиденциальности</a>.</p><h2>Покупки</h2><p>Купили Ninely Pro (или, в прежних версиях, Remove Ads либо VIP) на другом устройстве или до переустановки? Используйте <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Об игре</h2><p>Управляйте одним пальцем, бросайте другим и доставляйте утреннюю газету в каждый ящик.</p><h3>10 городов в новом 2.5D-виде</h3><p>У каждого города свои фасады и деревья: Солнечный пригород, Сан-Франциско, Токио, Нью-Йорк, Лондон, Рош-ха-Айн, Хайфа, Тель-Авив, Сеул, Амстердам. Новый вид включён с первой поездки.</p><h3>Сэм или Зоя и удобный обзор</h3><p>Выбирай курьера. Если удобнее смотреть прямо вдоль улицы, включи в настройках классическую камеру.</p><h3>Ещё больше поводов кататься</h3><p>Новинки в магазине за монеты каждый понедельник, события «Неделя города» в отдельные недели и один заезд в день по ещё не открытому городу за просмотр рекламы по желанию.</p><ul class=\"benefits\"><li>7 ускоряющихся дней: собаки, машины, дроны, скейтеры</li><li>Ящик или крыльцо, комбо, броски на заднем колесе и бонусный заезд</li><li>3 звезды в день, рекорды и ежедневные задания</li><li>Прогноз броска, управление для левшей, виброотклик, снижение движения, 14 языков</li></ul>",
       "mpr.help": "<h2>Вопросы</h2><p><strong>Есть ли реклама?</strong> Добровольные ролики дают возрождение или удвоение монет; короткая реклама возможна между днями, но не в пути. Ролик по желанию также позволяет раз в день проехать по ещё не открытому городу.</p><p><strong>Убрать рекламу?</strong> Купите «Убрать рекламу» в настройках или магазине.</p><p><strong>Переустановили игру?</strong> Нажмите «Восстановить покупки».</p><p><strong>Персонализация рекламы?</strong> Настройки &gt; Конфиденциальность рекламы &gt; Неперсонализированная реклама.</p><p><strong>Без интернета?</strong> Да, кроме рекламы и покупок.</p><p><strong>Неподходящая реклама?</strong> Используйте «Пожаловаться на рекламу» или напишите нам.</p><h2>Поддержка и контакты</h2><p>Напишите нам:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">Читать политику конфиденциальности →</a></p>",
-      "rv.about": "<h2>Об игре</h2><p>RayVane: тихая и светлая головоломка. Одно точное движение, и луч бежит по крышам. Поверните флюгер на крыше, и луч света изменит направление. Он отражается от флюгеров и стен и с каждым шагом рисует новый путь по городу. Найдите те несколько поворотов, что зажигают все лампы, и смотрите, как улица наполняется цветом.</p><ul class=\"benefits\"><li>Поворачивайте флюгеры: коснитесь стороны для одного шага или проведите пальцем, чтобы повернуть несколько шагов сразу</li><li>Зажгите все лампы как можно меньшим числом поворотов</li><li>100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады</li><li>Новый «Пазл дня» каждый день и таблица лидеров для вашей серии</li><li>Подсказка, если застряли, и отмена для каждого поворота</li><li>Без ограничения времени и числа попыток. Не спешите и продумывайте повороты</li><li>Дизайны флюгера за Сияние, которое вы получаете за игру</li><li>Играется офлайн, аккаунт не нужен</li><li>14 языков, включая иврит и арабский</li><li>Необязательное напоминание на день, выключено, пока вы его не включите</li><li>Играйте на весь экран на iPad и планшетах Android: интерфейс создан специально для больших экранов</li><li>Бесплатно на Android и iPhone</li></ul>",
+      "rv.about": "<h2>Об игре</h2><p>RayVane: тихая и светлая головоломка. Одно точное движение, и луч бежит по крышам. Поверните стрелку на крыше, и луч света изменит направление. Он отражается от стрелок и стен и с каждым шагом рисует новый путь по городу. Найдите те несколько поворотов, что зажигают все лампы, и смотрите, как улица наполняется цветом.</p><ul class=\"benefits\"><li>Поворачивайте стрелки: коснитесь стороны для одного шага или проведите пальцем, чтобы повернуть несколько шагов сразу</li><li>Зажгите все лампы как можно меньшим числом поворотов</li><li>100 уровней, каждый проверен на решаемость, в четырёх районах: Утренний берег, Цветущий холм, Лимонная площадь и Мятные сады</li><li>Новый «Пазл дня» каждый день и таблица лидеров для вашей серии</li><li>Подсказка, если застряли, и отмена для каждого поворота</li><li>Без ограничения времени и числа попыток. Не спешите и продумывайте повороты</li><li>Дизайны стрелки за Сияние, которое вы получаете за игру</li><li>Играется офлайн, аккаунт не нужен</li><li>14 языков, включая иврит и арабский</li><li>Необязательное напоминание на день, выключено, пока вы его не включите</li><li>Играйте на весь экран на iPad и планшетах Android: интерфейс создан специально для больших экранов</li><li>Бесплатно на Android и iPhone</li></ul>",
       "rv.help": "<h2>Поддержка и контакты</h2><p>Напишите нам с указанием модели устройства:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">Читать политику конфиденциальности →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Руководства по судоку</a> · <a href=\"../middle-east-2030/guide/\">Руководство Middle East 2030</a> · <a href=\"../notes/\">Заметки студии</a>",
       "support.report.h2": "Что указать в сообщении",
@@ -2325,9 +2325,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · 光の反射パズル",
-        "desc": "RayVaneは、明るく静かなパズルです。屋根の風見をひとつ回すと、光はすっと向きを変えます。100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭。ヘブライ語とアラビア語を含む14言語。",
+        "desc": "RayVaneは、明るく静かなパズルです。屋根の矢印をひとつ回すと、光はすっと向きを変えます。100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭。ヘブライ語とアラビア語を含む14言語。",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "屋根の風見を回して光を跳ね返し、すべてのランプを灯そう。"
+        "og_desc": "屋根の矢印を回して光を跳ね返し、すべてのランプを灯そう。"
       }
     },
     "generic": {
@@ -2346,7 +2346,7 @@
       "shot_mpr_1": "朝刊を配達：片方の親指で操縦、もう一方で投げる",
       "shot_mpr_2": "犬や車、ドローンを避けながら毎日新しい展開",
       "shot_mpr_3": "ロンドン、東京、ニューヨーク、サンフランシスコの4都市を走行",
-      "shot_rv_1": "屋根の風見を回す",
+      "shot_rv_1": "屋根の矢印を回す",
       "shot_rv_2": "すべてのランプが点灯",
       "shot_rv_3": "100ステージのマップ",
       "shot_rv_4": "デイリーパズルをクリア"
@@ -2401,7 +2401,7 @@
       "card_lead_paper-route": "朝のルートを走り、新聞を投げて日の出前に配達。走行中の強制広告なし。",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "光パズル",
-      "card_lead_rayvane": "屋根の風見を回すと、光線の向きが変わります。100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭。ヘブライ語とアラビア語を含む14言語。",
+      "card_lead_rayvane": "屋根の矢印を回すと、光線の向きが変わります。100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭。ヘブライ語とアラビア語を含む14言語。",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "もっと見る",
       "moreAbout": "スタジオ情報・ヘルプ・プライバシー",
@@ -2433,12 +2433,12 @@
       "w_tagBay": "仕分けパズル",
       "w_bayH": "色をそろえて。トラックを出荷。",
       "w_mprH": "日の出前に届けよう。",
-      "w_rvH": "屋根の風見を回して光を跳ね返し、すべてのランプを灯そう。",
+      "w_rvH": "屋根の矢印を回して光を跳ね返し、すべてのランプを灯そう。",
       "w_tagMpr": "自転車アーケード",
       "w_tagRv": "光パズル",
       "baylightDesc": "ドックをタップして色をそろえて、トラックを出荷。片手で遊べる穏やかなパズル。",
       "mprDesc": "朝のルートを走り、新聞を投げて日の出前に配達。走行中の強制広告なし。",
-      "rvDesc": "屋根の風見を回すと、光線の向きが変わります。100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭。ヘブライ語とアラビア語を含む14言語。",
+      "rvDesc": "屋根の矢印を回すと、光線の向きが変わります。100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭。ヘブライ語とアラビア語を含む14言語。",
       "b_note": "Google Play & App Store",
       "b_dockCta": "ブラウザでドックを読み込む",
       "b_ben1": "タイマーなし、ライフなし、プレッシャーなし：片手で遊べる穏やかなパズル。",
@@ -2499,7 +2499,7 @@
       "mprNewH": "バージョン2.0.1の新着情報",
       "mprNewP": "配達した新聞が正しく置かれるようになりました。全10の街で道が見やすくなりました。命中するとポストが反応します。「投げる」ボタンと目標が読みやすくなりました。ホーム画面が選んだ街に切り替わるようになりました。街の紹介画面が見やすくなりました。",
       "rvNewH": "バージョン 2.0 の新着情報",
-      "rvNewP1": "RayVaneが生まれ変わりました。風見を回して光を導き、街に色を。新ステージ100個、毎日新しいデイリーパズル、そして明るい新しいデザイン。グローはそのまま、これまでのスターはグローになりました。",
+      "rvNewP1": "RayVaneが生まれ変わりました。矢印を回して光を導き、街に色を。新ステージ100個、毎日新しいデイリーパズル、そして明るい新しいデザイン。グローはそのまま、これまでのスターはグローになりました。",
       "rvNewP2": "購入済みの自動広告を削除、ナイトスカイ、サポーターは引き続き使えます。"
     },
     "fragments": {
@@ -2514,7 +2514,7 @@
       "ninely.help": "<p>ご質問や不具合はこちらへ：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>ヒント：<b>Settings &gt; Send feedback</b>から技術ログ付きメールを作成できます。</p><h2>広告とプライバシー</h2><p><b>設定</b>で広告設定を変更できます。<a href=\"privacy.html\">プライバシーポリシー</a>をご覧ください。</p><h2>購入</h2><p>別の端末や再インストール前にNinely Pro（以前のバージョンではRemove AdsまたはVIP）を購入しましたか？<b>Settings &gt; Restore purchases</b>をご利用ください。</p>",
       "mpr.about": "<h2>ゲームについて</h2><p>片方の親指で操縦し、もう一方で投げて朝刊をすべての郵便受けに届けよう。</p><h3>10の街が新しい2.5Dの見た目に</h3><p>家並みと木は街ごとに違います：晴れの郊外、サンフランシスコ、東京、ニューヨーク、ロンドン、ロシュ・ハアイン、ハイファ、テルアビブ、ソウル、アムステルダム。新しい見た目は最初のライドから楽しめます。</p><h3>サムかゾーイ、視点も選べる</h3><p>配達員を選びましょう。道をまっすぐ見たい人は、設定でクラシックカメラをオンに。</p><h3>走る楽しみが増えた</h3><p>コインショップは毎週月曜日に入れ替え。一部の週にはシティウィークを開催。広告を見ると（任意）、ロック中の街を1日1回走れます。</p><ul class=\"benefits\"><li>進むほど速く賑やかになる7日間：犬、車、ドローン、スケーター</li><li>郵便受けや玄関ポーチ、コンボ、ウィリー投げ、ボーナスラン</li><li>1日最大3つ星、自己ベスト、デイリーミッション、ループする週間モード</li><li>投擲軌道プレビュー、片手・左利き操作、触覚フィードバック、モーション軽減、14言語対応</li></ul>",
       "mpr.help": "<h2>よくある質問</h2><p><strong>広告はありますか？</strong> 復活やコイン倍増の任意動画広告と、日と日の間の短い広告があります（走行中は出ません）。任意の動画を見て、ロック中の街を1日1回走ることもできます。</p><p><strong>広告を消すには？</strong> 設定またはショップで「広告を削除」を購入してください。</p><p><strong>再インストールしました。</strong> 同じアカウントで「購入を復元」をタップしてください。</p><p><strong>パーソナライズ広告は？</strong> 設定 &gt; 広告のプライバシー設定 &gt; 非パーソナライズ広告。</p><p><strong>オフライン対応？</strong> はい（広告と購入を除く）。</p><p><strong>不適切な広告を見たら？</strong> 設定の「広告を報告」またはメールでご連絡ください。</p><h2>サポートとお問い合わせ</h2><p>メールでお問い合わせください：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">プライバシーポリシーを読む →</a></p>",
-      "rv.about": "<h2>ゲームについて</h2><p>RayVaneは、明るく静かなパズルです。屋根の風見をひとつ回すと、光はすっと向きを変えます。屋根の風見を回すと、光線の向きが変わります。光は風見や壁に当たって跳ね返り、動かすたびに街に新しい道を描きます。すべてのランプを灯す少ない回転を見つけて、通りに色が広がるのを眺めてください。</p><ul class=\"benefits\"><li>風見を回す：片側をタップで1目盛り、ドラッグで何目盛りもまとめて回せます</li><li>できるだけ少ない回転で、すべてのランプを灯しましょう</li><li>100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭</li><li>毎日新しいデイリーパズル。連続記録はランキングで</li><li>詰まったときのヒントと、1回ごとに戻せる元に戻す</li><li>時間制限もライフもありません。ゆっくり考えて回してください</li><li>遊んで貯まるグローで買える風見のデザイン</li><li>オフラインで遊べて、アカウントは不要です</li><li>ヘブライ語とアラビア語を含む14言語</li><li>オンにしない限りオフの、毎日のリマインダー</li><li>iPadとAndroidタブレットでフルスクリーン表示。大きな画面向けに作られたレイアウトで遊べます</li><li>AndroidとiPhoneで無料プレイ</li></ul>",
+      "rv.about": "<h2>ゲームについて</h2><p>RayVaneは、明るく静かなパズルです。屋根の矢印をひとつ回すと、光はすっと向きを変えます。屋根の矢印を回すと、光線の向きが変わります。光は矢印や壁に当たって跳ね返り、動かすたびに街に新しい道を描きます。すべてのランプを灯す少ない回転を見つけて、通りに色が広がるのを眺めてください。</p><ul class=\"benefits\"><li>矢印を回す：片側をタップで1目盛り、ドラッグで何目盛りもまとめて回せます</li><li>できるだけ少ない回転で、すべてのランプを灯しましょう</li><li>100ステージを4つの地区に収録。どれも解けることを確認済みです：朝焼けの海岸、花の丘、レモン広場、ミントの庭</li><li>毎日新しいデイリーパズル。連続記録はランキングで</li><li>詰まったときのヒントと、1回ごとに戻せる元に戻す</li><li>時間制限もライフもありません。ゆっくり考えて回してください</li><li>遊んで貯まるグローで買える矢印のデザイン</li><li>オフラインで遊べて、アカウントは不要です</li><li>ヘブライ語とアラビア語を含む14言語</li><li>オンにしない限りオフの、毎日のリマインダー</li><li>iPadとAndroidタブレットでフルスクリーン表示。大きな画面向けに作られたレイアウトで遊べます</li><li>AndroidとiPhoneで無料プレイ</li></ul>",
       "rv.help": "<h2>サポートとお問い合わせ</h2><p>端末モデルと状況を添えてご連絡ください：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">プライバシーポリシーを読む →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">数独ガイド</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030ガイド</a> · <a href=\"../notes/\">スタジオノート</a>",
       "support.report.h2": "お問い合わせ時に含める内容",
@@ -2610,9 +2610,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · 빛 반사 퍼즐",
-        "desc": "RayVane은 밝고 차분한 퍼즐이에요. 지붕의 풍향계를 한 번 돌리면 빛이 새 길을 그립니다. 퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원. 히브리어와 아랍어를 포함한 14개 언어.",
+        "desc": "RayVane은 밝고 차분한 퍼즐이에요. 지붕의 화살표를 한 번 돌리면 빛이 새 길을 그립니다. 퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원. 히브리어와 아랍어를 포함한 14개 언어.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "지붕의 풍향계를 돌려 빛을 튕기고 모든 램프를 밝혀 보세요."
+        "og_desc": "지붕의 화살표를 돌려 빛을 튕기고 모든 램프를 밝혀 보세요."
       }
     },
     "generic": {
@@ -2631,7 +2631,7 @@
       "shot_mpr_1": "아침 신문 배달: 한 엄지로 조종하고 다른 엄지로 던지세요",
       "shot_mpr_2": "개, 자동차, 드론을 피하며 매일 새로운 도전",
       "shot_mpr_3": "런던, 도쿄, 뉴욕, 샌프란시스코 네 도시를 달리세요",
-      "shot_rv_1": "지붕의 풍향계 돌리기",
+      "shot_rv_1": "지붕의 화살표 돌리기",
       "shot_rv_2": "모든 램프가 켜진 모습",
       "shot_rv_3": "100개 퍼즐이 있는 지도",
       "shot_rv_4": "오늘의 퍼즐을 푼 모습"
@@ -2686,7 +2686,7 @@
       "card_lead_paper-route": "아침 배달 경로를 달려 신문을 던지고 해 뜨기 전에 배달하세요. 주행 중 강제 광고 없음.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "빛 퍼즐",
-      "card_lead_rayvane": "지붕의 풍향계를 돌리면 빛줄기의 방향이 바뀝니다. 퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원. 히브리어와 아랍어를 포함한 14개 언어.",
+      "card_lead_rayvane": "지붕의 화살표를 돌리면 빛줄기의 방향이 바뀝니다. 퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원. 히브리어와 아랍어를 포함한 14개 언어.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "더 보기",
       "moreAbout": "소개, 지원 및 개인정보처리방침",
@@ -2718,12 +2718,12 @@
       "w_tagBay": "분류 퍼즐",
       "w_bayH": "색을 맞추고, 트럭을 보내세요.",
       "w_mprH": "해 뜨기 전에 배달하세요.",
-      "w_rvH": "지붕의 풍향계를 돌려 빛을 튕기고 모든 램프를 밝혀 보세요.",
+      "w_rvH": "지붕의 화살표를 돌려 빛을 튕기고 모든 램프를 밝혀 보세요.",
       "w_tagMpr": "자전거 아케이드",
       "w_tagRv": "빛 퍼즐",
       "baylightDesc": "도크를 탭하고 색을 맞춰 트럭을 보내세요. 차분한 한 손 퍼즐.",
       "mprDesc": "아침 배달 경로를 달려 신문을 던지고 해 뜨기 전에 배달하세요. 주행 중 강제 광고 없음.",
-      "rvDesc": "지붕의 풍향계를 돌리면 빛줄기의 방향이 바뀝니다. 퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원. 히브리어와 아랍어를 포함한 14개 언어.",
+      "rvDesc": "지붕의 화살표를 돌리면 빛줄기의 방향이 바뀝니다. 퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원. 히브리어와 아랍어를 포함한 14개 언어.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "브라우저에서 도크 열기",
       "b_ben1": "타이머 없음, 생명 없음, 압박감 없음: 한 손으로 즐기는 차분한 퍼즐.",
@@ -2784,7 +2784,7 @@
       "mprNewH": "2.0.1 버전의 새로운 점",
       "mprNewP": "배달한 신문이 이제 제대로 놓여요. 10개 마을 모두 거리가 더 잘 보여요. 우편함을 맞히면 반응해요. 던지기 버튼과 목표가 더 잘 읽혀요. 홈 화면이 선택한 마을에 맞춰 바뀌어요. 마을 정보 화면이 더 읽기 편해졌어요.",
       "rvNewH": "2.0 버전의 새로운 점",
-      "rvNewP1": "RayVane이 완전히 새로워졌어요. 풍향계를 돌려 빛을 이끌고 도시에 색을 입혀 보세요. 새 퍼즐 100개, 매일 새로운 오늘의 퍼즐, 그리고 밝아진 새 모습. 글로우는 그대로 있고, 예전 별은 글로우가 되었어요.",
+      "rvNewP1": "RayVane이 완전히 새로워졌어요. 화살표를 돌려 빛을 이끌고 도시에 색을 입혀 보세요. 새 퍼즐 100개, 매일 새로운 오늘의 퍼즐, 그리고 밝아진 새 모습. 글로우는 그대로 있고, 예전 별은 글로우가 되었어요.",
       "rvNewP2": "이미 구매한 자동 광고 제거, 밤하늘, 서포터 패키지는 그대로 쓸 수 있어요."
     },
     "fragments": {
@@ -2799,7 +2799,7 @@
       "ninely.help": "<p>질문이나 의견은 여기로 보내주세요:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>팁: <b>Settings &gt; Send feedback</b>을 누르면 기술 로그가 포함된 이메일이 작성됩니다.</p><h2>광고 및 개인정보</h2><p><b>설정</b>에서 광고 설정을 바꿀 수 있습니다. <a href=\"privacy.html\">개인정보처리방침</a>을 확인하세요.</p><h2>구매</h2><p>다른 기기에서 또는 재설치 전에 Ninely Pro(이전 버전에서는 Remove Ads 또는 VIP)를 구매하셨나요? <b>Settings &gt; Restore purchases</b>를 사용하세요.</p>",
       "mpr.about": "<h2>게임 소개</h2><p>한 엄지로 조종하고 다른 엄지로 던져 모든 우편함에 아침 신문을 배달하세요.</p><h3>새로운 2.5D 모습의 10개 마을</h3><p>마을마다 집과 나무가 달라요: 햇살 가득한 교외, 샌프란시스코, 도쿄, 뉴욕, 런던, 로시 하아인, 하이파, 텔아비브, 서울, 암스테르담. 새 모습은 첫 주행부터 적용돼요.</p><h3>샘 또는 조이, 원하는 시점</h3><p>배달원을 고르세요. 거리를 정면에서 보고 싶다면 설정에서 클래식 카메라를 켜세요.</p><h3>달릴 이유가 더 많아졌어요</h3><p>매주 월요일 바뀌는 코인 상점, 가끔 열리는 시티 위크 이벤트, 선택형 광고로 잠긴 마을을 하루 한 번 주행.</p><ul class=\"benefits\"><li>갈수록 빨라지는 7일: 개, 자동차, 드론, 스케이터</li><li>우편함 또는 현관, 콤보, 윌리 던지기, 보너스 라운드</li><li>하루 별 3개, 최고 기록, 일일 미션, 반복 주간</li><li>투척 궤적 미리보기, 왼손잡이 조작, 햅틱, 동작 줄이기, 14개 언어 지원</li></ul>",
       "mpr.help": "<h2>자주 묻는 질문</h2><p><strong>광고가 있나요?</strong> 선택형 보상 영상과 날짜 사이의 짧은 광고가 있으며 주행 중에는 나오지 않습니다. 선택형 영상을 보면 잠긴 마을을 하루 한 번 달릴 수도 있어요.</p><p><strong>광고 제거?</strong> 설정 또는 상점에서 «광고 제거»를 구매하세요.</p><p><strong>재설치했나요?</strong> 같은 계정으로 «구매 복원»를 누르세요.</p><p><strong>맞춤형 광고?</strong> 설정 &gt; 광고 개인정보 선택 &gt; 비맞춤형 광고.</p><p><strong>오프라인?</strong> 예(광고 및 구매 제외).</p><p><strong>부적절한 광고?</strong> «광고 신고»를 사용하거나 메일로 알려주세요.</p><h2>지원 및 문의</h2><p>이메일로 문의하세요:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">개인정보처리방침 읽기 →</a></p>",
-      "rv.about": "<h2>게임 소개</h2><p>RayVane은 밝고 차분한 퍼즐이에요. 지붕의 풍향계를 한 번 돌리면 빛이 새 길을 그립니다. 지붕의 풍향계를 돌리면 빛줄기의 방향이 바뀝니다. 빛은 풍향계와 벽에 부딪혀 튕기며, 움직일 때마다 도시에 새로운 길을 그립니다. 모든 램프를 밝히는 몇 번의 회전을 찾고, 거리에 색이 번지는 모습을 지켜보세요.</p><ul class=\"benefits\"><li>풍향계 돌리기: 한쪽을 탭하면 한 칸, 드래그하면 여러 칸을 한 번에 돌립니다</li><li>가능한 적은 회전으로 모든 램프를 밝히세요</li><li>퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원</li><li>매일 새로운 오늘의 퍼즐, 연속 기록은 순위표에서</li><li>막혔을 때 보는 힌트, 한 번마다 되돌리는 되돌리기</li><li>시간 제한도 목숨도 없습니다. 천천히 생각하며 돌려 보세요</li><li>플레이하며 모은 글로우로 사는 풍향계 디자인</li><li>오프라인으로 플레이하고, 계정은 필요 없어요</li><li>히브리어와 아랍어를 포함한 14개 언어</li><li>켜기 전까지는 꺼져 있는, 선택 사항인 매일 알림</li><li>iPad와 Android 태블릿에서 전체 화면으로 플레이, 큰 화면에 맞춘 레이아웃</li><li>Android 및 iPhone 무료 플레이</li></ul>",
+      "rv.about": "<h2>게임 소개</h2><p>RayVane은 밝고 차분한 퍼즐이에요. 지붕의 화살표를 한 번 돌리면 빛이 새 길을 그립니다. 지붕의 화살표를 돌리면 빛줄기의 방향이 바뀝니다. 빛은 화살표와 벽에 부딪혀 튕기며, 움직일 때마다 도시에 새로운 길을 그립니다. 모든 램프를 밝히는 몇 번의 회전을 찾고, 거리에 색이 번지는 모습을 지켜보세요.</p><ul class=\"benefits\"><li>화살표 돌리기: 한쪽을 탭하면 한 칸, 드래그하면 여러 칸을 한 번에 돌립니다</li><li>가능한 적은 회전으로 모든 램프를 밝히세요</li><li>퍼즐 100개를 네 구역에 담았습니다. 모두 풀 수 있는지 확인했어요: 아침 해안, 꽃 언덕, 레몬 광장, 민트 정원</li><li>매일 새로운 오늘의 퍼즐, 연속 기록은 순위표에서</li><li>막혔을 때 보는 힌트, 한 번마다 되돌리는 되돌리기</li><li>시간 제한도 목숨도 없습니다. 천천히 생각하며 돌려 보세요</li><li>플레이하며 모은 글로우로 사는 화살표 디자인</li><li>오프라인으로 플레이하고, 계정은 필요 없어요</li><li>히브리어와 아랍어를 포함한 14개 언어</li><li>켜기 전까지는 꺼져 있는, 선택 사항인 매일 알림</li><li>iPad와 Android 태블릿에서 전체 화면으로 플레이, 큰 화면에 맞춘 레이아웃</li><li>Android 및 iPhone 무료 플레이</li></ul>",
       "rv.help": "<h2>지원 및 문의</h2><p>기기 모델과 상황을 보내주세요:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">개인정보처리방침 읽기 →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">스도쿠 가이드</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030 가이드</a> · <a href=\"../notes/\">스튜디오 노트</a>",
       "support.report.h2": "제보 시 포함할 내용",
@@ -2895,9 +2895,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · 光線反射益智遊戲",
-        "desc": "RayVane 是一款明亮又安靜的解謎遊戲。轉一下屋頂上的風向標，光束就會跟著改變方向。100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園。14 種語言，包含希伯來文和阿拉伯文。",
+        "desc": "RayVane 是一款明亮又安靜的解謎遊戲。轉一下屋頂上的箭頭，光束就會跟著改變方向。100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園。14 種語言，包含希伯來文和阿拉伯文。",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "轉動屋頂的風向標，讓光束在牆上彈跳，點亮每一盞路燈。"
+        "og_desc": "轉動屋頂的箭頭，讓光束在牆上彈跳，點亮每一盞路燈。"
       }
     },
     "generic": {
@@ -2916,7 +2916,7 @@
       "shot_mpr_1": "派送早報：一隻拇指轉向，另一隻投擲",
       "shot_mpr_2": "閃避狗、汽車與無人機，每天都有新變化",
       "shot_mpr_3": "騎行四座城市：倫敦、東京、紐約與舊金山",
-      "shot_rv_1": "轉動屋頂的風向標",
+      "shot_rv_1": "轉動屋頂的箭頭",
       "shot_rv_2": "所有路燈都亮了",
       "shot_rv_3": "有 100 個關卡的地圖",
       "shot_rv_4": "每日謎題解開了"
@@ -2971,7 +2971,7 @@
       "card_lead_paper-route": "騎乘清晨路線、投擲報紙並在日出前送達。騎行途中絕無強制廣告。",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "光線謎題",
-      "card_lead_rayvane": "轉動屋頂上的風向標，光束的方向就會跟著改變。100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園。14 種語言，包含希伯來文和阿拉伯文。",
+      "card_lead_rayvane": "轉動屋頂上的箭頭，光束的方向就會跟著改變。100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園。14 種語言，包含希伯來文和阿拉伯文。",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "更多",
       "moreAbout": "關於、協助與隱私權",
@@ -3003,12 +3003,12 @@
       "w_tagBay": "分類益智",
       "w_bayH": "配對顏色，發車出貨。",
       "w_mprH": "在日出前送達。",
-      "w_rvH": "轉動屋頂的風向標，讓光束在牆上彈跳，點亮每一盞路燈。",
+      "w_rvH": "轉動屋頂的箭頭，讓光束在牆上彈跳，點亮每一盞路燈。",
       "w_tagMpr": "單車街機",
       "w_tagRv": "光線謎題",
       "baylightDesc": "點擊月台、配對顏色並發車。單手即可遊玩的平靜謎題。",
       "mprDesc": "騎乘清晨路線、投擲報紙並在日出前送達。騎行途中絕無強制廣告。",
-      "rvDesc": "轉動屋頂上的風向標，光束的方向就會跟著改變。100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園。14 種語言，包含希伯來文和阿拉伯文。",
+      "rvDesc": "轉動屋頂上的箭頭，光束的方向就會跟著改變。100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園。14 種語言，包含希伯來文和阿拉伯文。",
       "b_note": "Google Play & App Store",
       "b_dockCta": "在瀏覽器中載入月台",
       "b_ben1": "無計時器、無生命限制、無壓力：單手即可遊玩的平靜謎題。",
@@ -3069,7 +3069,7 @@
       "mprNewH": "2.0.1 版新內容",
       "mprNewP": "送達的報紙現在會好好落在定位。全部 10 個城鎮的街道更清楚。命中信箱時，信箱會有反應。「丟擲」按鈕和目標更容易看清楚。主畫面現在會跟著你選的城鎮切換。城鎮介紹頁面更好閱讀。",
       "rvNewH": "2.0 版的新內容",
-      "rvNewP1": "RayVane 全新登場。轉動風向標、引導光束，替城市上色。100 個全新關卡、每天一則新的每日謎題，還有明亮的新風貌。你的光點都還在，舊星星也變成了光點。",
+      "rvNewP1": "RayVane 全新登場。轉動箭頭、引導光束，替城市上色。100 個全新關卡、每天一則新的每日謎題，還有明亮的新風貌。你的光點都還在，舊星星也變成了光點。",
       "rvNewP2": "你購買的移除自動廣告、夜空和支持者都會保留。"
     },
     "fragments": {
@@ -3084,7 +3084,7 @@
       "ninely.help": "<p>有疑問或建議嗎？請寫信給我們：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>提示：<b>Settings &gt; Send feedback</b> 可自動建立含技術日誌的郵件。</p><h2>廣告與隱私</h2><p>可在<b>設定</b>調整廣告偏好，詳見<a href=\"privacy.html\">隱私權政策</a>。</p><h2>購買</h2><p>曾在其他裝置或重新安裝前購買 Ninely Pro（舊版本中的 Remove Ads 或 VIP）？請使用 <b>Settings &gt; Restore purchases</b>。</p>",
       "mpr.about": "<h2>關於遊戲</h2><p>一隻拇指轉向、另一隻投擲，把早報準確送進每個信箱。</p><h3>10 個城鎮，全新 2.5D 外觀</h3><p>每個城鎮都有自己的房屋與樹木：陽光郊區、舊金山、東京、紐約、倫敦、羅什哈阿因、海法、特拉維夫、首爾、阿姆斯特丹。新外觀從第一趟騎乘就啟用。</p><h3>Sam 或 Zoe，視角隨你選</h3><p>挑選送報員。喜歡正面看街道的人，可在設定中開啟經典視角。</p><h3>更多上路的理由</h3><p>金幣商店每週一更新，部分週次舉辦城市週活動；自願觀看廣告，每天可試騎一次未解鎖的城鎮。</p><ul class=\"benefits\"><li>節奏越來越快的 7 天：追逐的狗、倒車汽車、無人機、滑板客</li><li>信箱或門廊、連擊、翹孤輪投擲與獎勵關卡</li><li>每日 3 顆星、個人紀錄、每日任務與循環加速週</li><li>投擲軌跡預覽、左手操作、觸覺回饋、減少動態、14 種語言</li></ul>",
       "mpr.help": "<h2>常見問題</h2><p><strong>有廣告嗎？</strong> 選看影片可復活或雙倍金幣，天與天之間可能有短廣告，騎行中絕無廣告。自願觀看影片，還能每天試騎一次未解鎖的城鎮。</p><p><strong>如何移除廣告？</strong> 在設定或商店購買「移除廣告」。</p><p><strong>重新安裝了？</strong> 點擊「恢復購買項目」即可還原。</p><p><strong>個人化廣告？</strong> 設定 &gt; 廣告隱私選項 &gt; 非個人化廣告。</p><p><strong>離線遊玩？</strong> 可以（廣告與購買除外）。</p><p><strong>看到不當廣告？</strong> 請用「檢舉廣告」或寫信給我們。</p><h2>支援與聯絡</h2><p>請寫信給我們：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">閱讀隱私權政策 →</a></p>",
-      "rv.about": "<h2>關於遊戲</h2><p>RayVane 是一款明亮又安靜的解謎遊戲。轉一下屋頂上的風向標，光束就會跟著改變方向。轉動屋頂上的風向標，光束的方向就會跟著改變。光會在風向標和牆壁之間彈跳，每一步都在城市裡畫出一條新路。找出那幾次能點亮所有路燈的轉動，看著街道慢慢染上顏色。</p><ul class=\"benefits\"><li>轉動風向標：點一下左側或右側轉一格，也可以拖曳一次轉好幾格</li><li>用最少的轉動，點亮每一盞路燈</li><li>100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園</li><li>每天一則新的每日謎題，連續紀錄還有排行榜</li><li>卡關時有提示，每一步都能復原</li><li>沒有時間限制，也沒有生命數。慢慢想，再轉下去</li><li>用遊玩賺來的光點，購買風向標造型</li><li>可以離線遊玩，也不需要帳號</li><li>14 種語言，包含希伯來文和阿拉伯文</li><li>可選的每日提醒，開啟前都是關閉的</li><li>支援 iPad 與 Android 平板全螢幕遊玩，並提供專為大螢幕設計的版面</li><li>Android 與 iPhone 免費遊玩</li></ul>",
+      "rv.about": "<h2>關於遊戲</h2><p>RayVane 是一款明亮又安靜的解謎遊戲。轉一下屋頂上的箭頭，光束就會跟著改變方向。轉動屋頂上的箭頭，光束的方向就會跟著改變。光會在箭頭和牆壁之間彈跳，每一步都在城市裡畫出一條新路。找出那幾次能點亮所有路燈的轉動，看著街道慢慢染上顏色。</p><ul class=\"benefits\"><li>轉動箭頭：點一下左側或右側轉一格，也可以拖曳一次轉好幾格</li><li>用最少的轉動，點亮每一盞路燈</li><li>100 個關卡，每個都確認過可以解開，分成四個地區：晨光海岸、花開山丘、檸檬廣場、薄荷花園</li><li>每天一則新的每日謎題，連續紀錄還有排行榜</li><li>卡關時有提示，每一步都能復原</li><li>沒有時間限制，也沒有生命數。慢慢想，再轉下去</li><li>用遊玩賺來的光點，購買箭頭造型</li><li>可以離線遊玩，也不需要帳號</li><li>14 種語言，包含希伯來文和阿拉伯文</li><li>可選的每日提醒，開啟前都是關閉的</li><li>支援 iPad 與 Android 平板全螢幕遊玩，並提供專為大螢幕設計的版面</li><li>Android 與 iPhone 免費遊玩</li></ul>",
       "rv.help": "<h2>支援與聯絡</h2><p>請附上裝置型號寫信給我們：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">閱讀隱私權政策 →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">數獨指南</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030 指南</a> · <a href=\"../notes/\">工作室筆記</a>",
       "support.report.h2": "回報問題時請提供",
@@ -3180,9 +3180,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · 光线反射益智游戏",
-        "desc": "RayVane 是一款明亮而安静的谜题：转动屋顶的风向标，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
+        "desc": "RayVane 是一款明亮而安静的谜题：转动屋顶的箭头，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "转动风向标，让光束在屋顶间弹跳。"
+        "og_desc": "转动箭头，让光束在屋顶间弹跳。"
       }
     },
     "generic": {
@@ -3201,7 +3201,7 @@
       "shot_mpr_1": "派送早报：一只拇指转向，另一只投掷",
       "shot_mpr_2": "躲避狗、汽车与无人机，每天都有新变化",
       "shot_mpr_3": "骑行四座城市：伦敦、东京、纽约与旧金山",
-      "shot_rv_1": "转动屋顶的风向标",
+      "shot_rv_1": "转动屋顶的箭头",
       "shot_rv_2": "所有灯泡都亮了",
       "shot_rv_3": "有 100 个关卡的地图",
       "shot_rv_4": "每日谜题解开了"
@@ -3256,7 +3256,7 @@
       "card_lead_paper-route": "骑行清晨路线、投掷报纸并在日出前送达。骑行途中绝无强制广告。",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "光线谜题",
-      "card_lead_rayvane": "转动屋顶的风向标，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
+      "card_lead_rayvane": "转动屋顶的箭头，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "更多",
       "moreAbout": "关于、帮助与隐私",
@@ -3288,12 +3288,12 @@
       "w_tagBay": "分类益智",
       "w_bayH": "配对颜色，发车出货。",
       "w_mprH": "在日出前送达。",
-      "w_rvH": "转动风向标，让光束在墙壁间弹跳，点亮每盏路灯。",
+      "w_rvH": "转动箭头，让光束在墙壁间弹跳，点亮每盏路灯。",
       "w_tagMpr": "单车街机",
       "w_tagRv": "光线谜题",
       "baylightDesc": "点击月台、配对颜色并发车。单手即可游玩的平静谜题。",
       "mprDesc": "骑行清晨路线、投掷报纸并在日出前送达。骑行途中绝无强制广告。",
-      "rvDesc": "转动屋顶的风向标，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
+      "rvDesc": "转动屋顶的箭头，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
       "b_note": "Google Play & App Store",
       "b_dockCta": "在浏览器中加载月台",
       "b_ben1": "无计时器、无生命限制、无压力：单手即可游玩的平静谜题。",
@@ -3349,7 +3349,7 @@
       "rv_buy2": "广告：奖励视频可自由选择。关卡之间偶尔会出现广告，首次游玩时和每日谜题中不会出现。",
       "rv_buy3": "购买：移除自动广告、带来傍晚样貌的夜空，以及包含两者的 RayVane 支持者，都是一次性购买。2.0 之前的购买仍归玩家所有。",
       "rvNewH": "2.0 版新内容",
-      "rvNewP1": "转动屋顶的风向标，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
+      "rvNewP1": "转动屋顶的箭头，光束就会改变方向。四个区域共 100 个关卡，每天一则有新的每日谜题，支持 14 种语言。",
       "rvNewP2": "广告：奖励视频可自由选择。关卡之间偶尔会出现广告，首次游玩时和每日谜题中不会出现。"
     },
     "fragments": {
@@ -3364,7 +3364,7 @@
       "ninely.help": "<p>有疑问或建议吗？请写信给我们：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>提示：<b>Settings &gt; Send feedback</b> 可自动创建含技术日志的邮件。</p><h2>广告与隐私</h2><p>可在<b>设置</b>调整广告偏好，详见<a href=\"privacy.html\">隐私政策</a>。</p><h2>购买</h2><p>曾在其他设备或重新安装前购买 Ninely Pro（旧版本中的 Remove Ads 或 VIP）？请使用 <b>Settings &gt; Restore purchases</b>。</p>",
       "mpr.about": "<h2>关于游戏</h2><p>一只拇指转向、另一只投掷，把早报准确送进每个信箱。</p><ul class=\"benefits\"><li>节奏越来越快的 7 天：追逐的狗、倒车汽车、无人机、滑板客</li><li>信箱或门廊、连击、翘孤轮投掷与奖励关卡</li><li>每日 3 颗星、个人纪录、每日任务与循环加速周</li><li>装饰品仅用游戏内金币解锁</li><li>投掷轨迹预览、左手操作、触觉反馈、减少动态、14 种语言</li></ul>",
       "mpr.help": "<h2>常见问题</h2><p><strong>有广告吗？</strong> 选看视频可复活或双倍金币，天与天之间可能有短广告，骑行中绝无广告。</p><p><strong>如何移除广告？</strong> 在设置或商店购买「Remove ads」。</p><p><strong>重新安装了？</strong> 点击「Restore purchases」即可恢复。</p><p><strong>个性化广告？</strong> Settings &gt; Ad privacy choices &gt; Non-personalized ads。</p><p><strong>离线游玩？</strong> 可以（广告与购买除外）。</p><p><strong>看到不当广告？</strong> 请用「Report an ad」或写信给我们。</p><h2>支持与联系</h2><p>请写信给我们：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy/\">阅读隐私政策 →</a></p>",
-      "rv.about": "<h2>关于游戏</h2><p>RayVane 是一款明亮而安静的谜题：转动屋顶的风向标，光束就会改变方向。光会在风向标和墙壁之间弹跳，每一步都在城市里画出一条新路。找出能点亮所有路灯的几次转动。</p><ul class=\"benefits\"><li>转动风向标：点一下一侧转一格，也可以拖动一次转好几格</li><li>用尽量少的转动点亮每盏路灯</li><li>100 个关卡，每个都验证过可以解开，分为四个区域：晨光海岸、花开山丘、柠檬广场、薄荷花园</li><li>每天一则有新的每日谜题，连续记录还有排行榜</li><li>卡住时有提示，每一步都能撤销</li><li>没有时间限制，也没有生命数。慢慢思考，规划你的转动</li><li>用游玩获得的光点购买风向标造型</li><li>可以离线游玩，也不需要账号</li><li>支持 14 种语言，包含希伯来文和阿拉伯文</li><li>可选的每日提醒，开启前保持关闭</li><li>在 iPad 和 Android 平板上全屏游玩</li><li>在 Android 和 iPhone 上免费游玩</li></ul>",
+      "rv.about": "<h2>关于游戏</h2><p>RayVane 是一款明亮而安静的谜题：转动屋顶的箭头，光束就会改变方向。光会在箭头和墙壁之间弹跳，每一步都在城市里画出一条新路。找出能点亮所有路灯的几次转动。</p><ul class=\"benefits\"><li>转动箭头：点一下一侧转一格，也可以拖动一次转好几格</li><li>用尽量少的转动点亮每盏路灯</li><li>100 个关卡，每个都验证过可以解开，分为四个区域：晨光海岸、花开山丘、柠檬广场、薄荷花园</li><li>每天一则有新的每日谜题，连续记录还有排行榜</li><li>卡住时有提示，每一步都能撤销</li><li>没有时间限制，也没有生命数。慢慢思考，规划你的转动</li><li>用游玩获得的光点购买箭头造型</li><li>可以离线游玩，也不需要账号</li><li>支持 14 种语言，包含希伯来文和阿拉伯文</li><li>可选的每日提醒，开启前保持关闭</li><li>在 iPad 和 Android 平板上全屏游玩</li><li>在 Android 和 iPhone 上免费游玩</li></ul>",
       "rv.help": "<h2>支持与联系</h2><p>请附上设备型号写信给我们：</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p><p><a href=\"privacy.html\">阅读隐私政策 →</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">数独指南</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030 指南</a> · <a href=\"../notes/\">工作室笔记</a>",
       "support.report.h2": "回报问题时请提供",
@@ -3460,9 +3460,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · Ljusreflektionspussel",
-        "desc": "RayVane är ett ljust och lugnt pussel: vrid en vindflöjel på ett tak så byter ljusstrålen riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
+        "desc": "RayVane är ett ljust och lugnt pussel: vrid en pil på ett tak så byter ljusstrålen riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Vrid vindflöjel och låt ljuset studsa på taken."
+        "og_desc": "Vrid pilarna och låt ljuset studsa på taken."
       }
     },
     "generic": {
@@ -3481,7 +3481,7 @@
       "shot_mpr_1": "Dela ut morgontidningen",
       "shot_mpr_2": "Undvik hundar, bilar och drönare",
       "shot_mpr_3": "Cykla i fyra städer",
-      "shot_rv_1": "Vrid en vindflöjel på ett tak",
+      "shot_rv_1": "Vrid en pil på ett tak",
       "shot_rv_2": "Alla lampor tända",
       "shot_rv_3": "Kartan med 100 nivåer",
       "shot_rv_4": "Dagsnivån löst"
@@ -3536,7 +3536,7 @@
       "card_lead_paper-route": "Kör din morgonrunda, kasta tidningen och leverera före soluppgången.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Ljuspussel",
-      "card_lead_rayvane": "Vrid en vindflöjel på ett tak och ljusstrålen byter riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
+      "card_lead_rayvane": "Vrid en pil på ett tak och ljusstrålen byter riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Mer",
       "moreAbout": "Om, hjälp och integritet",
@@ -3568,12 +3568,12 @@
       "w_tagBay": "Sorteringspussel",
       "w_bayH": "Matcha färgerna. Skicka lastbilen.",
       "w_mprH": "Leverera före soluppgången.",
-      "w_rvH": "Vrid vindflöjel, låt ljuset studsa på väggarna och tänd varje lampa.",
+      "w_rvH": "Vrid pilarna, låt ljuset studsa på väggarna och tänd varje lampa.",
       "w_tagMpr": "Cykelarkad",
       "w_tagRv": "Ljuspussel",
       "baylightDesc": "Tryck på en kaj, matcha färgerna, skicka lastbilen. Ett lugnt pussel med en tumme.",
       "mprDesc": "Kör din morgonrunda, kasta tidningen och leverera före soluppgången.",
-      "rvDesc": "Vrid en vindflöjel på ett tak och ljusstrålen byter riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
+      "rvDesc": "Vrid en pil på ett tak och ljusstrålen byter riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Ladda en kaj i webbläsaren",
       "b_ben1": "Inga timers, inga liv, ingen stress: ett lugnt pussel med en tumme.",
@@ -3629,7 +3629,7 @@
       "rv_buy2": "Annonser: belöningsvideor är frivilliga. Ibland kan en annons visas mellan pussel, aldrig i den första spelomgången och aldrig på dagsnivån.",
       "rv_buy3": "Köp: Ta bort automatannonser, Natthimlen med en kvällslook och RayVane Supporter, som innehåller båda, är engångsköp. Köp som gjordes före 2.0 stannar hos spelaren.",
       "rvNewH": "Nyheter i version 2.0",
-      "rvNewP1": "Vrid en vindflöjel på ett tak och ljusstrålen byter riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
+      "rvNewP1": "Vrid en pil på ett tak och ljusstrålen byter riktning. 100 pussel i fyra distrikt, en ny dagsnivå varje dag och 14 språk.",
       "rvNewP2": "Annonser: belöningsvideor är frivilliga. Ibland kan en annons visas mellan pussel, aldrig i den första spelomgången och aldrig på dagsnivån."
     },
     "fragments": {
@@ -3644,7 +3644,7 @@
       "ninely.help": "<p>Frågor eller idéer? Skriv till oss:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Tips: <b>Settings &gt; Send feedback</b> skapar mejlet med teknisk logg.</p><h2>Reklam och integritet</h2><p>Välj reklamtyp i <b>Inställningar</b>. Läs <a href=\"privacy.html\">integritetspolicyn</a>.</p><h2>Köp</h2><p>Har du köpt Ninely Pro (eller i tidigare versioner Remove Ads eller VIP) på en annan enhet eller före en ominstallation? Använd <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Om spelet</h2><p>Styr med ena tummen och kasta med den andra.</p>",
       "mpr.help": "<h2>Support</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
-      "rv.about": "<h2>Om spelet</h2><p>RayVane är ett ljust och lugnt pussel: vrid en vindflöjel på ett tak så byter ljusstrålen riktning. Ljuset studsar mot vindflöjlarna och väggarna och ritar en ny väg genom staden för varje steg du tar. Hitta de få vridningar som tänder varje lampa.</p><ul class=\"benefits\"><li>Vrid vindflöjlarna: tryck på en sida för ett steg eller dra för att vrida flera steg på en gång</li><li>Tänd varje lampa med så få vridningar du kan</li><li>100 pussel, vart och ett kontrollerat att gå att lösa, i fyra distrikt: Morgonkusten, Blomsterkullen, Citron-torget och Mint-trädgårdarna</li><li>En ny dagsnivå varje dag, med rankning för din dagliga serie</li><li>En ledtråd när du sitter fast och ångra för varje vridning</li><li>Ingen tidsgräns och inga liv. Ta din tid och planera dina vridningar</li><li>Vindflöjeldesigner för Glow, som du tjänar genom att spela</li><li>Spelas offline och inget konto behövs</li><li>14 språk, inklusive hebreiska och arabiska</li><li>En valfri daglig påminnelse, av tills du slår på den</li><li>Spelas i fullskärm på iPad och Android-surfplattor</li><li>Gratis att spela på Android och iPhone</li></ul>",
+      "rv.about": "<h2>Om spelet</h2><p>RayVane är ett ljust och lugnt pussel: vrid en pil på ett tak så byter ljusstrålen riktning. Ljuset studsar mot pilarna och väggarna och ritar en ny väg genom staden för varje steg du tar. Hitta de få vridningar som tänder varje lampa.</p><ul class=\"benefits\"><li>Vrid pilarna: tryck på en sida för ett steg eller dra för att vrida flera steg på en gång</li><li>Tänd varje lampa med så få vridningar du kan</li><li>100 pussel, vart och ett kontrollerat att gå att lösa, i fyra distrikt: Morgonkusten, Blomsterkullen, Citron-torget och Mint-trädgårdarna</li><li>En ny dagsnivå varje dag, med rankning för din dagliga serie</li><li>En ledtråd när du sitter fast och ångra för varje vridning</li><li>Ingen tidsgräns och inga liv. Ta din tid och planera dina vridningar</li><li>Pildesigner för Glow, som du tjänar genom att spela</li><li>Spelas offline och inget konto behövs</li><li>14 språk, inklusive hebreiska och arabiska</li><li>En valfri daglig påminnelse, av tills du slår på den</li><li>Spelas i fullskärm på iPad och Android-surfplattor</li><li>Gratis att spela på Android och iPhone</li></ul>",
       "rv.help": "<h2>Support</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudokuguider</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030-guide</a> · <a href=\"../notes/\">Studioanteckningar</a>",
       "support.report.h2": "Vad du bör ta med i en rapport",
@@ -3740,9 +3740,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · Lysrefleksionsspil",
-        "desc": "RayVane er et lyst og roligt puslespil: drej en vejrhane på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
+        "desc": "RayVane er et lyst og roligt puslespil: drej en pil på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Drej vejrhanen, og lad lyset hoppe på tagene."
+        "og_desc": "Drej pilen, og lad lyset hoppe på tagene."
       }
     },
     "generic": {
@@ -3761,7 +3761,7 @@
       "shot_mpr_1": "Aflever morgenavisen",
       "shot_mpr_2": "Undgå hunde, biler og droner",
       "shot_mpr_3": "Kør i fire byer",
-      "shot_rv_1": "Drej en vejrhane på et tag",
+      "shot_rv_1": "Drej en pil på et tag",
       "shot_rv_2": "Alle lamper tændt",
       "shot_rv_3": "Kortet med 100 baner",
       "shot_rv_4": "Dagens bane løst"
@@ -3816,7 +3816,7 @@
       "card_lead_paper-route": "Kør din morgenrute, kast avisen og aflever før solopgang.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Lysspil",
-      "card_lead_rayvane": "Drej en vejrhane på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
+      "card_lead_rayvane": "Drej en pil på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Mere",
       "moreAbout": "Om, hjælp og privatliv",
@@ -3848,12 +3848,12 @@
       "w_tagBay": "Sorteringsspil",
       "w_bayH": "Match farverne. Send lastbilen.",
       "w_mprH": "Aflever før solopgang.",
-      "w_rvH": "Drej vejrhanen, lad lyset hoppe på væggene og tænd hver lampe.",
+      "w_rvH": "Drej pilen, lad lyset hoppe på væggene og tænd hver lampe.",
       "w_tagMpr": "Cykelarkade",
       "w_tagRv": "Lysspil",
       "baylightDesc": "Tryk på en rampe, match farverne, send lastbilen. Et roligt spil med én tommelfinger.",
       "mprDesc": "Kør din morgenrute, kast avisen og aflever før solopgang.",
-      "rvDesc": "Drej en vejrhane på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
+      "rvDesc": "Drej en pil på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Indlæs en rampe i browseren",
       "b_ben1": "Ingen timere, ingen liv, intet pres: et roligt spil med én tommelfinger.",
@@ -3909,7 +3909,7 @@
       "rv_buy2": "Reklamer: belønningsvideoer er frivillige. Af og til kan der komme en reklame mellem puslespillene, aldrig i din første session og aldrig på den daglige bane.",
       "rv_buy3": "Køb: Fjern automatiske reklamer, Nattehimlen med et aftenlook og RayVane Supporter, som indeholder begge, er engangskøb. Køb foretaget før 2.0 bliver hos spilleren.",
       "rvNewH": "Nyt i version 2.0",
-      "rvNewP1": "Drej en vejrhane på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
+      "rvNewP1": "Drej en pil på et tag, og lysstrålen skifter retning. 100 puslespil i fire distrikter, en ny daglig bane hver dag og 14 sprog.",
       "rvNewP2": "Reklamer: belønningsvideoer er frivillige. Af og til kan der komme en reklame mellem puslespillene, aldrig i din første session og aldrig på den daglige bane."
     },
     "fragments": {
@@ -3924,7 +3924,7 @@
       "ninely.help": "<p>Spørgsmål eller ideer? Skriv til os:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Tip: <b>Settings &gt; Send feedback</b> opretter mailen med teknisk log.</p><h2>Annoncer og privatliv</h2><p>Vælg annoncer i <b>Indstillinger</b>. Læs <a href=\"privacy.html\">privatlivspolitikken</a>.</p><h2>Køb</h2><p>Har du købt Ninely Pro (eller i tidligere versioner Remove Ads eller VIP) på en anden enhed eller før en geninstallation? Brug <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Om spillet</h2><p>Styr med én tommelfinger og kast med den anden.</p>",
       "mpr.help": "<h2>Support</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
-      "rv.about": "<h2>Om spillet</h2><p>RayVane er et lyst og roligt puslespil: drej en vejrhane på et tag, og lysstrålen skifter retning. Lyset hopper på vejrhanerne og væggene og tegner en ny vej gennem byen for hvert skridt, du tager. Find de få drejninger, der tænder hver lampe.</p><ul class=\"benefits\"><li>Drej vejrhanerne: tryk på den ene side for et skridt, eller træk for at dreje flere skridt på én gang</li><li>Tænd hver lampe med så få drejninger som muligt</li><li>100 puslespil, hvert kontrolleret som løseligt, i fire distrikter: Morgenkysten, Blomsterbakken, Citronpladsen og Mynt Haverne</li><li>En ny daglig bane hver dag, med rangliste for din daglige række</li><li>Et tip, når du sidder fast, og fortryd for hver drejning</li><li>Ingen tidsgrænse og ingen liv. Tag dig tid og planlæg dine drejninger</li><li>Vejrhanedesigns for Glow, som du tjener ved at spille</li><li>Spilles offline, og du behøver ingen konto</li><li>14 sprog, herunder hebraisk og arabisk</li><li>En valgfri daglig påmindelse, slukket indtil du tænder den</li><li>Spilles i fuldskærm på iPad og Android-tablets</li><li>Gratis at spille på Android og iPhone</li></ul>",
+      "rv.about": "<h2>Om spillet</h2><p>RayVane er et lyst og roligt puslespil: drej en pil på et tag, og lysstrålen skifter retning. Lyset hopper på pilene og væggene og tegner en ny vej gennem byen for hvert skridt, du tager. Find de få drejninger, der tænder hver lampe.</p><ul class=\"benefits\"><li>Drej pilene: tryk på den ene side for et skridt, eller træk for at dreje flere skridt på én gang</li><li>Tænd hver lampe med så få drejninger som muligt</li><li>100 puslespil, hvert kontrolleret som løseligt, i fire distrikter: Morgenkysten, Blomsterbakken, Citronpladsen og Mynt Haverne</li><li>En ny daglig bane hver dag, med rangliste for din daglige række</li><li>Et tip, når du sidder fast, og fortryd for hver drejning</li><li>Ingen tidsgrænse og ingen liv. Tag dig tid og planlæg dine drejninger</li><li>Pildesigns for Glow, som du tjener ved at spille</li><li>Spilles offline, og du behøver ingen konto</li><li>14 sprog, herunder hebraisk og arabisk</li><li>En valgfri daglig påmindelse, slukket indtil du tænder den</li><li>Spilles i fuldskærm på iPad og Android-tablets</li><li>Gratis at spille på Android og iPhone</li></ul>",
       "rv.help": "<h2>Support</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudokuguides</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030-guide</a> · <a href=\"../notes/\">Studienoter</a>",
       "support.report.h2": "Hvad du bør skrive i en rapport",
@@ -4020,9 +4020,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · Lysrefleksjonsspill",
-        "desc": "RayVane er et lyst og rolig puslespill: drei en værhane på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
+        "desc": "RayVane er et lyst og rolig puslespill: drei en pil på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Drei værhanen, og la lyset sprette på takene."
+        "og_desc": "Drei pilen, og la lyset sprette på takene."
       }
     },
     "generic": {
@@ -4041,7 +4041,7 @@
       "shot_mpr_1": "Lever morgenavisen",
       "shot_mpr_2": "Unngå hunder, biler og droner",
       "shot_mpr_3": "Sykle i fire byer",
-      "shot_rv_1": "Drei en værhane på et tak",
+      "shot_rv_1": "Drei en pil på et tak",
       "shot_rv_2": "Alle lamper tent",
       "shot_rv_3": "Kartet med 100 brett",
       "shot_rv_4": "Dagens brett løst"
@@ -4096,7 +4096,7 @@
       "card_lead_paper-route": "Kjør morgenruten, kast avisen og lever før soloppgang.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Lysspill",
-      "card_lead_rayvane": "Drei en værhane på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
+      "card_lead_rayvane": "Drei en pil på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Mer",
       "moreAbout": "Om, hjelp og personvern",
@@ -4128,12 +4128,12 @@
       "w_tagBay": "Sorteringsspill",
       "w_bayH": "Match fargene. Send lastebilen.",
       "w_mprH": "Lever før soloppgang.",
-      "w_rvH": "Drei værhanen, la lyset sprette på veggene og tenn hver lampe.",
+      "w_rvH": "Drei pilen, la lyset sprette på veggene og tenn hver lampe.",
       "w_tagMpr": "Sykkelarkade",
       "w_tagRv": "Lysspill",
       "baylightDesc": "Trykk på en rampe, match fargene, send lastebilen. Et rolig spill med én tommel.",
       "mprDesc": "Kjør morgenruten, kast avisen og lever før soloppgang.",
-      "rvDesc": "Drei en værhane på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
+      "rvDesc": "Drei en pil på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Last inn en rampe i nettleseren",
       "b_ben1": "Ingen timere, ingen liv, intet press: et rolig spill med én tommel.",
@@ -4189,7 +4189,7 @@
       "rv_buy2": "Annonser: belønningsvideoer er frivillige. Av og til kan det vises en annonse mellom brettene, aldri i den første økten og aldri på det daglige brettet.",
       "rv_buy3": "Kjøp: Fjern automatiske annonser, Nattehimmelen med et kveldsutseende og RayVane Supporter, som inneholder begge, er engangskjøp. Kjøp gjort før 2.0 blir hos spilleren.",
       "rvNewH": "Nytt i versjon 2.0",
-      "rvNewP1": "Drei en værhane på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
+      "rvNewP1": "Drei en pil på et tak, og lysstrålen skifter retning. 100 puslespill i fire distrikter, et nytt daglig brett hver dag og 14 språk.",
       "rvNewP2": "Annonser: belønningsvideoer er frivillige. Av og til kan det vises en annonse mellom brettene, aldri i den første økten og aldri på det daglige brettet."
     },
     "fragments": {
@@ -4204,7 +4204,7 @@
       "ninely.help": "<p>Spørsmål eller ideer? Skriv til oss:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Tips: <b>Settings &gt; Send feedback</b> oppretter e-posten med teknisk logg.</p><h2>Annonser og personvern</h2><p>Velg annonser i <b>Innstillinger</b>. Les <a href=\"privacy.html\">personvernerklæringen</a>.</p><h2>Kjøp</h2><p>Har du kjøpt Ninely Pro (eller Remove Ads eller VIP i tidligere versjoner) på en annen enhet eller før en ny installasjon? Bruk <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Om spillet</h2><p>Styr med én tommel og kast med den andre.</p>",
       "mpr.help": "<h2>Støtte</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
-      "rv.about": "<h2>Om spillet</h2><p>RayVane er et lyst og rolig puslespill: drei en værhane på et tak, og lysstrålen skifter retning. Lyset spretter på værhanene og veggene og tegner en ny vei gjennom byen for hvert steg du tar. Finn de få dreiingene som tenner hver lampe.</p><ul class=\"benefits\"><li>Drei værhanene: trykk på én side for et steg, eller dra for å dreie flere steg på én gang</li><li>Tenn hver lampe med så få dreiinger som mulig</li><li>100 puslespill, hvert kontrollert som løselig, i fire distrikter: Morgenkysten, Blomsterbakken, Sitronplassen og Myntehavene</li><li>Et nytt daglig brett hver dag, med rangering for din daglige rekke</li><li>Et hint når du sitter fast, og angre for hver dreiing</li><li>Ingen tidsgrense og ingen liv. Ta deg tid og planlegg dreiingene</li><li>Værhanedesigner for Glow, som du tjener ved å spille</li><li>Spilles offline, og du trenger ingen konto</li><li>14 språk, inkludert hebraisk og arabisk</li><li>En valgfri daglig påminnelse, av til du slår den på</li><li>Spilles i fullskjerm på iPad og Android-nettbrett</li><li>Gratis å spille på Android og iPhone</li></ul>",
+      "rv.about": "<h2>Om spillet</h2><p>RayVane er et lyst og rolig puslespill: drei en pil på et tak, og lysstrålen skifter retning. Lyset spretter på pilene og veggene og tegner en ny vei gjennom byen for hvert steg du tar. Finn de få dreiingene som tenner hver lampe.</p><ul class=\"benefits\"><li>Drei pilene: trykk på én side for et steg, eller dra for å dreie flere steg på én gang</li><li>Tenn hver lampe med så få dreiinger som mulig</li><li>100 puslespill, hvert kontrollert som løselig, i fire distrikter: Morgenkysten, Blomsterbakken, Sitronplassen og Myntehavene</li><li>Et nytt daglig brett hver dag, med rangering for din daglige rekke</li><li>Et hint når du sitter fast, og angre for hver dreiing</li><li>Ingen tidsgrense og ingen liv. Ta deg tid og planlegg dreiingene</li><li>Pildesigner for Glow, som du tjener ved å spille</li><li>Spilles offline, og du trenger ingen konto</li><li>14 språk, inkludert hebraisk og arabisk</li><li>En valgfri daglig påminnelse, av til du slår den på</li><li>Spilles i fullskjerm på iPad og Android-nettbrett</li><li>Gratis å spille på Android og iPhone</li></ul>",
       "rv.help": "<h2>Støtte</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudokuguider</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030-guide</a> · <a href=\"../notes/\">Studionotater</a>",
       "support.report.h2": "Hva du bør ta med i en rapport",
@@ -4300,9 +4300,9 @@
       },
       "rayvane/index.html": {
         "title": "RayVane: Laser & Mirror Puzzle · Valonheijastuspulma",
-        "desc": "RayVane on valoisa ja rauhallinen pulma: käännä tuuliviiriä katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
+        "desc": "RayVane on valoisa ja rauhallinen pulma: käännä nuolta katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
         "og_title": "RayVane: Laser & Mirror Puzzle",
-        "og_desc": "Käännä tuuliviirejä ja anna valon kimpoilla katoilla."
+        "og_desc": "Käännä nuolia ja anna valon kimpoilla katoilla."
       }
     },
     "generic": {
@@ -4321,7 +4321,7 @@
       "shot_mpr_1": "Jaa aamulehti",
       "shot_mpr_2": "Väistä koiria, autoja ja drooneja",
       "shot_mpr_3": "Aja neljässä kaupungissa",
-      "shot_rv_1": "Käännä tuuliviiriä katolla",
+      "shot_rv_1": "Käännä nuolta katolla",
       "shot_rv_2": "Kaikki lamput syttyvät",
       "shot_rv_3": "Kartta ja 100 tasoa",
       "shot_rv_4": "Päivän taso ratkaistu"
@@ -4376,7 +4376,7 @@
       "card_lead_paper-route": "Aja aamureitti, heitä lehti ja toimita ennen auringonnousua.",
       "card_status_paper-route": "Google Play & App Store",
       "card_tag_rayvane": "Valopulma",
-      "card_lead_rayvane": "Käännä tuuliviiriä katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
+      "card_lead_rayvane": "Käännä nuolta katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
       "card_status_rayvane": "Google Play & App Store",
       "w_more": "Lisää",
       "moreAbout": "Tietoja, tuki ja tietosuoja",
@@ -4408,12 +4408,12 @@
       "w_tagBay": "Lajittelupulma",
       "w_bayH": "Yhdistä värit. Lähetä rekka.",
       "w_mprH": "Toimita ennen auringonnousua.",
-      "w_rvH": "Käännä tuuliviiriä, anna valon kimpoilla seinistä ja sytytä jokainen lamppu.",
+      "w_rvH": "Käännä nuolta, anna valon kimpoilla seinistä ja sytytä jokainen lamppu.",
       "w_tagMpr": "Pyöräpelihalli",
       "w_tagRv": "Valopulma",
       "baylightDesc": "Napauta laituria, yhdistä värit, lähetä rekka. Rauhallinen yhden peukalon pulma.",
       "mprDesc": "Aja aamureitti, heitä lehti ja toimita ennen auringonnousua.",
-      "rvDesc": "Käännä tuuliviiriä katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
+      "rvDesc": "Käännä nuolta katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
       "b_note": "Google Play & App Store",
       "b_dockCta": "Lataa laituri selaimessa",
       "b_ben1": "Ei ajastimia, ei elämiä, ei painetta: rauhallinen yhden peukalon pulma.",
@@ -4469,7 +4469,7 @@
       "rv_buy2": "Mainokset: palkintovideot ovat vapaaehtoisia. Pulmien välissä voi joskus näkyä mainos, ei koskaan ensimmäisellä pelikerralla eikä päivän tasolla.",
       "rv_buy3": "Ostot: Poista automaattimainokset, Yötaivas iltavivahteella ja RayVane Supporter, joka sisältää molemmat, ovat kertaluonteisia ostoja. Ennen versiota 2.0 tehdyt ostot jäävät pelaajalle.",
       "rvNewH": "Uutta versiossa 2.0",
-      "rvNewP1": "Käännä tuuliviiriä katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
+      "rvNewP1": "Käännä nuolta katolla, niin valonsäde vaihtaa suuntaa. 100 pulmaa neljässä kaupunginosassa, uusi päivän taso joka päivä ja 14 kieltä.",
       "rvNewP2": "Mainokset: palkintovideot ovat vapaaehtoisia. Pulmien välissä voi joskus näkyä mainos, ei koskaan ensimmäisellä pelikerralla eikä päivän tasolla."
     },
     "fragments": {
@@ -4484,7 +4484,7 @@
       "ninely.help": "<p>Kysymyksiä tai ideoita? Kirjoita meille:</p><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com?subject=Ninely%20support\">aviisr@aviisrgames.com</a></p><p>Vinkki: <b>Settings &gt; Send feedback</b> luo sähköpostin teknisen lokin kanssa.</p><h2>Mainokset ja tietosuoja</h2><p>Valitse mainokset kohdassa <b>Asetukset</b>. Lue <a href=\"privacy.html\">tietosuojakäytäntö</a>.</p><h2>Ostot</h2><p>Ostitko Ninely Pron (tai aiemmissa versioissa Remove Ads- tai VIP-oston) toisella laitteella tai ennen uudelleenasennusta? Käytä <b>Settings &gt; Restore purchases</b>.</p>",
       "mpr.about": "<h2>Tietoja pelistä</h2><p>Ohjaa yhdellä peukalolla ja heitä toisella.</p>",
       "mpr.help": "<h2>Tuki</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
-      "rv.about": "<h2>Tietoja pelistä</h2><p>RayVane on valoisa ja rauhallinen pulma: käännä tuuliviiriä katolla, niin valonsäde vaihtaa suuntaa. Valo kimpoaa tuuliviireistä ja seinistä ja piirtää jokaisella askeleella uuden reitin kaupungin läpi. Löydä ne harvat käännökset, jotka sytyttävät jokaisen lampun.</p><ul class=\"benefits\"><li>Käännä tuuliviirejä: napauta yhtä sivua askeleen verran tai vedä kääntääksesi useita askeleita kerralla</li><li>Sytytä jokainen lamppu mahdollisimman harvoilla käännöksillä</li><li>100 pulmaa, jokainen ratkaistavaksi tarkistettu, neljässä kaupunginosassa: Aamuranta, Kukkula, Sitruunatori ja Minttutarhat</li><li>Uusi päivän taso joka päivä ja tulokset päivittäiselle putkellesi</li><li>Vihje, kun juutut, ja kumoa jokainen käännös</li><li>Ei aikarajaa eikä elämiä. Ota aikasi ja suunnittele käännöksesi</li><li>Tuuliviirimalleja Glowlla, jota ansaitset pelaamalla</li><li>Toimii offline-tilassa, tiliä ei tarvita</li><li>14 kieltä, mukaan lukien heprea ja arabia</li><li>Valinnainen päivittäinen muistutus, pois päältä kunnes kytket sen</li><li>Toistuu koko näytöllä iPadissa ja Android-tableteissa</li><li>Ilmainen pelata Androidilla ja iPhonella</li></ul>",
+      "rv.about": "<h2>Tietoja pelistä</h2><p>RayVane on valoisa ja rauhallinen pulma: käännä nuolta katolla, niin valonsäde vaihtaa suuntaa. Valo kimpoaa nuolista ja seinistä ja piirtää jokaisella askeleella uuden reitin kaupungin läpi. Löydä ne harvat käännökset, jotka sytyttävät jokaisen lampun.</p><ul class=\"benefits\"><li>Käännä nuolia: napauta yhtä sivua askeleen verran tai vedä kääntääksesi useita askeleita kerralla</li><li>Sytytä jokainen lamppu mahdollisimman harvoilla käännöksillä</li><li>100 pulmaa, jokainen ratkaistavaksi tarkistettu, neljässä kaupunginosassa: Aamuranta, Kukkula, Sitruunatori ja Minttutarhat</li><li>Uusi päivän taso joka päivä ja tulokset päivittäiselle putkellesi</li><li>Vihje, kun juutut, ja kumoa jokainen käännös</li><li>Ei aikarajaa eikä elämiä. Ota aikasi ja suunnittele käännöksesi</li><li>Nuolimalleja Glowlla, jota ansaitset pelaamalla</li><li>Toimii offline-tilassa, tiliä ei tarvita</li><li>14 kieltä, mukaan lukien heprea ja arabia</li><li>Valinnainen päivittäinen muistutus, pois päältä kunnes kytket sen</li><li>Toistuu koko näytöllä iPadissa ja Android-tableteissa</li><li>Ilmainen pelata Androidilla ja iPhonella</li></ul>",
       "rv.help": "<h2>Tuki</h2><p class=\"mail\"><a href=\"mailto:aviisr@aviisrgames.com\">aviisr@aviisrgames.com</a></p>",
       "about.links": "<a href=\"../ninely/strategy/\">Sudokuoppaat</a> · <a href=\"../middle-east-2030/guide/\">Middle East 2030 -opas</a> · <a href=\"../notes/\">Studiomuistiinpanot</a>",
       "support.report.h2": "Mitä ilmoitukseen kannattaa liittää",

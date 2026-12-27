@@ -254,7 +254,7 @@ def page():
       <li>Middle East 2030 is a political strategy game set in an invented 2030. You govern one of eight capitals a month at a time, and all events are fiction.</li>
       <li>Baylight is a one-thumb sorting puzzle about matching colors and shipping the trucks.</li>
       <li>Morning Paper Route is a bike arcade game about steering with one thumb and throwing with the other, across ten towns with seven daily routes in each.</li>
-      <li>RayVane is a bright, calm puzzle about turning weather vanes on roofs so a beam of light bounces off the vanes and the walls and lights every lamp. It has 100 puzzles checked by a solver in four districts, a new Daily puzzle every day and 14 languages.</li>
+      <li>RayVane is a bright, calm puzzle about turning arrows on roofs so a beam of light bounces off the arrows and the walls and lights every lamp. It has 100 puzzles checked by a solver in four districts, a new Daily puzzle every day and 14 languages.</li>
     </ul>
   </section>
 

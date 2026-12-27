@@ -1208,9 +1208,9 @@
             "height": 960,
             "origin": "RayVane 2.0.0 store screenshot",
             "alt": {
-              "en": "Turning a weather vane on a roof",
-              "he": "סיבוב שבשבת על גג",
-              "ar": "تدوير دوّارة على سطح"
+              "en": "Turning an arrow on a roof",
+              "he": "סיבוב חץ על גג",
+              "ar": "تدوير سهم على سطح"
             }
           },
           {
@@ -1261,35 +1261,35 @@
           "kind": "og",
           "sourceType": "site",
           "source": "Site-authored share image (1200x630); no store master",
-          "sha256": "3c01d2dd20754ec56ecaca7540b848b515e23ed9dcd633285d95cee212306ce4"
+          "sha256": "b9d68ea94d301d30270bd3fbe6a8649ec5052607250368b8653460242725340f"
         },
         {
           "path": "assets/screens/rayvane-1.webp",
           "kind": "screenshot",
           "sourceType": "repo",
           "source": "RayVane 2.0.0 store screenshot",
-          "sha256": "18587c0be5996dd7b85049bba6156f319eccfa528cad9591747914b848b64d9d"
+          "sha256": "dd99e1e0d869af260d25966c5f2bf2bd684bdf548b72b122af53321fb306f501"
         },
         {
           "path": "assets/screens/rayvane-2.webp",
           "kind": "screenshot",
           "sourceType": "repo",
           "source": "RayVane 2.0.0 store screenshot",
-          "sha256": "7c6ea447d321c2372d10d92f2cc31aec22608e9372e018a1bb0d13705823b3c2"
+          "sha256": "8989d7a64bec37282f6b45bf5155c8741b34bea3ef974aa40f528cf0b630650e"
         },
         {
           "path": "assets/screens/rayvane-3.webp",
           "kind": "screenshot",
           "sourceType": "repo",
           "source": "RayVane 2.0.0 store screenshot",
-          "sha256": "6132e3ef8836391cdc9fa2d949cf79bac7416eead1424daad54026fbe00b8df0"
+          "sha256": "f71e891a495debdeea884eb079a9c6082dec0f7d734db818cd79cc6373f31b07"
         },
         {
           "path": "assets/screens/rayvane-4.webp",
           "kind": "screenshot",
           "sourceType": "repo",
           "source": "RayVane 2.0.0 store screenshot",
-          "sha256": "eec7a644c19df51f9b60ff82a9921bb101e9de326540e9ef5d95a9604319757c"
+          "sha256": "e793bfdc9786d1c7e80b60983c2e64a918bd0c61921bce2ce039f0043e3f7012"
         }
       ],
       "inAppLanguages": [
@@ -1356,24 +1356,24 @@
         "en": {
           "tag": "Light puzzle",
           "shortCategory": "Light puzzle",
-          "headline": "Turn the vanes, bounce the beam off the walls and light every lamp.",
-          "lead": "Turn a weather vane on a roof and the beam of light changes direction. 100 puzzles, each one checked to be solvable, in four districts: Morning Coast, Blossom Hill, Lemon Square and Mint Gardens. A new Daily puzzle every day, and 14 languages.",
+          "headline": "Turn the arrows, bounce the beam off the walls and light every lamp.",
+          "lead": "Turn an arrow on a roof and the beam of light changes direction. 100 puzzles, each one checked to be solvable, in four districts: Morning Coast, Blossom Hill, Lemon Square and Mint Gardens. A new Daily puzzle every day, and 14 languages.",
           "ctaBrowser": null,
           "storeStatus": "Google Play & App Store"
         },
         "he": {
           "tag": "פאזל אור",
           "shortCategory": "פאזל אור",
-          "headline": "סובבו את השבשבות, הקפיצו קרן מהקירות והאירו כל מנורה.",
-          "lead": "סובבו שבשבת על גג וקרן האור משנה כיוון. 100 שלבים, כולם נבדקו וניתנים לפתרון, בארבעה אזורים: חוף הבוקר, גבעת הפריחה, כיכר הלימון וגני המנטה. אתגר יומי חדש בכל יום ו-14 שפות.",
+          "headline": "סובבו את החצים, הקפיצו קרן מהקירות והאירו כל מנורה.",
+          "lead": "סובבו חץ על גג וקרן האור משנה כיוון. 100 שלבים, כולם נבדקו וניתנים לפתרון, בארבעה אזורים: חוף הבוקר, גבעת הפריחה, כיכר הלימון וגני המנטה. אתגר יומי חדש בכל יום ו-14 שפות.",
           "ctaBrowser": null,
           "storeStatus": "Google Play ו-App Store"
         },
         "ar": {
           "tag": "لغز الضوء",
           "shortCategory": "لغز الضوء",
-          "headline": "أديروا الدوّارات، اجعلوا الشعاع يرتد عن الجدران وأضِيئوا كل مصباح.",
-          "lead": "أديروا دوّارة على سطح، فيتغير اتجاه شعاع الضوء. 100 مرحلة، كل واحدة مؤكدة قابلة للحل، في أربعة أحياء: ساحل الصباح وتل الزهر وساحة الليمون وحدائق النعناع. لغز اليوم جديد كل يوم و14 لغة.",
+          "headline": "أديروا الأسهم، اجعلوا الشعاع يرتد عن الجدران وأضِيئوا كل مصباح.",
+          "lead": "أديروا السهم على سطح، فيتغير اتجاه شعاع الضوء. 100 مرحلة، كل واحدة مؤكدة قابلة للحل، في أربعة أحياء: ساحل الصباح وتل الزهر وساحة الليمون وحدائق النعناع. لغز اليوم جديد كل يوم و14 لغة.",
           "ctaBrowser": null,
           "storeStatus": "Google Play و App Store"
         }

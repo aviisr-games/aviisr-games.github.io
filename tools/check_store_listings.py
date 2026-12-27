@@ -33,16 +33,11 @@ APPS = {
     'com.aviisrgames.middleeast2030': ('Middle East 2030: Politics Sim', 'middle-east-2030/index.html'),
     'com.aviisrgames.baylight': ('Baylight: Parcel Sort Puzzle', 'baylight/index.html'),
     'com.aviisr.paperroute': ('Morning Paper Route: Bike Game', 'paper-route/index.html'),
-    'com.aviisrgames.beamwise': ('RayVane: Light Puzzle', 'rayvane/index.html'),
+    'com.aviisrgames.beamwise': ('RayVane: Laser & Mirror Puzzle', 'rayvane/index.html'),
 }
 
 # package -> {exact live Google Play title: why the site still uses another name}. Any other title still fails.
-ACCEPTED_PLAY_TITLES = {
-    'com.aviisrgames.beamwise': {
-        'RayVane: Laser & Mirror Puzzle': 'Google Play was renamed first (seen 2026-12-21); the App Store and the site '
-                                          'still say Light Puzzle. Remove this when the site takes the new name.',
-    },
-}
+ACCEPTED_PLAY_TITLES = {}
 
 
 def play_problem(pkg, title, name):

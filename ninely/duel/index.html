@@ -39,21 +39,23 @@
   .action-btn:hover { opacity: 0.9; }
   .hint-box { background: rgba(15, 23, 42, 0.7); border: 1px solid #38bdf8; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.95rem; text-align: left; display: none; }
   [dir="rtl"] .hint-box { text-align: right; }
-  .store-links { margin-top: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .store-btn { display: inline-block; background: #000; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: bold; text-decoration: none; border: 1px solid #334155; }
   .store-btn:hover { background: #1e293b; text-decoration: none; }
-  .appstore-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 8px; background: #000; border: 1px solid #64748b; color: #fff; text-decoration: none; font: 700 0.95rem/1.2 sans-serif; box-sizing: border-box; }
-  .appstore-badge:hover { background: #1e293b; text-decoration: none; }
   .duel-callout { background: rgba(2, 132, 199, 0.15); border: 1px solid rgba(2, 132, 199, 0.35); border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.92rem; line-height: 1.5; color: #bae6fd; }
   .duel-actions { margin-top: 10px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; align-items: center; }
   .action-btn.aux-btn { background: #1e293b; color: #f8fafc; border: 1px solid #475569; font-size: 0.95rem; }
   .action-btn.aux-btn:hover { background: #334155; opacity: 1; }
 </style>
+<link rel="stylesheet" href="/assets/studiobar.css">
 </head>
 <body data-game="ninely">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<header class="studiobar">
+  <a class="sb-studio" href="/" aria-label="aviisr games"><img src="/assets/logo/wordmark-dark.svg" alt="" width="128" height="36"></a>
+  <a class="sb-game" href="/ninely/"><img src="/assets/icons/ninely.webp" alt="" width="32" height="32"><span>Ninely</span></a>
+  <nav class="lang" aria-label="Main"><a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../../" data-i18n="navAll">All Games</a></nav>
+</header>
 <main id="main">
-<nav class="lang"><a href="../">Ninely</a> · <a href="../strategy/">Strategy</a> · <a href="../../">All Games</a></nav>
 
 <div class="duel-container">
   <div class="duel-badge" data-i18n="badge">Ninely Friend Challenge</div>
@@ -68,9 +70,9 @@
       <a id="open" class="store-btn" style="background: #0369a1; border-color: #38bdf8;" href="#">⚡ <span data-i18n="openApp">Open Challenge in Ninely App</span></a>
       <button type="button" id="btn-copy-duel-link" class="action-btn aux-btn" data-i18n="copyLink">🔗 Copy Challenge Link</button>
     </div>
-    <div class="store-links" data-slot="hero">
-      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=duel&amp;utm_campaign=ninely-duel" target="_blank" rel="noopener noreferrer">Google Play</a>
-      <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><svg viewBox="0 0 170 170" aria-hidden="true" width="18" height="18" style="fill:currentColor;flex:none;"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg><bdi>App Store</bdi></a>
+    <div class="stores" data-slot="hero" style="justify-content:center">
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538?pt=129578315&amp;ct=ninely-duel&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=duel&amp;utm_campaign=ninely-duel" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="170" height="66"></a>
     </div>
   </div>
 
@@ -106,7 +108,7 @@
 </div>
 
 <footer>
-  <a href="../">Ninely Hub</a> · <a href="../strategy/">Strategy</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com">Support</a>
+  <a href="../" data-i18n="footHub">Ninely Hub</a> · <a href="../strategy/" data-i18n="navStrategy">Strategy</a> · <a href="../privacy.html" data-i18n="footPrivacy">Privacy</a> · <a href="mailto:aviisr@aviisrgames.com" data-i18n="footSupport">Support</a>
 </footer>
 </main>
 
@@ -128,6 +130,7 @@
       duelNote: "Open this challenge in the Ninely app to play your friend's exact board against their time. No app yet? Install it, then open this link again.",
       browserPractice: "Browser practice board (same difficulty, not your friend's board):",
       copyLink: "🔗 Copy Challenge Link",
+      skip: "Skip to content", navStrategy: "Strategy", navAll: "All Games", footHub: "Ninely Hub", footPrivacy: "Privacy", footSupport: "Support",
       copiedLink: "✓ Link Copied!",
       boardInfo: "{diff} board",
       friendTime: "Your friend's time on their board (in the app): {time}",
@@ -147,6 +150,7 @@
       duelNote: "פתחו את האתגר באפליקציית Ninely כדי לשחק בדיוק בלוח של החבר מול הזמן שלו. אין לכם את האפליקציה? התקינו אותה ופתחו את הקישור שוב.",
       browserPractice: "לוח תרגול בדפדפן (באותה רמת קושי, לא הלוח של החבר):",
       copyLink: "🔗 העתקת קישור לאתגר",
+      skip: "דילוג לתוכן", navStrategy: "אסטרטגיה", navAll: "כל המשחקים", footHub: "דף הבית של Ninely", footPrivacy: "פרטיות", footSupport: "תמיכה",
       copiedLink: "✓ הקישור הועתק!",
       boardInfo: "רמה: {diff}",
       friendTime: "הזמן של החבר בלוח שלו (באפליקציה): {time}",
@@ -166,6 +170,7 @@
       duelNote: "افتح هذا التحدي في تطبيق Ninely لتلعب لوح صديقك نفسه أمام وقته. ليس لديك التطبيق؟ ثبّته ثم افتح هذا الرابط مرة أخرى.",
       browserPractice: "لوح تدريب في المتصفح (بمستوى الصعوبة نفسه، وليس لوح صديقك):",
       copyLink: "🔗 نسخ رابط التحدي",
+      skip: "تخطَّ إلى المحتوى", navStrategy: "الاستراتيجيات", navAll: "كل الألعاب", footHub: "صفحة Ninely", footPrivacy: "الخصوصية", footSupport: "الدعم",
       copiedLink: "✓ تم نسخ الرابط!",
       boardInfo: "لوح بمستوى {diff}",
       friendTime: "وقت صديقك على لوحه (في التطبيق): {time}",
@@ -504,6 +509,7 @@
   renderBoard();
 })();
 </script>
+<script src="/assets/play-badge.js"></script>
 <script src="/assets/count.js" defer></script>
 </body>
 </html>

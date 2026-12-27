@@ -8,8 +8,11 @@ Usage:
 
 import html as htmllib
 import json
+from datetime import date, datetime, time, timezone
+from email.utils import format_datetime
 from pathlib import Path
 import sys
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 GAMES_PATH = ROOT / 'site/games.json'
@@ -85,22 +88,112 @@ def platform_lines(games):
     return {'en': en, 'he': he, 'ar': ar}
 
 
-def appstore_svg(size=18):
+# Store buttons (shared component, see assets/play-badge.js). The official badge pair appears once per page;
+# every further spot gets plain text buttons. App Store links carry the campaign of the Google link next to them.
+APPLE_PT = '129578315'
+
+
+def apple_url(g, play_url):
+    """The App Store link with the campaign of `play_url`. Mila (children) is never tagged."""
+    url = g['appStore']['url']
+    if g['id'] == 'mila':
+        return url
+    campaign = parse_qs(urlsplit(play_url).query)['utm_campaign'][0]
+    return f'{url}?pt={APPLE_PT}&ct={campaign}&mt=8'
+
+
+def store_pair(g, play_url, indent, play_lang='en', apple_lang='en', aria=None):
+    """The official pair, Apple first."""
+    mila = g['id'] == 'mila'
+    name = 'מילה · Mila' if mila else g['shortTitle']
+    aria = aria or f'Download {g["shortTitle"]} on the App Store'
+    private = ' referrerpolicy="no-referrer"' if mila else ''
+    width = 127 if apple_lang == 'he' else 132
     return (
-        f'<svg viewBox="0 0 170 170" aria-hidden="true" width="{size}" height="{size}" '
-        'style="fill:currentColor;flex:none;">'
-        '<path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56'
-        '-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17'
-        '-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08'
-        '-3.7-3.08-7.71-7.96-12.04-14.64-5.99-9.28-10.66-19.82-13.99-31.62-3.33-11.79-5-23.01-5-33.64'
-        ' 0-14.35 3.58-26.43 10.74-36.24 7.16-9.81 16.27-14.77 27.34-14.88 4.89 0 10.25 1.25 16.08 3.75'
-        ' 5.83 2.5 9.77 3.79 11.83 3.87 1.85-.08 5.86-1.39 12.04-3.95 6.18-2.55 11.58-3.73 16.2-3.53'
-        ' 12.63.76 22.84 5.37 30.64 13.84-11.09 6.74-16.53 16.08-16.32 28.02.22 9.57 3.97 17.56 11.24 23.97'
-        ' 7.28 6.41 15.93 10.05 25.96 10.92-2.39 7.4-5.33 14.78-8.81 22.15zM119.22 31.84'
-        'c0-7.39 2.66-14.42 7.98-21.09 5.33-6.67 11.96-10.75 19.89-12.25.33 1.2.54 2.39.65 3.59'
-        '.11 1.19.16 2.39.16 3.59 0 7.39-2.82 14.6-8.47 21.63-5.65 7.03-12.28 11-19.89 11.9'
-        '-.32-.98-.49-2.12-.49-3.42 0-1.3.06-2.62.17-3.95z"/></svg>'
+        f'{indent}<div class="stores" data-slot="hero">\n'
+        f'{indent}  <a class="appstore-badge" href="{esc(apple_url(g, play_url))}" target="_blank" rel="noopener noreferrer"{private} '
+        f'aria-label="{esc(aria)}"><img data-appstore-badge src="/assets/badges/app-store-{apple_lang}.svg" alt="" width="{width}" height="44"></a>\n'
+        f'{indent}  <a class="play-badge" href="{esc(play_url)}"{private}><img data-play-badge data-app="{esc(name)}" '
+        f'src="/assets/badges/google-play-{play_lang}.png" alt="Get it on Google Play: {esc(name)}" width="170" height="66"></a>\n'
+        f'{indent}</div>'
     )
+
+
+def store_text(g, play_url, slot, indent, apple_name=None, note=''):
+    """Plain text store buttons. The accessible names contain the visible label and the game."""
+    name = 'מילה' if g['id'] == 'mila' else g['shortTitle']
+    private = ' referrerpolicy="no-referrer"' if g['id'] == 'mila' else ''
+    links = []
+    if g['appStore']['status'] == 'live':
+        links.append(f'<a class="store-link" href="{esc(apple_url(g, play_url))}" target="_blank" rel="noopener noreferrer"{private} '
+                     f'aria-label="App Store: {esc(apple_name or name)}">App Store</a>')
+    links.append(f'<a class="store-link" href="{esc(play_url)}"{private} aria-label="Google Play: {esc(name)}">Google Play</a>')
+    return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + note + '</p>'
+
+
+FREE_LINE = {
+    'en': 'Free to play, with ads and optional purchases.',
+    'he': 'חינם לשחק, עם פרסומות ורכישות אופציונליות.',
+    'ar': 'مجانية اللعب، مع إعلانات ومشتريات اختيارية.',
+}
+
+# "Free, ads, purchases" blocks. Facts: the live App Store and Google Play pages (checked 2026-12-23). No prices.
+BUY_HEAD = {'en': 'Free, ads, purchases', 'he': 'חינם, פרסומות ורכישות', 'ar': 'المجاني والإعلانات والمشتريات'}
+MPR_BUY = {
+    'en': ("The game is free to play. Bike and rider looks are earned in the game, with coins or rewards (a town's own looks need that town). The one exception is Early Bird, which comes only with the Welcome Pack.",
+           'Ads: a short ad can play between days. A video during a ride plays only if you choose it for a reward.',
+           'Purchases: "Remove Ads" turns off the ads between days, and the optional reward videos stay available. Extra towns are sold one by one or together in the World Tour bundle. The Welcome Pack is a one-time purchase: one town of your choice, the Early Bird look and 300 coins (600 coins instead of the town if you own them all).'),
+    'he': ('המשחק חינמי. מראות לאופניים ולרוכב משיגים בתוך המשחק, במטבעות או כפרסים (המראות של עיירה דורשים גישה אליה). היוצא מן הכלל הוא "ציפור מוקדמת", שמגיע רק בחבילת הפתיחה.',
+           'פרסומות: פרסומת קצרה עשויה להופיע בין הימים. באמצע רכיבה מוצג סרטון רק אם בוחרים לצפות בו תמורת תגמול.',
+           'רכישות: "הסרת פרסומות" מבטלת את הפרסומות שבין הימים, וסרטוני התגמול האופציונליים נשארים זמינים. עיירות נוספות נמכרות אחת אחת או יחד בחבילת World Tour. חבילת הפתיחה היא רכישה חד-פעמית: עיירה לבחירתכם, מראה "ציפור מוקדמת" ו-300 מטבעות (600 מטבעות במקום העיירה אם כולן כבר שלכם).'),
+    'ar': ('اللعبة مجانية. تحصل على مظاهر الدراجة والدرّاج من داخل اللعبة، بالعملات أو كمكافآت (مظاهر كل بلدة تتطلب الوصول إليها). الاستثناء الوحيد هو "الطائر المبكر" الذي يأتي مع حزمة الترحيب فقط.',
+           'الإعلانات: قد يظهر إعلان قصير بين الأيام. ولا يُعرض فيديو أثناء الجولة إلا إذا اخترت مشاهدته مقابل مكافأة.',
+           'المشتريات: «إزالة الإعلانات» توقف الإعلانات بين الأيام، وتبقى فيديوهات المكافآت الاختيارية متاحة. تُباع البلدات الإضافية واحدة واحدة أو معًا في حزمة World Tour. حزمة الترحيب شراء لمرة واحدة: بلدة من اختيارك ومظهر "الطائر المبكر" و300 عملة (أو 600 عملة بدلًا من البلدة إذا كنت تملكها كلها).'),
+}
+RV_BUY = {
+    'en': ('54 levels across 5 districts and the first Prism level are free to play.',
+           'Ads: reward videos are optional. An occasional ad can appear between levels, only after you tap Next, never in your first session and not after a hard-won level.',
+           'Purchases: Remove Auto Ads removes the ads between levels. RayVane Supporter adds the Night Sky theme and a supporter mark, with no automatic ads. Night Sky Pack is a cosmetic theme. Prism Pack unlocks the 11 other Prism levels.'),
+    'he': ('54 שלבים ב-5 שכונות והשלב הראשון בפרק הפריזמה חינמיים.',
+           'פרסומות: סרטוני תגמול הם אופציונליים. מדי פעם עשויה להופיע פרסומת בין שלבים, רק אחרי שמקישים על "הבא", אף פעם לא בהפעלה הראשונה ולא אחרי שלב שניצחתם בקושי.',
+           'רכישות: Remove Auto Ads מסיר את הפרסומות שבין השלבים. RayVane Supporter מוסיף את ערכת הנושא Night Sky וסימן תומך, בלי פרסומות אוטומטיות. Night Sky Pack היא ערכת נושא עיצובית. Prism Pack פותחת את 11 שלבי הפריזמה הנוספים.'),
+    'ar': ('54 مستوى في 5 أحياء وأول مستوى في فصل المنشور مجانية.',
+           'الإعلانات: فيديوهات المكافآت اختيارية. قد يظهر إعلان من حين لآخر بين المستويات، فقط بعد الضغط على «التالي»، ولا يظهر أبدًا في جلستك الأولى ولا بعد مستوى فزت به بصعوبة.',
+           'المشتريات: Remove Auto Ads يزيل الإعلانات بين المستويات. يضيف RayVane Supporter سمة Night Sky وعلامة الداعم، بلا إعلانات تلقائية. Night Sky Pack سمة تجميلية. تفتح Prism Pack مستويات المنشور الأحد عشر الأخرى.'),
+}
+ME_BUY = {
+    'en': ('The game is free to play, and no ad interrupts your first term.',
+           'Ads: later play can include automatic ads. Reward videos are optional.',
+           'Purchases: "Remove ads" is a one-time purchase that removes all ads, including reward videos: lifelines and bonuses then need no video, within the same limits. Cabinet Edition includes ad removal, newspaper styles and first-year scenario packs. Scenario packs are also sold separately.'),
+    'he': ('המשחק חינמי, ואף פרסומת לא קוטעת את הקדנציה הראשונה.',
+           'פרסומות: בהמשך המשחק עשויות להופיע פרסומות אוטומטיות. סרטוני תגמול הם אופציונליים.',
+           'רכישות: "הסרת פרסומות" היא רכישה חד-פעמית שמסירה את כל הפרסומות, כולל סרטוני התגמול: העזרה והבונוסים זמינים בלי סרטון, באותן מגבלות. <bdi>Cabinet Edition</bdi> כוללת הסרת פרסומות, סגנונות עיתון וחבילות תרחישים של השנה הראשונה. חבילות תרחישים נמכרות גם בנפרד.'),
+    'ar': ('اللعبة مجانية، ولا يقطع أي إعلان ولايتك الأولى.',
+           'الإعلانات: قد تظهر إعلانات تلقائية في اللعب اللاحق. فيديوهات المكافآت اختيارية.',
+           'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل كل الإعلانات، بما فيها فيديوهات المكافآت: تصبح أطواق النجاة والمكافآت متاحة بلا فيديو، ضمن الحدود نفسها. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
+}
+
+
+def buy_tables(prefix, facts):
+    """data-i18n entries of a purchases block for the runtime languages."""
+    out = {}
+    for lang in ('en', 'he', 'ar'):
+        out[lang] = {'w_freeLine': FREE_LINE[lang], 'w_buyH': BUY_HEAD[lang]}
+        out[lang].update({f'{prefix}{n}': text for n, text in enumerate(facts[lang], 1)})
+    return out
+
+
+def buy_block(prefix, facts):
+    paragraphs = ''.join(f'    <p data-i18n="{prefix}{n}">{esc(t)}</p>\n' for n, t in enumerate(facts['en'], 1))
+    return ('  <section class="about" style="margin-top:32px" aria-labelledby="h-buy">\n'
+            f'    <h2 id="h-buy" data-i18n="w_buyH">{esc(BUY_HEAD["en"])}</h2>\n' + paragraphs + '  </section>')
+
+
+def me_buy_block(lang):
+    direction = '' if lang == 'en' else ' dir="rtl"'
+    paragraphs = ''.join(f'    <p>{t}</p>\n' for t in ME_BUY[lang])
+    return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-buy">\n'
+            f'    <h2 id="h-buy">{BUY_HEAD[lang]}</h2>\n' + paragraphs + '  </section>')
 
 
 def render_home(reg):
@@ -129,6 +222,7 @@ def render_home(reg):
 
     # 5 collection cards generated from site/games.json
     cards_html = []
+    learning_html = []
     for g in games:
         gid = g['id']
         copy_en = g['copy']['en']
@@ -161,39 +255,15 @@ def render_home(reg):
                 f'          <a class="{btn_cls}" href="{esc(g["browser"])}"{browser_attr}>'
                 f'{esc(display_copy["ctaBrowser"])}</a>'
             )
-        if g['googlePlay']['status'] == 'live':
-            badge_src = '/assets/badges/google-play-en.png'
-            acts.append(
-                f'          <a class="play-badge" href="{esc(g["playLink"])}">'
-                f'<img data-play-badge data-app="{esc(g["storeTitle"].split(":")[0])}" '
-                f'src="{badge_src}" alt="Get it on Google Play: {esc(g["storeTitle"].split(":")[0])}" '
-                f'width="150" height="58"></a>'
-            )
-            if g['appStore']['status'] != 'live':
-                acts.append('          <p class="ios-note" data-i18n="w_ios" hidden>Not on the App Store yet.</p>')
-        if g['appStore']['status'] == 'live':
-            if is_mila:
-                acts.append(
-                    f'          <a class="appstore-badge" href="{esc(g["appStore"]["url"])}" '
-                    'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" '
-                    'aria-label="הורדה ב-App Store (ישראל)">'
-                    + appstore_svg(18) +
-                    '<bdi>App Store</bdi> <bdi class="store-note">(ישראל / Israel)</bdi></a>'
-                )
-            else:
-                acts.append(
-                    f'          <a class="appstore-badge" href="{esc(g["appStore"]["url"])}" '
-                    'target="_blank" rel="noopener noreferrer" '
-                    f'aria-label="Download {esc(g["shortTitle"])} on the App Store">'
-                    + appstore_svg(18) +
-                    '<bdi>App Store</bdi></a>'
-                )
+        note = ' <span class="store-note">App Store (ישראל / Israel)</span>' if is_mila else ''
+        text = store_text(g, g['playLink'], 'card', '          ', apple_name='מילה (ישראל)' if is_mila else None, note=note)
+        acts.insert(0, text)
 
         more_label = 'מידע להורים' if is_mila else 'About, help and privacy'
         more_attr = '' if is_mila else ' data-i18n="moreAbout"'
         more_sr = ': מילה' if is_mila else f': {esc(g["shortTitle"])}'
 
-        cards_html.append(
+        (learning_html if is_mila else cards_html).append(
             f'<section id="{esc(gid)}" data-world="{esc(gid)}" class="game-card"{lang_attrs} '
             f'style="--paper:{esc(g["paperColor"])}" aria-label="{esc(g["storeTitle"])}">\n'
             f'  <div><span class="tag"{tag_attr}>{esc(display_copy["tag"])}</span>{flag_html}</div>\n'
@@ -235,6 +305,7 @@ def render_home(reg):
             'w_deckGuideSub': 'Learn a solving technique',
             'w_collection': 'The collection',
             'w_fiction': 'Fiction',
+            'w_learning': 'Learning apps',
             'w_ios': 'Not on the App Store yet.',
             'moreAbout': 'About, help and privacy',
             'contactTitle': 'Studio Contact & Support',
@@ -267,6 +338,7 @@ def render_home(reg):
             'w_deckGuideSub': 'ללימוד שיטת פתרון',
             'w_collection': 'המשחקים והאפליקציות',
             'w_fiction': 'בדיוני',
+            'w_learning': 'אפליקציות לימוד',
             'w_ios': 'עדיין לא ב-App Store.',
             'moreAbout': 'מידע, עזרה ופרטיות',
             'contactTitle': 'יצירת קשר ותמיכה',
@@ -299,6 +371,7 @@ def render_home(reg):
             'w_deckGuideSub': 'تعلّم تقنية حل',
             'w_collection': 'الألعاب والتطبيقات',
             'w_fiction': 'خيالي',
+            'w_learning': 'تطبيقات تعليمية',
             'w_ios': 'ليست على App Store بعد.',
             'moreAbout': 'معلومات ومساعدة وخصوصية',
             'contactTitle': 'التواصل والدعم',
@@ -382,8 +455,9 @@ def render_home(reg):
     <p class="kicker" data-i18n="w_featured">Featured game  /  Ninely</p>
     <h1 id="h-hero"><span data-i18n="w_heroStart">A little more</span><br><em data-i18n="w_heroAccent">logic.</em></h1>
     <p class="lead" data-i18n="w_ninelyLead">{esc(ninely["copy"]["en"]["lead"])}</p>
+{store_pair(ninely, ninely["playLink"], "    ")}
     <div class="actions">
-      <a class="action" href="{esc(ninely["hub"])}"><span data-i18n="w_ninelyHub">{esc(ninely["copy"]["en"]["ctaHub"])}</span></a>
+      <a class="action action-secondary" href="{esc(ninely["hub"])}"><span data-i18n="w_ninelyHub">{esc(ninely["copy"]["en"]["ctaHub"])}</span></a>
       <a class="action action-secondary" href="{esc(ninely["browser"])}" data-i18n="w_ninelyBtn">{esc(ninely["copy"]["en"]["ctaBrowser"])}</a>
     </div>
     <p class="note" data-i18n="platformLine">{esc(lines["en"])}</p>
@@ -422,6 +496,10 @@ def render_home(reg):
   <h2 id="h-collection" data-i18n="w_collection">The collection</h2>
   <div class="collection">
 {chr(10).join(cards_html)}
+  </div>
+  <h2 class="learning" data-i18n="w_learning">Learning apps</h2>
+  <div class="collection">
+{chr(10).join(learning_html)}
   </div>
 </section>
 
@@ -525,6 +603,7 @@ def render_ninely(reg):
             'w_ninelyH': n['copy']['en']['headline'],
             'w_ninelyBtn': n['copy']['en']['ctaBrowser'],
             'w_storeStatus': n['copy']['en']['storeStatus'],
+            'w_freeLine': FREE_LINE['en'],
             'w_meH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
             'w_guides': 'Strategy guides',
@@ -538,6 +617,7 @@ def render_ninely(reg):
             'w_ninelyH': n['copy']['he']['headline'],
             'w_ninelyBtn': n['copy']['he']['ctaBrowser'],
             'w_storeStatus': n['copy']['he']['storeStatus'],
+            'w_freeLine': FREE_LINE['he'],
             'w_meH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
             'w_guides': 'מדריכי אסטרטגיה',
@@ -551,6 +631,7 @@ def render_ninely(reg):
             'w_ninelyH': n['copy']['ar']['headline'],
             'w_ninelyBtn': n['copy']['ar']['ctaBrowser'],
             'w_storeStatus': n['copy']['ar']['storeStatus'],
+            'w_freeLine': FREE_LINE['ar'],
             'w_meH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
             'w_guides': 'أدلة الاستراتيجيات',
@@ -620,10 +701,10 @@ def render_ninely(reg):
         <p class="lead" data-lang="he" lang="he" dir="rtl">{esc(n["copy"]["he"]["hubLead"])}</p>
         <p class="lead" data-lang="ar" lang="ar" dir="rtl">{esc(n["copy"]["ar"]["hubLead"])}</p>
         <p class="note" data-i18n="w_storeStatus" data-verified="{esc(n["verifiedOn"])}">{esc(hub_translations["en"]["w_storeStatus"])}</p>
+{store_pair(n, n["hubPlayLink"], "        ")}
+        <p class="note" data-i18n="w_freeLine">{FREE_LINE["en"]}</p>
         <div class="acts">
           <a class="btn" href="play/" data-i18n="w_ninelyBtn">{esc(n["copy"]["en"]["ctaBrowser"])}</a>
-          <a class="play-badge" href="{esc(n["hubPlayLink"])}"><img data-play-badge data-app="Ninely" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Ninely" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(n["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
       </div>
       <div class="shots">
@@ -636,6 +717,7 @@ def render_ninely(reg):
 </section>
 
 <div class="col hubbody">
+{store_text(n, n["hubPlayLink"], "mid", "  ")}
   <div data-lang="en" lang="en"><ul class="benefits"><li>Smart Hints explain the logic behind every move, so you learn instead of guessing.</li><li>Practice each technique in short drills and track your mastery.</li><li>A fresh daily challenge and five levels, from Easy to Master.</li></ul></div>
   <div data-lang="he" lang="he" dir="rtl"><ul class="benefits"><li>רמזים חכמים מסבירים את ההיגיון מאחורי כל צעד, כך שלומדים במקום לנחש.</li><li>תרגול כל טכניקה בתרגילים קצרים ומעקב אחר ההתקדמות.</li><li>אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר.</li></ul></div>
   <div data-lang="ar" lang="ar" dir="rtl"><ul class="benefits"><li>تلميحات ذكية تشرح المنطق وراء كل خطوة، فتتعلّم بدل أن تخمّن.</li><li>تدرّب على كل تقنية في تمارين قصيرة وتابع تقدّمك.</li><li>تحدٍّ يومي جديد وخمسة مستويات، من السهل إلى الخبير.</li></ul></div>
@@ -687,6 +769,7 @@ def render_ninely(reg):
     <p>The daily puzzle gives everyone the same board, so it works as a ten-minute habit. If you would rather read first, the <a href="strategy/how-to-solve-sudoku/">step-by-step solving guide</a> covers the whole ladder in plain language.</p>
     <p>Want to talk through techniques with other players? <a href="/go/nfb-en-hub/">Learn Sudoku Techniques</a> is a small public Facebook group run by the solo developer of Ninely at aviisr games. You do not need the app to join.</p>
   </section>
+{store_text(n, n["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -786,8 +869,8 @@ def render_mila(reg):
             'pil1Desc': 'אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.',
             'pil2Title': 'רכישה חד-פעמית (₪69.90)',
             'pil2Desc': 'מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.',
-            'pil3Title': 'פרטיות מלאה במכשיר',
-            'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.',
+            'pil3Title': 'הלמידה נשמרת במכשיר',
+            'pil3Desc': 'נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. איננו שולחים אותם לשרתים שלנו. כשהורה מחבר מכשיר נוסף במשפחה, אישור הרכישה ומזהים אקראיים של המכשירים נשלחים לשרת שלנו. החנות מודיעה לנו על רכישות והחזרים. הפרטים במדיניות הפרטיות.',
             'privacyLink': 'לקריאת מדיניות הפרטיות המלאה של מילה ←',
             'printTitle': 'כרטיסיות ודפי עבודה להדפסה בבית',
             'guideLink': 'מדריך להורים: איך לתרגל אנגלית בבית בכיתה ג׳ ←',
@@ -821,7 +904,7 @@ def render_mila(reg):
             'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
             'storeStatus': m['copy']['en']['storeStatus'],
-            'appStoreLabel': 'App Store (ישראל / Israel)',
+            'appStoreLabel': 'App Store (Israel)',
             'screenCap1': story_shot['alt']['en'],
             'screenCap2': home_shot['alt']['en'],
             'screenCap3': words_shot['alt']['en'],
@@ -855,8 +938,8 @@ def render_mila(reg):
             'pil1Desc': 'No pop-ups, no video ads, and no cross-promotion to other studio games.',
             'pil2Title': 'One-Time Purchase (₪69.90)',
             'pil2Desc': 'Start free (10 words per band, ABC board, and story samples). Unlock all content once behind a parent math gate.',
-            'pil3Title': 'On-Device Privacy',
-            'pil3Desc': 'Practice stays on your device (and optional iCloud/Android backup). Purchases are verified with the store without sending practice data to our servers.',
+            'pil3Title': 'Learning stays on your device',
+            'pil3Desc': 'Practice data is saved on your device and may be included in an iCloud or Android backup. We do not send it to our servers. When a parent links another family device, the purchase receipt and random device IDs are sent to our server. The store notifies us of purchases and refunds. Details are in the privacy policy.',
             'privacyLink': 'Read Mila’s full privacy policy →',
             'printTitle': 'Printable Practice Sheets (Hebrew & English)',
             'guideLink': 'Parents’ guide: English practice at home in grade 3 (in Hebrew) →',
@@ -943,13 +1026,12 @@ def render_mila(reg):
     h1 em {{ font-style:normal; color:var(--accent); }}
     .lead {{ margin:16px 0 0; font-size:clamp(1.08rem,1.5vw,1.25rem); max-width:40ch; }}
     .store-status {{ margin:12px 0 0; font-size:.9rem; font-weight:700; color:var(--accent-dark); }}
-    .actions {{ display:flex; flex-wrap:wrap; gap:12px 14px; align-items:center; margin-top:20px; }}
-    .appstore-badge {{
-      display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:10px 18px; border-radius:8px;
-      background:#1e1435; color:#fff; text-decoration:none; font-weight:700; font-size:.96rem;
-    }}
-    .appstore-badge:hover {{ background:#34235e; }}
-    .play-badge img {{ height:52px; width:auto; }}
+    .stores {{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; margin-top:20px; }}
+    .stores a {{ display:inline-flex; align-items:center; min-height:44px; }}
+    .stores .appstore-badge img {{ height:44px; width:auto; max-width:none; }}
+    .stores .play-badge {{ margin-inline-start:-11px; }}
+    .stores .play-badge img {{ height:66px; width:auto; max-width:none; }}
+    .store-note {{ margin:4px 0 0; font-size:.86rem; color:var(--muted); }}
 
     .poster {{
       position:relative; isolation:isolate; display:grid; place-items:center; height:clamp(290px,31vw,430px);
@@ -1039,13 +1121,8 @@ def render_mila(reg):
         <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
         <p class="store-status" data-i18n="storeStatus" data-verified="{esc(m["verifiedOn"])}">{esc(translations["he"]["storeStatus"])}</p>
-        <div class="actions">
-          <a class="appstore-badge" href="{esc(m["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="הורדה ב-App Store (ישראל)">
-            {appstore_svg(20)}
-            <span data-i18n="appStoreLabel">App Store (ישראל / Israel)</span>
-          </a>
-          <a class="play-badge" href="{esc(m["hubPlayLink"])}" referrerpolicy="no-referrer"><img data-play-badge data-app="מילה · Mila" src="/assets/badges/google-play-iw.png" alt="Get it on Google Play: מילה · Mila" width="150" height="58"></a>
-        </div>
+{store_pair(m, m["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדה ב-App Store (ישראל)")}
+        <p class="store-note" data-i18n="appStoreLabel">App Store (ישראל / Israel)</p>
       </div>
       <div class="poster">
         <span class="poster-letter" aria-hidden="true" dir="ltr">{esc(m["posterLetter"])}</span>
@@ -1100,7 +1177,7 @@ def render_mila(reg):
       <div class="grid-3">
         <div class="card"><h3 data-i18n="pil1Title">בלי פרסומות</h3><p data-i18n="pil1Desc">אפס פרסומות קופצות, אפס סרטוני שיווק ואפס קידום משחקים אחרים.</p></div>
         <div class="card"><h3 data-i18n="pil2Title">רכישה חד-פעמית (₪69.90)</h3><p data-i18n="pil2Desc">מתחילים בחינם (10 מילים בכל קבוצה, לוח ABC ודוגמאות סיפור). הגרסה המלאה נפתחת בתשלום חד-פעמי מאחורי שער הורים.</p></div>
-        <div class="card"><h3 data-i18n="pil3Title">פרטיות מלאה במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. הרכישה נבדקת מול החנות ללא שליחת מידע לשרתים שלנו.</p></div>
+        <div class="card"><h3 data-i18n="pil3Title">הלמידה נשמרת במכשיר</h3><p data-i18n="pil3Desc">נתוני התרגול נשמרים במכשיר ועשויים להיכלל בגיבוי iCloud או Android. איננו שולחים אותם לשרתים שלנו. כשהורה מחבר מכשיר נוסף במשפחה, אישור הרכישה ומזהים אקראיים של המכשירים נשלחים לשרת שלנו. החנות מודיעה לנו על רכישות והחזרים. הפרטים במדיניות הפרטיות.</p></div>
       </div>
       <p style="margin-top:16px;"><a href="privacy/" data-i18n="privacyLink">לקריאת מדיניות הפרטיות המלאה של מילה ←</a></p>
     </section>
@@ -1150,6 +1227,12 @@ def render_mila(reg):
       document.title = MILA_TITLES[lang] || MILA_TITLES.he;
       var row = document.querySelector('.screenshots-row');
       if (row) row.setAttribute('aria-label', lang === 'en' ? 'App screenshots' : 'צילומי מסך מהאפליקציה');
+      var apple = document.querySelector('img[data-appstore-badge]');
+      if (apple) {{
+        apple.setAttribute('src', lang === 'en' ? '/assets/badges/app-store-en.svg' : '/assets/badges/app-store-he.svg');
+        apple.setAttribute('width', lang === 'en' ? '132' : '127');
+        apple.parentNode.setAttribute('aria-label', lang === 'en' ? 'Download Mila on the App Store (Israel)' : 'הורדה ב-App Store (ישראל)');
+      }}
       var badge = document.querySelector('img[data-play-badge]');
       if (badge) {{
         badge.setAttribute('src', lang === 'en' ? '/assets/badges/google-play-en.png' : '/assets/badges/google-play-iw.png');
@@ -1181,12 +1264,14 @@ BAYLIGHT_STRINGS = [
      'בלי טיימרים, בלי חיים ובלי לחץ: פאזל רגוע שמשחקים באגודל אחד.'),
     ('b_ben2', 'Clean colors by default, with optional Shape marks in Settings that give every color its own pattern, so the game is fully playable with colorblindness.',
      'צבעים נקיים כברירת מחדל, ובהגדרות אפשר להפעיל "סימוני צורה" שנותנים לכל צבע דוגמה משלו, כך שאפשר לשחק בנוחות מלאה גם עם עיוורון צבעים.'),
-    ('b_ben3', 'Plays offline with no account or sign-in, across more than 100 short levels.',
-     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם יותר מ-100 שלבים קצרים.'),
+    ('b_ben3', 'Plays offline with no account or sign-in, across 250 short levels.',
+     'עובד גם בלי אינטרנט, בלי חשבון ובלי התחברות, עם 250 שלבים קצרים.'),
     ('b_ben4', 'Rush Hour: after Bay 15, an endless belt where you chase your own best score. One optional video lets you continue a run once.',
      'שעת השיא: אחרי עמדה 15, מסוע אינסופי שבו רודפים אחרי השיא האישי שלכם. סרטון אופציונלי אחד מאפשר להמשיך ריצה פעם אחת.'),
-    ('b_ben5', 'The Pilot: a white parcel with an anchor that goes into any truck that already holds a parcel, found on a Specials shelf of 12 extra bays.',
-     'הטייס: חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה, במדף "מיוחדות" עם 12 עמדות נוספות.'),
+    ('b_ben5', 'The Pilot: a white parcel with an anchor that goes into any truck that already holds a parcel, found on a Specials shelf of 12 extra bays. It also appears in the campaign from Bay 161.',
+     'הטייס: חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה, במדף "מיוחדות" עם 12 עמדות נוספות. ובמסע הוא מופיע החל מעמדה 161.'),
+    ('b_ben6', 'Tap the front parcel to load it when the move is clear. New players start in a bright Daylight look, and everyone can choose Daylight, Dusk or Night in Settings > Color theme.',
+     'כשהמהלך ברור, הקשה על החבילה הקדמית טוענת אותה. שחקנים חדשים מתחילים במראה "אור יום" בהיר, וכולם יכולים לבחור "אור יום", "דמדומים" או "לילה" בהגדרות > ערכת צבעים.'),
     ('b_link1', 'Load a dock in your browser', 'לנסות רציף בדפדפן'),
     ('w_more', 'More from aviisr games', 'עוד מ-aviisr games'),
     ('w_ninelyH', '{ninely}', 'סודוקו שמסביר כל צעד.'),
@@ -1218,12 +1303,16 @@ BAYLIGHT_STRINGS = [
      'הרבה פאזלי מיון מתגמלים מהירות או מענישים על טעות אחת. את Baylight תכננו כך שירגיש כמו לסדר רציף טעינה בסוף משמרת: לאט, מספק ומסלחני. אין טיימרים ואין חיים, אז אפשר לעצור באמצע שלב, לחשוב ולחזור בלי לאבד כלום.'),
     ('b_about2', 'The rule is simple. Parcels arrive one after another, you tap a bay to place the next one, and parcels of one color fill a truck that drives away. Most trucks hold three parcels, some hold two or four. The challenge comes from limited space. Every parcel you place changes what the next few moves can do, so the game rewards looking ahead rather than reacting.',
      'הכלל פשוט. חבילות מגיעות בזו אחר זו, מקישים על עמדה כדי להניח את הבאה, וחבילות באותו צבע ממלאות משאית שיוצאת לדרך. ברוב המשאיות יש מקום לשלוש חבילות, ובחלקן לשתיים או לארבע. האתגר בא מהמקום המוגבל. כל חבילה שמניחים משנה את מה שאפשר לעשות בכמה המהלכים הבאים, ולכן המשחק מתגמל מי שמסתכל קדימה ולא מי שמגיב.'),
-    ('b_about2b', 'Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score is saved with your progress. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters.',
-     'אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשמר יחד עם ההתקדמות. מדף "מיוחדות" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים.'),
+    ('b_about2b', 'Once you have cleared Bay 15 there is more to play. Rush Hour is a score mode with an endless belt: the run ends when the pallet is full, and your best score is saved with your progress. The Specials shelf adds 12 extra bays built around the Pilot, a white parcel with an anchor that fits into any truck already holding a parcel. Both are optional, and every regular bay can still be cleared without boosters. The Pilot also appears in the campaign from Bay 161.',
+     'אחרי שמנקים את עמדה 15 יש עוד מה לשחק. שעת השיא היא מצב ניקוד עם מסוע אינסופי: הריצה נגמרת כשהמשטח מלא, והשיא שלכם נשמר יחד עם ההתקדמות. מדף "מיוחדות" מוסיף 12 עמדות נוספות סביב הטייס, חבילה לבנה עם עוגן שנכנסת לכל משאית שכבר יש בה חבילה. שניהם אופציונליים, וכל עמדה רגילה אפשר לפתור גם בלי עזרים. הטייס מופיע גם במסע, החל מעמדה 161.'),
     ('b_about2c', 'From Bay 4 some bays show an optional goal, such as keeping a pallet spot free, clearing without Undo, shipping one color first or clearing without a booster. A goal never fails a bay and gives no reward. Some bays also hide a gift parcel tied with a ribbon: clear that bay and you find a postcard in your depot.',
      'מעמדה 4 בחלק מהעמדות מופיעה מטרה אופציונלית, למשל להשאיר מקום פנוי על המשטח, לנקות בלי ביטול, לשלוח קודם משאית בצבע מסוים או לנקות בלי בוסטר. מטרה לא מכשילה עמדה ולא נותנת פרס. בחלק מהעמדות מסתתרת גם חבילת מתנה קשורה בסרט: מנקים את העמדה ומקבלים גלויה במחסן.'),
     ('b_about2d', 'Chapters 4 and 5 (Bays 61 to 100) add sealed crates: a crate with a wax seal opens only after you ship the truck in the seal\'s color first. Daily, Rush Hour and Specials now sit together in one Harbor hub, with your depot a tap away, and you can pick the sky, dock and lights of your harbor. Two optional supporter packs, Harbor Supporter and Captain\'s Bundle, are entirely your choice.',
      'בפרקים 4 ו-5 (עמדות 61 עד 100) מופיעים ארגזים חתומים: ארגז עם חותם שעווה נפתח רק אחרי ששולחים קודם את המשאית בצבע החותם. היומי, שעת השיא והמיוחדות נמצאים עכשיו יחד במרכז אחד, והמחסן במרחק הקשה, ואפשר לבחור שמיים, רציף ותאורה למראה של הרציף שלכם. שתי חבילות תמיכה אופציונליות, חבילת התומך וחבילת הקפטן, הן בחירה שלכם לגמרי.'),
+    ('b_about2f', 'The Outer harbor, Bays 141 to 250, opens after you clear Bay 140. After Bay 250, earn three stars in each puzzle of the Weekly trio for an extra reward. Your campaign board and Undo history are saved automatically, so you can return to Home or close the app and pick up where you stopped.',
+     'האזור החיצוני, עמדות 141 עד 250, נפתח אחרי שמנקים את עמדה 140. אחרי עמדה 250, שלושה כוכבים בכל אחד מהפאזלים של שלישיית השבוע מזכים בפרס נוסף. לוח המסע והיסטוריית הביטולים נשמרים אוטומטית, כך שאפשר לחזור לבית או לסגור את האפליקציה ולהמשיך מאותה נקודה.'),
+    ('b_about2e', 'New in version 2.1.1: when a full truck leaves, the next one reverses into its place. The bay\'s goal now pops up as you start; tap to close it and keep playing, and tap the bay name at the top to see it again. Since version 2.1, hints come sooner on Bays 1 to 3, and on Bays 1 to 5 coming back takes you straight to your board. Home is simpler, parcels, trucks and sounds are livelier, and Bay 11 is easier.',
+     'חדש בגרסה 2.1.1: כשמשאית מלאה יוצאת לדרך, הבאה נכנסת במקומה ברוורס. מטרת העמדה קופצת עכשיו על המסך כשמתחילים: נגיעה סוגרת אותה וממשיכים לשחק, והקשה על שם העמדה למעלה מציגה אותה שוב. ומאז גרסה 2.1, בעמדות 1 עד 3 הרמזים מגיעים מהר יותר, ובעמדות 1 עד 5 חזרה למשחק לוקחת אתכם ישר ללוח שלכם. מסך הבית פשוט יותר, החבילות, המשאיות והצלילים חיים יותר, ועמדה 11 קלה יותר.'),
     ('b_about3', 'A few habits make levels easier. Look at the queue of upcoming parcels before you tap, and decide where each of the next two or three will go. Keep one bay for the color you see most. Use the pallet to park a parcel only when it buys you a better move, since it is a limited resource and a bay that jams is harder to recover than one you left open.',
      'כמה הרגלים מקלים על השלבים. הסתכלו על תור החבילות הבאות לפני שאתם מקישים, והחליטו לאן תלכנה שתיים או שלוש החבילות הבאות. שמרו עמדה אחת לצבע שאתם רואים הכי הרבה. השתמשו במשטח כדי להחנות חבילה רק כשזה משפר את המהלך הבא, כי הוא משאב מוגבל, ועמדה שנתקעה קשה יותר להחזיר מעמדה שהשארתם פנויה.'),
     ('b_about4', 'Accessibility shaped the design from the start. Turn on Shape marks in Settings and every color carries its own pattern, so players with color blindness can tell parcels apart by shape alone. Nothing in a level depends on reaction speed. Rounds are short, and the game works offline, which makes it a good fit for a commute or a waiting room.',
@@ -1249,9 +1338,9 @@ BAYLIGHT_ATTRS = {
         'appStore': 'הורדת Baylight מ-App Store',
         'shots': 'צילומי מסך של Baylight',
         'qr': 'קוד QR שפותח את הדף הזה בטלפון',
-        'alts': ['עמדה 14: התאימו צבעים ושלחו את המשאית',
-                 'צפו בחבילות הבאות ותכננו לאן כל אחת תלך',
-                 'הקישו על המשטח כדי להחנות חבילה עד שתתפנה עמדה'],
+        'alts': ['עמדה 17: התאימו צבעים ושלחו את המשאית',
+                 'עמדה 13: אין משאית מתאימה, אז מחנים את החבילה על המשטח',
+                 'עמדה 61: ארגזים חתומים, שולחים קודם את צבע החותם'],
     },
 }
 # Page-level override: the shared he lead calls a bay "רציף"; the game calls it עמדה.
@@ -1298,6 +1387,7 @@ def render_baylight(reg):
     tr_he = {k: v[1] for k, v in S.items()}
     tr_he['baylightDesc'] = BAYLIGHT_HE_LEAD
     tr_he['qrText'] = BAYLIGHT_HE_QR
+    tr_en['w_freeLine'], tr_he['w_freeLine'] = FREE_LINE['en'], FREE_LINE['he']
 
     def js_table(d):
         return ',\n'.join(f'      {k}: {json.dumps(v, ensure_ascii=False)}' for k, v in d.items())
@@ -1383,10 +1473,10 @@ def render_baylight(reg):
         <p class="hl" data-i18n="w_bayH">{esc(b["copy"]["en"]["headline"])}</p>
         <p class="lead" data-i18n="baylightDesc">{esc(b["copy"]["en"]["lead"])}</p>
         <p class="note" {a("b_note")} data-verified="{esc(b["verifiedOn"])}">{tx("b_note")}</p>
+{store_pair(b, b["hubPlayLink"], "        ")}
+        <p class="note" data-i18n="w_freeLine">{FREE_LINE["en"]}</p>
         <div class="acts">
-          <a class="play-badge" href="{esc(b["hubPlayLink"])}"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(b["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
-          <a class="link" href="dock/" {a("b_dockCta")}>{esc(b["copy"]["en"]["ctaBrowser"])}</a>
+          <a class="btn" href="dock/" {a("b_dockCta")}>{esc(b["copy"]["en"]["ctaBrowser"])}</a>
         </div>
       </div>
       <div class="shots">
@@ -1397,7 +1487,8 @@ def render_baylight(reg):
 </section>
 
 <div class="col hubbody">
-  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li><li {a("b_ben4")}>{tx("b_ben4")}</li><li {a("b_ben5")}>{tx("b_ben5")}</li></ul>
+{store_text(b, b["hubPlayLink"], "mid", "  ")}
+  <ul class="benefits"><li {a("b_ben1")}>{tx("b_ben1")}</li><li {a("b_ben2")}>{tx("b_ben2")}</li><li {a("b_ben3")}>{tx("b_ben3")}</li><li {a("b_ben4")}>{tx("b_ben4")}</li><li {a("b_ben5")}>{tx("b_ben5")}</li><li {a("b_ben6")}>{tx("b_ben6")}</li></ul>
   <ul class="hublinks"><li><a href="dock/" {a("b_link1")}>{tx("b_link1")}</a></li><li><a href="tips/" {a("b_tips")}>{tx("b_tips")}</a></li></ul>
   <div class="qr-handoff"><img src="/assets/qr/baylight.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -1427,10 +1518,13 @@ def render_baylight(reg):
     <p {a("b_about2b")}>{tx("b_about2b")}</p>
     <p {a("b_about2c")}>{tx("b_about2c")}</p>
     <p {a("b_about2d")}>{tx("b_about2d")}</p>
+    <p {a("b_about2f")}>{tx("b_about2f")}</p>
+    <p {a("b_about2e")}>{tx("b_about2e")}</p>
     <p {a("b_about3")}>{tx("b_about3")}</p>
     <p {a("b_about4")}>{tx("b_about4")}</p>
     <p><span {a("b_about5a")}>{tx("b_about5a")}</span><a href="dock/" {a("b_about5b")}>{tx("b_about5b")}</a><span {a("b_about5c")}>{tx("b_about5c")}</span><a href="tips/" {a("b_about5d")}>{tx("b_about5d")}</a><span {a("b_about5e")}>{tx("b_about5e")}</span></p>
   </section>
+{store_text(b, b["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -1448,7 +1542,7 @@ def render_baylight(reg):
       var t = A[lang] || A.en, q;
       document.title = t.title;
       q = document.querySelector('meta[name="description"]'); if (q) q.setAttribute('content', t.desc);
-      q = document.querySelector('.appstore-badge'); if (q) q.setAttribute('aria-label', t.appStore);
+      q = document.querySelector('.stores .appstore-badge'); if (q) q.setAttribute('aria-label', t.appStore);
       q = document.querySelector('.screens'); if (q) q.setAttribute('aria-label', t.shots);
       q = document.querySelector('.qr-handoff img'); if (q) q.setAttribute('alt', t.qr);
       var imgs = document.querySelectorAll('.screens img');
@@ -1475,6 +1569,10 @@ def render_baylight(reg):
 </body>
 </html>
 '''
+
+
+# Set to True (and rebuild) only once version 2.0.1 is live in both stores.
+MPR_WHATS_NEW_201 = False
 
 
 def render_paper_route(reg):
@@ -1504,9 +1602,12 @@ def render_paper_route(reg):
             'w_games': 'Games',
             'navSupport': 'Support',
             'w_lang': 'Language',
-            'w_tagMpr': p['copy']['en']['tag'],
+            'mprEyebrow': 'New: Version 2.0',
+            'mprHl': 'Ride the morning route through 10 towns with a new 2.5D look',
+            'mprSub': 'Steer, dodge and land every newspaper in the mailbox as Sam or Zoe. The core game plays offline.',
+            'mprNewH': "What's New in 2.0.1",
+            'mprNewP': 'Delivered papers now land properly. Clearer streets in all 10 towns. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
             'w_mprH': p['copy']['en']['headline'],
-            'mprDesc': p['copy']['en']['lead'],
             'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
             'w_bayH': siblings[1]['copy']['en']['headline'],
@@ -1519,9 +1620,12 @@ def render_paper_route(reg):
             'w_games': 'משחקים',
             'navSupport': 'תמיכה',
             'w_lang': 'שפה',
-            'w_tagMpr': p['copy']['he']['tag'],
+            'mprEyebrow': 'חדש: גרסה 2.0',
+            'mprHl': 'רכבו במסלול הבוקר ב-10 עיירות במראה 2.5D חדש',
+            'mprSub': 'נווטו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
+            'mprNewH': 'מה חדש בגרסה 2.0.1',
+            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. הרחובות ברורים יותר בכל 10 העיירות. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
             'w_mprH': p['copy']['he']['headline'],
-            'mprDesc': p['copy']['he']['lead'],
             'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
             'w_bayH': siblings[1]['copy']['he']['headline'],
@@ -1534,9 +1638,12 @@ def render_paper_route(reg):
             'w_games': 'الألعاب',
             'navSupport': 'الدعم',
             'w_lang': 'اللغة',
-            'w_tagMpr': p['copy']['ar']['tag'],
+            'mprEyebrow': 'الإصدار 2.0 متوفر الآن',
+            'mprHl': 'جولة الصباح في 10 بلدات بمظهر 2.5D جديد',
+            'mprSub': 'وجّه دراجتك وتفادَ العقبات وأوصل كل جريدة إلى صندوق البريد بشخصية سام أو زوي. اللعب الأساسي يعمل بدون إنترنت.',
+            'mprNewH': 'الجديد في الإصدار 2.0.1',
+            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح في البلدات العشر. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
             'w_mprH': p['copy']['ar']['headline'],
-            'mprDesc': p['copy']['ar']['lead'],
             'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
             'w_bayH': siblings[1]['copy']['ar']['headline'],
@@ -1545,6 +1652,20 @@ def render_paper_route(reg):
             'navAllGames': 'جميع الألعاب',
         },
     }
+    whats_new = ''
+    if not MPR_WHATS_NEW_201:
+        # The English page embeds this table, so the unreleased text must leave it too.
+        for table in translations.values():
+            del table['mprNewH'], table['mprNewP']
+    else:
+        whats_new = (
+            f'  <div class="about whats-new">\n'
+            f'    <h2 data-i18n="mprNewH">{esc(translations["en"]["mprNewH"])}</h2>\n'
+            f'    <p data-i18n="mprNewP">{esc(translations["en"]["mprNewP"])}</p>\n'
+            f'  </div>\n'
+        )
+    for lang, extra in buy_tables('mpr_buy', MPR_BUY).items():
+        translations[lang].update(extra)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1576,7 +1697,7 @@ def render_paper_route(reg):
   "gamePlatform": ["Android", "iOS"],
   "applicationCategory": "GameApplication",
   "operatingSystem": "Android, iOS",
-  "inLanguage": ["en", "he", "ar", "tr", "de", "fr", "es", "ja", "ko", "pt-BR", "ru"],
+  "inLanguage": ["en", "he", "ar", "tr", "de", "fr", "es", "it", "nl", "ja", "ko", "pt-BR", "ru", "zh-TW"],
   "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
   "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
   "sameAs": [
@@ -1600,15 +1721,13 @@ def render_paper_route(reg):
   <div class="col wrap">
     <div class="spread">
       <div class="copy">
-        <span class="tag" data-i18n="w_tagMpr">{esc(p["copy"]["en"]["tag"])}</span>
+        <span class="tag" data-i18n="mprEyebrow">{esc(translations["en"]["mprEyebrow"])}</span>
         <div class="id"><img src="/{esc(p["assets"]["icon"])}" alt="" width="{p["assets"]["iconWidth"]}" height="{p["assets"]["iconHeight"]}"><h1 id="h-hub">{esc(p["storeTitle"])}</h1></div>
-        <p class="hl" data-i18n="w_mprH">{esc(p["copy"]["en"]["headline"])}</p>
-        <p class="lead" data-i18n="mprDesc">{esc(p["copy"]["en"]["lead"])}</p>
+        <p class="hl" data-i18n="mprHl">{esc(translations["en"]["mprHl"])}</p>
+        <p class="lead" data-i18n="mprSub">{esc(translations["en"]["mprSub"])}</p>
         <p class="note" data-i18n="w_storeStatus" data-verified="{esc(p["verifiedOn"])}">{esc(translations["en"]["w_storeStatus"])}</p>
-        <div class="acts">
-          <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="Morning Paper Route" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Morning Paper Route" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(p["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Morning Paper Route on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
-        </div>
+{store_pair(p, p["hubPlayLink"], "        ")}
+        <p class="note" data-i18n="w_freeLine">{FREE_LINE["en"]}</p>
       </div>
       <div class="shots">
         <div class="screens" role="region" aria-label="Morning Paper Route screenshots" tabindex="0">{''.join(imgs)}</div>
@@ -1618,40 +1737,57 @@ def render_paper_route(reg):
 </section>
 
 <div class="col hubbody">
+{whats_new}{store_text(p, p["hubPlayLink"], "mid", "  ")}
   <div data-lang="en" lang="en" dir="ltr" class="about">
     <h2>About the Game</h2>
     <p>Steer with one thumb, throw with the other, and land the morning paper in every subscriber's mailbox.</p>
+    <h3>10 towns, a new 2.5D look</h3>
+    <p>Each town has its own house fronts and trees: Sunny Suburbs, San Francisco, Tokyo, New York, London, Rosh HaAyin, Haifa, Tel Aviv, Seoul, Amsterdam. The new look is on from the first ride.</p>
+    <h3>Sam or Zoe, your view</h3>
+    <p>Pick your courier. If you prefer a straight view down the street, turn on the Classic camera in Settings.</p>
+    <h3>More to ride for</h3>
+    <p>New coin shop picks every Monday, City Week events on some weeks, and an optional ad to ride a locked town once a day.</p>
     <ul class="benefits">
       <li>7 days that get faster and busier: chasing dogs, cars backing out, drones, skaters</li>
       <li>Mailbox or porch, combos, wheelie throws, close calls, window bonuses and a bonus run at the end of each day</li>
       <li>3 stars per day, personal bests, daily missions, and a week that loops at a higher speed</li>
-      <li>Cosmetics earned with in-game coins only</li>
       <li>Throw-path preview, one-handed and left-handed controls, haptics, Reduced Motion, 14 languages</li>
     </ul>
   </div>
   <div data-lang="he" lang="he" dir="rtl" class="about">
     <h2>על המשחק</h2>
     <p>כוונו באגודל אחד, זרקו עם השני, והנחיתו את עיתון הבוקר בתיבת הדואר של כל מנוי.</p>
+    <h3>10 עיירות במראה <bdi>2.5D</bdi> חדש</h3>
+    <p>לכל עיירה בתים ועצים משלה: פרברים שטופי שמש, סן פרנסיסקו, טוקיו, ניו יורק, לונדון, ראש העין, חיפה, תל אביב, סיאול, אמסטרדם. המראה החדש פעיל כבר מהרכיבה הראשונה.</p>
+    <h3>סאם או זואי, והמבט שנוח לכם</h3>
+    <p>בחרו שליח. מי שמעדיפים מבט ישר לאורך הרחוב יכולים להפעיל בהגדרות מצלמה קלאסית.</p>
+    <h3>עוד סיבות לצאת לרכיבה</h3>
+    <p>פריטים חדשים בחנות המטבעות בכל יום שני, אירועי שבוע העיר בחלק מהשבועות ופרסומת (לא חובה) שפותחת רכיבה אחת ביום בעיירה נעולה.</p>
     <ul class="benefits">
       <li>7 ימים שהולכים והופכים מהירים ועמוסים יותר: כלבים רודפים, מכוניות שיוצאות ברוורס, רחפנים, גולשי סקייטבורד</li>
       <li>תיבת דואר או מרפסת, קומבואים, זריקות בזמן רכיבה על גלגל אחד, חמיקות בקושי, בונוסי חלונות וסבב בונוס בסוף כל יום</li>
       <li>3 כוכבים בכל יום, שיאים אישיים, משימות יומיות, ושבוע שחוזר על עצמו במהירות גבוהה יותר</li>
-      <li>פריטי עיצוב שמרוויחים במטבעות המשחק בלבד</li>
       <li>תצוגה מקדימה של מסלול הזריקה, שליטה ביד אחת ומצב לשמאליים, רטט, הפחתת תנועה, 14 שפות</li>
     </ul>
   </div>
   <div data-lang="ar" lang="ar" dir="rtl" class="about">
     <h2>عن اللعبة</h2>
     <p>وجّه الدراجة بإبهام واحد، وارمِ الصحيفة بالآخر، واجعلها تهبط في صندوق بريد كل مشترك.</p>
+    <h3>10 بلدات بمظهر <bdi>2.5D</bdi> جديد</h3>
+    <p>لكل بلدة واجهات منازلها وأشجارها: الضواحي المشمسة، سان فرانسيسكو، طوكيو، نيويورك، لندن، روش هعين، حيفا، تل أبيب، سيول، أمستردام. المظهر الجديد يعمل من أول جولة.</p>
+    <h3>سام أو زوي، والرؤية التي تناسبك</h3>
+    <p>اختر من يوصل الصحف. وإذا كنت تفضّل الرؤية المستقيمة على طول الشارع، فعّل الكاميرا الكلاسيكية من الإعدادات.</p>
+    <h3>أسباب أكثر للانطلاق</h3>
+    <p>اختيارات جديدة في متجر العملات كل اثنين، وفعاليات أسبوع المدينة في بعض الأسابيع، وإعلان اختياري يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
     <ul class="benefits">
       <li>7 أيام تزداد سرعةً وازدحامًا: كلاب تطارد، وسيارات تخرج إلى الخلف، وطائرات مسيّرة، ومتزلجون</li>
       <li>صندوق بريد أو شرفة، وسلاسل متتالية، ورميات أثناء رفع العجلة، ونجاة بشق الأنفس، ومكافآت النوافذ، وجولة مكافأة في نهاية كل يوم</li>
       <li>3 نجوم في كل يوم، وأفضل نتائجك الشخصية، ومهام يومية، وأسبوع يتكرر بسرعة أعلى</li>
-      <li>عناصر تجميلية تُكسب بعملات اللعبة فقط</li>
       <li>معاينة مسار الرمي، وتحكم بيد واحدة ووضع لمستخدمي اليد اليسرى، واهتزاز لمسي، وتقليل الحركة، و14 لغة</li>
     </ul>
   </div>
   <ul class="hublinks"><li><a href="privacy/" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
+{buy_block("mpr_buy", MPR_BUY)}
   <div class="qr-handoff"><img src="/assets/qr/paper-route.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
@@ -1665,8 +1801,8 @@ def render_paper_route(reg):
     <h2 id="h-help" data-i18n="navSupport">Support</h2>
     <div data-lang="en" lang="en" dir="ltr">
       <h2>Questions</h2>
-      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride.</p>
-      <p><strong>How do I remove ads?</strong> Buy "Remove ads" once in Settings or the Cosmetics shop. It turns off the ad between days. The optional reward videos (revive, extra papers, double coins) stay available whenever you want them.</p>
+      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride. An optional video also lets you ride a locked town once a day.</p>
+      <p><strong>How do I remove ads?</strong> Buy "Remove ads" once in Settings or the Shop. It turns off the ad between days. The optional reward videos (revive, extra papers, double coins) stay available whenever you want them.</p>
       <p><strong>I reinstalled or changed phones.</strong> Open Settings and tap "Restore purchases" (signed in to the same Google Play or App Store account).</p>
       <p><strong>How do I turn off personalized ads?</strong> Settings &gt; Ad privacy choices &gt; Non-personalized ads. On iPhone you can also turn off tracking in the system Settings.</p>
       <p><strong>Does the game need the internet?</strong> No, you can play offline. Ads and purchases need a connection.</p>
@@ -1678,10 +1814,10 @@ def render_paper_route(reg):
     </div>
     <div data-lang="he" lang="he" dir="rtl">
       <h2>שאלות</h2>
-      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה.</p>
-      <p><strong>איך מסירים פרסומות?</strong> קנו פעם אחת "הסרת פרסומות" בהגדרות או בחנות פריטי העיצוב. זה מבטל את הפרסומת שבין הימים. סרטוני התגמול האופציונליים (החייאה, עיתונים נוספים, הכפלת מטבעות) נשארים זמינים בכל עת שתרצו.</p>
+      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה. סרטון לפי בחירה פותח גם רכיבה אחת ביום בעיירה נעולה.</p>
+      <p><strong>איך מסירים פרסומות?</strong> קנו פעם אחת "הסרת פרסומות" בהגדרות או בחנות. זה מבטל את הפרסומת שבין הימים. סרטוני התגמול האופציונליים (החייאה, עיתונים נוספים, הכפלת מטבעות) נשארים זמינים בכל עת שתרצו.</p>
       <p><strong>התקנתי מחדש או החלפתי טלפון.</strong> פתחו את ההגדרות והקישו על "שחזור רכישות" (מחוברים לאותו חשבון <bdi>Google Play</bdi> או <bdi>App Store</bdi>).</p>
-      <p><strong>איך מכבים פרסומות מותאמות אישית?</strong> הגדרות &gt; בחירות פרטיות לפרסומות &gt; פרסומות לא מותאמות אישית. ב<bdi>iPhone</bdi> אפשר גם לכבות מעקב בהגדרות המערכת.</p>
+      <p><strong>איך מכבים פרסומות מותאמות אישית?</strong> הגדרות &gt; בחירות פרטיות בפרסומות &gt; פרסומות לא מותאמות. ב<bdi>iPhone</bdi> אפשר גם לכבות מעקב בהגדרות המערכת.</p>
       <p><strong>האם המשחק צריך אינטרנט?</strong> לא, אפשר לשחק ללא חיבור. פרסומות ורכישות דורשות חיבור.</p>
       <p><strong>ראיתי פרסומת לא הולמת.</strong> השתמשו ב"דיווח על פרסומת" בהגדרות, או כתבו לנו בדוא"ל.</p>
       <h2>תמיכה ויצירת קשר</h2>
@@ -1691,8 +1827,8 @@ def render_paper_route(reg):
     </div>
     <div data-lang="ar" lang="ar" dir="rtl">
       <h2>أسئلة</h2>
-      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة.</p>
-      <p><strong>كيف أزيل الإعلانات؟</strong> اشترِ "إزالة الإعلانات" مرة واحدة من الإعدادات أو من متجر العناصر التجميلية. يوقف ذلك الإعلان بين الأيام. تبقى إعلانات المكافآت الاختيارية (الإحياء، وصحف إضافية، ومضاعفة العملات) متاحة متى شئت.</p>
+      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة. ويمكن لفيديو اختياري أيضًا أن يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
+      <p><strong>كيف أزيل الإعلانات؟</strong> اشترِ "إزالة الإعلانات" مرة واحدة من الإعدادات أو من المتجر. يوقف ذلك الإعلان بين الأيام. تبقى إعلانات المكافآت الاختيارية (الإحياء، وصحف إضافية، ومضاعفة العملات) متاحة متى شئت.</p>
       <p><strong>أعدت التثبيت أو غيّرت الهاتف.</strong> افتح الإعدادات واضغط "استعادة المشتريات" (مع تسجيل الدخول إلى حساب <bdi>Google Play</bdi> أو <bdi>App Store</bdi> نفسه).</p>
       <p><strong>كيف أوقف الإعلانات المخصصة؟</strong> الإعدادات &gt; خيارات خصوصية الإعلانات &gt; إعلانات غير مخصصة. على <bdi>iPhone</bdi> يمكنك أيضًا إيقاف التتبع من إعدادات النظام.</p>
       <p><strong>هل تحتاج اللعبة إلى الإنترنت؟</strong> لا، يمكنك اللعب دون اتصال. الإعلانات والمشتريات تحتاج إلى اتصال.</p>
@@ -1703,6 +1839,7 @@ def render_paper_route(reg):
       <p><a href="privacy/">اقرأ سياسة الخصوصية ←</a></p>
     </div>
   </section>
+{store_text(p, p["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -1796,6 +1933,8 @@ def render_rayvane(reg):
             'navAllGames': 'جميع الألعاب',
         },
     }
+    for lang, extra in buy_tables('rv_buy', RV_BUY).items():
+        translations[lang].update(extra)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1820,7 +1959,7 @@ def render_rayvane(reg):
 {{
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  "name": "RayVane: Light Puzzle",
+  "name": "RayVane: Laser & Mirror Puzzle",
   "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.",
   "url": "https://aviisrgames.com/rayvane/",
   "genre": ["Puzzle"],
@@ -1856,10 +1995,8 @@ def render_rayvane(reg):
         <p class="hl" data-i18n="w_rvH">{esc(p["copy"]["en"]["headline"])}</p>
         <p class="lead" data-i18n="rvDesc">{esc(p["copy"]["en"]["lead"])}</p>
         <p class="note" data-i18n="w_storeStatus" data-verified="{esc(p["verifiedOn"])}">{esc(translations["en"]["w_storeStatus"])}</p>
-        <div class="acts">
-          <a class="play-badge" href="{esc(p["hubPlayLink"])}"><img data-play-badge data-app="RayVane" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: RayVane" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(p["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download RayVane on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
-        </div>
+{store_pair(p, p["hubPlayLink"], "        ")}
+        <p class="note" data-i18n="w_freeLine">{FREE_LINE["en"]}</p>
       </div>
       <div class="shots">
         <div class="screens" role="region" aria-label="RayVane screenshots" tabindex="0">{''.join(imgs)}</div>
@@ -1869,6 +2006,7 @@ def render_rayvane(reg):
 </section>
 
 <div class="col hubbody">
+{store_text(p, p["hubPlayLink"], "mid", "  ")}
   <div data-lang="en" lang="en" dir="ltr" class="about">
     <h2>About the Game</h2>
     <p>RayVane is a light-reflection puzzle. Drag to aim a beam that bounces off walls, mirrors, rails and bumpers, and light every numbered lamp.</p>
@@ -1908,6 +2046,7 @@ def render_rayvane(reg):
       <li>مجانية اللعب على Android وiPhone</li>
     </ul>
   </div>
+{buy_block("rv_buy", RV_BUY)}
   <ul class="hublinks"><li><a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li></ul>
 
   <section class="about" data-en-only lang="en" dir="ltr" aria-labelledby="h-how" style="margin-top:32px">
@@ -1917,6 +2056,8 @@ def render_rayvane(reg):
     <p>A few habits help. Start by looking for the straight shot, because the first level needs no bounce at all. Then work backwards from the farthest lamp: ask which surface would send the beam there, and aim at that surface. Count your bounces as you plan, since a long route can run out of them. Small movements matter more as levels get harder. Our own checks put the winning window of an early level near 8 degrees and the tenth level near 2.7, so later levels ask for a steadier finger. If a shot misses by a little, nudge the angle rather than starting over.</p>
     <p>Daily Shot gives every player the same fresh puzzle each day, generated from the date and checked by the same solver. Weekdays use fewer lamps with wider windows, and weekends bring more lamps and bumpers. For a closer look at how levels are designed and proved winnable, read <a href="/notes/rayvane-light-puzzles/">how RayVane's light puzzles are designed and checked</a>.</p>
   </section>
+
+  <div class="qr-handoff"><img src="/assets/qr/rayvane.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
     <h2 id="h-more" data-i18n="w_more">More from aviisr games</h2>
@@ -1946,6 +2087,7 @@ def render_rayvane(reg):
       <p><a href="privacy.html">اقرأ سياسة الخصوصية ←</a></p>
     </div>
   </section>
+{store_text(p, p["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -2057,14 +2199,14 @@ def render_me2030_en(reg):
     <div class="wrap">
       <div class="copy">
         <p class="hl">{esc(me["copy"]["en"]["headline"])}</p>
-        <p class="lead">Pick one of eight capitals, take the chair, and govern one month at a time through a term of six to eight months. Each month one decision is enough (a second is optional), then one tap prints the morning paper and tomorrow's front page shows what your choices did.</p>
-        <p class="lead">New players get a short guided first term that ends at their first paper, and every finished term builds a career: Rising Leader, Negotiator, Strategist, Veteran, Statesman.</p>
-        <p class="note" data-verified="{esc(me["verifiedOn"])}">Google Play &amp; App Store</p>
+{store_pair(me, me["hubPlayLink"], "        ")}
+        <p class="note">{FREE_LINE["en"]}</p>
         <div class="acts">
           <a class="btn" href="briefing/">Play the 3-month briefing</a>
-          <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(me["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Download Middle East 2030 on the App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
+        <p class="lead">Pick one of eight capitals, take the chair, and govern one month at a time through a term of three to ten months. Each month one decision is enough (a second is optional), then one tap prints the morning paper and tomorrow's front page shows what your choices did.</p>
+        <p class="lead">New players get a short, guided first term of three months (the tour ends at their first paper), and every finished term builds a career: Rising Leader, Negotiator, Strategist, Veteran, Statesman.</p>
+        <p class="note" data-verified="{esc(me["verifiedOn"])}">Google Play &amp; App Store</p>
         <p class="guide"><a class="link" href="guide/">Coalition Strategy &amp; Chair Guide</a></p>
       </div>
       <div class="shots">
@@ -2080,7 +2222,20 @@ def render_me2030_en(reg):
 </section>
 
 <div class="col hubbody">
+{store_text(me, me["hubPlayLink"], "mid", "  ")}
   <ul class="hublinks"><li><a href="guide/">Scenario Timeline &amp; Chair Guide</a></li><li><a href="support/">Support &amp; Help</a></li><li><a href="privacy/">Privacy Policy</a></li></ul>
+  <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-new">
+    <h2 id="h-new">What's new in version 4.0</h2>
+    <p>We rebuilt the game from the ground up. Your saved game, Archive and purchases stay with you.</p>
+    <ul>
+      <li>Some of your decisions now come back: a later crisis names the month and your choice.</li>
+      <li>Open a country's Dossier from the map to see relations, agreements, what you can do and why something is blocked.</li>
+      <li>"What I promised" on the month screen shows goals and demands.</li>
+      <li>Back after a break? Get a short recap.</li>
+    </ul>
+    <p>Version 4.0 is out on Google Play. The iPhone and iPad update is waiting for Apple's review.</p>
+  </section>
+{me_buy_block("en")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p>On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
   <section class="more" aria-labelledby="h-more">
@@ -2093,7 +2248,7 @@ def render_me2030_en(reg):
     <h2 id="h-about">About the game and how to play it well</h2>
     <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about, and its tone fits an Everyone 10+ rating: the consequences are shown through newspaper headlines and numbers, not through graphic scenes.</p>
     <p>We chose a morning newspaper as the main screen because it makes cause and effect easy to see. You act in the evening, and the next front page tells you what happened. That loop teaches the central lesson of the game: a choice that helps one group can cost you trust with another, and the bill often arrives a month later.</p>
-    <p>Each term is short, six to eight months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
+    <p>Each term is short, three to ten months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
     <p>To do well, avoid chasing a single measure. Check every gauge before you commit, notice which problem is growing fastest and deal with it early, and keep the optional second decision for the month when you can afford it. Losing a term is useful, because the paper explains why. The <a href="briefing/">3-month briefing</a> runs in your browser, and the <a href="guide/">chair guide</a> describes each starting position.</p>
   </section>
   <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-turn">
@@ -2104,6 +2259,7 @@ def render_me2030_en(reg):
     <p>You choose from eight capitals. They share the same rules but start with different political systems, gauges and pressures, so the same decision can work well from one chair and badly from another. Everything in the game is invented: the ministers, newspapers and crises are made up, and no one in it is a real person.</p>
     <p>Terms are short, so losing is part of learning. Every finished term builds a career, from Rising Leader to Negotiator, Strategist, Veteran and Statesman. To see the thinking behind these choices, read the <a href="/notes/middle-east-2030-design/">design note</a>.</p>
   </section>
+{store_text(me, me["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -2167,6 +2323,27 @@ def render_me2030_he(reg):
 <link rel="stylesheet" href="/assets/hub.css">
 <link rel="stylesheet" href="/assets/pilot-2.css">
 <link rel="stylesheet" href="/assets/hub-me2030.css">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "המזרח התיכון 2030: משחק פוליטי",
+  "alternateName": "Middle East 2030: Politics Sim",
+  "description": "הובילו את המדינה חודש אחר חודש, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.",
+  "url": "https://aviisrgames.com/middle-east-2030/he/",
+  "genre": ["Strategy", "Simulation"],
+  "gamePlatform": ["Android", "iOS"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": "he",
+  "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id={esc(me["googlePlay"]["package"])}",
+    "{esc(me["appStore"]["url"])}"
+  ]
+}}
+</script>
 </head>
 <body class="edition page-game">
 <a class="skip-link" href="#main">דלגו לתוכן</a>
@@ -2188,14 +2365,14 @@ def render_me2030_he(reg):
     <div class="wrap">
       <div class="copy">
         <p class="hl">{esc(me["copy"]["he"]["headline"])}</p>
-        <p class="lead">בחרו אחת משמונה בירות, שבו בכיסא המנהיג והובילו את המדינה חודש אחר חודש לאורך קדנציה מלאה. בכל חודש מספיקה החלטה אחת (השנייה רשות), ואז הקשה אחת מדפיסה את עיתון הבוקר, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
-        <p class="lead">שחקנים חדשים מקבלים קדנציה ראשונה מודרכת וקצרה שמסתיימת בעיתון הראשון, וכל קדנציה שמסתיימת בונה קריירה: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p>
-        <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> ו-<bdi>App Store</bdi></p>
+{store_pair(me, me["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדת Middle East 2030 מ-App Store")}
+        <p class="note">{FREE_LINE["he"]}</p>
         <div class="acts">
           <a class="btn" href="/middle-east-2030/briefing/">שחקו בתדרוך המשברים</a>
-          <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-iw.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(me["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="הורדה ב-App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
+        <p class="lead">בחרו אחת משמונה בירות, שבו בכיסא המנהיג והובילו את המדינה חודש אחר חודש לאורך קדנציה מלאה. בכל חודש מספיקה החלטה אחת (השנייה רשות), ואז הקשה אחת מדפיסה את עיתון הבוקר, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
+        <p class="lead">שחקנים חדשים מקבלים קדנציה ראשונה קצרה של שלושה חודשים, עם הדרכה שמסתיימת בעיתון הראשון, וכל קדנציה שמסתיימת בונה קריירה: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p>
+        <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> ו-<bdi>App Store</bdi></p>
         <p class="guide"><a class="link" href="/middle-east-2030/guide/">מדריך אסטרטגיה וכיסאות (<bdi>EN</bdi>)</a></p>
       </div>
       <div class="shots">
@@ -2211,7 +2388,20 @@ def render_me2030_he(reg):
 </section>
 
 <div class="col hubbody">
+{store_text(me, me["hubPlayLink"], "mid", "  ")}
   <ul class="hublinks"><li><a href="/middle-east-2030/guide/">מדריך אסטרטגיה</a></li><li><a href="/middle-east-2030/support/#he">תמיכה ושירות</a></li><li><a href="/middle-east-2030/privacy/">מדיניות פרטיות</a></li></ul>
+  <section class="about" style="margin-top:32px" lang="he" dir="rtl" aria-labelledby="h-new">
+    <h2 id="h-new">מה חדש בגרסה <bdi>4.0</bdi></h2>
+    <p>בנינו את המשחק מחדש מהיסוד. המשחק השמור, הארכיון והרכישות נשארים איתכם.</p>
+    <ul>
+      <li>חלק מההחלטות שלכם חוזרות אליכם: משבר בהמשך מזכיר את החודש ואת מה שבחרתם.</li>
+      <li>פותחים מהמפה "תיק מדינה" ורואים יחסים, הסכמים, מה אפשר לעשות ולמה משהו חסום.</li>
+      <li>במסך החודש, "מה הבטחתי" מציג יעדים ודרישות.</li>
+      <li>חוזרים אחרי הפסקה? מחכה לכם תקציר קצר.</li>
+    </ul>
+    <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi>. העדכון לאייפון ולאייפד ממתין לאישור של <bdi>Apple</bdi>.</p>
+  </section>
+{me_buy_block("he")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="קוד QR שפותח את דף המשחק בטלפון" width="112" height="112"><p>במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על <bdi>Google Play</bdi> או על <bdi>App Store</bdi>.</p></div>
 
   <section class="more" aria-labelledby="h-more">
@@ -2225,7 +2415,7 @@ def render_me2030_he(reg):
     <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג <bdi>Everyone 10+</bdi>: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
     <p>בחרנו בעיתון בוקר כמסך המרכזי כי הוא הופך את הקשר בין פעולה לתוצאה לברור. אתם מחליטים בערב, והשער של למחרת מספר לכם מה קרה. הלולאה הזו מלמדת את הלקח המרכזי של המשחק: בחירה שמסייעת לקבוצה אחת עלולה לעלות לכם באמון של קבוצה אחרת, והחשבון מגיע לא פעם רק חודש אחר כך.</p>
     <h3>איך נראית קדנציה</h3>
-    <p>קדנציה נמשכת שישה עד שמונה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
+    <p>קדנציה נמשכת שלושה עד עשרה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
     <p>הקדנציה הראשונה מודרכת. סיור קצר עם כפתור "הבא" ומונה שלבים מלווה אתכם עד לעיתון הראשון, ואפשר לדלג עליו בכל רגע. אחרי זה המשחק משאיר אתכם לבד, פרט לכמה טיפים חד-פעמיים.</p>
     <h3>שמונה בירות וקריירה</h3>
     <p>אתם בוחרים אחת משמונה בירות. לכולן אותם כללי ליבה, אבל לכל אחת מערכת פוליטית אחרת, מדדי פתיחה אחרים ולחצים אחרים. לכן אותה החלטה יכולה לעבוד היטב בכיסא אחד ולהיכשל בכיסא אחר.</p>
@@ -2234,6 +2424,7 @@ def render_me2030_he(reg):
     <p>אל תרדפו אחרי מדד אחד. בדקו את כל המדדים לפני שאתם מחליטים, שימו לב לבעיה שגדלה הכי מהר וטפלו בה מוקדם, ושמרו את ההחלטה השנייה לחודש שבו אתם יכולים להרשות אותה לעצמכם. הפסד של קדנציה הוא שימושי, כי העיתון מסביר למה זה קרה.</p>
     <p>אפשר לנסות קודם את <a href="/middle-east-2030/briefing/">תדרוך המשברים של שלושה חודשים</a> בדפדפן. בו שלוש החלטות חודשיות, שתי אפשרויות בכל אחת, ושמונה מסלולים אפשריים. <a href="/middle-east-2030/guide/">מדריך הכיסאות</a> (באנגלית) מתאר כל נקודת פתיחה. שאלות? כתבו אלינו דרך עמוד <a href="/middle-east-2030/support/#he">התמיכה</a>.</p>
   </section>
+{store_text(me, me["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -2298,6 +2489,27 @@ def render_me2030_ar(reg):
 <link rel="stylesheet" href="/assets/hub.css">
 <link rel="stylesheet" href="/assets/pilot-2.css">
 <link rel="stylesheet" href="/assets/hub-me2030.css">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "الشرق الأوسط 2030: محاكي سياسي",
+  "alternateName": "Middle East 2030: Politics Sim",
+  "description": "قُد بلدك شهرًا بعد شهر، والصفحة الأولى في صباح الغد تُظهر أثر قراراتك.",
+  "url": "https://aviisrgames.com/middle-east-2030/ar/",
+  "genre": ["Strategy", "Simulation"],
+  "gamePlatform": ["Android", "iOS"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android, iOS",
+  "inLanguage": "ar",
+  "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
+  "author": {{ "@type": "Organization", "name": "aviisr games", "email": "aviisr@aviisrgames.com" }},
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id={esc(me["googlePlay"]["package"])}",
+    "{esc(me["appStore"]["url"])}"
+  ]
+}}
+</script>
 </head>
 <body class="edition page-game">
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -2319,14 +2531,14 @@ def render_me2030_ar(reg):
     <div class="wrap">
       <div class="copy">
         <p class="hl">{esc(me["copy"]["ar"]["headline"])}</p>
-        <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
-        <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مُرشَدة تنتهي بالصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
-        <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> و<bdi>App Store</bdi></p>
+{store_pair(me, me["hubPlayLink"], "        ", play_lang="ar", apple_lang="en", aria="نزّل Middle East 2030 من App Store")}
+        <p class="note">{FREE_LINE["ar"]}</p>
         <div class="acts">
           <a class="btn" href="/middle-east-2030/briefing/">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
-          <a class="play-badge" href="{esc(me["hubPlayLink"])}"><img data-play-badge data-app="Middle East 2030" src="/assets/badges/google-play-ar.png" alt="Get it on Google Play: Middle East 2030" width="150" height="58"></a>
-          <a class="appstore-badge" href="{esc(me["appStore"]["url"])}" target="_blank" rel="noopener noreferrer" aria-label="التنزيل من App Store">{appstore_svg(18)}<bdi>App Store</bdi></a>
         </div>
+        <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
+        <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مدتها ثلاثة أشهر، تبدأ بإرشاد ينتهي عند الصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
+        <p class="note" data-verified="{esc(me["verifiedOn"])}"><bdi>Google Play</bdi> و<bdi>App Store</bdi></p>
         <p class="guide"><a class="link" href="/middle-east-2030/guide/">دليل الاستراتيجية والكراسي (<bdi>EN</bdi>)</a></p>
       </div>
       <div class="shots">
@@ -2342,7 +2554,20 @@ def render_me2030_ar(reg):
 </section>
 
 <div class="col hubbody">
+{store_text(me, me["hubPlayLink"], "mid", "  ")}
   <ul class="hublinks"><li><a href="/middle-east-2030/guide/">دليل الاستراتيجية (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/support/">الدعم والخدمة (<bdi>EN</bdi>)</a></li><li><a href="/middle-east-2030/privacy/">سياسة الخصوصية (<bdi>EN</bdi>)</a></li></ul>
+  <section class="about" style="margin-top:32px" lang="ar" dir="rtl" aria-labelledby="h-new">
+    <h2 id="h-new">الجديد في الإصدار <bdi>4.0</bdi></h2>
+    <p>أعدنا بناء اللعبة من الأساس. تبقى معك لعبتك المحفوظة وأرشيفك ومشترياتك.</p>
+    <ul>
+      <li>بعض قراراتك تعود إليك الآن: أزمة لاحقة تذكّرك بالشهر وبما اخترته.</li>
+      <li>افتح «ملف الدولة» من الخريطة لترى العلاقات والاتفاقيات وما يمكنك فعله، ولماذا يتعذر أمر ما.</li>
+      <li>«ما وعدتُ به» في شاشة الشهر يعرض الأهداف والمطالب.</li>
+      <li>عدت بعد انقطاع؟ ينتظرك ملخص قصير.</li>
+    </ul>
+    <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi>. أما تحديث <bdi>iPhone</bdi> و<bdi>iPad</bdi> فينتظر مراجعة <bdi>Apple</bdi>.</p>
+  </section>
+{me_buy_block("ar")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
 
   <section class="more" aria-labelledby="h-more">
@@ -2356,7 +2581,7 @@ def render_me2030_ar(reg):
     <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير، ونبرتها تناسب تصنيف <bdi>Everyone 10+</bdi>: تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
     <p>اخترنا صحيفة الصباح شاشةً رئيسية لأنها توضح الصلة بين الفعل ونتيجته. تقرر في المساء، وتخبرك الصفحة الأولى في اليوم التالي بما حدث. وتعلّمك هذه الحلقة الدرس الأساسي في اللعبة: القرار الذي يساعد فئة قد يكلّفك ثقة فئة أخرى، وكثيرًا ما يصل الحساب بعد شهر.</p>
     <h3>كيف تبدو الولاية</h3>
-    <p>تستمر الولاية من ستة إلى ثمانية أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
+    <p>تستمر الولاية من ثلاثة إلى عشرة أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
     <p>الولاية الأولى مُرشَدة. جولة قصيرة بزر «التالي» وعدّاد للخطوات ترافقك حتى الصحيفة الأولى، ويمكنك تخطّيها في أي لحظة. بعدها تتركك اللعبة وحدك، باستثناء بعض النصائح التي تظهر مرة واحدة.</p>
     <h3>ثماني عواصم ومسيرة</h3>
     <p>تختار إحدى العواصم الثماني. للعواصم كلها القواعد الأساسية نفسها، لكن لكل منها نظامًا سياسيًا مختلفًا ومؤشرات بداية مختلفة وضغوطًا مختلفة. لذلك قد ينجح القرار نفسه على كرسي ويفشل على كرسي آخر.</p>
@@ -2365,6 +2590,7 @@ def render_me2030_ar(reg):
     <p>لا تطارد مؤشرًا واحدًا. راجع كل المؤشرات قبل أن تقرر، وانتبه إلى المشكلة التي تكبر بأسرع وتيرة وعالجها مبكرًا، واحتفظ بالقرار الثاني للشهر الذي تستطيع فيه تحمّله. خسارة الولاية مفيدة، لأن الصحيفة تشرح سبب حدوثها.</p>
     <p>يمكنك أن تجرّب أولًا <a href="/middle-east-2030/briefing/">إحاطة الأزمات لثلاثة أشهر</a> في المتصفح. فيها ثلاثة قرارات شهرية، وخياران في كل قرار، وثمانية مسارات ممكنة. ويصف <a href="/middle-east-2030/guide/">دليل الكراسي</a> (بالإنجليزية) كل نقطة بداية. لديك أسئلة؟ اكتب إلينا عبر صفحة <a href="/middle-east-2030/support/">الدعم</a>.</p>
   </section>
+{store_text(me, me["hubPlayLink"], "end", "  ")}
 </div>
 
 <footer>
@@ -2503,7 +2729,7 @@ def render_about(reg):
     <h2>How the games are made and tested</h2>
     <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane levels are validated for sensible geometry and then swept across every aim angle in steps of one hundredth of a degree, which tells us how wide the winning window is. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
     <p>Those checks are written as automated tests, and when a rule is broken the tests fail. Hand-made content gets the same treatment: the example boards in our sudoku guides are verified by a solver, and the Middle East 2030 briefing routes into a fixed set of eight outcomes that we can list and test. Judgement still matters, especially for game feel and difficulty, which no test can fully capture.</p>
-    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is six to eight months of play.</p>
+    <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is three to ten months of play.</p>
   </section>
 
   <section class="card" data-en-only lang="en" dir="ltr">
@@ -2540,10 +2766,17 @@ def render_about(reg):
 '''
 
 
+# The "Copy address" button beside the support email (assets/copy-mail.js shows it).
+COPY_STYLE = ('min-height:44px;min-width:44px;margin-block:6px;margin-inline-start:4px;padding:8px 14px;font:inherit;font-weight:600;'
+              'color:#101426;background:#fff;border:1px solid #101426;border-radius:8px;cursor:pointer')
+
+
 def render_support(reg):
     header, footer = studio_header_and_footer(has_lang=True)
     translations = {
         'en': {
+            'copy_btn': 'Copy address', 'copy_done': 'Copied',
+            'copy_fail': 'Could not copy. The address is selected, copy it from there.',
             'w_skip': 'Skip to content', 'w_games': 'Games', 'w_guides': 'Guides', 'w_notes': 'Notes',
             'w_about': 'About', 'navSupport': 'Support', 'navPrivacy': 'Privacy Policy', 'w_lang': 'Language',
             'h1': 'Support',
@@ -2554,6 +2787,8 @@ def render_support(reg):
             'write2': 'Purchases are made through Google Play or the App Store. To restore an eligible purchase after reinstalling or switching devices, use Restore purchases inside the app Settings screen.',
         },
         'he': {
+            'copy_btn': 'העתקת הכתובת', 'copy_done': 'הכתובת הועתקה',
+            'copy_fail': 'ההעתקה לא הצליחה. הכתובת מסומנת, אפשר להעתיק אותה משם.',
             'w_skip': 'דלגו לתוכן', 'w_games': 'משחקים', 'w_guides': 'מדריכים', 'w_notes': 'רשימות',
             'w_about': 'אודות', 'navSupport': 'תמיכה', 'navPrivacy': 'מדיניות פרטיות', 'w_lang': 'שפה',
             'h1': 'תמיכה ועזרה',
@@ -2564,6 +2799,8 @@ def render_support(reg):
             'write2': 'רכישות מתבצעות דרך Google Play או App Store. לשחזור רכישה אחרי התקנה מחדש או החלפת מכשיר, השתמשו באפשרות שחזור רכישות (Restore purchases) במסך ההגדרות באפליקציה.',
         },
         'ar': {
+            'copy_btn': 'نسخ العنوان', 'copy_done': 'تم النسخ',
+            'copy_fail': 'تعذّر النسخ. العنوان محدَّد، انسخه من مكانه.',
             'w_skip': 'تخطَّ إلى المحتوى', 'w_games': 'الألعاب', 'w_guides': 'الأدلة', 'w_notes': 'الملاحظات',
             'w_about': 'عن الاستوديو', 'navSupport': 'الدعم', 'navPrivacy': 'سياسة الخصوصية', 'w_lang': 'اللغة',
             'h1': 'الدعم',
@@ -2601,14 +2838,19 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/">Morning Paper Route: Bike Game</a></li>
       <li><a href="../baylight/">Baylight: Parcel Sort Puzzle</a></li>
-      <li><a href="../rayvane/">RayVane: Light Puzzle</a></li>
+      <li><a href="../rayvane/">RayVane: Laser &amp; Mirror Puzzle</a></li>
       <li><a href="../mila/support/" lang="he" dir="rtl">מילה · Mila (תמיכה בעברית)</a></li>
     </ul>
   </section>
 
   <section class="card">
     <h2 data-i18n="writeH">Write to us</h2>
-    <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:8px">
+      <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
+      <button type="button" data-copy="aviisr@aviisrgames.com" data-i18n="copy_btn" style="{COPY_STYLE}" hidden>Copy address</button>
+      <span role="status" style="flex-basis:100%;min-height:1.5em"></span>
+      <span data-copy-done data-i18n="copy_done" hidden>Copied</span><span data-copy-fail data-i18n="copy_fail" hidden>Could not copy. The address is selected, copy it from there.</span>
+    </div>
     <p data-i18n="write1">{esc(translations["en"]["write1"])}</p>
     <p data-i18n="write2">{esc(translations["en"]["write2"])}</p>
   </section>
@@ -2671,6 +2913,7 @@ def render_support(reg):
   }});
 </script>
 <script src="../assets/site.js" defer></script>
+<script src="/assets/copy-mail.js" defer></script>
 </body>
 </html>
 '''
@@ -2714,11 +2957,12 @@ def render_privacy(reg):
     <h2>This website</h2>
     <ul>
       <li><b>No accounts, no forms.</b> The site loads no third-party fonts or cross-site trackers. Apart from the advertising described below, which runs only on 13 specific guide pages, the website sets no cookies.</li>
-      <li><b>Visit counting.</b> Selected studio, game and guide pages, including the Ninely Facebook-group redirect pages under /go/nfb-*, include an aggregate counter (GoatCounter) that adds up totals only. The group redirect pages count visits to each redirect path, not Facebook group joins. They send no cookies or personal identifiers to GoatCounter. After the redirect, Facebook processes the visit under its own privacy policy. The counter records page paths, referring origin, browser/OS family (from headers without saving raw headers), Google Play outbound clicks, home game-card clicks, QR/YouTube entry tags, first browser move/hint/completion events, language switcher picks, and contact email clicks. Nothing links events together or identifies visitors. It never loads on any Mila page, support page or privacy page, ignores visitors with Do Not Track or Global Privacy Control, and excludes Mila links on shared pages.</li>
+      <li><b>Visit counting.</b> Selected studio, game and guide pages, including the Ninely Facebook-group redirect pages under /go/nfb-*, include an aggregate counter (GoatCounter) that adds up totals only. The group redirect pages count visits to each redirect path, not Facebook group joins. They send no cookies or personal identifiers to GoatCounter. After the redirect, Facebook processes the visit under its own privacy policy. The counter records page paths, referring origin, browser/OS family (from headers without saving raw headers), outbound store clicks to Google Play and the App Store, which position on the page was clicked, home game-card clicks, QR/YouTube entry tags, first browser move/hint/completion events, language switcher picks, and contact email clicks. If the link you arrived from carries a campaign tag, it may be carried in the address to the next page and to the store link, and counted with the store click. The tag is not stored in your browser and we add no identifiers to it. Nothing links events together or identifies visitors. It never loads on any Mila page, support page or privacy page, ignores visitors with Do Not Track or Global Privacy Control, and excludes Mila links on shared pages.</li>
       <li><b>Advertising on 13 reviewed guide pages.</b> Only the 12 Sudoku strategy guides (<code>/ninely/strategy/how-to-solve-sudoku/</code>, <code>glossary/</code>, and the 10 technique guides) and the Middle East 2030 strategy guide (<code>/middle-east-2030/guide/</code>) load Google AdSense and Google Funding Choices. Where loaded and permitted, Google and its partners may use cookies, beacons or IP addresses to serve and measure ads. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses partner-site data</a>, manage ad personalization at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>, or opt out via <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Ads are never loaded on home, game hubs, playables, privacy or support pages, or any Mila page.</li>
       <li><b>Your choice in the EEA, the UK and Switzerland, and Global Privacy Control.</b> Visitors with Global Privacy Control enabled never load ad code. In consent-required regions, Google's TCF consent dialog asks before personalized/cookie-based ads load, and an on-page <b>Privacy settings</b> link lets you revisit or withdraw consent at any time.</li>
       <li><b>PageTease (18+) section.</b> Pages under <code>/pagetease/</code> are for adults aged 18 and over. The age question there is a self-declaration; we do not verify age or collect anything. If you confirm, that answer is stored only in your browser (<code>localStorage</code>) and never leaves your device. These pages load no ads and no visit counter, and they ask search engines not to index them.</li>
       <li><b>Language choice.</b> Your selected display language is stored locally in your browser (<code>localStorage</code>) and never leaves your device.</li>
+      <li><b>Ninely daily puzzle.</b> The <a href="../ninely/play/">daily puzzle page</a> saves today's progress (the digits you entered, your time and the number of hints used) and your streak (current, best and the last day solved) in your browser (<code>localStorage</code>). This saved data stays on your device and is not sent to us; a result leaves your device only if you share it yourself. The <b>Clear my data on this device</b> button on that page removes it.</li>
       <li><b>Hosting.</b> Hosted on GitHub Pages, which keeps standard edge/server access logs under GitHub's privacy statement.</li>
     </ul>
     <p>Questions: <a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
@@ -2740,6 +2984,68 @@ def render_privacy(reg):
 '''
 
 
+# The notes, newest first: (slug, publication date, title, summary). The notes index and notes/feed.xml are built
+# from this list; titles and summaries are HTML text.
+NOTES = [
+    ('ninely-technique-ladder', '2026-12-04',
+     'The Ninely technique ladder: how difficulty is graded',
+     'Why Ninely grades a sudoku by the hardest technique it needs, and which technique belongs to which of the five levels, from Easy to Master.'),
+    ('rayvane-light-puzzles', '2026-12-04',
+     "How RayVane's light puzzles are designed and checked",
+     'How a beam, mirrors and numbered lamps become a level, and how a solver sweeps every aim angle to prove each level can be won.'),
+    ('morning-paper-route-design', '2026-12-04',
+     'Designing Morning Paper Route: one thumb to steer, one to throw',
+     'The ride-and-throw loop, the controls, the seven days that speed up, and how stars and a looping week keep a short game going.'),
+    ('ninely-daily-puzzle', '2026-11-24',
+     'How the Ninely daily puzzle is made',
+     "How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier."),
+    ('baylight-dock-solver', '2026-11-24',
+     'Building a solver-checked puzzle for the browser',
+     'How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.'),
+    ('middle-east-2030-design', '2026-11-24',
+     'Designing Middle East 2030: one decision a month and a morning paper',
+     'Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.'),
+]
+FEED_URL = 'https://aviisrgames.com/notes/feed.xml'
+
+
+def note_items():
+    out = []
+    for slug, iso, title, summary in NOTES:
+        d = date.fromisoformat(iso)
+        out.append(f'      <li><a href="./{slug}/"><b>{title}</b></a> <small>({d.day} {d:%b %Y})</small><br>{summary}</li>\n')
+    return ''.join(out)
+
+
+def render_feed():
+    """RSS 2.0. Dates are the notes' publication dates, so the output never depends on the clock."""
+    def when(iso):
+        return format_datetime(datetime.combine(date.fromisoformat(iso), time(), timezone.utc))
+    items = ''
+    for slug, iso, title, summary in sorted(NOTES, key=lambda n: n[1], reverse=True):
+        url = f'https://aviisrgames.com/notes/{slug}/'
+        items += f"""  <item>
+    <title>{esc(htmllib.unescape(title))}</title>
+    <link>{url}</link>
+    <guid isPermaLink="true">{url}</guid>
+    <pubDate>{when(iso)}</pubDate>
+    <description>{esc(htmllib.unescape(summary))}</description>
+  </item>
+"""
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Notes from aviisr games</title>
+  <link>https://aviisrgames.com/notes/</link>
+  <description>Devlogs and design notes from aviisr games: how our puzzles are made, checked and designed.</description>
+  <language>en</language>
+  <lastBuildDate>{when(max(n[1] for n in NOTES))}</lastBuildDate>
+  <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml"/>
+{items}</channel>
+</rss>
+"""
+
+
 def render_notes(reg):
     header, footer = studio_header_and_footer(has_lang=False)
     return f'''<!doctype html>
@@ -2753,6 +3059,7 @@ def render_notes(reg):
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <link rel="canonical" href="https://aviisrgames.com/notes/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="aviisr games RSS" href="{FEED_URL}">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/pilot-2.css">
 </head>
@@ -2761,6 +3068,7 @@ def render_notes(reg):
 <main id="main" class="col studio" style="max-width:920px;padding-block:32px 48px">
   <h1 style="font-size:clamp(2rem,4.5vw,3.1rem)">Notes from aviisr games</h1>
   <p class="lead" style="margin-bottom:24px">Devlogs and design notes from a small studio.</p>
+  <p style="margin:-16px 0 16px"><a href="/notes/feed.xml" type="application/rss+xml" hreflang="en" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:600">RSS</a></p>
 
   <section class="card">
     <h2>About these notes</h2>
@@ -2772,13 +3080,7 @@ def render_notes(reg):
   <section class="card">
     <h2>Notes</h2>
     <ul>
-      <li><a href="./ninely-technique-ladder/"><b>The Ninely technique ladder: how difficulty is graded</b></a> <small>(4 Dec 2026)</small><br>Why Ninely grades a sudoku by the hardest technique it needs, and which technique belongs to which of the five levels, from Easy to Master.</li>
-      <li><a href="./rayvane-light-puzzles/"><b>How RayVane's light puzzles are designed and checked</b></a> <small>(4 Dec 2026)</small><br>How a beam, mirrors and numbered lamps become a level, and how a solver sweeps every aim angle to prove each level can be won.</li>
-      <li><a href="./morning-paper-route-design/"><b>Designing Morning Paper Route: one thumb to steer, one to throw</b></a> <small>(4 Dec 2026)</small><br>The ride-and-throw loop, the controls, the seven days that speed up, and how stars and a looping week keep a short game going.</li>
-      <li><a href="./ninely-daily-puzzle/"><b>How the Ninely daily puzzle is made</b></a> <small>(24 Nov 2026)</small><br>How each day's Ninely puzzle is generated, verified for a unique solution, and graded by solver technique tier.</li>
-      <li><a href="./baylight-dock-solver/"><b>Building a solver-checked puzzle for the browser</b></a> <small>(24 Nov 2026)</small><br>How the Baylight browser dock uses a BFS state solver to validate winnable docks and step hints.</li>
-      <li><a href="./middle-east-2030-design/"><b>Designing Middle East 2030: one decision a month and a morning paper</b></a> <small>(24 Nov 2026)</small><br>Why the game is set in an invented 2030, its monthly decision loop, and the guided first term.</li>
-    </ul>
+{note_items()}    </ul>
   </section>
 
   <section class="card" data-en-only>
@@ -2828,6 +3130,7 @@ def main():
     # Tier-1 pages (English with hreflang and language links, plus their he/ar twins) come from tier1_localize.
     outputs = [(rel, fn(reg)) for rel, fn in TARGETS if rel not in tier1_localize.TIER1]
     outputs += tier1_localize.targets(renderers, reg)
+    outputs.append(('notes/feed.xml', render_feed()))
     for rel, rendered in outputs:
         path = ROOT / rel
         if check_mode:

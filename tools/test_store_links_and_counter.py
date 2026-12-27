@@ -44,9 +44,10 @@ class StoreLinksAndCounterTests(unittest.TestCase):
             self.assertIn('(ישראל / Israel)', text, rel)
 
     def test_app_store_links_replace_the_iphone_fallback(self):
-        for rel in ['ninely/play/index.html', 'ninely/duel/index.html']:
+        for rel, campaign in (('ninely/play/index.html', 'ninely-playable-win'), ('ninely/duel/index.html', 'ninely-duel')):
             text = (ROOT / rel).read_text(encoding='utf-8')
-            self.assertIn('class="appstore-badge" href="https://apps.apple.com/app/id6824055538"', text, rel)
+            self.assertIn('class="appstore-badge" href="https://apps.apple.com/app/id6824055538'
+                          '?pt=129578315&amp;ct=%s&amp;mt=8"' % campaign, text, rel)
             self.assertNotIn('Not on iPhone yet', text, rel)
         self.assertIn('appstore-badge', (ROOT / 'mila/index.html').read_text(encoding='utf-8'))
         for rel in ('middle-east-2030/index.html', 'middle-east-2030/he/index.html',

@@ -27,7 +27,8 @@ def band(game_id):
 class SiteDataTests(unittest.TestCase):
 
     def test_band_order_matches_the_data_file_and_the_allowlist(self):
-        self.assertEqual([b[0] for b in BANDS], [g['id'] for g in GAMES])
+        ids = [g['id'] for g in GAMES]
+        self.assertEqual([b[0] for b in BANDS], [i for i in ids if i != 'mila'] + ['mila'])
         self.assertTrue(all(sid == world for sid, world, _ in BANDS))
         self.assertEqual([g['storeTitle'] for g in GAMES], [name for name, _ in sm.ALLOWLIST])
 
@@ -46,13 +47,14 @@ class SiteDataTests(unittest.TestCase):
     def test_play_badges_exist_exactly_for_live_products_with_the_exact_link(self):
         for g in GAMES:
             body = band(g['id'])
-            badges = re.findall(r'<a class="play-badge" href="([^"]+)"><img data-play-badge', body)
+            # Cards use text buttons; the only official badge pair on the home page is in the hero.
+            badges = re.findall(r'<a class="store-link" href="(https://play\.[^"]+)"', body)
+            self.assertNotIn('data-play-badge', body, g['id'])
             gp = g['googlePlay']
             if gp['status'] == 'live':
                 self.assertEqual([htmllib.unescape(b) for b in badges], [g['playLink']], g['id'])
                 self.assertIn(f'id={gp["package"]}&', g['playLink'])
-                self.assertIn(f'data-app="{g["storeTitle"].split(":")[0]}"', body)
-                self.assertIn('Get it on Google Play: ', body)
+                self.assertIn('aria-label="Google Play: ', body)
             else:
                 self.assertEqual(badges, [], g['id'])
                 self.assertNotIn('play.google.com', body, g['id'])

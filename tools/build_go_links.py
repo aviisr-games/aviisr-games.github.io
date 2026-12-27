@@ -35,6 +35,7 @@ ALLOWED_TARGET_PREFIXES = (
 FORBIDDEN_TARGET_TOKENS = ('com.aviisr.mila', '6827490842')
 ENDPOINT = 'https://aviisrgames.goatcounter.com/count'
 GROUP_REDIRECT_SECONDS = 2
+APPLE_PT = '129578315'  # App Store Connect provider token; same value as APPLE_PT in assets/count.js
 GROUP_COPY = {
     'en': {
         'name': 'Learn Sudoku Techniques',
@@ -100,7 +101,16 @@ def validate_entry(entry: dict) -> tuple[str, str, str, str]:
     if not store_name:
         store_name = 'Google Play' if target.startswith('https://play.google.com/') else 'App Store'
 
-    return slug, app_name.strip(), store_name.strip(), target
+    return slug, app_name.strip(), store_name.strip(), with_apple_pt(target)
+
+
+def with_apple_pt(target: str) -> str:
+    """App Store campaign links need the provider token beside ct and mt; other parameters are kept."""
+    base, _, query = target.partition('?')
+    params = query.split('&')
+    if not base.startswith('https://apps.apple.com/') or not any(p.startswith('ct=') for p in params):
+        return target
+    return f'{base}?' + '&'.join([f'pt={APPLE_PT}'] + [p for p in params if not p.startswith('pt=')])
 
 
 def validate_links(data: dict) -> list[tuple[str, str, str, str]]:

@@ -216,6 +216,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/rayvane/"/>
   </url>
   <url><loc>https://aviisrgames.com/rayvane/privacy.html</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
+  </url>
   <url><loc>https://aviisrgames.com/beamwise/privacy.html</loc></url>
   <url>
     <loc>https://aviisrgames.com/he/</loc>
@@ -389,6 +401,18 @@
     <xhtml:link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/support/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/he/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
   </url>
   <url>
     <loc>https://aviisrgames.com/ar/</loc>
@@ -737,6 +761,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
   </url>
   <url>
+    <loc>https://aviisrgames.com/de/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
+  </url>
+  <url>
     <loc>https://aviisrgames.com/fr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
@@ -910,6 +946,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
   </url>
   <url>
+    <loc>https://aviisrgames.com/fr/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
+  </url>
+  <url>
     <loc>https://aviisrgames.com/es/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
@@ -1081,6 +1129,18 @@
     <xhtml:link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/support/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/es/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
   </url>
   <url>
     <loc>https://aviisrgames.com/it/</loc>
@@ -1602,6 +1662,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
   </url>
   <url>
+    <loc>https://aviisrgames.com/pt-br/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
+  </url>
+  <url>
     <loc>https://aviisrgames.com/tr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
@@ -2099,6 +2171,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
   </url>
   <url>
+    <loc>https://aviisrgames.com/ja/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
+  </url>
+  <url>
     <loc>https://aviisrgames.com/ko/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/"/>
@@ -2270,6 +2354,18 @@
     <xhtml:link rel="alternate" hreflang="nb" href="https://aviisrgames.com/nb/support/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://aviisrgames.com/fi/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/support/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/ko/teahouse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/he/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aviisrgames.com/de/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aviisrgames.com/fr/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aviisrgames.com/es/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://aviisrgames.com/pt-br/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aviisrgames.com/ja/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aviisrgames.com/ko/teahouse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/teahouse/"/>
   </url>
   <url>
     <loc>https://aviisrgames.com/zh-tw/</loc>

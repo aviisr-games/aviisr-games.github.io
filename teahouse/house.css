@@ -1,0 +1,33 @@
+* {box-sizing:border-box}
+body {margin:0; color:#352825; background:#fff9ec; font:1.1rem/1.65 system-ui,sans-serif}
+header,footer,main {width:min(100% - 40px,1080px); margin:auto}
+header,footer {display:flex; align-items:center; justify-content:space-between; padding:20px 0; gap:12px; flex-wrap:wrap}
+a {color:#20594f; font-weight:600; text-underline-offset:4px}
+header img,.shot {display:block}
+.hero,.row {display:grid; align-items:center; gap:7%; grid-template-columns:1fr 29%; padding:48px 6%; border-top:1px solid #d7c8ad}
+.hero {background:linear-gradient(125deg,#fff0ce,#f5d6c4); border:0; border-radius:28px; margin-bottom:36px}
+.icon {border-radius:22%}
+.shot {width:100%; height:auto; border-radius:20px; box-shadow:0 14px 30px #57320a24}
+h1,h2 {font-family:Georgia,serif; line-height:1.14; text-wrap:balance}
+h1 {font-size:clamp(2rem,5vw,4rem); margin:14px 0 22px; letter-spacing:-.04em}
+h2,small,strong {color:#24584b}
+h2 {font-size:1.36rem; margin:1em 0 .5em}
+strong {font-size:1.3rem}
+small {font-weight:bold; letter-spacing:.1em}
+.row {grid-template-columns:25% 1fr}
+ul {padding-inline-start:1.2em}
+li {margin:.5em 0}
+.prices {border-block:1px solid #d7c8ad; padding:16px 6%}
+.prices bdi {display:inline-block; color:#94432e}
+@media(max-width:740px) {
+  .hero,.row {display:flex; flex-direction:column; gap:20px; padding:26px 16px}
+  .shot {width:min(76%,250px); order:2}
+  .icon {width:60px; height:60px}
+  .prices {padding:12px 0}
+}
+
+.preview {background:#f4ecda; border-radius:24px; margin-top:32px; padding-top:24px}
+.preview h2 {margin:0 6%; font-size:1.65rem}
+.preview h3 {color:#24584b; font-size:1.1rem}
+.preview .row {border:0; padding-top:16px}
+.preview bdi {color:#94432e}

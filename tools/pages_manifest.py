@@ -33,7 +33,7 @@ PUBLISHED = {
     'press',
     # PageTease privacy page and its app's remote config
     'pagetease',
-    # privacy page
+    # Steam & Petals and its privacy page
     'teahouse',
     # campaign redirect pages, media hosted for social scheduling
     'go', 'media',

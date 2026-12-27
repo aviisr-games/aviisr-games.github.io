@@ -72,6 +72,9 @@ class StoreButtonTests(unittest.TestCase):
                 urls = [htmllib.unescape(u) for u in re.findall(r'href="([^"]+)"', ''.join(pair))]
                 apple = [u for u in urls if 'apps.apple.com' in u]
                 play = [u for u in urls if 'play.google.com' in u]
+                if apple == ['https://apps.apple.com/app/id6852227508']:
+                    self.assertEqual(urls, apple, rel)
+                    continue
                 self.assertEqual((len(apple), len(play)), (1, 1), rel)
                 if 'com.aviisr.mila' in play[0]:
                     self.assertEqual(apple[0], 'https://apps.apple.com/il/app/id6827490842', rel)

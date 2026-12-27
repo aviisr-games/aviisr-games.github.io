@@ -262,7 +262,7 @@ class SitemapAndManifestTests(unittest.TestCase):
     def test_sitemap_has_no_localized_page_outside_tier1(self):
         reg = build_site.load_registry()
         locs = re.findall(r'<loc>([^<]+)</loc>', (ROOT / 'sitemap.xml').read_text(encoding='utf-8'))
-        allowed = {url(rel, lang) for rel in T.TIER1 for lang in T.langs_for(rel, reg)}
+        allowed = {url(rel, lang) for rel in T.tier1_paths().values() for lang in T.langs_for(rel, reg)}
         for loc in locs:
             if re.match(BASE + r'/(?:' + '|'.join(T.LANGS) + r')/', loc):
                 self.assertIn(loc, allowed)

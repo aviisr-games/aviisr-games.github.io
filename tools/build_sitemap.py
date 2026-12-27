@@ -25,6 +25,7 @@ ALLOWLIST = [
     ('Morning Paper Route: Bike Game', ['paper-route', 'morning-route']),
     ('מילה · Mila', ['mila']),
     ('RayVane: Laser & Mirror Puzzle', ['rayvane']),
+    ('Steam & Petals', ['teahouse']),
 ]
 STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html', 'press/index.html']
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.

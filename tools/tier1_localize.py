@@ -79,7 +79,7 @@ LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {'/mi
 WRAPPED = [
     'Middle East 2030: Politics Sim', 'Morning Paper Route: Bike Game', 'Ninely: Sudoku & Logic Puzzle',
     'Baylight: Parcel Sort Puzzle', 'RayVane: Laser & Mirror Puzzle',
-    'Middle East 2030', 'Morning Paper Route', 'Ninely', 'Baylight', 'RayVane', 'Beamwise', 'aviisr games',
+    'Steam & Petals', 'Middle East 2030', 'Morning Paper Route', 'Ninely', 'Baylight', 'RayVane', 'Beamwise', 'aviisr games',
     'World Tour', 'Remove Auto Ads', 'RayVane Supporter', 'Night Sky Pack', 'Night Sky', 'Prism Pack',
     'aviisr@aviisrgames.com', '2.5D', 'X-Wing', 'Y-Wing', 'Swordfish', 'BFS', 'Daily Shot', 'Night Shift', 'Google AdSense', 'Global Privacy Control', 'Restore purchases', 'Do Not Track', 'Learn Sudoku Techniques',
 ]
@@ -104,7 +104,7 @@ def localized_path(rel, lang):
 
 
 def tier1_paths():
-    return {url_path(r): r for r in TIER1}
+    return {url_path(r): r for r in TIER1 + ['teahouse/index.html']}
 
 
 def langs_for(rel, reg):

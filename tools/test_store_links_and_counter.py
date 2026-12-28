@@ -32,16 +32,17 @@ class StoreLinksAndCounterTests(unittest.TestCase):
             'https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&utm_source=web'),
             ['com.aviisrgames.ninely'])
 
-    def test_mila_app_store_links_use_israel_storefront_with_visible_note(self):
-        want = 'https://apps.apple.com/il/app/id6827490842'
+    def test_mila_app_store_links_name_no_country(self):
+        want = 'https://apps.apple.com/app/id6827490842'
         home = (ROOT / 'index.html').read_text(encoding='utf-8')
         mila_section = re.search(r'<section id="mila"[^>]*>.*?</section>', home, re.S).group(0)
         self.assertEqual(re.findall(r'https://apps\.apple\.com/[^"\s]+', mila_section), [want], 'index.html#mila')
-        self.assertIn('(ישראל / Israel)', mila_section, 'index.html#mila')
+        self.assertNotIn('(ישראל', mila_section, 'index.html#mila')
         for rel in ('mila/index.html', 'mila/worksheets/index.html'):
             text = (ROOT / rel).read_text(encoding='utf-8')
             self.assertEqual(re.findall(r'https://apps\.apple\.com/[^"\s]+', text), [want], rel)
-            self.assertIn('(ישראל / Israel)', text, rel)
+            self.assertNotIn('App Store (ישראל', text, rel)
+            self.assertNotIn('App Store (Israel', text, rel)
 
     def test_app_store_links_replace_the_iphone_fallback(self):
         for rel, campaign in (('ninely/play/index.html', 'ninely-playable-win'), ('ninely/duel/index.html', 'ninely-duel')):

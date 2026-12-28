@@ -87,7 +87,7 @@ class GoLinksValidationTests(unittest.TestCase):
             {
                 'slug': 'promo-ios',
                 'appName': 'Mila',
-                'target': 'https://apps.apple.com/il/app/id6827490842',
+                'target': 'https://apps.apple.com/app/id6827490842',
             },
             {
                 'slug': 'mila-yt',

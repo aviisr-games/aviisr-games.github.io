@@ -78,7 +78,7 @@ class LanguageDataTests(unittest.TestCase):
     def test_apple_lookup_bundle_ids_match_the_known_apps(self):
         by_id = {g['id']: g for g in PRODUCTS}
         self.assertEqual(by_id['rayvane']['googlePlay']['package'], 'com.aviisrgames.beamwise')
-        self.assertEqual(by_id['mila']['appleLookup']['countries'], ['il'])
+        self.assertEqual(by_id['mila']['appleLookup']['countries'], ['il', 'us'])
 
 
 FIXTURE = {'trackName': 'Baylight: Parcel Sort Puzzle', 'languageCodesISO2A': ['EN', 'HE', 'ZH', 'ZH']}

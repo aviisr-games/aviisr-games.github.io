@@ -965,7 +965,7 @@
       "playLink": "https://play.google.com/store/apps/details?id=com.aviisr.mila&utm_source=aviisrgames&utm_medium=home&utm_campaign=mila-home",
       "hubPlayLink": "https://play.google.com/store/apps/details?id=com.aviisr.mila",
       "googlePlay": { "package": "com.aviisr.mila", "status": "live", "markets": ["IL", "US"] },
-      "appStore": { "id": "6827490842", "url": "https://apps.apple.com/il/app/id6827490842", "status": "live", "markets": ["IL"] },
+      "appStore": { "id": "6827490842", "url": "https://apps.apple.com/app/id6827490842", "status": "live", "markets": ["IL", "US"] },
       "analytics": false,
       "crossPromo": false,
       "paperColor": "#d3b8fa",
@@ -1078,13 +1078,14 @@
       "appleLookup": {
         "bundleId": "com.aviisr.mila",
         "countries": [
-          "il"
+          "il",
+          "us"
         ],
         "expectedTitle": "מילה · Mila",
         "acceptedTitles": [
           {
             "title": "Mila - English for Kids",
-            "reason": "Israel storefront only; the site name is the bilingual brand title and the store title is English."
+            "reason": "The site name is the bilingual brand title and the store title is English."
           }
         ]
       },
@@ -1095,7 +1096,7 @@
           "headline": "A little English, at home.",
           "lead": "English practice for Hebrew-speaking children in grades 1–6, through words, sounds and short stories. No ads or accounts.",
           "ctaBrowser": "Printable worksheets (HE/EN)",
-          "storeStatus": "Google Play · App Store (Israel)"
+          "storeStatus": "Google Play · App Store"
         },
         "he": {
           "tag": "אנגלית לילדים",
@@ -1103,7 +1104,7 @@
           "headline": "מתרגלים אנגלית בבית.",
           "lead": "ילדים דוברי עברית בכיתות א׳–ו׳ מתרגלים אנגלית בעזרת מילים, צלילים וסיפורים קצרים. בלי פרסומות ובלי חשבון.",
           "ctaBrowser": "דפי עבודה להדפסה, בחינם",
-          "storeStatus": "Google Play · App Store (ישראל)"
+          "storeStatus": "Google Play · App Store"
         }
       },
       "worksheets": [

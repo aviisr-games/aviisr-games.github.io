@@ -28,6 +28,8 @@ per store when that version is ready. Swift does not wait for Kotlin, or the oth
 A fix for a crash, lost purchase, lost progress or privacy problem that exists on one platform only may be proposed for
 that store alone; the owner decides.
 
+- **"Report a bug" button in every app (owner rule 2026-12-28):** every studio app, current and new, has a "Report a bug" button from its next version on (new apps: from the first version), in all of its languages. An expert for that app designs it first. It opens the player's own mail app to the studio address, with details the player can see and delete, and no identifiers. Children's apps: only behind the parent gate. Privacy wording changes still need owner approval.
+
 ## Agent execution standard
 - The primary reasoning agent owns architecture, planning, shared contracts, ambiguous bugs,
   security/privacy, monetization, persistence, and final integration. Use a short plan only

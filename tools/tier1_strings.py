@@ -23,13 +23,13 @@ META = {
     'index.html': {
         'he': {
             'title': 'aviisr games · משחקי מובייל קטנים, עשויים בקפידה',
-            'desc': 'aviisr games יוצרים את Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ו-Mila. שישה משחקים ב-Google Play כבר עכשיו, וכולם גם ב-iPhone (Mila בישראל).',
+            'desc': 'aviisr games יוצרים את Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ו-Mila. שישה משחקים ב-Google Play כבר עכשיו, וכולם גם ב-iPhone.',
             'og_title': 'aviisr games · משחקי מובייל קטנים, עשויים בקפידה',
             'og_desc': 'Ninely, Middle East 2030, Morning Paper Route, Baylight ו-Mila.',
         },
         'ar': {
             'title': 'aviisr games · ألعاب هاتف صغيرة، مصنوعة بعناية',
-            'desc': 'تصنع aviisr games ألعاب Ninely وMiddle East 2030 وMorning Paper Route وBaylight وRayVane وMila. ست ألعاب على Google Play الآن، وكلها متوفرة أيضاً على iPhone (Mila في إسرائيل).',
+            'desc': 'تصنع aviisr games ألعاب Ninely وMiddle East 2030 وMorning Paper Route وBaylight وRayVane وMila. ست ألعاب على Google Play الآن، وكلها متوفرة أيضاً على iPhone.',
             'og_title': 'aviisr games · ألعاب هاتف صغيرة، مصنوعة بعناية',
             'og_desc': 'Ninely وMiddle East 2030 وMorning Paper Route وBaylight وMila.',
         },

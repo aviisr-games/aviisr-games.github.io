@@ -119,17 +119,17 @@ def store_pair(g, play_url, indent, play_lang='en', apple_lang='en', aria=None):
     )
 
 
-def store_text(g, play_url, slot, indent, apple_name=None, note=''):
+def store_text(g, play_url, slot, indent):
     """Plain text store buttons. The accessible names contain the visible label and the game."""
     name = 'מילה' if g['id'] == 'mila' else g['shortTitle']
     private = ' referrerpolicy="no-referrer"' if g['id'] == 'mila' else ''
     links = []
     if g['appStore']['status'] == 'live':
         links.append(f'<a class="store-link" href="{esc(apple_url(g, play_url))}" target="_blank" rel="noopener noreferrer"{private} '
-                     f'aria-label="App Store: {esc(apple_name or name)}">App Store</a>')
+                     f'aria-label="App Store: {esc(name)}">App Store</a>')
     if g["googlePlay"]["status"] == "live":
         links.append(f'<a class="store-link" href="{esc(play_url)}"{private} aria-label="Google Play: {esc(name)}">Google Play</a>')
-    return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + note + '</p>'
+    return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + '</p>'
 
 
 FREE_LINE = {
@@ -256,8 +256,7 @@ def render_home(reg):
                 f'          <a class="{btn_cls}" href="{esc(g["browser"])}"{browser_attr}>'
                 f'{esc(display_copy["ctaBrowser"])}</a>'
             )
-        note = ' <span class="store-note">App Store (ישראל / Israel)</span>' if is_mila else ''
-        text = store_text(g, g['playLink'], 'card', '          ', apple_name='מילה (ישראל)' if is_mila else None, note=note)
+        text = store_text(g, g['playLink'], 'card', '          ')
         acts.insert(0, text)
 
         more_label = 'מידע להורים' if is_mila else 'About, help and privacy'
@@ -407,7 +406,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too (Mila in Israel).">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too.">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -836,7 +835,6 @@ def render_mila(reg):
             'milaHeroAccent': 'אנגלית לילדים',
             'milaHeroLead': m['copy']['he']['lead'],
             'storeStatus': m['copy']['he']['storeStatus'],
-            'appStoreLabel': 'App Store (ישראל / Israel)',
             'screenCap1': story_shot['alt']['he'],
             'screenCap2': home_shot['alt']['he'],
             'screenCap3': words_shot['alt']['he'],
@@ -905,7 +903,6 @@ def render_mila(reg):
             'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
             'storeStatus': m['copy']['en']['storeStatus'],
-            'appStoreLabel': 'App Store (Israel)',
             'screenCap1': story_shot['alt']['en'],
             'screenCap2': home_shot['alt']['en'],
             'screenCap3': words_shot['alt']['en'],
@@ -1118,12 +1115,11 @@ def render_mila(reg):
   <main id="main">
     <section class="wrap spread" aria-labelledby="h-mila">
       <div>
-        <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store ישראל" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
+        <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
         <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
         <p class="store-status" data-i18n="storeStatus" data-verified="{esc(m["verifiedOn"])}">{esc(translations["he"]["storeStatus"])}</p>
-{store_pair(m, m["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדה ב-App Store (ישראל)")}
-        <p class="store-note" data-i18n="appStoreLabel">App Store (ישראל / Israel)</p>
+{store_pair(m, m["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדה ב-App Store")}
       </div>
       <div class="poster">
         <span class="poster-letter" aria-hidden="true" dir="ltr">{esc(m["posterLetter"])}</span>
@@ -1232,7 +1228,7 @@ def render_mila(reg):
       if (apple) {{
         apple.setAttribute('src', lang === 'en' ? '/assets/badges/app-store-en.svg' : '/assets/badges/app-store-he.svg');
         apple.setAttribute('width', lang === 'en' ? '132' : '127');
-        apple.parentNode.setAttribute('aria-label', lang === 'en' ? 'Download Mila on the App Store (Israel)' : 'הורדה ב-App Store (ישראל)');
+        apple.parentNode.setAttribute('aria-label', lang === 'en' ? 'Download Mila on the App Store' : 'הורדה ב-App Store');
       }}
       var badge = document.querySelector('img[data-play-badge]');
       if (badge) {{
@@ -2636,7 +2632,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store (Mila is on the App Store in Israel only): Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2645,7 +2641,7 @@ def render_about(reg):
             'what4': 'Devlog notes: short notes on how we generate puzzles, verify browser solvers and design game rules.',
             'what5': 'Printable worksheets: free Hebrew and English flashcards and practice sheets for Mila learners, with matched answer keys.',
             'adsH': 'Advertising and privacy',
-            'adsP': 'Our mobile games on Google Play and the App Store are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
+            'adsP': 'Our mobile games on Google Play and the App Store are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
             'contactH': 'Contact',
             'contactP': 'Questions, bug reports, corrections to a guide, or business enquiries are all welcome. Tell us the page or app, your device and what happened. We reply by email.',
         },
@@ -2655,7 +2651,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store (מילה ב-App Store בישראל בלבד): Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2664,7 +2660,7 @@ def render_about(reg):
             'what4': 'רשימות פיתוח (Notes): הסברים טכניים על מחולל הסודוקו היומי, בודק הפתרונות של Baylight ותכנון המשחקים.',
             'what5': 'דפי עבודה להדפסה: כרטיסיות ודפי תרגול בעברית ובאנגלית לתלמידי מילה, עם מפתחות תשובות תואמים.',
             'adsH': 'פרסום ופרטיות',
-            'adsP': 'המשחקים החינמיים בחנויות עשויים להציג פרסומות או הצעות רכישה כמפורט במדיניות הפרטיות של כל משחק; מילה זמינה ב-Google Play וב-App Store בישראל ללא פרסומות ובמודל רכישה חד-פעמית. באתר עצמו, פרסומות Google AdSense נטענות אך ורק ב-12 מדריכי הסודוקו ובמדריך האסטרטגיה של Middle East 2030 (בכפוף להסכמה ול-Global Privacy Control). דפי הבית, המשחקים, התמיכה, הפרטיות, אודות וכל דפי מילה נקיים מפרסומות.',
+            'adsP': 'המשחקים החינמיים בחנויות עשויים להציג פרסומות או הצעות רכישה כמפורט במדיניות הפרטיות של כל משחק; מילה זמינה ב-Google Play וב-App Store ללא פרסומות ובמודל רכישה חד-פעמית. באתר עצמו, פרסומות Google AdSense נטענות אך ורק ב-12 מדריכי הסודוקו ובמדריך האסטרטגיה של Middle East 2030 (בכפוף להסכמה ול-Global Privacy Control). דפי הבית, המשחקים, התמיכה, הפרטיות, אודות וכל דפי מילה נקיים מפרסומות.',
             'contactH': 'יצירת קשר',
             'contactP': 'שאלות, דיווחים על תקלות, הערות למדריכים או פניות עסקיות יתקבלו בברכה. ציינו את האפליקציה או העמוד ואת דגם המכשיר ונחזור אליכם בדוא״ל.',
         },
@@ -2674,7 +2670,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store (ميلا على App Store في إسرائيل فقط): Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',

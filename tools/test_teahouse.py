@@ -34,14 +34,30 @@ class TeahouseTests(unittest.TestCase):
                 for price in ('$3.99', '$2.99'):
                     self.assertIn(price, page)
                 live, preview = page.split('<section class="preview">')
-                self.assertIn('1.1.0', live)
+                self.assertIn('1.2.0', live)
                 self.assertIn('$3.99', live)
                 self.assertNotIn('$2.99', live)
-                self.assertIn('1.2.0', preview)
+                self.assertNotIn('1.1.0', page)
+                self.assertNotIn('1.2.0', preview)
                 self.assertIn('$2.99', preview)
                 self.assertIn('iCloud', preview)
+                self.assertNotIn('Screenshots from', page)
+                for future in ('Coming in', 'בקרוב', 'Próximamente', 'Em breve', 'Demnächst',
+                               'À venir', '登場予定', '버전에서 만나요'):
+                    self.assertNotIn(future, page)
                 self.assertEqual(page.count('class="shot"'), 3)
                 for src in re.findall(r'src="/([^"]+)"', page):
                     self.assertTrue((ROOT / src).is_file(), src)
                 if path.startswith('he/'):
                     self.assertIn('<html lang="he" dir="rtl">', page)
+
+    def test_live_copy_has_no_future_version_or_shots_note(self):
+        game = next(g for g in build_site.load_registry()['games'] if g['id'] == 'teahouse')
+        for lang in ('en', 'he', 'es', 'pt-br', 'de', 'fr', 'ja', 'ko'):
+            with self.subTest(lang=lang):
+                copy = game['copy'][lang]
+                self.assertNotIn('shots', copy)
+                for key in ('now', 'preview', 'languages'):
+                    self.assertNotRegex(copy[key], r'\d+\.\d+', f'{lang} {key}')
+                for text in copy['sections'][-1] + [copy['languages']]:
+                    self.assertNotRegex(text, r'\d+\.\d+')

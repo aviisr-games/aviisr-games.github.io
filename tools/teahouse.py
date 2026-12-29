@@ -66,7 +66,7 @@ def render(reg, game, lang):
 <h1><bdi>Steam &amp; Petals</bdi></h1>
 <strong>{escape(c['lead'])}</strong>
 <p>{desc}</p>
-<p><bdi>1.1.0</bdi> · {escape(c['now'])}<br><small>{escape(c['shots'])}</small></p>
+<p><bdi>1.2.0</bdi> · {escape(c['now'])}</p>
 <a href="{game['appStore']['url']}" aria-label="App Store: Steam &amp; Petals"><img src="/assets/badges/app-store-{lang}.svg" width="{badge}" height="44" alt="App Store"></a>
 </div>
 {shot(0, guests[0])}

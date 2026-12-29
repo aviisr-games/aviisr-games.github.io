@@ -2154,10 +2154,7 @@
         "he"
       ],
       "storeLanguages": {
-        "appStore": [
-          "en",
-          "he"
-        ]
+        "appStore": ["de", "en", "es", "fr", "he", "ja", "ko", "pt"]
       },
       "reviewStatus": "not-documented",
       "languageSource": {

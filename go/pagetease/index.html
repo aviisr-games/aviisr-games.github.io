@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Opening PageTease…</title>
+  <title>Opening PageTease: Romance Stories on Google Play…</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -13,7 +13,7 @@
       --card: #ffffff;
       --text: #14181f;
       --muted: #525d6d;
-      --accent: #5a1f6b;
+      --accent: #0f62fe;
       --accent-text: #ffffff;
       --border: #dce1e8;
     }
@@ -23,7 +23,7 @@
         --card: #171d27;
         --text: #f0f3f7;
         --muted: #a6b0bf;
-        --accent: #c084fc;
+        --accent: #4589ff;
         --accent-text: #0b1018;
         --border: #2a3342;
       }
@@ -48,9 +48,17 @@
       padding: 28px 24px;
       text-align: center;
     }
-    h1 { margin: 0 0 10px; font-size: 1.2rem; line-height: 1.35; }
-    p { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
-    .actions { display: flex; flex-direction: column; gap: 10px; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
     .cta {
       display: inline-block;
       padding: 12px 20px;
@@ -61,32 +69,33 @@
       font-weight: 600;
       font-size: 0.95rem;
     }
-    .brand { margin-top: 18px; margin-bottom: 0; font-size: 0.8rem; color: var(--muted); }
+    .brand {
+      margin-top: 18px;
+      margin-bottom: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Opening PageTease…</h1>
-    <p>Redirecting you to the official store listing.</p>
-    <div class="actions">
-      <a class="cta" href="https://apps.apple.com/app/id6839730838?pt=129578315&amp;ct=go-pagetease&amp;mt=8" rel="noopener noreferrer">Open on App Store</a>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=com.aviisrgames.pagetease&amp;utm_source=aviisrgames&amp;utm_medium=go&amp;utm_campaign=go-pagetease" rel="noopener noreferrer">Open on Google Play</a>
-    </div>
+    <h1>Opening PageTease: Romance Stories on Google Play…</h1>
+    <p>You are being redirected to the official store listing.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.aviisrgames.pagetease&amp;utm_source=aviisrgames&amp;utm_medium=organic&amp;utm_campaign=pagetease" rel="noopener noreferrer">Continue to Google Play</a>
+    <noscript>
+      <p style="margin-top: 16px;">JavaScript is disabled. <a href="https://play.google.com/store/apps/details?id=com.aviisrgames.pagetease&amp;utm_source=aviisrgames&amp;utm_medium=organic&amp;utm_campaign=pagetease" rel="noopener noreferrer">Open PageTease: Romance Stories on Google Play</a>.</p>
+    </noscript>
     <p class="brand">aviisr games</p>
   </main>
   <script>
     (function () {
       'use strict';
-      var IOS = "https://apps.apple.com/app/id6839730838?pt=129578315&ct=go-pagetease&mt=8";
-      var PLAY = "https://play.google.com/store/apps/details?id=com.aviisrgames.pagetease&utm_source=aviisrgames&utm_medium=go&utm_campaign=go-pagetease";
-      var ua = navigator.userAgent || "";
-      var isIOS = /iPhone|iPad|iPod/i.test(ua);
-      var TARGET = isIOS ? IOS : PLAY;
+      var TARGET = "https://play.google.com/store/apps/details?id=com.aviisrgames.pagetease&utm_source=aviisrgames&utm_medium=organic&utm_campaign=pagetease";
       var ENDPOINT = "https://aviisrgames.goatcounter.com/count";
       var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
       if (!dnt) {
         try {
-          var url = ENDPOINT + '?p=' + encodeURIComponent(isIOS ? "go/pagetease-ios" : "go/pagetease-play") + '&e=true&rnd=' + Math.random().toString(36).slice(2);
+          var url = ENDPOINT + '?p=' + encodeURIComponent("go/pagetease") + '&e=true&rnd=' + Math.random().toString(36).slice(2);
           if (typeof navigator.sendBeacon === 'function') {
             navigator.sendBeacon(url);
           } else if (typeof fetch === 'function') {

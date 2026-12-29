@@ -35,6 +35,8 @@ PUBLISHED = {
     'pagetease',
     # Steam & Petals and its privacy page
     'teahouse',
+    # Mispar (maths app): privacy and support pages the app links to
+    'mispar',
     # campaign redirect pages, media hosted for social scheduling
     'go', 'media',
     # shared assets and root files

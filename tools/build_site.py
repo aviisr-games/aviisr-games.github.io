@@ -174,6 +174,27 @@ ME_BUY = {
            'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل كل الإعلانات، بما فيها فيديوهات المكافآت: تصبح أطواق النجاة والمكافآت متاحة بلا فيديو، ضمن الحدود نفسها. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
 }
 
+# Middle East 2030 4.1. When it goes live, change the heading and status lines below.
+ME_41_HEAD = {
+    'en': 'Version 4.1: War Room',
+    'he': 'גרסה <bdi>4.1</bdi>: חדר המלחמה',
+    'ar': 'الإصدار <bdi>4.1</bdi>: غرفة الحرب',
+}
+ME_41_STATUS = {
+    'en': 'Version 4.1 with the War Room is waiting for store review.',
+    'he': 'גרסה <bdi>4.1</bdi> עם חדר המלחמה ממתינה לאישור החנויות.',
+    'ar': 'الإصدار <bdi>4.1</bdi> مع غرفة الحرب في انتظار مراجعة المتجرين.',
+}
+# Approved store texts, copied verbatim: War Room paragraph, then the fiction sentence.
+ME_WAR = {
+    'en': ("War Room is a turn based war table on a map of the region inside Middle East 2030. Pick one of ten countries across eight scenarios, two free forever, and take and hold areas with infantry, tanks, artillery, planes and ships. Fight by hand or take the quick result. An Emergency Military Cabinet, Today's Table, a military career with ranks and medals, a turning point replay to share and a Friend Challenge. One purchase opens everything else; free wars stay free and the War Room has no ads. A fictional strategy game. Report a bug in Settings.",
+           'Alternate 2030. Fictional strategy game. Borders and names express no opinion.'),
+    'he': ('חדר המלחמה הוא שולחן מלחמה מבוסס תורות על מפה של האזור, בתוך המזרח התיכון 2030. בוחרים אחת מעשר מדינות בשמונה תרחישים, ושניים מהם חינם לתמיד, תופסים אזורים ושומרים עליהם עם חי״ר, טנקים, תותחים, מטוסים וספינות. נלחמים ידנית או בוחרים בתוצאה המהירה. הקבינט הצבאי, השולחן היומי, קריירה צבאית עם דרגות ועיטורים, שיתוף של נקודת המפנה ואתגר לחבר. רכישה אחת פותחת את כל השאר; מלחמות חינמיות נשארות חינמיות ואין פרסומות בחדר המלחמה. משחק אסטרטגיה בדיוני. דיווח על תקלה בהגדרות.',
+           'מזרח תיכון 2030 חלופי. משחק אסטרטגיה בדיוני. הגבולות והשמות אינם מביעים עמדה.'),
+    'ar': ('غرفة الحرب طاولة حرب قائمة على الأدوار على خريطة المنطقة، داخل «الشرق الأوسط 2030». اختاروا واحدة من عشر دول في ثمانية سيناريوهات، اثنان منها مجانيان إلى الأبد، واكسبوا مناطق واحتفظوا بها مع المشاة والدبابات والمدفعية والطائرات والسفن. قاتلوا يدويًا أو اختاروا النتيجة السريعة. المجلس العسكري الطارئ، وطاولة اليوم، ومسيرة عسكرية برتب وأوسمة، ومشاركة نقطة التحول، وتحدٍ لصديق. شراء واحد يفتح كل ما تبقى؛ الحروب المجانية تبقى مجانية ولا إعلانات في غرفة الحرب. لعبة استراتيجية خيالية. أبلغوا عن خلل من الإعدادات.',
+           'عام 2030 بديل. لعبة استراتيجية خيالية. الحدود والأسماء لا تعبر عن أي موقف.'),
+}
+
 
 def buy_tables(prefix, facts):
     """data-i18n entries of a purchases block for the runtime languages."""
@@ -195,6 +216,13 @@ def me_buy_block(lang):
     paragraphs = ''.join(f'    <p>{t}</p>\n' for t in ME_BUY[lang])
     return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-buy">\n'
             f'    <h2 id="h-buy">{BUY_HEAD[lang]}</h2>\n' + paragraphs + '  </section>')
+
+
+def me_war_block(lang):
+    direction = '' if lang == 'en' else ' dir="rtl"'
+    paragraphs = ''.join(f'    <p>{t}</p>\n' for t in (ME_41_STATUS[lang], *ME_WAR[lang]))
+    return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-war">\n'
+            f'    <h2 id="h-war">{ME_41_HEAD[lang]}</h2>\n' + paragraphs + '  </section>')
 
 
 def render_home(reg):
@@ -2230,8 +2258,9 @@ def render_me2030_en(reg):
       <li>"What I promised" on the month screen shows goals and demands.</li>
       <li>Back after a break? Get a short recap.</li>
     </ul>
-    <p>Version 4.0 is out on Google Play. The iPhone and iPad update is waiting for Apple's review.</p>
+    <p>Version 4.0 is out on Google Play and the App Store.</p>
   </section>
+{me_war_block("en")}
 {me_buy_block("en")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p>On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -2396,8 +2425,9 @@ def render_me2030_he(reg):
       <li>במסך החודש, "מה הבטחתי" מציג יעדים ודרישות.</li>
       <li>חוזרים אחרי הפסקה? מחכה לכם תקציר קצר.</li>
     </ul>
-    <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi>. העדכון לאייפון ולאייפד ממתין לאישור של <bdi>Apple</bdi>.</p>
+    <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi> וב-<bdi>App Store</bdi>.</p>
   </section>
+{me_war_block("he")}
 {me_buy_block("he")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="קוד QR שפותח את דף המשחק בטלפון" width="112" height="112"><p>במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על <bdi>Google Play</bdi> או על <bdi>App Store</bdi>.</p></div>
 
@@ -2562,8 +2592,9 @@ def render_me2030_ar(reg):
       <li>«ما وعدتُ به» في شاشة الشهر يعرض الأهداف والمطالب.</li>
       <li>عدت بعد انقطاع؟ ينتظرك ملخص قصير.</li>
     </ul>
-    <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi>. أما تحديث <bdi>iPhone</bdi> و<bdi>iPad</bdi> فينتظر مراجعة <bdi>Apple</bdi>.</p>
+    <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi> و<bdi>App Store</bdi>.</p>
   </section>
+{me_war_block("ar")}
 {me_buy_block("ar")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
 

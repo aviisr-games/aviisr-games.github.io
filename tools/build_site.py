@@ -174,16 +174,40 @@ ME_BUY = {
            'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل كل الإعلانات، بما فيها فيديوهات المكافآت: تصبح أطواق النجاة والمكافآت متاحة بلا فيديو، ضمن الحدود نفسها. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
 }
 
-# Middle East 2030 4.1. When it goes live, change the heading and status lines below.
+# Middle East 2030 4.1 and 4.2. When 4.2 is live in both stores, change ME_42_STATUS below.
 ME_41_HEAD = {
     'en': 'Version 4.1: War Room',
     'he': 'גרסה <bdi>4.1</bdi>: חדר המלחמה',
     'ar': 'الإصدار <bdi>4.1</bdi>: غرفة الحرب',
 }
 ME_41_STATUS = {
-    'en': 'Version 4.1 with the War Room is waiting for store review.',
-    'he': 'גרסה <bdi>4.1</bdi> עם חדר המלחמה ממתינה לאישור החנויות.',
-    'ar': 'الإصدار <bdi>4.1</bdi> مع غرفة الحرب في انتظار مراجعة المتجرين.',
+    'en': 'Version 4.1 with the War Room is out on Google Play and the App Store.',
+    'he': 'גרסה <bdi>4.1</bdi> עם חדר המלחמה זמינה ב-<bdi>Google Play</bdi> וב-<bdi>App Store</bdi>.',
+    'ar': 'الإصدار <bdi>4.1</bdi> مع غرفة الحرب متاح الآن على <bdi>Google Play</bdi> و<bdi>App Store</bdi>.',
+}
+ME_42_HEAD = {
+    'en': 'What\'s new in version 4.2',
+    'he': 'מה חדש בגרסה <bdi>4.2</bdi>',
+    'ar': 'الجديد في الإصدار <bdi>4.2</bdi>',
+}
+ME_42_ITEMS = {
+    'en': ('A clearer War Room map: every area name has its own plate, and your goal stays at the top.',
+           'The attack card shows the strength of both sides next to the forecast.',
+           'A new newspaper page sums up each war when it ends.',
+           'Your Military Career now keeps your personal bests.'),
+    'he': ('מפה ברורה יותר בחדר המלחמה: לכל שם של אזור יש תווית משלו, והמטרה שלכם תמיד מוצגת למעלה.',
+           'כרטיס ההתקפה מראה את הכוח של שני הצדדים לצד התחזית.',
+           'עמוד עיתון חדש מסכם כל מלחמה בסיומה.',
+           'הקריירה הצבאית שומרת עכשיו את השיאים האישיים שלכם.'),
+    'ar': ('خريطة أوضح في غرفة الحرب: لكل اسم منطقة بطاقته الخاصة، وهدفك ظاهر دائماً في الأعلى.',
+           'تعرض بطاقة الهجوم قوة الطرفين إلى جانب التوقع.',
+           'صفحة جريدة جديدة تلخص كل حرب عند نهايتها.',
+           'تحفظ المسيرة العسكرية الآن أفضل نتائجك الشخصية.'),
+}
+ME_42_STATUS = {
+    'en': 'Version 4.2 is out on Google Play and on its way to the App Store.',
+    'he': 'גרסה <bdi>4.2</bdi> זמינה ב-<bdi>Google Play</bdi> ובדרך ל-<bdi>App Store</bdi>.',
+    'ar': 'الإصدار <bdi>4.2</bdi> متاح الآن على <bdi>Google Play</bdi> وفي طريقه إلى <bdi>App Store</bdi>.',
 }
 # Approved store texts, copied verbatim: War Room paragraph, then the fiction sentence.
 ME_WAR = {
@@ -223,6 +247,14 @@ def me_war_block(lang):
     paragraphs = ''.join(f'    <p>{t}</p>\n' for t in (ME_41_STATUS[lang], *ME_WAR[lang]))
     return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-war">\n'
             f'    <h2 id="h-war">{ME_41_HEAD[lang]}</h2>\n' + paragraphs + '  </section>')
+
+
+def me_42_block(lang):
+    direction = '' if lang == 'en' else ' dir="rtl"'
+    items = ''.join(f'      <li>{t}</li>\n' for t in ME_42_ITEMS[lang])
+    return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-new42">\n'
+            f'    <h2 id="h-new42">{ME_42_HEAD[lang]}</h2>\n    <ul>\n{items}    </ul>\n'
+            f'    <p>{ME_42_STATUS[lang]}</p>\n  </section>')
 
 
 def render_home(reg):
@@ -2261,6 +2293,7 @@ def render_me2030_en(reg):
     <p>Version 4.0 is out on Google Play and the App Store.</p>
   </section>
 {me_war_block("en")}
+{me_42_block("en")}
 {me_buy_block("en")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p>On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -2272,7 +2305,7 @@ def render_me2030_en(reg):
   </section>
   <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-about">
     <h2 id="h-about">About the game and how to play it well</h2>
-    <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about, and its tone fits an Everyone 10+ rating: the consequences are shown through newspaper headlines and numbers, not through graphic scenes.</p>
+    <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about. The age rating is 18+ on the App Store and depends on the country on Google Play. In the political game, consequences are shown through newspaper headlines and numbers, not graphic scenes.</p>
     <p>We chose a morning newspaper as the main screen because it makes cause and effect easy to see. You act in the evening, and the next front page tells you what happened. That loop teaches the central lesson of the game: a choice that helps one group can cost you trust with another, and the bill often arrives a month later.</p>
     <p>Each term is short, three to ten months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
     <p>To do well, avoid chasing a single measure. Check every gauge before you commit, notice which problem is growing fastest and deal with it early, and keep the optional second decision for the month when you can afford it. Losing a term is useful, because the paper explains why. The <a href="briefing/">3-month briefing</a> runs in your browser, and the <a href="guide/">chair guide</a> describes each starting position.</p>
@@ -2428,6 +2461,7 @@ def render_me2030_he(reg):
     <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi> וב-<bdi>App Store</bdi>.</p>
   </section>
 {me_war_block("he")}
+{me_42_block("he")}
 {me_buy_block("he")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="קוד QR שפותח את דף המשחק בטלפון" width="112" height="112"><p>במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על <bdi>Google Play</bdi> או על <bdi>App Store</bdi>.</p></div>
 
@@ -2439,7 +2473,7 @@ def render_me2030_he(reg):
   </section>
   <section class="about" style="margin-top:32px" lang="he" dir="rtl" aria-labelledby="h-about">
     <h2 id="h-about">על המשחק ואיך משחקים אותו היטב</h2>
-    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג <bdi>Everyone 10+</bdi>: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
+    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה. דירוג הגיל הוא <bdi>18+</bdi> ב-<bdi>App Store</bdi>, וב-<bdi>Google Play</bdi> הוא משתנה לפי מדינה. במשחק הפוליטי התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
     <p>בחרנו בעיתון בוקר כמסך המרכזי כי הוא הופך את הקשר בין פעולה לתוצאה לברור. אתם מחליטים בערב, והשער של למחרת מספר לכם מה קרה. הלולאה הזו מלמדת את הלקח המרכזי של המשחק: בחירה שמסייעת לקבוצה אחת עלולה לעלות לכם באמון של קבוצה אחרת, והחשבון מגיע לא פעם רק חודש אחר כך.</p>
     <h3>איך נראית קדנציה</h3>
     <p>קדנציה נמשכת שלושה עד עשרה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
@@ -2595,6 +2629,7 @@ def render_me2030_ar(reg):
     <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi> و<bdi>App Store</bdi>.</p>
   </section>
 {me_war_block("ar")}
+{me_42_block("ar")}
 {me_buy_block("ar")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
 
@@ -2606,7 +2641,7 @@ def render_me2030_ar(reg):
   </section>
   <section class="about" style="margin-top:32px" lang="ar" dir="rtl" aria-labelledby="h-about">
     <h2 id="h-about">عن اللعبة وكيف تلعبها جيدًا</h2>
-    <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير، ونبرتها تناسب تصنيف <bdi>Everyone 10+</bdi>: تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
+    <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير. التصنيف العمري هو <bdi>18+</bdi> على <bdi>App Store</bdi>، ويختلف حسب البلد على <bdi>Google Play</bdi>. في اللعبة السياسية تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
     <p>اخترنا صحيفة الصباح شاشةً رئيسية لأنها توضح الصلة بين الفعل ونتيجته. تقرر في المساء، وتخبرك الصفحة الأولى في اليوم التالي بما حدث. وتعلّمك هذه الحلقة الدرس الأساسي في اللعبة: القرار الذي يساعد فئة قد يكلّفك ثقة فئة أخرى، وكثيرًا ما يصل الحساب بعد شهر.</p>
     <h3>كيف تبدو الولاية</h3>
     <p>تستمر الولاية من ثلاثة إلى عشرة أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>

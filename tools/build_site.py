@@ -205,9 +205,9 @@ ME_42_ITEMS = {
            'تحفظ المسيرة العسكرية الآن أفضل نتائجك الشخصية.'),
 }
 ME_42_STATUS = {
-    'en': 'Version 4.2 is on its way to Google Play and the App Store.',
-    'he': 'גרסה <bdi>4.2</bdi> בדרך ל-<bdi>Google Play</bdi> ול-<bdi>App Store</bdi>.',
-    'ar': 'الإصدار <bdi>4.2</bdi> في طريقه إلى <bdi>Google Play</bdi> و<bdi>App Store</bdi>.',
+    'en': 'Version 4.2 is out on Google Play and on its way to the App Store.',
+    'he': 'גרסה <bdi>4.2</bdi> זמינה ב-<bdi>Google Play</bdi> ובדרך ל-<bdi>App Store</bdi>.',
+    'ar': 'الإصدار <bdi>4.2</bdi> متاح الآن على <bdi>Google Play</bdi> وفي طريقه إلى <bdi>App Store</bdi>.',
 }
 # Approved store texts, copied verbatim: War Room paragraph, then the fiction sentence.
 ME_WAR = {

@@ -21,7 +21,7 @@ class Structure(HTMLParser):
 class LegalPagesTests(unittest.TestCase):
     def test_skip_links_have_unique_main_targets(self):
         for name in ['terms/index.html', 'accessibility/index.html',
-                     'mila/privacy/index.html', 'mila/support/index.html',
+                     'mila/privacy/index.html', 'mila/support/index.html', 'mila/cancel/index.html',
                      'middle-east-2030/privacy/index.html', 'redline-2030/privacy/index.html']:
             with self.subTest(page=name):
                 text = (ROOT / name).read_text()
@@ -46,6 +46,9 @@ class LegalPagesTests(unittest.TestCase):
         self.assertIn('href="/terms/"', text)
         self.assertIn('href="/accessibility/"', text)
 
+
+    def test_mila_cancel_page_has_no_open_seller_fields(self):
+        self.assertNotIn('SELLER_', (ROOT / 'mila/cancel/index.html').read_text())
 
     def test_no_tbd_placeholders_in_html(self):
         for html in ROOT.rglob('*.html'):

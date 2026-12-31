@@ -33,10 +33,11 @@
 <body>
   <nav class="lang"><a href="../">Morning Paper Route</a> <a href="../../">All Games</a></nav>
   <h1 data-i18n="navPrivacy">Privacy Policy: Morning Paper Route</h1>
-  <p><strong>Last updated:</strong> December 30, 2026</p>
+  <p><strong>Last updated:</strong> December 31, 2026</p>
   <p>Firebase works differently in versions 1.2.3 and 1.2.4 and from version 1.2.5. This page names the version wherever they differ; where no version is named, it applies to both.</p>
   <p>This Privacy Policy explains how "Morning Paper Route" (the "Game"), developed and published by Aviisr ("we", "us", or "our"), handles your information. Morning Paper Route has no user accounts, no sign-in requirements, no chat functionality, and operates without custom remote game servers.</p>
   <p>From version 2.1.0 on iPhone and iPad, the Game no longer uses Unity Analytics, Unity Remote Config or Chartboost. Where this page describes them, it means earlier versions and the Android versions that still use them.</p>
+  <p>From version 2.1.1 on Android, the Game no longer uses Unity Analytics, Unity Remote Config or Chartboost. Where this page describes them, it means earlier versions.</p>
 
   <h2>1. Information Stored Locally on Your Device</h2>
   <p>The Game stores only gameplay progress and local preferences directly on your device storage (such as in local JSON save files or player preferences). This data is never sent to our own servers:</p>
@@ -63,6 +64,7 @@
     <li><strong>InMobi</strong> (ad network by InMobi)</li>
     <li><strong>Chartboost</strong> (ad network by Chartboost, part of LoopMe; used in earlier releases and available again through Google AdMob mediation from version 2.0.0; not used from version 2.1.0 on iPhone and iPad)</li>
     <li><strong>Moloco Inc. (Moloco Ads)</strong> (an advertising network that may receive your advertising identifier, IP address and ad interaction data to deliver and measure ads)</li>
+    <li><strong>BIGO Ads</strong> (ad network by BIGO; Empathy Technology Pte. Ltd.). Used through Google AdMob mediation from version 2.1.1. It may receive your advertising identifier, IP address, device details and ad interaction data to deliver and measure ads.</li>
   </ul>
   <p>Earlier versions use Unity LevelPlay, which works with Google AdMob, Unity Ads, Meta Audience Network, InMobi, Chartboost, Moloco and Liftoff Monetize. Each network's use is governed by its own privacy policy (links below).</p>
   <p>To serve, measure, and protect against fraudulent ad views, these advertising providers may automatically collect certain device telemetry:</p>
@@ -75,6 +77,7 @@
   </ul>
   <p>Before any ad requests are made, players can manage their privacy preferences in the Game. In the EEA, UK and Switzerland, the Game first shows Google's consent form (UMP) so you can accept or decline the ad partners listed there. You can reopen those choices from Settings &gt; Ad privacy choices. When personalized advertising is declined, the Game signals our mediation partners to serve non-personalized ads. Where US state privacy laws apply, declining personalized ads also tells Google and our mediation partners not to "sell" or "share" your data (restricted data processing). Where Google shows its US state privacy message, you can opt out there as well and change that choice later from Settings &gt; Ad privacy choices.</p>
   <p>On iPhone and iPad, the Game also shows Apple's App Tracking Transparency prompt ("Allow tracking?"). New players are asked a moment after the results of their first ride; returning players are asked when the Game opens. The ad SDK waits for your answer, for up to two minutes; without permission it cannot use your advertising identifier. Your answer to Apple's prompt always wins, and every game feature works the same either way.</p>
+  <p>From version 2.1.1, the ad choice of a new player follows Google's consent form where it is shown and, on iPhone and iPad, Apple's tracking prompt. Players who chose earlier keep their choice.</p>
   <p>These services process data under their own privacy policies:</p>
   <ul>
     <li>Google AdMob (mediation and ad network): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a> (how Google uses data from partner apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>)</li>
@@ -84,6 +87,7 @@
     <li>InMobi: <a href="https://www.inmobi.com/privacy-policy" target="_blank" rel="noopener noreferrer">https://www.inmobi.com/privacy-policy</a></li>
     <li>Chartboost (LoopMe): <a href="https://legal.loopme.com/privacy-center" target="_blank" rel="noopener noreferrer">https://legal.loopme.com/privacy-center</a></li>
     <li>Moloco Inc. (Moloco Ads, and Moloco in earlier versions): <a href="https://www.moloco.com/terms-and-policies/privacy-portal" target="_blank" rel="noopener noreferrer">https://www.moloco.com/terms-and-policies/privacy-portal</a></li>
+    <li>BIGO Ads: <a href="https://www.bigossp.com/agreement/privacyPolicy" target="_blank" rel="noopener noreferrer">https://www.bigossp.com/agreement/privacyPolicy</a></li>
   </ul>
 
   <h2>Leaderboards</h2>
@@ -92,6 +96,7 @@
   <h2>Remote configuration</h2>
   <p>The Game uses <strong>Unity Remote Config</strong> (Unity Technologies) to switch a small number of finished game features on or off without requiring an app update. Once per launch, after your first-launch privacy choice (and from version 1.2.5 also between rides, at most once a minute), it connects with an anonymous Unity installation identifier (and an anonymous Unity sign-in) to retrieve these settings. This configuration request is not used to collect gameplay analytics. One of these settings is a switch that tells the Game whether it may start the Google Firebase services described below; it has the same value for every player and the request sends no player attributes, so it cannot be used to single out or target a player. If the switch cannot be read, the Game does not start those services.</p>
   <p>From version 2.1.0 on iPhone and iPad, the Game uses Firebase Remote Config (Google) instead of Unity Remote Config, to switch finished features on or off and to decide whether Firebase Analytics and Crashlytics may collect data. It is contacted only while "Share gameplay statistics" is on. It uses a random Firebase installation ID, and Google receives your IP address and basic device and app details like any web request. It is not used for advertising. If the setting cannot be read and no recent one is stored, Analytics and Crashlytics stay off.</p>
+  <p>From version 2.1.1, the Game contacts Firebase Remote Config (Google) when it starts, for every player, including when "Share gameplay statistics" is off and for players under 13. It only downloads game settings, which are the same for every player. It uses a random Firebase installation ID, and Google receives your IP address and basic device and app details like any web request. It sends no gameplay events and is not used for advertising. Firebase Analytics and Crashlytics stay off unless the rules on this page allow them.</p>
 
   <h2>Update check</h2>
   <p>From version 1.2.5, on iPhone and iPad, the Game checks Apple's public App Store listing (itunes.apple.com) for a newer version, at most once per session. The request contains only the Game's public store ID, no player data and no advertising ID, but Apple receives your IP address and device user agent like any web request and handles them under Apple's privacy policy. This check does not depend on "Share gameplay statistics". On Android, the Game uses Google Play's in-app update feature, which runs through the Play Store on your device and is covered by Google's privacy policy. Updating is always your choice; the Game never forces an update.</p>
@@ -101,6 +106,7 @@
   <p>When it is on, the Game sends limited gameplay events to <strong>Unity Analytics</strong> (Unity Technologies): for example day start and end, tutorial completion, ad offers and in-app purchase attempts. This can include device or other identifiers and app interaction data. Unity keeps this data for 13 months. It is optional and not used to personalize ads.</p>
   <p>Unity Analytics is not used for a player whom the app store has identified as under 13 (today Google Play only), even if the switch is on.</p>
   <p>From version 2.1.0 on iPhone and iPad, the "Share gameplay statistics" switch controls Google Firebase only. No gameplay events are sent to Unity Analytics.</p>
+  <p>From version 2.1.1, there is no privacy screen before the first ride. "Share gameplay statistics" is in Settings > Privacy and data. It starts on where Google's consent check says no consent is needed, and off in the EEA, the UK and Switzerland or when the region is unknown. You can turn it off at any time.</p>
 
   <h2>Google Firebase Analytics (Google)</h2>
   <p>When Firebase is allowed to start (see "When it starts" below), the Game also sends gameplay events to <strong>Firebase Analytics</strong>, a service of Google LLC and its group, to help us understand how the Game is used and to fix problems.</p>

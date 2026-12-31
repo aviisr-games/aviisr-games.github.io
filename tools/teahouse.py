@@ -4,6 +4,7 @@ from html import escape
 import tier1_localize as t
 
 REL = 'teahouse/index.html'
+VERSION = '1.5.0'
 
 
 def targets(reg):
@@ -28,6 +29,9 @@ def render(reg, game, lang):
     images = [s['src'] for s in game['assets']['screenshots'] if s['lang'] == lang]
     badge = t.APPLE_BADGE_WIDTH.get(lang, 132)
     bullets = ''.join('<li>' + escape(x.lstrip('• ')) + '</li>' for x in actions[1:])
+
+    news = ''.join('<li>' + escape(x) + '</li>' for x in c['news'][1:])
+    look = c['look']
 
     def section(pair, price=''):
         return (f'<section><h2>{escape(pair[0])} {price}</h2>'
@@ -66,7 +70,7 @@ def render(reg, game, lang):
 <h1><bdi>Steam &amp; Petals</bdi></h1>
 <strong>{escape(c['lead'])}</strong>
 <p>{desc}</p>
-<p><bdi>1.2.0</bdi> · {escape(c['now'])}</p>
+<p><bdi>{VERSION}</bdi> · {escape(c['now'])}</p>
 <a href="{game['appStore']['url']}" aria-label="App Store: Steam &amp; Petals"><img src="/assets/badges/app-store-{lang}.svg" width="{badge}" height="44" alt="App Store"></a>
 </div>
 {shot(0, guests[0])}
@@ -80,6 +84,7 @@ def render(reg, game, lang):
 {section(free)}
 {section(house, '<bdi>$3.99</bdi>')}
 </div>
+<section class="news"><h2>{escape(c['news'][0])} · <bdi>{VERSION}</bdi></h2><ul>{news}</ul></section>
 <section class="preview">
 <h2>{escape(c['preview'])}</h2>
 <div class="row">
@@ -89,6 +94,11 @@ def render(reg, game, lang):
 <p>{escape(c['languages'])}</p>
 <h3>{escape(packs[0])} · {escape(c['each'])} <bdi>$2.99</bdi></h3>
 <p>{escape(packs[1])}</p>
+<h3>{escape(look['storm'][0])} · <bdi>$1.99</bdi></h3>
+<p>{escape(look['storm'][1])}</p>
+<h3>{escape(look['story'][0])} · <bdi>$1.99</bdi></h3>
+<p>{escape(look['story'][1])}</p>
+<p>{escape(look['note'])}</p>
 </div>
 </div>
 </section>

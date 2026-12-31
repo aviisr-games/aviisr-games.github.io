@@ -87,7 +87,7 @@ class GoLinksValidationTests(unittest.TestCase):
             {
                 'slug': 'promo-ios',
                 'appName': 'Mila',
-                'target': 'https://apps.apple.com/il/app/id6827490842',
+                'target': 'https://apps.apple.com/app/id6827490842',
             },
             {
                 'slug': 'mila-yt',
@@ -122,11 +122,14 @@ class GoLinksGeneratedPagesTests(unittest.TestCase):
             'ninely-yt', 'ninely-reddit',
             'baylight-yt',
             'mpr-yt',
+            'pagetease', 'pagetease-ios',
         } | BAYLIGHT_W01_SLUGS | BAYLIGHT_SOCIAL_SLUGS)
         for slug, _, _, target in entries:
             self.assertNotIn('com.aviisr.mila', target.lower(), slug)
             self.assertNotIn('6827490842', target, slug)
-            if slug.endswith('-ios'):
+            if slug == 'pagetease-ios':
+                self.assertRegex(target, r'^https://apps\.apple\.com/app/id6839730838\?pt=129578315&ct=pagetease-ios&mt=8$', slug)
+            elif slug.endswith('-ios'):
                 if slug in BAYLIGHT_SOCIAL_SLUGS:
                     # Social clips land on the approved custom product page "Social video - calm sorting".
                     self.assertRegex(target, r'^https://apps\.apple\.com/app/id6826672657\?pt=129578315&ct=baylight-[a-z0-9-]+-w0[2-4]&mt=8&ppid=' + BAYLIGHT_SOCIAL_PPID + '$', slug)

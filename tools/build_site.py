@@ -119,17 +119,17 @@ def store_pair(g, play_url, indent, play_lang='en', apple_lang='en', aria=None):
     )
 
 
-def store_text(g, play_url, slot, indent, apple_name=None, note=''):
+def store_text(g, play_url, slot, indent):
     """Plain text store buttons. The accessible names contain the visible label and the game."""
     name = 'מילה' if g['id'] == 'mila' else g['shortTitle']
     private = ' referrerpolicy="no-referrer"' if g['id'] == 'mila' else ''
     links = []
     if g['appStore']['status'] == 'live':
         links.append(f'<a class="store-link" href="{esc(apple_url(g, play_url))}" target="_blank" rel="noopener noreferrer"{private} '
-                     f'aria-label="App Store: {esc(apple_name or name)}">App Store</a>')
+                     f'aria-label="App Store: {esc(name)}">App Store</a>')
     if g["googlePlay"]["status"] == "live":
         links.append(f'<a class="store-link" href="{esc(play_url)}"{private} aria-label="Google Play: {esc(name)}">Google Play</a>')
-    return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + note + '</p>'
+    return f'{indent}<p class="store-text" data-slot="{slot}">' + ' '.join(links) + '</p>'
 
 
 FREE_LINE = {
@@ -174,6 +174,51 @@ ME_BUY = {
            'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل كل الإعلانات، بما فيها فيديوهات المكافآت: تصبح أطواق النجاة والمكافآت متاحة بلا فيديو، ضمن الحدود نفسها. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
 }
 
+# Middle East 2030 4.1 and 4.2. When 4.2 is live in both stores, change ME_42_STATUS below.
+ME_41_HEAD = {
+    'en': 'Version 4.1: War Room',
+    'he': 'גרסה <bdi>4.1</bdi>: חדר המלחמה',
+    'ar': 'الإصدار <bdi>4.1</bdi>: غرفة الحرب',
+}
+ME_41_STATUS = {
+    'en': 'Version 4.1 with the War Room is out on Google Play and the App Store.',
+    'he': 'גרסה <bdi>4.1</bdi> עם חדר המלחמה זמינה ב-<bdi>Google Play</bdi> וב-<bdi>App Store</bdi>.',
+    'ar': 'الإصدار <bdi>4.1</bdi> مع غرفة الحرب متاح الآن على <bdi>Google Play</bdi> و<bdi>App Store</bdi>.',
+}
+ME_42_HEAD = {
+    'en': 'What\'s new in version 4.2',
+    'he': 'מה חדש בגרסה <bdi>4.2</bdi>',
+    'ar': 'الجديد في الإصدار <bdi>4.2</bdi>',
+}
+ME_42_ITEMS = {
+    'en': ('A clearer War Room map: every area name has its own plate, and your goal stays at the top.',
+           'The attack card shows the strength of both sides next to the forecast.',
+           'A new newspaper page sums up each war when it ends.',
+           'Your Military Career now keeps your personal bests.'),
+    'he': ('מפה ברורה יותר בחדר המלחמה: לכל שם של אזור יש תווית משלו, והמטרה שלכם תמיד מוצגת למעלה.',
+           'כרטיס ההתקפה מראה את הכוח של שני הצדדים לצד התחזית.',
+           'עמוד עיתון חדש מסכם כל מלחמה בסיומה.',
+           'הקריירה הצבאית שומרת עכשיו את השיאים האישיים שלכם.'),
+    'ar': ('خريطة أوضح في غرفة الحرب: لكل اسم منطقة بطاقته الخاصة، وهدفك ظاهر دائماً في الأعلى.',
+           'تعرض بطاقة الهجوم قوة الطرفين إلى جانب التوقع.',
+           'صفحة جريدة جديدة تلخص كل حرب عند نهايتها.',
+           'تحفظ المسيرة العسكرية الآن أفضل نتائجك الشخصية.'),
+}
+ME_42_STATUS = {
+    'en': 'Version 4.2 is out on Google Play and on its way to the App Store.',
+    'he': 'גרסה <bdi>4.2</bdi> זמינה ב-<bdi>Google Play</bdi> ובדרך ל-<bdi>App Store</bdi>.',
+    'ar': 'الإصدار <bdi>4.2</bdi> متاح الآن على <bdi>Google Play</bdi> وفي طريقه إلى <bdi>App Store</bdi>.',
+}
+# Approved store texts, copied verbatim: War Room paragraph, then the fiction sentence.
+ME_WAR = {
+    'en': ("War Room is a turn based war table on a map of the region inside Middle East 2030. Pick one of ten countries across eight scenarios, two free forever, and take and hold areas with infantry, tanks, artillery, planes and ships. Fight by hand or take the quick result. An Emergency Military Cabinet, Today's Table, a military career with ranks and medals, a turning point replay to share and a Friend Challenge. One purchase opens everything else; free wars stay free and the War Room has no ads. A fictional strategy game. Report a bug in Settings.",
+           'Alternate 2030. Fictional strategy game. Borders and names express no opinion.'),
+    'he': ('חדר המלחמה הוא שולחן מלחמה מבוסס תורות על מפה של האזור, בתוך המזרח התיכון 2030. בוחרים אחת מעשר מדינות בשמונה תרחישים, ושניים מהם חינם לתמיד, תופסים אזורים ושומרים עליהם עם חי״ר, טנקים, תותחים, מטוסים וספינות. נלחמים ידנית או בוחרים בתוצאה המהירה. הקבינט הצבאי, השולחן היומי, קריירה צבאית עם דרגות ועיטורים, שיתוף של נקודת המפנה ואתגר לחבר. רכישה אחת פותחת את כל השאר; מלחמות חינמיות נשארות חינמיות ואין פרסומות בחדר המלחמה. משחק אסטרטגיה בדיוני. דיווח על תקלה בהגדרות.',
+           'מזרח תיכון 2030 חלופי. משחק אסטרטגיה בדיוני. הגבולות והשמות אינם מביעים עמדה.'),
+    'ar': ('غرفة الحرب طاولة حرب قائمة على الأدوار على خريطة المنطقة، داخل «الشرق الأوسط 2030». اختاروا واحدة من عشر دول في ثمانية سيناريوهات، اثنان منها مجانيان إلى الأبد، واكسبوا مناطق واحتفظوا بها مع المشاة والدبابات والمدفعية والطائرات والسفن. قاتلوا يدويًا أو اختاروا النتيجة السريعة. المجلس العسكري الطارئ، وطاولة اليوم، ومسيرة عسكرية برتب وأوسمة، ومشاركة نقطة التحول، وتحدٍ لصديق. شراء واحد يفتح كل ما تبقى؛ الحروب المجانية تبقى مجانية ولا إعلانات في غرفة الحرب. لعبة استراتيجية خيالية. أبلغوا عن خلل من الإعدادات.',
+           'عام 2030 بديل. لعبة استراتيجية خيالية. الحدود والأسماء لا تعبر عن أي موقف.'),
+}
+
 
 def buy_tables(prefix, facts):
     """data-i18n entries of a purchases block for the runtime languages."""
@@ -195,6 +240,21 @@ def me_buy_block(lang):
     paragraphs = ''.join(f'    <p>{t}</p>\n' for t in ME_BUY[lang])
     return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-buy">\n'
             f'    <h2 id="h-buy">{BUY_HEAD[lang]}</h2>\n' + paragraphs + '  </section>')
+
+
+def me_war_block(lang):
+    direction = '' if lang == 'en' else ' dir="rtl"'
+    paragraphs = ''.join(f'    <p>{t}</p>\n' for t in (ME_41_STATUS[lang], *ME_WAR[lang]))
+    return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-war">\n'
+            f'    <h2 id="h-war">{ME_41_HEAD[lang]}</h2>\n' + paragraphs + '  </section>')
+
+
+def me_42_block(lang):
+    direction = '' if lang == 'en' else ' dir="rtl"'
+    items = ''.join(f'      <li>{t}</li>\n' for t in ME_42_ITEMS[lang])
+    return (f'  <section class="about" style="margin-top:32px" lang="{lang}"{direction} aria-labelledby="h-new42">\n'
+            f'    <h2 id="h-new42">{ME_42_HEAD[lang]}</h2>\n    <ul>\n{items}    </ul>\n'
+            f'    <p>{ME_42_STATUS[lang]}</p>\n  </section>')
 
 
 def render_home(reg):
@@ -256,8 +316,7 @@ def render_home(reg):
                 f'          <a class="{btn_cls}" href="{esc(g["browser"])}"{browser_attr}>'
                 f'{esc(display_copy["ctaBrowser"])}</a>'
             )
-        note = ' <span class="store-note">App Store (ישראל / Israel)</span>' if is_mila else ''
-        text = store_text(g, g['playLink'], 'card', '          ', apple_name='מילה (ישראל)' if is_mila else None, note=note)
+        text = store_text(g, g['playLink'], 'card', '          ')
         acts.insert(0, text)
 
         more_label = 'מידע להורים' if is_mila else 'About, help and privacy'
@@ -407,7 +466,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too (Mila in Israel).">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too.">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -836,7 +895,6 @@ def render_mila(reg):
             'milaHeroAccent': 'אנגלית לילדים',
             'milaHeroLead': m['copy']['he']['lead'],
             'storeStatus': m['copy']['he']['storeStatus'],
-            'appStoreLabel': 'App Store (ישראל / Israel)',
             'screenCap1': story_shot['alt']['he'],
             'screenCap2': home_shot['alt']['he'],
             'screenCap3': words_shot['alt']['he'],
@@ -905,7 +963,6 @@ def render_mila(reg):
             'milaHeroAccent': 'for Hebrew-speaking kids',
             'milaHeroLead': m['copy']['en']['lead'],
             'storeStatus': m['copy']['en']['storeStatus'],
-            'appStoreLabel': 'App Store (Israel)',
             'screenCap1': story_shot['alt']['en'],
             'screenCap2': home_shot['alt']['en'],
             'screenCap3': words_shot['alt']['en'],
@@ -1118,12 +1175,11 @@ def render_mila(reg):
   <main id="main">
     <section class="wrap spread" aria-labelledby="h-mila">
       <div>
-        <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store ישראל" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
+        <p class="kicker"><img class="familyicon" src="{esc(icon_rel)}" alt="איור מילה מתוך App Store" width="{m["assets"]["iconWidth"]}" height="{m["assets"]["iconHeight"]}"><span data-i18n="heroKicker">מילה · אנגלית לכיתות א׳–ו׳</span></p>
         <h1 id="h-mila"><span data-i18n="milaHeroStart">מילה: אפליקציה ללימוד</span><br><em data-i18n="milaHeroAccent">אנגלית לילדים</em></h1>
         <p class="lead" data-i18n="milaHeroLead">{esc(m["copy"]["he"]["lead"])}</p>
         <p class="store-status" data-i18n="storeStatus" data-verified="{esc(m["verifiedOn"])}">{esc(translations["he"]["storeStatus"])}</p>
-{store_pair(m, m["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדה ב-App Store (ישראל)")}
-        <p class="store-note" data-i18n="appStoreLabel">App Store (ישראל / Israel)</p>
+{store_pair(m, m["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדה ב-App Store")}
       </div>
       <div class="poster">
         <span class="poster-letter" aria-hidden="true" dir="ltr">{esc(m["posterLetter"])}</span>
@@ -1232,7 +1288,7 @@ def render_mila(reg):
       if (apple) {{
         apple.setAttribute('src', lang === 'en' ? '/assets/badges/app-store-en.svg' : '/assets/badges/app-store-he.svg');
         apple.setAttribute('width', lang === 'en' ? '132' : '127');
-        apple.parentNode.setAttribute('aria-label', lang === 'en' ? 'Download Mila on the App Store (Israel)' : 'הורדה ב-App Store (ישראל)');
+        apple.parentNode.setAttribute('aria-label', lang === 'en' ? 'Download Mila on the App Store' : 'הורדה ב-App Store');
       }}
       var badge = document.querySelector('img[data-play-badge]');
       if (badge) {{
@@ -1572,8 +1628,10 @@ def render_baylight(reg):
 '''
 
 
-# Set to True (and rebuild) only once version 2.0.1 is live in both stores.
-MPR_WHATS_NEW_201 = False
+# The "What's New" block of the version players can install now.
+MPR_WHATS_NEW = True
+# Set to True (and rebuild) once 2.1.1 is live on the App Store: the "on its way" line then disappears.
+MPR_IOS_LIVE = False
 
 
 def render_paper_route(reg):
@@ -1603,11 +1661,12 @@ def render_paper_route(reg):
             'w_games': 'Games',
             'navSupport': 'Support',
             'w_lang': 'Language',
-            'mprEyebrow': 'New: Version 2.0',
+            'mprEyebrow': 'New: Version 2.1',
             'mprHl': 'Ride the morning route through 10 towns with a new 2.5D look',
             'mprSub': 'Steer, dodge and land every newspaper in the mailbox as Sam or Zoe. The core game plays offline.',
-            'mprNewH': "What's New in 2.0.1",
-            'mprNewP': 'Delivered papers now land properly. Clearer streets in all 10 towns. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
+            'mprNewH': "What's New in 2.1.1",
+            'mprNewP': 'More life on the left side of the road: hedges, benches, lamps and more. Faster start: a new player is riding within seconds. New "Report a bug" button in Settings: write to us straight from the game. Small fixes and smoother play.',
+            'mprNewS': 'Version 2.1.1 is on Google Play now and on its way to the App Store.',
             'w_mprH': p['copy']['en']['headline'],
             'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
@@ -1621,11 +1680,12 @@ def render_paper_route(reg):
             'w_games': 'משחקים',
             'navSupport': 'תמיכה',
             'w_lang': 'שפה',
-            'mprEyebrow': 'חדש: גרסה 2.0',
+            'mprEyebrow': 'חדש: גרסה 2.1',
             'mprHl': 'רכבו במסלול הבוקר ב-10 עיירות במראה 2.5D חדש',
-            'mprSub': 'נווטו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
-            'mprNewH': 'מה חדש בגרסה 2.0.1',
-            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. הרחובות ברורים יותר בכל 10 העיירות. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
+            'mprSub': 'כוונו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
+            'mprNewH': "מה חדש בגרסה 2.1.1",
+            'mprNewP': 'רחוב עשיר יותר בצד שמאל של הכביש: שיחים, ספסלים, פנסים ועוד. התחלה מהירה: רוכב חדש יוצא לרכיבה תוך שניות. כפתור חדש "דיווח על באג" בהגדרות: כתבו לנו ישירות מתוך המשחק. תיקונים קטנים ומשחק יציב.',
+            'mprNewS': 'גרסה 2.1.1 כבר ב-Google Play, ובקרוב גם ב-App Store.',
             'w_mprH': p['copy']['he']['headline'],
             'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
@@ -1639,11 +1699,12 @@ def render_paper_route(reg):
             'w_games': 'الألعاب',
             'navSupport': 'الدعم',
             'w_lang': 'اللغة',
-            'mprEyebrow': 'الإصدار 2.0 متوفر الآن',
+            'mprEyebrow': 'الإصدار 2.1 متوفر الآن',
             'mprHl': 'جولة الصباح في 10 بلدات بمظهر 2.5D جديد',
             'mprSub': 'وجّه دراجتك وتفادَ العقبات وأوصل كل جريدة إلى صندوق البريد بشخصية سام أو زوي. اللعب الأساسي يعمل بدون إنترنت.',
-            'mprNewH': 'الجديد في الإصدار 2.0.1',
-            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح في البلدات العشر. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
+            'mprNewH': "الجديد في الإصدار 2.1.1",
+            'mprNewP': 'طرف الطريق الأيسر أكثر حيوية: شجيرات ومقاعد وأعمدة إضاءة والمزيد. بداية أسرع: اللاعب الجديد ينطلق في ثوانٍ. زر جديد "الإبلاغ عن خطأ" في الإعدادات: اكتب لنا مباشرة من داخل اللعبة. إصلاحات صغيرة ولعب أكثر استقرارًا.',
+            'mprNewS': 'الإصدار 2.1.1 متوفر الآن على Google Play، وقريبًا على App Store.',
             'w_mprH': p['copy']['ar']['headline'],
             'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
@@ -1654,15 +1715,21 @@ def render_paper_route(reg):
         },
     }
     whats_new = ''
-    if not MPR_WHATS_NEW_201:
+    if not MPR_WHATS_NEW:
         # The English page embeds this table, so the unreleased text must leave it too.
         for table in translations.values():
-            del table['mprNewH'], table['mprNewP']
+            del table['mprNewH'], table['mprNewP'], table['mprNewS']
     else:
+        ios_line = f'    <p class="note" data-i18n="mprNewS">{esc(translations["en"]["mprNewS"])}</p>\n'
+        if MPR_IOS_LIVE:
+            ios_line = ''
+            for table in translations.values():
+                del table['mprNewS']
         whats_new = (
             f'  <div class="about whats-new">\n'
             f'    <h2 data-i18n="mprNewH">{esc(translations["en"]["mprNewH"])}</h2>\n'
             f'    <p data-i18n="mprNewP">{esc(translations["en"]["mprNewP"])}</p>\n'
+            f'{ios_line}'
             f'  </div>\n'
         )
     for lang, extra in buy_tables('mpr_buy', MPR_BUY).items():
@@ -1802,40 +1869,40 @@ def render_paper_route(reg):
     <h2 id="h-help" data-i18n="navSupport">Support</h2>
     <div data-lang="en" lang="en" dir="ltr">
       <h2>Questions</h2>
-      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride. An optional video also lets you ride a locked town once a day.</p>
+      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride and never in your first three rides. An optional video also lets you ride a locked town once a day.</p>
       <p><strong>How do I remove ads?</strong> Buy "Remove ads" once in Settings or the Shop. It turns off the ad between days. The optional reward videos (revive, extra papers, double coins) stay available whenever you want them.</p>
       <p><strong>I reinstalled or changed phones.</strong> Open Settings and tap "Restore purchases" (signed in to the same Google Play or App Store account).</p>
       <p><strong>How do I turn off personalized ads?</strong> Settings &gt; Ad privacy choices &gt; Non-personalized ads. On iPhone you can also turn off tracking in the system Settings.</p>
       <p><strong>Does the game need the internet?</strong> No, you can play offline. Ads and purchases need a connection.</p>
       <p><strong>I saw an inappropriate ad.</strong> Use "Report an ad" in Settings, or email us.</p>
       <h2>Support and Contact</h2>
-      <p>Found a problem or have an idea? Use "Send feedback" in Settings, or write to us:</p>
+      <p>Found a problem or have an idea? Use "Report a bug" in Settings, or write to us:</p>
       <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <p><a href="privacy/">Read our Privacy Policy →</a></p>
     </div>
     <div data-lang="he" lang="he" dir="rtl">
       <h2>שאלות</h2>
-      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה. סרטון לפי בחירה פותח גם רכיבה אחת ביום בעיירה נעולה.</p>
+      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה ולא בשלוש הרכיבות הראשונות. סרטון לפי בחירה פותח גם רכיבה אחת ביום בעיירה נעולה.</p>
       <p><strong>איך מסירים פרסומות?</strong> קנו פעם אחת "הסרת פרסומות" בהגדרות או בחנות. זה מבטל את הפרסומת שבין הימים. סרטוני התגמול האופציונליים (החייאה, עיתונים נוספים, הכפלת מטבעות) נשארים זמינים בכל עת שתרצו.</p>
       <p><strong>התקנתי מחדש או החלפתי טלפון.</strong> פתחו את ההגדרות והקישו על "שחזור רכישות" (מחוברים לאותו חשבון <bdi>Google Play</bdi> או <bdi>App Store</bdi>).</p>
       <p><strong>איך מכבים פרסומות מותאמות אישית?</strong> הגדרות &gt; בחירות פרטיות בפרסומות &gt; פרסומות לא מותאמות. ב<bdi>iPhone</bdi> אפשר גם לכבות מעקב בהגדרות המערכת.</p>
       <p><strong>האם המשחק צריך אינטרנט?</strong> לא, אפשר לשחק ללא חיבור. פרסומות ורכישות דורשות חיבור.</p>
       <p><strong>ראיתי פרסומת לא הולמת.</strong> השתמשו ב"דיווח על פרסומת" בהגדרות, או כתבו לנו בדוא"ל.</p>
       <h2>תמיכה ויצירת קשר</h2>
-      <p>מצאתם בעיה או יש לכם רעיון? השתמשו ב"שליחת משוב" בהגדרות, או כתבו לנו:</p>
+      <p>מצאתם בעיה או יש לכם רעיון? השתמשו ב"דיווח על באג" בהגדרות, או כתבו לנו:</p>
       <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <p><a href="privacy/">לקריאת מדיניות הפרטיות שלנו ←</a></p>
     </div>
     <div data-lang="ar" lang="ar" dir="rtl">
       <h2>أسئلة</h2>
-      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة. ويمكن لفيديو اختياري أيضًا أن يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
+      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة ولا في جولاتك الثلاث الأولى. ويمكن لفيديو اختياري أيضًا أن يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
       <p><strong>كيف أزيل الإعلانات؟</strong> اشترِ "إزالة الإعلانات" مرة واحدة من الإعدادات أو من المتجر. يوقف ذلك الإعلان بين الأيام. تبقى إعلانات المكافآت الاختيارية (الإحياء، وصحف إضافية، ومضاعفة العملات) متاحة متى شئت.</p>
       <p><strong>أعدت التثبيت أو غيّرت الهاتف.</strong> افتح الإعدادات واضغط "استعادة المشتريات" (مع تسجيل الدخول إلى حساب <bdi>Google Play</bdi> أو <bdi>App Store</bdi> نفسه).</p>
       <p><strong>كيف أوقف الإعلانات المخصصة؟</strong> الإعدادات &gt; خيارات خصوصية الإعلانات &gt; إعلانات غير مخصصة. على <bdi>iPhone</bdi> يمكنك أيضًا إيقاف التتبع من إعدادات النظام.</p>
       <p><strong>هل تحتاج اللعبة إلى الإنترنت؟</strong> لا، يمكنك اللعب دون اتصال. الإعلانات والمشتريات تحتاج إلى اتصال.</p>
       <p><strong>رأيت إعلانًا غير لائق.</strong> استخدم "الإبلاغ عن إعلان" في الإعدادات، أو راسلنا بالبريد.</p>
       <h2>الدعم والتواصل</h2>
-      <p>وجدت مشكلة أو لديك فكرة؟ استخدم "إرسال ملاحظات" في الإعدادات، أو راسلنا:</p>
+      <p>وجدت مشكلة أو لديك فكرة؟ استخدم "الإبلاغ عن خطأ" في الإعدادات، أو راسلنا:</p>
       <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <p><a href="privacy/">اقرأ سياسة الخصوصية ←</a></p>
     </div>
@@ -2263,8 +2330,10 @@ def render_me2030_en(reg):
       <li>"What I promised" on the month screen shows goals and demands.</li>
       <li>Back after a break? Get a short recap.</li>
     </ul>
-    <p>Version 4.0 is out on Google Play. The iPhone and iPad update is waiting for Apple's review.</p>
+    <p>Version 4.0 is out on Google Play and the App Store.</p>
   </section>
+{me_war_block("en")}
+{me_42_block("en")}
 {me_buy_block("en")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p>On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -2276,7 +2345,7 @@ def render_me2030_en(reg):
   </section>
   <section class="about" style="margin-top:32px" lang="en" dir="ltr" aria-labelledby="h-about">
     <h2 id="h-about">About the game and how to play it well</h2>
-    <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about, and its tone fits an Everyone 10+ rating: the consequences are shown through newspaper headlines and numbers, not through graphic scenes.</p>
+    <p>Middle East 2030 is a work of fiction. It takes place in an invented 2030, and every event, headline and leader in it is made up for the game. It is a strategy simulation meant to be read and thought about. The age rating is 18+ on the App Store and depends on the country on Google Play. In the political game, consequences are shown through newspaper headlines and numbers, not graphic scenes.</p>
     <p>We chose a morning newspaper as the main screen because it makes cause and effect easy to see. You act in the evening, and the next front page tells you what happened. That loop teaches the central lesson of the game: a choice that helps one group can cost you trust with another, and the bill often arrives a month later.</p>
     <p>Each term is short, three to ten months, so you can finish one in a sitting and try a different approach straight away. The eight capitals start with different pressures, which is why the same decision can work well in one chair and badly in another.</p>
     <p>To do well, avoid chasing a single measure. Check every gauge before you commit, notice which problem is growing fastest and deal with it early, and keep the optional second decision for the month when you can afford it. Losing a term is useful, because the paper explains why. The <a href="briefing/">3-month briefing</a> runs in your browser, and the <a href="guide/">chair guide</a> describes each starting position.</p>
@@ -2429,8 +2498,10 @@ def render_me2030_he(reg):
       <li>במסך החודש, "מה הבטחתי" מציג יעדים ודרישות.</li>
       <li>חוזרים אחרי הפסקה? מחכה לכם תקציר קצר.</li>
     </ul>
-    <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi>. העדכון לאייפון ולאייפד ממתין לאישור של <bdi>Apple</bdi>.</p>
+    <p>גרסה <bdi>4.0</bdi> כבר זמינה ב-<bdi>Google Play</bdi> וב-<bdi>App Store</bdi>.</p>
   </section>
+{me_war_block("he")}
+{me_42_block("he")}
 {me_buy_block("he")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="קוד QR שפותח את דף המשחק בטלפון" width="112" height="112"><p>במחשב? כוונו את מצלמת הטלפון לקוד כדי לפתוח את הדף הזה בטלפון, ואז הקישו על <bdi>Google Play</bdi> או על <bdi>App Store</bdi>.</p></div>
 
@@ -2442,7 +2513,7 @@ def render_me2030_he(reg):
   </section>
   <section class="about" style="margin-top:32px" lang="he" dir="rtl" aria-labelledby="h-about">
     <h2 id="h-about">על המשחק ואיך משחקים אותו היטב</h2>
-    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה, והטון שלה מתאים לדירוג <bdi>Everyone 10+</bdi>: התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
+    <p>"המזרח התיכון 2030" הוא יצירת בדיון. הוא מתרחש בשנת 2030 מומצאת, וכל אירוע, כותרת ומנהיג בו הם המצאה לצורך המשחק. זו סימולציית אסטרטגיה שנועדה לקריאה ולמחשבה. דירוג הגיל הוא <bdi>18+</bdi> ב-<bdi>App Store</bdi>, וב-<bdi>Google Play</bdi> הוא משתנה לפי מדינה. במשחק הפוליטי התוצאות מוצגות דרך כותרות עיתון ומספרים, ולא דרך תמונות קשות.</p>
     <p>בחרנו בעיתון בוקר כמסך המרכזי כי הוא הופך את הקשר בין פעולה לתוצאה לברור. אתם מחליטים בערב, והשער של למחרת מספר לכם מה קרה. הלולאה הזו מלמדת את הלקח המרכזי של המשחק: בחירה שמסייעת לקבוצה אחת עלולה לעלות לכם באמון של קבוצה אחרת, והחשבון מגיע לא פעם רק חודש אחר כך.</p>
     <h3>איך נראית קדנציה</h3>
     <p>קדנציה נמשכת שלושה עד עשרה חודשים, ולכן אפשר לסיים אחת בישיבה אחת ולנסות גישה אחרת מיד אחר כך. בכל חודש מספיקה החלטה אחת, והשנייה היא רשות. אחר כך הקשה אחת מדפיסה את עיתון הבוקר, והשער של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
@@ -2595,8 +2666,10 @@ def render_me2030_ar(reg):
       <li>«ما وعدتُ به» في شاشة الشهر يعرض الأهداف والمطالب.</li>
       <li>عدت بعد انقطاع؟ ينتظرك ملخص قصير.</li>
     </ul>
-    <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi>. أما تحديث <bdi>iPhone</bdi> و<bdi>iPad</bdi> فينتظر مراجعة <bdi>Apple</bdi>.</p>
+    <p>الإصدار <bdi>4.0</bdi> متاح الآن على <bdi>Google Play</bdi> و<bdi>App Store</bdi>.</p>
   </section>
+{me_war_block("ar")}
+{me_42_block("ar")}
 {me_buy_block("ar")}
   <div class="qr-handoff"><img src="/assets/qr/middle-east-2030.svg" alt="رمز QR يفتح صفحة اللعبة على الهاتف" width="112" height="112"><p>على الكمبيوتر؟ وجّه كاميرا الهاتف إلى الرمز لفتح هذه الصفحة على الهاتف، ثم اضغط على <bdi>Google Play</bdi> أو <bdi>App Store</bdi>.</p></div>
 
@@ -2608,7 +2681,7 @@ def render_me2030_ar(reg):
   </section>
   <section class="about" style="margin-top:32px" lang="ar" dir="rtl" aria-labelledby="h-about">
     <h2 id="h-about">عن اللعبة وكيف تلعبها جيدًا</h2>
-    <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير، ونبرتها تناسب تصنيف <bdi>Everyone 10+</bdi>: تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
+    <p>«الشرق الأوسط 2030» عمل خيالي. تدور أحداثه في عام 2030 متخيَّل، وكل حدث وعنوان وقائد فيه من ابتكار اللعبة. إنها محاكاة استراتيجية للقراءة والتفكير. التصنيف العمري هو <bdi>18+</bdi> على <bdi>App Store</bdi>، ويختلف حسب البلد على <bdi>Google Play</bdi>. في اللعبة السياسية تظهر النتائج من خلال عناوين الصحف والأرقام، لا من خلال صور قاسية.</p>
     <p>اخترنا صحيفة الصباح شاشةً رئيسية لأنها توضح الصلة بين الفعل ونتيجته. تقرر في المساء، وتخبرك الصفحة الأولى في اليوم التالي بما حدث. وتعلّمك هذه الحلقة الدرس الأساسي في اللعبة: القرار الذي يساعد فئة قد يكلّفك ثقة فئة أخرى، وكثيرًا ما يصل الحساب بعد شهر.</p>
     <h3>كيف تبدو الولاية</h3>
     <p>تستمر الولاية من ثلاثة إلى عشرة أشهر، لذا يمكنك إنهاء ولاية في جلسة واحدة وتجربة أسلوب مختلف فورًا. يكفي قرار واحد كل شهر، والثاني اختياري. ثم تطبع نقرة واحدة صحيفة الصباح، وتُظهر الصفحة الأولى في الغد أثر قراراتك.</p>
@@ -2665,7 +2738,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store (Mila is on the App Store in Israel only): Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2674,7 +2747,7 @@ def render_about(reg):
             'what4': 'Devlog notes: short notes on how we generate puzzles, verify browser solvers and design game rules.',
             'what5': 'Printable worksheets: free Hebrew and English flashcards and practice sheets for Mila learners, with matched answer keys.',
             'adsH': 'Advertising and privacy',
-            'adsP': 'Our mobile games on Google Play and the App Store are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store in Israel with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
+            'adsP': 'Our mobile games on Google Play and the App Store are free and may show ads or offer optional purchases, as described in each game\'s privacy policy; Mila is available on Google Play and the App Store with no ads and a one-time unlock. On this website, only the 12 Sudoku strategy guide pages and the Middle East 2030 strategy guide load advertising via Google AdSense (when permitted by consent and Global Privacy Control). Game hubs, browser playables, notes, About, support pages, privacy pages and every Mila page are ad-free.',
             'contactH': 'Contact',
             'contactP': 'Questions, bug reports, corrections to a guide, or business enquiries are all welcome. Tell us the page or app, your device and what happened. We reply by email.',
         },
@@ -2684,7 +2757,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store (מילה ב-App Store בישראל בלבד): Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2693,7 +2766,7 @@ def render_about(reg):
             'what4': 'רשימות פיתוח (Notes): הסברים טכניים על מחולל הסודוקו היומי, בודק הפתרונות של Baylight ותכנון המשחקים.',
             'what5': 'דפי עבודה להדפסה: כרטיסיות ודפי תרגול בעברית ובאנגלית לתלמידי מילה, עם מפתחות תשובות תואמים.',
             'adsH': 'פרסום ופרטיות',
-            'adsP': 'המשחקים החינמיים בחנויות עשויים להציג פרסומות או הצעות רכישה כמפורט במדיניות הפרטיות של כל משחק; מילה זמינה ב-Google Play וב-App Store בישראל ללא פרסומות ובמודל רכישה חד-פעמית. באתר עצמו, פרסומות Google AdSense נטענות אך ורק ב-12 מדריכי הסודוקו ובמדריך האסטרטגיה של Middle East 2030 (בכפוף להסכמה ול-Global Privacy Control). דפי הבית, המשחקים, התמיכה, הפרטיות, אודות וכל דפי מילה נקיים מפרסומות.',
+            'adsP': 'המשחקים החינמיים בחנויות עשויים להציג פרסומות או הצעות רכישה כמפורט במדיניות הפרטיות של כל משחק; מילה זמינה ב-Google Play וב-App Store ללא פרסומות ובמודל רכישה חד-פעמית. באתר עצמו, פרסומות Google AdSense נטענות אך ורק ב-12 מדריכי הסודוקו ובמדריך האסטרטגיה של Middle East 2030 (בכפוף להסכמה ול-Global Privacy Control). דפי הבית, המשחקים, התמיכה, הפרטיות, אודות וכל דפי מילה נקיים מפרסומות.',
             'contactH': 'יצירת קשר',
             'contactP': 'שאלות, דיווחים על תקלות, הערות למדריכים או פניות עסקיות יתקבלו בברכה. ציינו את האפליקציה או העמוד ואת דגם המכשיר ונחזור אליכם בדוא״ל.',
         },
@@ -2703,7 +2776,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store (ميلا على App Store في إسرائيل فقط): Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',
@@ -2896,7 +2969,7 @@ def render_support(reg):
       <li>Whether it happens every time or only sometimes, and whether it started after a reinstall or a change of device.</li>
       <li>A screenshot, if you can attach one. Please do not send passwords or payment details: we never need them.</li>
     </ul>
-    <p>Some apps help you write the message. In Ninely and Morning Paper Route, Settings has a Send feedback option that writes the email for you. In Ninely it can also attach a technical log, which helps us fix problems faster. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
+    <p>Some apps help you write the message. In Ninely (Settings, Send feedback) and Morning Paper Route (Settings, Report a bug) the game prepares the email for you. In Ninely it can also attach a technical log, which helps us fix problems faster. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
   </section>
 
   <section class="card">

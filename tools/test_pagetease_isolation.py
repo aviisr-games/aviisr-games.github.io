@@ -53,13 +53,17 @@ class PageTeaseIsolationTests(unittest.TestCase):
             first_script = re.search(r'<script[^>]*src="([^"]+)"', head)
             self.assertEqual(first_script.group(1), GATE_SCRIPT, f'{rel}: age gate must be the first script')
 
-    def test_section_is_noindex_and_not_in_sitemap(self):
+    def test_section_is_indexed_and_in_sitemap(self):
+        # Owner decision OD-06 (2026-12-29) superseded D-02 noindex so /pagetease/ and
+        # /pagetease/about/ are discoverable by search engines while keeping age-gate,
+        # zero-tracking, self-only CSP, and Mila-isolation invariants intact.
         for rel, text in section_pages().items():
             if rel == PRIVACY:
                 continue
-            self.assertRegex(text, r'<meta name="robots" content="noindex', rel)
-        self.assertNotIn('/pagetease/', (ROOT / 'sitemap.xml').read_text(encoding='utf-8').replace(
-            'pagetease/privacy.html', ''))
+            self.assertNotRegex(text, r'<meta name="robots" content="noindex', rel)
+        sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+        self.assertIn('https://aviisrgames.com/pagetease/', sitemap)
+        self.assertIn('https://aviisrgames.com/pagetease/about/', sitemap)
 
     def test_section_has_no_ads_counter_or_third_party_requests(self):
         for rel, text in section_pages().items():

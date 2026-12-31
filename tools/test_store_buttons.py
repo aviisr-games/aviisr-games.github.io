@@ -77,7 +77,7 @@ class StoreButtonTests(unittest.TestCase):
                     continue
                 self.assertEqual((len(apple), len(play)), (1, 1), rel)
                 if 'com.aviisr.mila' in play[0]:
-                    self.assertEqual(apple[0], 'https://apps.apple.com/il/app/id6827490842', rel)
+                    self.assertEqual(apple[0], 'https://apps.apple.com/app/id6827490842', rel)
                     continue
                 query = parse_qs(urlsplit(apple[0]).query)
                 self.assertEqual(query, {'pt': ['129578315'], 'mt': ['8'],
@@ -94,7 +94,7 @@ class StoreButtonTests(unittest.TestCase):
     def test_no_campaign_tags_on_any_mila_link(self):
         for rel in GENERATED:
             for url in re.findall(r'href="(https://apps\.apple\.com/[^"]*id6827490842[^"]*)"', read(rel)):
-                self.assertEqual(url, 'https://apps.apple.com/il/app/id6827490842', rel)
+                self.assertEqual(url, 'https://apps.apple.com/app/id6827490842', rel)
 
     def test_mila_is_last_on_every_home_page_under_learning_apps(self):
         for rel in HOMES:

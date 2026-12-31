@@ -312,6 +312,18 @@
       "appName": "Baylight: Parcel Sort Puzzle",
       "storeName": "App Store",
       "target": "https://apps.apple.com/app/id6826672657?ct=baylight-dock-w01&mt=8"
+    },
+    {
+      "slug": "pagetease",
+      "appName": "PageTease: Romance Stories",
+      "storeName": "Google Play",
+      "target": "https://play.google.com/store/apps/details?id=com.aviisrgames.pagetease&utm_source=aviisrgames&utm_medium=organic&utm_campaign=pagetease"
+    },
+    {
+      "slug": "pagetease-ios",
+      "appName": "PageTease: Romance Stories",
+      "storeName": "App Store",
+      "target": "https://apps.apple.com/app/id6839730838?ct=pagetease-ios&mt=8"
     }
   ],
   "groups": [

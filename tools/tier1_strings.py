@@ -23,13 +23,13 @@ META = {
     'index.html': {
         'he': {
             'title': 'aviisr games · משחקי מובייל קטנים, עשויים בקפידה',
-            'desc': 'aviisr games יוצרים את Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ו-Mila. שישה משחקים ב-Google Play כבר עכשיו, וכולם גם ב-iPhone (Mila בישראל).',
+            'desc': 'aviisr games יוצרים את Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane ו-Mila. שישה משחקים ב-Google Play כבר עכשיו, וכולם גם ב-iPhone.',
             'og_title': 'aviisr games · משחקי מובייל קטנים, עשויים בקפידה',
             'og_desc': 'Ninely, Middle East 2030, Morning Paper Route, Baylight ו-Mila.',
         },
         'ar': {
             'title': 'aviisr games · ألعاب هاتف صغيرة، مصنوعة بعناية',
-            'desc': 'تصنع aviisr games ألعاب Ninely وMiddle East 2030 وMorning Paper Route وBaylight وRayVane وMila. ست ألعاب على Google Play الآن، وكلها متوفرة أيضاً على iPhone (Mila في إسرائيل).',
+            'desc': 'تصنع aviisr games ألعاب Ninely وMiddle East 2030 وMorning Paper Route وBaylight وRayVane وMila. ست ألعاب على Google Play الآن، وكلها متوفرة أيضاً على iPhone.',
             'og_title': 'aviisr games · ألعاب هاتف صغيرة، مصنوعة بعناية',
             'og_desc': 'Ninely وMiddle East 2030 وMorning Paper Route وBaylight وMila.',
         },
@@ -243,8 +243,8 @@ FRAGMENTS = {
          'צילום מסך, אם אפשר לצרף. נא לא לשלוח סיסמאות או פרטי תשלום: אנחנו אף פעם לא צריכים אותם.',
          'لقطة شاشة إن أمكنك إرفاقها. يُرجى عدم إرسال كلمات المرور أو بيانات الدفع: لا نحتاج إليها أبداً.'),
         ('support.report.p2', 'Some apps help you write the message.',
-         'חלק מהאפליקציות עוזרות לכתוב את ההודעה. ב-Ninely וב-Morning Paper Route יש בהגדרות אפשרות של שליחת משוב שמכינה את המייל בשבילכם. ב-Ninely אפשר גם לצרף יומן טכני, שעוזר לנו לתקן תקלות מהר יותר. בדפי התמיכה של Middle East 2030 ושל Mila כתוב שאנחנו בדרך כלל עונים תוך יום או יומיים. אנחנו עונים במייל, ולכן אם אתם מחכים לתשובה כדאי לבדוק גם בתיקיית הספאם.',
-         'تساعدك بعض التطبيقات في كتابة الرسالة. في Ninely وMorning Paper Route تتضمّن الإعدادات خيار «إرسال ملاحظات» الذي يجهّز البريد الإلكتروني نيابةً عنك. وفي Ninely يمكنه أيضاً إرفاق سجل تقني يساعدنا على إصلاح المشكلات بسرعة أكبر. وتذكر صفحتا الدعم الخاصتان بـ Middle East 2030 وMila أننا نردّ عادةً خلال يوم أو يومين. نجيب عبر البريد الإلكتروني، لذا يُرجى مراجعة مجلد الرسائل غير المرغوب فيها إن كنت تنتظر رداً.'),
+         'חלק מהאפליקציות עוזרות לכתוב את ההודעה. ב-Ninely (הגדרות, שליחת משוב) וב-Morning Paper Route (הגדרות, דיווח על באג) המשחק מכין את המייל בשבילכם. ב-Ninely אפשר גם לצרף יומן טכני, שעוזר לנו לתקן תקלות מהר יותר. בדפי התמיכה של Middle East 2030 ושל Mila כתוב שאנחנו בדרך כלל עונים תוך יום או יומיים. אנחנו עונים במייל, ולכן אם אתם מחכים לתשובה כדאי לבדוק גם בתיקיית הספאם.',
+         'تساعدك بعض التطبيقات في كتابة الرسالة. في Ninely (الإعدادات، إرسال ملاحظات) وMorning Paper Route (الإعدادات، الإبلاغ عن خطأ) تجهّز اللعبة البريد الإلكتروني نيابةً عنك. وفي Ninely يمكنه أيضاً إرفاق سجل تقني يساعدنا على إصلاح المشكلات بسرعة أكبر. وتذكر صفحتا الدعم الخاصتان بـ Middle East 2030 وMila أننا نردّ عادةً خلال يوم أو يومين. نجيب عبر البريد الإلكتروني، لذا يُرجى مراجعة مجلد الرسائل غير المرغوب فيها إن كنت تنتظر رداً.'),
         ('support.games.h2', 'Help for each game',
          'עזרה לכל משחק', 'المساعدة لكل لعبة'),
         ('support.games.p', 'Each game has its own page with store links',

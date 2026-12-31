@@ -187,7 +187,7 @@ class StoreSpotTests(unittest.TestCase):
         self.assertIn('https://apps.apple.com/app/id6839730838?pt=129578315&amp;ct=pagetease-about&amp;mt=8', about)
         self.assertIn('src="/assets/badges/app-store-en.svg"', about)
         sheets = read('mila/worksheets/index.html')
-        self.assertIn('href="https://apps.apple.com/il/app/id6827490842"', sheets)
+        self.assertIn('href="https://apps.apple.com/app/id6827490842"', sheets)
         self.assertIn('src="/assets/badges/app-store-he.svg" alt="" width="127" height="44"', sheets)
         for html in (about, sheets):
             self.assertNotIn('<svg viewBox="0 0 170 170"', html)

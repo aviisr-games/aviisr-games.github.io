@@ -36,7 +36,7 @@
       "kind": "og",
       "sourceType": "site",
       "source": "Share image of a studio note, rendered by tools/render_og_cards.js from assets/icons and assets/screens",
-      "sha256": "ef08daec83b5699b378e81d3aa8814c5112c7917b6b7b342d8c633546bc30ab9"
+      "sha256": "00081235247f1ab4ab1e7712dff7ee9cfa511ee430eda17ddf4f6ef3697cc5af"
     },
     {
       "path": "assets/og/note-ninely-daily-puzzle.jpg",
@@ -783,33 +783,33 @@
             "src": "assets/screens/paper-route-1.webp",
             "width": 480,
             "height": 960,
-            "origin": "Google Play frame 1 (com.aviisr.paperroute)",
+            "origin": "2.0.1 store screenshot 01-deliver at 1:2 (com.aviisr.paperroute)",
             "alt": {
-              "en": "Deliver the morning paper: steer with one thumb, throw with the other",
-              "he": "חלקו את עיתון הבוקר: נווטו באגודל אחת וזרקו בשנייה",
-              "ar": "وزّع صحيفة الصباح: قُد بإبهام وارمِ بالآخر"
+              "en": "Throw the paper into the mailbox: steer with one thumb, throw with the other",
+              "he": "זרקו את העיתון לתיבת הדואר: היגוי באגודל אחד, זריקה באגודל השני",
+              "ar": "ارمِ الصحيفة في صندوق البريد: قُد بإبهام واحد وارمِ بالإبهام الآخر"
             }
           },
           {
             "src": "assets/screens/paper-route-2.webp",
             "width": 480,
             "height": 960,
-            "origin": "Google Play frame 2 (com.aviisr.paperroute)",
+            "origin": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute)",
             "alt": {
-              "en": "Dodge dogs, cars and drones, with something new every day of the week",
-              "he": "התחמקו מכלבים, מכוניות ורחפנים, עם אתגר חדש בכל יום בשבוע",
-              "ar": "تفادَ الكلاب والسيارات والطائرات المسيرة مع تحدٍّ جديد كل يوم"
+              "en": "Ride ten towns. Extra towns sold separately",
+              "he": "רכבו בעשר עיירות. עיירות נוספות נמכרות בנפרד",
+              "ar": "اركب في عشر بلدات. البلدات الإضافية تُباع بشكل منفصل"
             }
           },
           {
             "src": "assets/screens/paper-route-3.webp",
             "width": 480,
             "height": 960,
-            "origin": "Google Play frame 3 (com.aviisr.paperroute)",
+            "origin": "2.0.1 store screenshot 06-hazards at 1:2 (com.aviisr.paperroute)",
             "alt": {
-              "en": "Ride four living cities: London, Tokyo, New York and San Francisco",
-              "he": "רכבו בארבע ערים חיות: לונדון, טוקיו, ניו יורק וסן פרנסיסקו",
-              "ar": "قُد في أربع مدن نابضة بالحياة: لندن وطوكيو ونيويورك وسان فرانسيسكو"
+              "en": "Dodge dogs, cars and drones: something new every day of the week",
+              "he": "התחמקו מכלבים, ממכוניות ומרחפנים: משהו חדש בכל יום בשבוע",
+              "ar": "تفادَ الكلاب والسيارات والطائرات المسيّرة: شيء جديد في كل يوم من الأسبوع"
             }
           }
         ]
@@ -833,22 +833,22 @@
           "path": "assets/screens/paper-route-1.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "Google Play frame 1 (com.aviisr.paperroute)",
-          "sha256": "3ae7c92d9ff31abafd20562c24aea46e9e3fa5c263fcfc64c4528c1db24b2ed8"
+          "source": "2.0.1 store screenshot 01-deliver at 1:2 (com.aviisr.paperroute)",
+          "sha256": "981b5fb5c816688ba417e49606e929f561c2bbb8386c25a14830efe50fda789c"
         },
         {
           "path": "assets/screens/paper-route-2.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "Google Play frame 2 (com.aviisr.paperroute)",
-          "sha256": "8256aebd54ea4645180f1d7e6a1e803fe6d79a4adaf0ca657a3ffd8cde6b98db"
+          "source": "2.0.1 store screenshot 03-towns at 1:2 (com.aviisr.paperroute)",
+          "sha256": "a51f85381156b818225e304f5b5a0d2221a18756dc2832c0a7601ed45200bed0"
         },
         {
           "path": "assets/screens/paper-route-3.webp",
           "kind": "screenshot",
           "sourceType": "store",
-          "source": "Google Play frame 3 (com.aviisr.paperroute)",
-          "sha256": "582e560afb3813dfca1862909e497bbef1248d38820eb0c30f5a3c42bee9267d"
+          "source": "2.0.1 store screenshot 06-hazards at 1:2 (com.aviisr.paperroute)",
+          "sha256": "3292c0f98c128495346c1f4837ef740c4fee102b6c7920ea86c3923932c76321"
         }
       ],
       "inAppLanguages": [
@@ -958,7 +958,7 @@
       "playLink": "https://play.google.com/store/apps/details?id=com.aviisr.mila&utm_source=aviisrgames&utm_medium=home&utm_campaign=mila-home",
       "hubPlayLink": "https://play.google.com/store/apps/details?id=com.aviisr.mila",
       "googlePlay": { "package": "com.aviisr.mila", "status": "live", "markets": ["IL", "US"] },
-      "appStore": { "id": "6827490842", "url": "https://apps.apple.com/il/app/id6827490842", "status": "live", "markets": ["IL"] },
+      "appStore": { "id": "6827490842", "url": "https://apps.apple.com/app/id6827490842", "status": "live", "markets": ["IL", "US"] },
       "analytics": false,
       "crossPromo": false,
       "paperColor": "#d3b8fa",
@@ -1062,13 +1062,14 @@
       "appleLookup": {
         "bundleId": "com.aviisr.mila",
         "countries": [
-          "il"
+          "il",
+          "us"
         ],
         "expectedTitle": "מילה · Mila",
         "acceptedTitles": [
           {
             "title": "Mila - English for Kids",
-            "reason": "Israel storefront only; the site name is the bilingual brand title and the store title is English."
+            "reason": "The site name is the bilingual brand title and the store title is English."
           }
         ]
       },
@@ -1079,7 +1080,7 @@
           "headline": "A little English, at home.",
           "lead": "English practice for Hebrew-speaking children in grades 1–6, through words, sounds and short stories. No ads or accounts.",
           "ctaBrowser": "Printable worksheets (HE/EN)",
-          "storeStatus": "Google Play · App Store (Israel)"
+          "storeStatus": "Google Play · App Store"
         },
         "he": {
           "tag": "אנגלית לילדים",
@@ -1087,7 +1088,7 @@
           "headline": "מתרגלים אנגלית בבית.",
           "lead": "ילדים דוברי עברית בכיתות א׳–ו׳ מתרגלים אנגלית בעזרת מילים, צלילים וסיפורים קצרים. בלי פרסומות ובלי חשבון.",
           "ctaBrowser": "דפי עבודה להדפסה, בחינם",
-          "storeStatus": "Google Play · App Store (ישראל)"
+          "storeStatus": "Google Play · App Store"
         }
       },
       "worksheets": [
@@ -1388,7 +1389,12 @@
           "il"
         ],
         "expectedTitle": "Steam & Petals",
-        "acceptedTitles": []
+        "acceptedTitles": [
+          {
+            "title": "Steam & Petals: Cozy Tea Shop",
+            "reason": "The App Store title carries a subtitle since version 1.3.0; the brand is Steam & Petals."
+          }
+        ]
       },
       "storeTitle": "Steam & Petals",
       "shortTitle": "Steam & Petals",
@@ -1835,9 +1841,8 @@
           ],
           "languages": "Playable in English, Hebrew, Spanish, Brazilian Portuguese, German, French, Japanese and Korean.",
           "each": "Each pack",
-          "now": "Now available in English and Hebrew.",
-          "preview": "Coming in 1.2.0",
-          "shots": "Screenshots from 1.2.0"
+          "now": "Now available in eight languages.",
+          "preview": "Also in the game"
         },
         "he": {
           "tag": "משחק סיפור חמים בבית תה",
@@ -1877,9 +1882,8 @@
           ],
           "languages": "אפשר לשחק בעברית, אנגלית, ספרדית, פורטוגזית ברזילאית, גרמנית, צרפתית, יפנית וקוריאנית.",
           "each": "לכל חבילה",
-          "now": "זמין עכשיו בעברית ובאנגלית.",
-          "preview": "בקרוב בגרסה 1.2.0",
-          "shots": "צילומי המסך מגרסה 1.2.0"
+          "now": "זמין עכשיו בשמונה שפות.",
+          "preview": "עוד במשחק"
         },
         "es": {
           "tag": "Historias acogedoras y té",
@@ -1919,9 +1923,8 @@
           ],
           "languages": "Disponible en español, inglés, hebreo, portugués de Brasil, alemán, francés, japonés y coreano.",
           "each": "Cada paquete",
-          "now": "Ya disponible en inglés y hebreo.",
-          "preview": "Próximamente en la versión 1.2.0",
-          "shots": "Capturas de la versión 1.2.0"
+          "now": "Ya disponible en ocho idiomas.",
+          "preview": "También en el juego"
         },
         "pt-br": {
           "tag": "Histórias aconchegantes e chá",
@@ -1961,9 +1964,8 @@
           ],
           "languages": "Disponível em português do Brasil, inglês, hebraico, espanhol, alemão, francês, japonês e coreano.",
           "each": "Cada pacote",
-          "now": "Já disponível em inglês e hebraico.",
-          "preview": "Em breve na versão 1.2.0",
-          "shots": "Imagens da versão 1.2.0"
+          "now": "Já disponível em oito idiomas.",
+          "preview": "Também no jogo"
         },
         "de": {
           "tag": "Gemütliche Geschichten am Meer",
@@ -2003,9 +2005,8 @@
           ],
           "languages": "Spielbar auf Deutsch, Englisch, Hebräisch, Spanisch, brasilianischem Portugiesisch, Französisch, Japanisch und Koreanisch.",
           "each": "Pro Paket",
-          "now": "Jetzt auf Englisch und Hebräisch verfügbar.",
-          "preview": "Demnächst in Version 1.2.0",
-          "shots": "Bilder aus Version 1.2.0"
+          "now": "Jetzt in acht Sprachen verfügbar.",
+          "preview": "Auch im Spiel"
         },
         "fr": {
           "tag": "Histoires douces au port",
@@ -2045,9 +2046,8 @@
           ],
           "languages": "Jouable en français, anglais, hébreu, espagnol, portugais du Brésil, allemand, japonais et coréen.",
           "each": "Par pack",
-          "now": "Disponible en anglais et en hébreu.",
-          "preview": "À venir dans la version 1.2.0",
-          "shots": "Captures de la version 1.2.0"
+          "now": "Disponible en huit langues.",
+          "preview": "Aussi dans le jeu"
         },
         "ja": {
           "tag": "港の茶屋で紡ぐ物語",
@@ -2087,9 +2087,8 @@
           ],
           "languages": "日本語、英語、ヘブライ語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、韓国語で遊べます。",
           "each": "各パック",
-          "now": "現在は英語とヘブライ語で遊べます。",
-          "preview": "バージョン1.2.0で登場予定",
-          "shots": "画像はバージョン1.2.0のものです。"
+          "now": "現在は8つの言語で遊べます。",
+          "preview": "ゲームで楽しめるほかのこと"
         },
         "ko": {
           "tag": "항구의 찻집에서 펼쳐지는 이야기",
@@ -2129,9 +2128,8 @@
           ],
           "languages": "한국어, 영어, 히브리어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 일본어를 지원해요.",
           "each": "팩당",
-          "now": "현재 영어와 히브리어로 플레이할 수 있어요.",
-          "preview": "1.2.0 버전에서 만나요",
-          "shots": "스크린샷은 1.2.0 버전입니다."
+          "now": "현재 8개 언어로 플레이할 수 있어요.",
+          "preview": "게임에서 더 즐길 수 있는 것들"
         },
         "ar": {
           "tag": "لعبة قصص في بيت شاي",
@@ -2144,10 +2142,7 @@
         "he"
       ],
       "storeLanguages": {
-        "appStore": [
-          "en",
-          "he"
-        ]
+        "appStore": ["de", "en", "es", "fr", "he", "ja", "ko", "pt"]
       },
       "reviewStatus": "not-documented",
       "languageSource": {

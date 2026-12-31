@@ -27,6 +27,8 @@ EXCLUDED_PAGES = {
     'ninely/privacy.html': 'privacy page',
     'rayvane/privacy.html': 'privacy page',
     'teahouse/privacy.html': 'privacy page',
+    'mispar/privacy/index.html': 'privacy page',
+    'mispar/support/index.html': 'help page opened from the app and the stores, not for sharing',
 }
 REQUIRED = ('og:title', 'og:description', 'og:url', 'og:type', 'og:image', 'twitter:card')
 

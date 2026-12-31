@@ -30,9 +30,11 @@ ALLOWLIST = [
 STUDIO_PAGES = ['index.html', 'about/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html', 'press/index.html']
 # Apps with a privacy page but not yet on the homepage (unreleased): allowed, not listed as cards.
 UNRELEASED_DIRS = ['beamwise']  # compatibility URL for the former name; RayVane lives in /rayvane/
+# Adult 18+ section: indexed per owner decision OD-06 (2026-12-29), kept off homepage game cards.
+ADULT_SECTION_DIRS = ['pagetease']
 # Static Hebrew and Arabic versions of the Tier-1 pages (tools/tier1_localize.py): /he/... and /ar/...
 LOCALIZED_DIRS = list(tier1_localize.LANGS)
-ALLOWED_PREFIXES = [d for _, dirs in ALLOWLIST for d in dirs] + UNRELEASED_DIRS + LOCALIZED_DIRS
+ALLOWED_PREFIXES = [d for _, dirs in ALLOWLIST for d in dirs] + UNRELEASED_DIRS + ADULT_SECTION_DIRS + LOCALIZED_DIRS
 
 
 def url_for(rel):

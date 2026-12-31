@@ -124,10 +124,10 @@ class StoreUtmBehaviorTests(unittest.TestCase):
             'search': '?' + UTM,
             'pathname': '/baylight/',
             'playHref': 'https://play.google.com/store/apps/details?id=com.aviisr.mila',
-            'appleHref': 'https://apps.apple.com/il/app/id6827490842',
+            'appleHref': 'https://apps.apple.com/app/id6827490842',
         })
         self.assertEqual(out['playHref'], 'https://play.google.com/store/apps/details?id=com.aviisr.mila')
-        self.assertEqual(out['appleHref'], 'https://apps.apple.com/il/app/id6827490842')
+        self.assertEqual(out['appleHref'], 'https://apps.apple.com/app/id6827490842')
         self.assertIsNone(out['playEvent'])
         self.assertIsNone(out['appleEvent'])
 

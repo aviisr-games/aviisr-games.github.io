@@ -1,4 +1,4 @@
-"""The Morning Paper Route "What's New 2.0.1" block is built only when its switch is on."""
+"""The Morning Paper Route "What's New 2.1.1" block is built only when its switch is on."""
 import re
 import unittest
 from unittest import mock
@@ -11,7 +11,7 @@ REL = 'paper-route/index.html'
 
 def pages(on):
     reg = build_site.load_registry()
-    with mock.patch.object(build_site, 'MPR_WHATS_NEW_201', on):
+    with mock.patch.object(build_site, 'MPR_WHATS_NEW', on):
         out = tier1_localize.targets(dict(build_site.TARGETS), reg)
     return {path: html for path, html in out if path == REL or path.endswith('/' + REL)}
 
@@ -35,6 +35,9 @@ class WhatsNewSwitchTest(unittest.TestCase):
             self.assertEqual(html.count('class="about whats-new"'), 1, path)
             blocks.add(html.split('class="about whats-new">', 1)[1].split('</div>', 1)[0])
         self.assertEqual(len(blocks), 14)
+        for block in blocks:
+            self.assertIn('2.1.1', block)
+            self.assertNotIn('2.0.2', block)
 
 
 if __name__ == '__main__':

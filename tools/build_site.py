@@ -1628,8 +1628,10 @@ def render_baylight(reg):
 '''
 
 
-# Set to True (and rebuild) only once version 2.0.1 is live in both stores.
-MPR_WHATS_NEW_201 = False
+# The "What's New" block of the version players can install now.
+MPR_WHATS_NEW = True
+# Set to True (and rebuild) once 2.1.1 is live on the App Store: the "on its way" line then disappears.
+MPR_IOS_LIVE = False
 
 
 def render_paper_route(reg):
@@ -1659,11 +1661,12 @@ def render_paper_route(reg):
             'w_games': 'Games',
             'navSupport': 'Support',
             'w_lang': 'Language',
-            'mprEyebrow': 'New: Version 2.0',
+            'mprEyebrow': 'New: Version 2.1',
             'mprHl': 'Ride the morning route through 10 towns with a new 2.5D look',
             'mprSub': 'Steer, dodge and land every newspaper in the mailbox as Sam or Zoe. The core game plays offline.',
-            'mprNewH': "What's New in 2.0.1",
-            'mprNewP': 'Delivered papers now land properly. Clearer streets in all 10 towns. Mailboxes react when you hit them. The Throw button and your goal are easier to read. The home screen now switches to the town you pick. The town page is easier to read.',
+            'mprNewH': "What's New in 2.1.1",
+            'mprNewP': 'More life on the left side of the road: hedges, benches, lamps and more. Faster start: a new player is riding within seconds. New "Report a bug" button in Settings: write to us straight from the game. Small fixes and smoother play.',
+            'mprNewS': 'Version 2.1.1 is on Google Play now and on its way to the App Store.',
             'w_mprH': p['copy']['en']['headline'],
             'w_storeStatus': p['copy']['en']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['en']['headline'],
@@ -1677,11 +1680,12 @@ def render_paper_route(reg):
             'w_games': 'משחקים',
             'navSupport': 'תמיכה',
             'w_lang': 'שפה',
-            'mprEyebrow': 'חדש: גרסה 2.0',
+            'mprEyebrow': 'חדש: גרסה 2.1',
             'mprHl': 'רכבו במסלול הבוקר ב-10 עיירות במראה 2.5D חדש',
-            'mprSub': 'נווטו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
-            'mprNewH': 'מה חדש בגרסה 2.0.1',
-            'mprNewP': 'עיתון שנמסר נוחת עכשיו כמו שצריך. הרחובות ברורים יותר בכל 10 העיירות. תיבות הדואר מגיבות כשפוגעים בהן. כפתור הזריקה והיעד קלים יותר לקריאה. מסך הבית מתחלף לפי העיירה שבחרתם. דף העיירה קריא יותר.',
+            'mprSub': 'כוונו, התחמקו והנחיתו כל עיתון בתיבת הדואר, בתור סאם או זואי. המשחק עצמו פועל גם בלי אינטרנט.',
+            'mprNewH': "מה חדש בגרסה 2.1.1",
+            'mprNewP': 'רחוב עשיר יותר בצד שמאל של הכביש: שיחים, ספסלים, פנסים ועוד. התחלה מהירה: רוכב חדש יוצא לרכיבה תוך שניות. כפתור חדש "דיווח על באג" בהגדרות: כתבו לנו ישירות מתוך המשחק. תיקונים קטנים ומשחק יציב.',
+            'mprNewS': 'גרסה 2.1.1 כבר ב-Google Play, ובקרוב גם ב-App Store.',
             'w_mprH': p['copy']['he']['headline'],
             'w_storeStatus': p['copy']['he']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['he']['headline'],
@@ -1695,11 +1699,12 @@ def render_paper_route(reg):
             'w_games': 'الألعاب',
             'navSupport': 'الدعم',
             'w_lang': 'اللغة',
-            'mprEyebrow': 'الإصدار 2.0 متوفر الآن',
+            'mprEyebrow': 'الإصدار 2.1 متوفر الآن',
             'mprHl': 'جولة الصباح في 10 بلدات بمظهر 2.5D جديد',
             'mprSub': 'وجّه دراجتك وتفادَ العقبات وأوصل كل جريدة إلى صندوق البريد بشخصية سام أو زوي. اللعب الأساسي يعمل بدون إنترنت.',
-            'mprNewH': 'الجديد في الإصدار 2.0.1',
-            'mprNewP': 'الصحف المسلَّمة تستقر الآن في مكانها كما يجب. شوارع أوضح في البلدات العشر. صناديق البريد تتفاعل عندما تصيبها. زر الرمي والهدف أصبحا أسهل قراءة. الشاشة الرئيسية تتبدّل الآن حسب البلدة التي تختارها. صفحة البلدة أصبحت أوضح للقراءة.',
+            'mprNewH': "الجديد في الإصدار 2.1.1",
+            'mprNewP': 'طرف الطريق الأيسر أكثر حيوية: شجيرات ومقاعد وأعمدة إضاءة والمزيد. بداية أسرع: اللاعب الجديد ينطلق في ثوانٍ. زر جديد "الإبلاغ عن خطأ" في الإعدادات: اكتب لنا مباشرة من داخل اللعبة. إصلاحات صغيرة ولعب أكثر استقرارًا.',
+            'mprNewS': 'الإصدار 2.1.1 متوفر الآن على Google Play، وقريبًا على App Store.',
             'w_mprH': p['copy']['ar']['headline'],
             'w_storeStatus': p['copy']['ar']['storeStatus'],
             'w_ninelyH': siblings[0]['copy']['ar']['headline'],
@@ -1710,15 +1715,21 @@ def render_paper_route(reg):
         },
     }
     whats_new = ''
-    if not MPR_WHATS_NEW_201:
+    if not MPR_WHATS_NEW:
         # The English page embeds this table, so the unreleased text must leave it too.
         for table in translations.values():
-            del table['mprNewH'], table['mprNewP']
+            del table['mprNewH'], table['mprNewP'], table['mprNewS']
     else:
+        ios_line = f'    <p class="note" data-i18n="mprNewS">{esc(translations["en"]["mprNewS"])}</p>\n'
+        if MPR_IOS_LIVE:
+            ios_line = ''
+            for table in translations.values():
+                del table['mprNewS']
         whats_new = (
             f'  <div class="about whats-new">\n'
             f'    <h2 data-i18n="mprNewH">{esc(translations["en"]["mprNewH"])}</h2>\n'
             f'    <p data-i18n="mprNewP">{esc(translations["en"]["mprNewP"])}</p>\n'
+            f'{ios_line}'
             f'  </div>\n'
         )
     for lang, extra in buy_tables('mpr_buy', MPR_BUY).items():
@@ -1858,40 +1869,40 @@ def render_paper_route(reg):
     <h2 id="h-help" data-i18n="navSupport">Support</h2>
     <div data-lang="en" lang="en" dir="ltr">
       <h2>Questions</h2>
-      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride. An optional video also lets you ride a locked town once a day.</p>
+      <p><strong>Are there ads?</strong> Optional video ads can revive you, refill your papers or double your coins, and a short ad can play between days, never during a ride and never in your first three rides. An optional video also lets you ride a locked town once a day.</p>
       <p><strong>How do I remove ads?</strong> Buy "Remove ads" once in Settings or the Shop. It turns off the ad between days. The optional reward videos (revive, extra papers, double coins) stay available whenever you want them.</p>
       <p><strong>I reinstalled or changed phones.</strong> Open Settings and tap "Restore purchases" (signed in to the same Google Play or App Store account).</p>
       <p><strong>How do I turn off personalized ads?</strong> Settings &gt; Ad privacy choices &gt; Non-personalized ads. On iPhone you can also turn off tracking in the system Settings.</p>
       <p><strong>Does the game need the internet?</strong> No, you can play offline. Ads and purchases need a connection.</p>
       <p><strong>I saw an inappropriate ad.</strong> Use "Report an ad" in Settings, or email us.</p>
       <h2>Support and Contact</h2>
-      <p>Found a problem or have an idea? Use "Send feedback" in Settings, or write to us:</p>
+      <p>Found a problem or have an idea? Use "Report a bug" in Settings, or write to us:</p>
       <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <p><a href="privacy/">Read our Privacy Policy →</a></p>
     </div>
     <div data-lang="he" lang="he" dir="rtl">
       <h2>שאלות</h2>
-      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה. סרטון לפי בחירה פותח גם רכיבה אחת ביום בעיירה נעולה.</p>
+      <p><strong>יש פרסומות?</strong> פרסומות וידאו אופציונליות יכולות להחיות אתכם, למלא את מלאי העיתונים או להכפיל את המטבעות, ופרסומת קצרה עשויה להופיע בין הימים, אף פעם לא באמצע רכיבה ולא בשלוש הרכיבות הראשונות. סרטון לפי בחירה פותח גם רכיבה אחת ביום בעיירה נעולה.</p>
       <p><strong>איך מסירים פרסומות?</strong> קנו פעם אחת "הסרת פרסומות" בהגדרות או בחנות. זה מבטל את הפרסומת שבין הימים. סרטוני התגמול האופציונליים (החייאה, עיתונים נוספים, הכפלת מטבעות) נשארים זמינים בכל עת שתרצו.</p>
       <p><strong>התקנתי מחדש או החלפתי טלפון.</strong> פתחו את ההגדרות והקישו על "שחזור רכישות" (מחוברים לאותו חשבון <bdi>Google Play</bdi> או <bdi>App Store</bdi>).</p>
       <p><strong>איך מכבים פרסומות מותאמות אישית?</strong> הגדרות &gt; בחירות פרטיות בפרסומות &gt; פרסומות לא מותאמות. ב<bdi>iPhone</bdi> אפשר גם לכבות מעקב בהגדרות המערכת.</p>
       <p><strong>האם המשחק צריך אינטרנט?</strong> לא, אפשר לשחק ללא חיבור. פרסומות ורכישות דורשות חיבור.</p>
       <p><strong>ראיתי פרסומת לא הולמת.</strong> השתמשו ב"דיווח על פרסומת" בהגדרות, או כתבו לנו בדוא"ל.</p>
       <h2>תמיכה ויצירת קשר</h2>
-      <p>מצאתם בעיה או יש לכם רעיון? השתמשו ב"שליחת משוב" בהגדרות, או כתבו לנו:</p>
+      <p>מצאתם בעיה או יש לכם רעיון? השתמשו ב"דיווח על באג" בהגדרות, או כתבו לנו:</p>
       <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <p><a href="privacy/">לקריאת מדיניות הפרטיות שלנו ←</a></p>
     </div>
     <div data-lang="ar" lang="ar" dir="rtl">
       <h2>أسئلة</h2>
-      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة. ويمكن لفيديو اختياري أيضًا أن يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
+      <p><strong>هل توجد إعلانات؟</strong> يمكن لإعلانات الفيديو الاختيارية أن تعيدك إلى اللعب، أو تملأ مخزون الصحف، أو تضاعف عملاتك. وقد يظهر إعلان قصير بين الأيام، ولا يظهر أبدًا أثناء الجولة ولا في جولاتك الثلاث الأولى. ويمكن لفيديو اختياري أيضًا أن يفتح جولة واحدة يوميًا في بلدة مقفلة.</p>
       <p><strong>كيف أزيل الإعلانات؟</strong> اشترِ "إزالة الإعلانات" مرة واحدة من الإعدادات أو من المتجر. يوقف ذلك الإعلان بين الأيام. تبقى إعلانات المكافآت الاختيارية (الإحياء، وصحف إضافية، ومضاعفة العملات) متاحة متى شئت.</p>
       <p><strong>أعدت التثبيت أو غيّرت الهاتف.</strong> افتح الإعدادات واضغط "استعادة المشتريات" (مع تسجيل الدخول إلى حساب <bdi>Google Play</bdi> أو <bdi>App Store</bdi> نفسه).</p>
       <p><strong>كيف أوقف الإعلانات المخصصة؟</strong> الإعدادات &gt; خيارات خصوصية الإعلانات &gt; إعلانات غير مخصصة. على <bdi>iPhone</bdi> يمكنك أيضًا إيقاف التتبع من إعدادات النظام.</p>
       <p><strong>هل تحتاج اللعبة إلى الإنترنت؟</strong> لا، يمكنك اللعب دون اتصال. الإعلانات والمشتريات تحتاج إلى اتصال.</p>
       <p><strong>رأيت إعلانًا غير لائق.</strong> استخدم "الإبلاغ عن إعلان" في الإعدادات، أو راسلنا بالبريد.</p>
       <h2>الدعم والتواصل</h2>
-      <p>وجدت مشكلة أو لديك فكرة؟ استخدم "إرسال ملاحظات" في الإعدادات، أو راسلنا:</p>
+      <p>وجدت مشكلة أو لديك فكرة؟ استخدم "الإبلاغ عن خطأ" في الإعدادات، أو راسلنا:</p>
       <p class="mail"><a href="mailto:aviisr@aviisrgames.com">aviisr@aviisrgames.com</a></p>
       <p><a href="privacy/">اقرأ سياسة الخصوصية ←</a></p>
     </div>
@@ -2929,7 +2940,7 @@ def render_support(reg):
       <li>Whether it happens every time or only sometimes, and whether it started after a reinstall or a change of device.</li>
       <li>A screenshot, if you can attach one. Please do not send passwords or payment details: we never need them.</li>
     </ul>
-    <p>Some apps help you write the message. In Ninely and Morning Paper Route, Settings has a Send feedback option that writes the email for you. In Ninely it can also attach a technical log, which helps us fix problems faster. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
+    <p>Some apps help you write the message. In Ninely (Settings, Send feedback) and Morning Paper Route (Settings, Report a bug) the game prepares the email for you. In Ninely it can also attach a technical log, which helps us fix problems faster. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
   </section>
 
   <section class="card">

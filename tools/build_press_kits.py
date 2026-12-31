@@ -254,13 +254,13 @@ def page():
       <li>Middle East 2030 is a political strategy game set in an invented 2030. You govern one of eight capitals a month at a time, and all events are fiction.</li>
       <li>Baylight is a one-thumb sorting puzzle about matching colors and shipping the trucks.</li>
       <li>Morning Paper Route is a bike arcade game about steering with one thumb and throwing with the other, across ten towns with seven daily routes in each.</li>
-      <li>RayVane is a light-reflection puzzle in which one aimed beam must light every numbered lamp. It has 54 free levels, a daily puzzle and 14 languages.</li>
+      <li>RayVane is a bright, calm puzzle about turning arrows on roofs so a beam of light bounces off the arrows and the walls and lights every lamp. It has 100 puzzles checked by a solver in four districts, a new Daily puzzle every day and 14 languages.</li>
     </ul>
   </section>
 
   <section class="card" id="story-angles">
     <h2>What makes the games distinctive</h2>
-    <p>The studio checks its puzzles with programs before players see them. Ninely boards are verified to have exactly one solution and graded by the hardest human technique they need. RayVane levels are swept across every aim angle to measure the winning window, and Baylight browser docks are solved by a search before they ship. These methods are described in plain language in the <a href="../notes/">notes</a>.</p>
+    <p>The studio checks its puzzles with programs before players see them. Ninely boards are verified to have exactly one solution and graded by the hardest human technique they need. RayVane's 100 puzzles are each checked by a solver, and Baylight browser docks are solved by a search before they ship. These methods are described in plain language in the <a href="../notes/">notes</a>.</p>
     <p>Middle East 2030 deliberately uses an invented timeline, so it is about the shape of hard decisions rather than real events. The consequences arrive as a newspaper front page the morning after each choice. Several games support right-to-left languages: RayVane and Morning Paper Route are each available in 14 languages, both including Hebrew and Arabic.</p>
     <p>Each game has its own page on the <a href="../">home page</a> with store links, and press images and a facts sheet for each are in the kits below.</p>
   </section>

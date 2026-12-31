@@ -152,15 +152,15 @@ MPR_BUY = {
            'المشتريات: «إزالة الإعلانات» توقف الإعلانات بين الأيام، وتبقى فيديوهات المكافآت الاختيارية متاحة. تُباع البلدات الإضافية واحدة واحدة أو معًا في حزمة World Tour. حزمة الترحيب شراء لمرة واحدة: بلدة من اختيارك ومظهر "الطائر المبكر" و300 عملة (أو 600 عملة بدلًا من البلدة إذا كنت تملكها كلها).'),
 }
 RV_BUY = {
-    'en': ('54 levels across 5 districts and the first Prism level are free to play.',
-           'Ads: reward videos are optional. An occasional ad can appear between levels, only after you tap Next, never in your first session and not after a hard-won level.',
-           'Purchases: Remove Auto Ads removes the ads between levels. RayVane Supporter adds the Night Sky theme and a supporter mark, with no automatic ads. Night Sky Pack is a cosmetic theme. Prism Pack unlocks the 11 other Prism levels.'),
-    'he': ('54 שלבים ב-5 שכונות והשלב הראשון בפרק הפריזמה חינמיים.',
-           'פרסומות: סרטוני תגמול הם אופציונליים. מדי פעם עשויה להופיע פרסומת בין שלבים, רק אחרי שמקישים על "הבא", אף פעם לא בהפעלה הראשונה ולא אחרי שלב שניצחתם בקושי.',
-           'רכישות: Remove Auto Ads מסיר את הפרסומות שבין השלבים. RayVane Supporter מוסיף את ערכת הנושא Night Sky וסימן תומך, בלי פרסומות אוטומטיות. Night Sky Pack היא ערכת נושא עיצובית. Prism Pack פותחת את 11 שלבי הפריזמה הנוספים.'),
-    'ar': ('54 مستوى في 5 أحياء وأول مستوى في فصل المنشور مجانية.',
-           'الإعلانات: فيديوهات المكافآت اختيارية. قد يظهر إعلان من حين لآخر بين المستويات، فقط بعد الضغط على «التالي»، ولا يظهر أبدًا في جلستك الأولى ولا بعد مستوى فزت به بصعوبة.',
-           'المشتريات: Remove Auto Ads يزيل الإعلانات بين المستويات. يضيف RayVane Supporter سمة Night Sky وعلامة الداعم، بلا إعلانات تلقائية. Night Sky Pack سمة تجميلية. تفتح Prism Pack مستويات المنشور الأحد عشر الأخرى.'),
+    'en': ('100 puzzles, each one checked to be solvable, in four districts: Morning Coast, Blossom Hill, Lemon Square and Mint Gardens.',
+           'Ads: reward videos are optional. At times an ad can appear between puzzles, never in your first session and never on the Daily.',
+           'Purchases: Remove Auto Ads, the Night Sky Pack with an evening look, and RayVane Supporter, which includes both, are one-time purchases. Purchases made before 2.0 stay with the player.'),
+    'he': ('100 שלבים, כולם נבדקו וניתנים לפתרון, בארבעה אזורים: חוף הבוקר, גבעת הפריחה, כיכר הלימון וגני המנטה.',
+           'פרסומות: סרטונים לצפייה מרצון תמורת פרס הם אופציונליים. לעיתים עשויה להופיע פרסומת בין שלבים, אף פעם לא בהפעלה הראשונה ולא באתגר היומי.',
+           'רכישות: הסרת פרסומות אוטומטיות, שמי לילה עם מראה של ערב וחבילת תומך של RayVane, שכוללת את שתיהן, הן רכישות חד־פעמיות. רכישות שנעשו לפני 2.0 נשארות אצל השחקן.'),
+    'ar': ('100 مرحلة، كل واحدة مؤكدة قابلة للحل، في أربعة أحياء: ساحل الصباح وتل الزهر وساحة الليمون وحدائق النعناع.',
+           'الإعلانات: مقاطع المكافأة اختيارية. قد يظهر إعلان من حين لآخر بين المراحل، ولا يظهر أبدًا في جلستك الأولى ولا في لغز اليوم.',
+           'المشتريات: إزالة الإعلانات التلقائية، وسماء الليل بمظهر مسائي، وحزمة الداعم من RayVane التي تضم الاثنين، مشتريات لمرة واحدة. المشتريات التي تمت قبل 2.0 تبقى للاعب.'),
 }
 ME_BUY = {
     'en': ('The game is free to play, and no ad interrupts your first term.',
@@ -571,7 +571,7 @@ def render_home(reg):
     <p><strong>Middle East 2030</strong> is a political strategy game set in an invented 2030, and every event in it is fiction. You pick one of eight capitals, make one decision a month and read the morning paper to see what it did. The <a href="middle-east-2030/briefing/">3-month briefing</a> runs in your browser, and the <a href="middle-east-2030/guide/">chair guide</a> and a <a href="notes/middle-east-2030-design/">design note</a> explain the thinking behind it.</p>
     <p><strong>Baylight</strong> is a one-thumb sorting puzzle: tap a bay, match the colors and ship the truck. The browser docks are checked by a solver before they ship, which the <a href="notes/baylight-dock-solver/">dock solver note</a> walks through.</p>
     <p><strong>Morning Paper Route</strong> is a bike arcade game. You steer with one thumb, throw with the other, and a ride lasts a minute or two over seven authored days that get faster. See <a href="notes/morning-paper-route-design/">how it was designed</a>.</p>
-    <p><strong>RayVane</strong> is a light puzzle. You drag to aim a single beam that bounces off walls, mirrors, rails and bumpers, and every numbered lamp must be lit by that one shot. A solver sweeps every aim angle to prove each level can be won, as <a href="notes/rayvane-light-puzzles/">this note</a> explains.</p>
+    <p><strong>RayVane</strong> is a light puzzle. You turn arrows on roofs so the beam of light bounces off the arrows and the walls, and you light every lamp in few turns. It has 100 puzzles in four districts, each one checked by a solver, a new Daily puzzle every day, and 14 languages. The <a href="notes/rayvane-light-puzzles/">design note</a> describes how the version 1 levels were built and checked.</p>
     <p><strong>Mila</strong> helps Hebrew-speaking children in grades 1 to 6 practise English through words, sounds and short stories, with printable worksheets for use away from the screen.</p>
     <p>New here? Start with the <a href="about/">About page</a> to see how we work, or read the <a href="notes/">studio notes</a> for the engineering behind the puzzles.</p>
   </div>
@@ -1969,6 +1969,9 @@ def render_rayvane(reg):
             'w_more': 'More from aviisr games',
             'navPrivacy': 'Privacy Policy',
             'navAllGames': 'All Games',
+            'rvNewH': "What's new in 2.0",
+            'rvNewP1': 'RayVane is all new. Turn the arrows, guide the light and colour the city. 100 new puzzles, a new Daily every day and a bright new look. Your Glow is still here, and your old stars became Glow.',
+            'rvNewP2': 'Remove Auto Ads, Night Sky and Supporter stay yours.',
         },
         'he': {
             'w_skip': 'דלגו לתוכן',
@@ -1984,6 +1987,9 @@ def render_rayvane(reg):
             'w_more': 'עוד מ-aviisr games',
             'navPrivacy': 'מדיניות פרטיות',
             'navAllGames': 'כל המשחקים',
+            'rvNewH': 'מה חדש בגרסה 2.0',
+            'rvNewP1': 'RayVane במראה חדש לגמרי. סובבו את החצים, הובילו את האור וצבעו את העיר. 100 שלבים חדשים, אתגר יומי חדש בכל יום ומראה בהיר וחדש. הזוהר שלכם נשמר, והכוכבים הישנים הפכו לזוהר.',
+            'rvNewP2': 'הסרת פרסומות אוטומטיות, שמי לילה וחבילת תומך נשארות שלכם.',
         },
         'ar': {
             'w_skip': 'تخطَّ إلى المحتوى',
@@ -1999,6 +2005,9 @@ def render_rayvane(reg):
             'w_more': 'المزيد من aviisr games',
             'navPrivacy': 'سياسة الخصوصية',
             'navAllGames': 'جميع الألعاب',
+            'rvNewH': 'الجديد في الإصدار 2.0',
+            'rvNewP1': 'RayVane بمظهر جديد كليًا. أديروا الأسهم، وجّهوا الضوء ولوّنوا المدينة. 100 مرحلة جديدة، ولغز يومي جديد كل يوم، ومظهر مشرق وجديد. وهجكم ما زال هنا، ونجومكم القديمة أصبحت وهجًا.',
+            'rvNewP2': 'إزالة الإعلانات التلقائية وسماء الليل وحزمة الداعم باقية لكم.',
         },
     }
     for lang, extra in buy_tables('rv_buy', RV_BUY).items():
@@ -2011,7 +2020,7 @@ def render_rayvane(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(p["storeTitle"])} · Light-reflection puzzle for Android and iPhone</title>
-<meta name="description" content="RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.">
+<meta name="description" content="RayVane is a bright, calm puzzle where one clever turn sends light across the rooftops. Turn arrows on roofs to bounce a beam off the arrows and the walls and light every lamp, in 100 puzzles across four districts. A new Daily puzzle every day, 14 languages, on Google Play and the App Store.">
 <link rel="canonical" href="https://aviisrgames.com/rayvane/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{esc(p["storeTitle"])}">
@@ -2028,7 +2037,7 @@ def render_rayvane(reg):
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "RayVane: Laser & Mirror Puzzle",
-  "description": "RayVane is a light-reflection puzzle: drag to aim a beam that bounces off walls, mirrors, rails and bumpers to light numbered lamps. 54 free levels, Daily Shot, 14 languages. On Google Play and the App Store.",
+  "description": "RayVane is a bright, calm puzzle where one clever turn sends light across the rooftops. Turn arrows on roofs to bounce a beam off the arrows and the walls and light every lamp, in 100 puzzles across four districts. A new Daily puzzle every day, 14 languages, on Google Play and the App Store.",
   "url": "https://aviisrgames.com/rayvane/",
   "genre": ["Puzzle"],
   "gamePlatform": ["Android", "iOS"],
@@ -2074,42 +2083,62 @@ def render_rayvane(reg):
 </section>
 
 <div class="col hubbody">
+  <div class="about whats-new">
+    <h2 data-i18n="rvNewH">{esc(translations["en"]["rvNewH"])}</h2>
+    <p data-i18n="rvNewP1">{esc(translations["en"]["rvNewP1"])}</p>
+    <p data-i18n="rvNewP2">{esc(translations["en"]["rvNewP2"])}</p>
+  </div>
 {store_text(p, p["hubPlayLink"], "mid", "  ")}
   <div data-lang="en" lang="en" dir="ltr" class="about">
     <h2>About the Game</h2>
-    <p>RayVane is a light-reflection puzzle. Drag to aim a beam that bounces off walls, mirrors, rails and bumpers, and light every numbered lamp.</p>
+    <p>RayVane is a bright, calm puzzle where one clever turn sends light across the rooftops. Turn an arrow on a roof, like a weather vane, and the beam of light changes direction. The beam bounces off the arrows and off the walls, drawing a new path across the city with every step you take. Find the few turns that light every lamp, and watch the street fill with colour.</p>
     <ul class="benefits">
-      <li>54 free levels across 5 districts, plus the first level of the Prism chapter free (level 55)</li>
-      <li>11 more Prism levels in the optional Prism Pack</li>
-      <li>Daily Shot: a fresh puzzle every day</li>
-      <li>Night Shift mode</li>
+      <li>Turn the arrows: tap one side for a step, or drag to turn several steps at once</li>
+      <li>Light every lamp with as few turns as you can</li>
+      <li>100 puzzles, each one checked to be solvable, in four districts: Morning Coast, Blossom Hill, Lemon Square and Mint Gardens</li>
+      <li>A new Daily puzzle every day, with rankings for your daily streak</li>
+      <li>A hint when you are stuck, and undo for every turn</li>
+      <li>No time limit and no lives. Take your time and plan your turns</li>
+      <li>Arrow skins bought with Glow, earned by playing</li>
+      <li>Plays offline, and no account is needed</li>
       <li>14 languages, including Hebrew and Arabic</li>
+      <li>An optional daily reminder, off until you switch it on</li>
       <li>Plays full screen on iPad and Android tablets, with a layout made for bigger screens</li>
       <li>Free to play on Android and iPhone</li>
     </ul>
   </div>
   <div data-lang="he" lang="he" dir="rtl" class="about">
     <h2>על המשחק</h2>
-    <p>RayVane הוא פאזל החזרי אור. גררו כדי לכוון קרן שניתזת מקירות, מראות, מסילות ובולמים, והדליקו כל מנורה ממוספרת.</p>
+    <p>RayVane הוא פאזל בהיר ושקט: סיבוב אחד חכם וקרן אור עוברת בין הגגות. סובבו חץ על גג וקרן האור משנה כיוון. הקרן קופצת מהחצים ומהקירות, וכל צעד משרטט דרך חדשה בעיר. מצאו את הסיבובים המעטים שמאירים כל מנורה, וראו איך הרחוב מתמלא בצבע.</p>
     <ul class="benefits">
-      <li>54 שלבים חינם ב-5 שכונות, ובנוסף השלב הראשון בפרק הפריזמה חינם (שלב 55)</li>
-      <li>11 שלבי פריזמה נוספים בחבילת הפריזמה האופציונלית</li>
-      <li>Daily Shot: חידה חדשה בכל יום</li>
-      <li>מצב Night Shift</li>
+      <li>סובבו את החצים: הקישו על צד אחד לצעד אחד, או גררו כדי לסובב כמה צעדים בבת אחת</li>
+      <li>האירו כל מנורה בכמה שפחות סיבובים</li>
+      <li>100 שלבים, כולם נבדקו וניתנים לפתרון, בארבעה אזורים: חוף הבוקר, גבעת הפריחה, כיכר הלימון וגני המנטה</li>
+      <li>אתגר יומי חדש בכל יום, עם טבלת המובילים לרצף היומי שלכם</li>
+      <li>רמז כשנתקעים וביטול לכל סיבוב</li>
+      <li>בלי מגבלת זמן ובלי מגבלת ניסיונות. שחקו בקצב שלכם ותכננו את הסיבובים</li>
+      <li>עיצובי החצים נקנים בזוהר שמרוויחים במשחק</li>
+      <li>אפשר לשחק בלי אינטרנט, ובלי חשבון</li>
       <li>14 שפות, כולל עברית וערבית</li>
+      <li>תזכורת יומית אופציונלית, כבויה עד שמפעילים אותה</li>
       <li>משחקים במסך מלא ב-iPad ובטאבלטים של Android, עם פריסה שנבנתה למסכים גדולים</li>
       <li>חינם לשחק ב-Android וב-iPhone</li>
     </ul>
   </div>
   <div data-lang="ar" lang="ar" dir="rtl" class="about">
     <h2>عن اللعبة</h2>
-    <p>RayVane لغز انعكاس الضوء. اسحب لتوجيه شعاع يرتد عن الجدران والمرايا والسكك والمصدات، وأضئ كل مصباح مرقّم.</p>
+    <p>RayVane لغز مشرق وهادئ: دورة واحدة ذكية ويمضي شعاع الضوء بين الأسطح. أديروا السهم على سطح، فيتغير اتجاه شعاع الضوء. يرتد الشعاع عن الأسهم وعن الجدران، ويرسم مع كل خطوة طريقًا جديدًا في المدينة. اعثروا على الدورات القليلة التي تضيء كل مصباح، وشاهدوا الشارع يكتسي بالألوان.</p>
     <ul class="benefits">
-      <li>54 مستوى مجانيًا في 5 أحياء، إضافةً إلى أول مستوى في فصل المنشور مجانًا (المستوى 55)</li>
-      <li>11 مستوى إضافيًا من المنشور في حزمة المنشور الاختيارية</li>
-      <li>Daily Shot: لغز جديد كل يوم</li>
-      <li>وضع Night Shift</li>
+      <li>أديروا الأسهم: اضغطوا على أحد الجانبين لخطوة واحدة أو اسحبوا لتدوير عدة خطوات مرة واحدة</li>
+      <li>أضِيئوا كل مصباح بأقل عدد ممكن من الدورات</li>
+      <li>100 مرحلة، كل واحدة مؤكدة قابلة للحل، في أربعة أحياء: ساحل الصباح وتل الزهر وساحة الليمون وحدائق النعناع</li>
+      <li>لغز اليوم جديد كل يوم، مع لوحة المتصدرين لتتابعك اليومي</li>
+      <li>تلميح عندما تتعثرون، وتراجع عن كل دورة</li>
+      <li>بلا حد زمني وبلا عدد محدود من المحاولات. خذوا وقتكم وخطّطوا لدوراتكم</li>
+      <li>أشكال الأسهم تُشترى بالوهج الذي تكسبه من اللعب</li>
+      <li>يُلعب بدون إنترنت، ولا حاجة إلى حساب</li>
       <li>14 لغة، منها العبرية والعربية</li>
+      <li>تذكير يومي اختياري، متوقف إلى أن تشغّلوه</li>
       <li>تُلعب بملء الشاشة على iPad وأجهزة Android اللوحية، بتصميم مخصّص للشاشات الأكبر</li>
       <li>مجانية اللعب على Android وiPhone</li>
     </ul>
@@ -2119,10 +2148,10 @@ def render_rayvane(reg):
 
   <section class="about" data-en-only lang="en" dir="ltr" aria-labelledby="h-how" style="margin-top:32px">
     <h2 id="h-how">How RayVane works and how to play it well</h2>
-    <p>Every level is one shot. You drag to aim the launcher at the bottom of a portrait board, release, and the beam travels across the board in a deterministic path. You can aim anywhere from 70 degrees left of straight up to 70 degrees right, and the beam can bounce up to six times before it runs out. There is no timer, and a miss costs nothing except another try. The level is won when that single beam has lit every numbered lamp.</p>
-    <p>The board is built from a few simple parts. Numbered lamps are the targets. Rails along the sides and bumpers placed inside the board reflect the beam, and a bumper reflects from either side. Later levels add a prism, which splits the incoming beam into two new beams, one to each side of the original direction. A beam that only grazes the edge of a lamp still lights it, and if a lamp and a wall are reached at the same moment, the lamp is lit first.</p>
-    <p>A few habits help. Start by looking for the straight shot, because the first level needs no bounce at all. Then work backwards from the farthest lamp: ask which surface would send the beam there, and aim at that surface. Count your bounces as you plan, since a long route can run out of them. Small movements matter more as levels get harder. Our own checks put the winning window of an early level near 8 degrees and the tenth level near 2.7, so later levels ask for a steadier finger. If a shot misses by a little, nudge the angle rather than starting over.</p>
-    <p>Daily Shot gives every player the same fresh puzzle each day, generated from the date and checked by the same solver. Weekdays use fewer lamps with wider windows, and weekends bring more lamps and bumpers. For a closer look at how levels are designed and proved winnable, read <a href="/notes/rayvane-light-puzzles/">how RayVane's light puzzles are designed and checked</a>.</p>
+    <p>RayVane is a bright, calm puzzle about turning arrows. You turn an arrow on a roof, like a weather vane, and the beam of light changes direction. The beam bounces off the arrows and off the walls, drawing a new path across the city with every step you take. Tap one side of an arrow for a step, or drag to turn several steps at once. Light every lamp in as few turns as you can.</p>
+    <p>The game has 100 puzzles in four districts: Morning Coast, Blossom Hill, Lemon Square and Mint Gardens. Each puzzle was checked by a solver. There is a new Daily puzzle every day, with rankings for your daily streak. A hint is there when you are stuck, and you can undo every turn. There is no time limit and there are no lives, so you can take your time and plan your turns.</p>
+    <p>Arrow skins are bought with Glow, which you earn by playing. The game plays offline and needs no account. It comes in 14 languages, including Hebrew and Arabic, and has an optional daily reminder that stays off until you switch it on. It plays full screen on iPad and Android tablets. RayVane is free to play, with optional reward videos and, at times, an ad between puzzles, never in your first session and never on the Daily. One-time purchases are Remove Auto Ads, the Night Sky Pack with an evening look, and RayVane Supporter, which includes both.</p>
+    <p>A few habits help. Look at the lamps that are still dark and ask which arrow or wall could send the beam to them. Undo is free for every turn, so it costs nothing to test a route one turn at a time. On the Daily, everyone gets the same puzzle each day, so rankings compare like with like. For a closer look at how the first version of the game was built and checked, read <a href="/notes/rayvane-light-puzzles/">how RayVane's light puzzles are designed and checked</a>; that note describes version 1, and version 2.0 has new puzzles with turning arrows.</p>
   </section>
 
   <div class="qr-handoff"><img src="/assets/qr/rayvane.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
@@ -2801,7 +2830,7 @@ def render_about(reg):
 
   <section class="card" data-en-only lang="en" dir="ltr">
     <h2>How the games are made and tested</h2>
-    <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane levels are validated for sensible geometry and then swept across every aim angle in steps of one hundredth of a degree, which tells us how wide the winning window is. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
+    <p>Most of our puzzles are checked by a program before any player sees them. Ninely boards are generated from the date, a solver confirms each has exactly one solution, and a second solver that only uses named human techniques grades it, so a puzzle labelled Hard really needs a hard technique. RayVane's 100 puzzles are each checked by a solver, so a puzzle that cannot be won never ships. Baylight browser docks are searched breadth-first, so a dock that cannot be won never ships.</p>
     <p>Those checks are written as automated tests, and when a rule is broken the tests fail. Hand-made content gets the same treatment: the example boards in our sudoku guides are verified by a solver, and the Middle East 2030 briefing routes into a fixed set of eight outcomes that we can list and test. Judgement still matters, especially for game feel and difficulty, which no test can fully capture.</p>
     <p>We design for short sessions. Morning Paper Route rides take a minute or two, Baylight rounds are brief, and a Middle East 2030 term is three to ten months of play.</p>
   </section>
@@ -3160,7 +3189,7 @@ def render_notes(reg):
   <section class="card" data-en-only>
     <h2>What each note covers</h2>
     <p><strong>The Ninely technique ladder.</strong> Ninely grades a sudoku by the hardest human technique a solver must use, not by how many clues are printed. This note lists the nine techniques the engine ranks, shows how they fall into five levels from Easy to Master, and explains why a naked single sits one rung above a hidden single.</p>
-    <p><strong>How RayVane's light puzzles are designed and checked.</strong> It describes the pieces of a level (lamps, rails, bumpers and a prism), the rules for awkward cases such as a grazing beam, and the angle-sweep solver that measures how much room for error a level allows. It also covers how the generated Daily Shot is accepted or rejected.</p>
+    <p><strong>How RayVane's light puzzles are designed and checked.</strong> It describes version 1 of the game: the pieces of a level (lamps, rails, bumpers and a prism), the rules for awkward cases such as a grazing beam, and the angle-sweep solver that measures how much room for error a level allows. It also covers how the version 1 Daily Shot was accepted or rejected.</p>
     <p><strong>Designing Morning Paper Route.</strong> This one is about controls and pacing: a throw preview, a left-handed layout, seven authored days whose speed rises toward a cap, and how stars and a repeating week keep a two-minute game worth another ride.</p>
     <p><strong>How the Ninely daily puzzle is made.</strong> It follows a puzzle from the date seed to the board, covering symmetric digging, a count of solutions that stops at two, tier-specific clue ranges and the weekly rhythm from easy Mondays to harder weekends.</p>
     <p><strong>Building a solver-checked puzzle for the browser.</strong> It explains what a Baylight game state is, how a breadth-first search finds a shortest winning sequence, and why the Step Solver Move button searches again from wherever you are.</p>

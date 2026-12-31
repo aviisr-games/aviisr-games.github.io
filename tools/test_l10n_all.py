@@ -22,11 +22,11 @@ HUBS = {
 }
 # RayVane's store name per language (owner, 2026-12-24). Languages without a store listing keep the English one.
 RAYVANE_NAMES = {
-    'en': 'RayVane: Laser & Mirror Puzzle', 'he': 'RayVane: פאזל לייזר ומראות', 'ar': 'RayVane: لغز الضوء',
-    'de': 'RayVane: Licht-Puzzle', 'es': 'RayVane: Puzle de Luz', 'fr': 'RayVane: Puzzle Lumière',
-    'it': 'RayVane: Puzzle di Luce', 'nl': 'RayVane: Lichtpuzzel', 'pt-br': 'RayVane: Puzzle de Luz',
-    'tr': 'RayVane: Işık Bulmacası', 'ru': 'RayVane: Головоломка света', 'ja': 'RayVane: 光のパズル',
-    'ko': 'RayVane: 빛 퍼즐', 'zh-tw': 'RayVane: 光影解謎',
+    'en': 'RayVane: Laser & Mirror Puzzle', 'he': 'RayVane: פאזל לייזר ומראות', 'ar': 'RayVane: لغز الليزر والمرايا',
+    'de': 'RayVane: Laser-Spiegel-Puzzle', 'es': 'RayVane: Puzle láser y espejos', 'fr': 'RayVane: Puzzle Laser Miroirs',
+    'it': 'RayVane: Laser e specchi', 'nl': 'RayVane: Laser & Spiegelpuzzel', 'pt-br': 'RayVane: Laser e Espelhos',
+    'tr': 'RayVane: Lazer Ayna Bulmacası', 'ru': 'RayVane: Лазер и зеркала', 'ja': 'RayVane: レーザーと鏡のパズル',
+    'ko': 'RayVane: 레이저와 거울 퍼즐', 'zh-tw': 'RayVane: 雷射鏡子解謎',
 }
 ENGLISH_BODY_SENTINELS = [
     'Small mobile games, made with care',

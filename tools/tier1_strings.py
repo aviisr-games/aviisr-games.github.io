@@ -114,12 +114,12 @@ META = {
     'rayvane/index.html': {
         'he': {
             'title': 'RayVane: Laser & Mirror Puzzle · פאזל החזרת אור ל-Android ול-iPhone',
-            'desc': 'RayVane הוא פאזל החזרת אור: גוררים כדי לכוון קרן שמוחזרת מקירות, מראות, מסילות ובולמים ומדליקה מנורות ממוספרות. 54 שלבים חינמיים, Daily Shot ו-14 שפות. ב-Google Play וב-App Store.',
+            'desc': 'RayVane הוא פאזל בהיר ושקט: סובבו חץ על גג וקרן האור משנה כיוון. 100 שלבים בארבעה אזורים, אתגר יומי חדש בכל יום ו-14 שפות. ב-Google Play וב-App Store.',
             'og_title': None, 'og_desc': None,
         },
         'ar': {
             'title': 'RayVane: Laser & Mirror Puzzle · لغز انعكاس الضوء لنظامي Android وiPhone',
-            'desc': 'RayVane لغز انعكاس الضوء: اسحب لتوجيه شعاع يرتد عن الجدران والمرايا والسكك والمصدّات ليضيء المصابيح المرقّمة. 54 مستوى مجانياً، وDaily Shot، و14 لغة. على Google Play وApp Store.',
+            'desc': 'RayVane لغز مشرق وهادئ: أديروا السهم على سطح فيتغير اتجاه شعاع الضوء. 100 مرحلة في أربعة أحياء، ولغز يومي جديد كل يوم، و14 لغة. على Google Play وApp Store.',
             'og_title': None, 'og_desc': None,
         },
     },

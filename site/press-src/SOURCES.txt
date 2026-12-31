@@ -2,5 +2,6 @@ Press kit source images. Downloaded 2026-12-23 from the studio's own public App 
 through https://itunes.apple.com/lookup?id=6824055538,6820597256,6826672657,6821652517,6834879632
 Icons: the store artwork at 1024x1024 PNG. Screenshots: the first six iPhone screenshots of each listing (five for
 Baylight) at full size, converted to JPEG quality 80 with sips.
+paper-route/shot-1..6: the 2.0.1 App Store screenshot set (frames 01, 03, 06, 04, 05, 07, English), JPEG quality 80.
 studio/: PNG renders of assets/logo/*.svg (node tools/render_og_cards.js logos).
 baylight/ screenshots were replaced 2026-12-25 with the five English iPhone store screenshots of version 2.1.1.

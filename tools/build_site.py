@@ -174,7 +174,7 @@ ME_BUY = {
            'المشتريات: «إزالة الإعلانات» عملية شراء لمرة واحدة تزيل كل الإعلانات، بما فيها فيديوهات المكافآت: تصبح أطواق النجاة والمكافآت متاحة بلا فيديو، ضمن الحدود نفسها. تشمل <bdi>Cabinet Edition</bdi> إزالة الإعلانات وأنماط الصحيفة وحزم سيناريوهات السنة الأولى. وتُباع حزم السيناريوهات أيضًا منفصلة.'),
 }
 
-# Middle East 2030 4.1 and 4.2. When 4.2 is live in both stores, change ME_42_STATUS below.
+# Middle East 2030 4.1 and 4.2. Both are live in both stores.
 ME_41_HEAD = {
     'en': 'Version 4.1: War Room',
     'he': 'גרסה <bdi>4.1</bdi>: חדר המלחמה',
@@ -205,9 +205,9 @@ ME_42_ITEMS = {
            'تحفظ المسيرة العسكرية الآن أفضل نتائجك الشخصية.'),
 }
 ME_42_STATUS = {
-    'en': 'Version 4.2 is out on Google Play and on its way to the App Store.',
-    'he': 'גרסה <bdi>4.2</bdi> זמינה ב-<bdi>Google Play</bdi> ובדרך ל-<bdi>App Store</bdi>.',
-    'ar': 'الإصدار <bdi>4.2</bdi> متاح الآن على <bdi>Google Play</bdi> وفي طريقه إلى <bdi>App Store</bdi>.',
+    'en': 'Version 4.2 is out now on the App Store and Google Play.',
+    'he': 'גרסה <bdi>4.2</bdi> זמינה עכשיו ב-<bdi>App Store</bdi> וב-<bdi>Google Play</bdi>.',
+    'ar': 'الإصدار <bdi>4.2</bdi> متاح الآن على <bdi>App Store</bdi> و<bdi>Google Play</bdi>.',
 }
 # Approved store texts, copied verbatim: War Room paragraph, then the fiction sentence.
 ME_WAR = {

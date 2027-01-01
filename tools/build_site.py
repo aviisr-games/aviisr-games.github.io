@@ -1631,7 +1631,7 @@ def render_baylight(reg):
 # The "What's New" block of the version players can install now.
 MPR_WHATS_NEW = True
 # Set to True (and rebuild) once 2.1.1 is live on the App Store: the "on its way" line then disappears.
-MPR_IOS_LIVE = False
+MPR_IOS_LIVE = True
 
 
 def render_paper_route(reg):

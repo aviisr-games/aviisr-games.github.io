@@ -23,18 +23,35 @@ def read(rel):
 
 class DuelHonestyTests(unittest.TestCase):
 
-    def test_no_claim_about_beating_the_friend(self):
+    def test_the_friend_is_compared_only_on_the_same_board(self):
+        """A practice board, a link without a time, or a solve with hints never says who won."""
         duel = read('ninely/duel/index.html')
-        for phrase in ('You beat', 'Beat their time', 'beat their Sudoku time', 'Time to beat',
-                       'לנצח את הזמן', 'صديقك يتحداك في لوح'):
-            self.assertNotIn(phrase, duel, phrase)
+        self.assertIn('if (!isDuel || !hasFriendTime) return text;', duel)
+        self.assertIn('if (hintsUsed) return', duel)
+
+    def test_the_browser_builds_the_boards_of_the_app(self):
+        """tools/duel_boards.json: boards made by the app's own C# generator for the same links."""
+        script = """
+const fs = require('fs'); global.self = global; require('./ninely/duel/engine.js');
+const pool = fs.readFileSync('ninely/duel/master-pool.txt', 'utf8');
+for (const c of JSON.parse(fs.readFileSync('tools/duel_boards.json'))) {
+  const b = c.d < 4 ? ninelyBoard(c.s, c.d) : ninelyMasterBoard(pool, c.s, c.p);
+  if (!b || b.givens !== c.givens || b.solution !== c.solution) { console.log('different board', c.s, c.d); process.exitCode = 1; }
+}"""
+        run = subprocess.run(['node', '-e', script], cwd=ROOT, capture_output=True, text=True, timeout=60)
+        self.assertEqual((run.returncode, run.stdout), (0, ''), run.stderr[-400:])
+
+    def test_the_board_version_stays_in_every_link(self):
+        duel = read('ninely/duel/index.html')
+        self.assertEqual(duel.count("+ '&t=' + encodeURIComponent(t)"), duel.count("(p ? '&p=' + p : '')"))
 
     def test_every_language_has_the_script_built_lines(self):
         duel = read('ninely/duel/index.html')
         for lang in ('en', 'he', 'ar'):
             block = re.search(r'\n    ' + lang + r': \{(.*?)\n    \}', duel, re.S).group(1)
             for key in ('sub', 'duelNote', 'browserPractice', 'boardInfo', 'friendTime', 'diffs',
-                        'winResult', 'hintText'):
+                        'winResult', 'winFaster', 'winSlower', 'winTie', 'winHints', 'practiceSub',
+                        'practiceLabel', 'loading', 'newerLink', 'hintText'):
                 self.assertRegex(block, r'\n      ' + key + ':', lang + ' ' + key)
 
     def test_static_english_matches_the_dictionary(self):

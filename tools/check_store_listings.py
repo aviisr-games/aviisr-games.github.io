@@ -37,7 +37,11 @@ APPS = {
 }
 
 # package -> {exact live Google Play title: why the site still uses another name}. Any other title still fails.
-ACCEPTED_PLAY_TITLES = {}
+ACCEPTED_PLAY_TITLES = {
+    'com.aviisrgames.ninely': {
+        'Ninely: Learn Sudoku Puzzles': 'Play title from 2.0.1 (2027-01-01); the site keeps the name the App Store also shows.',
+    },
+}
 
 
 def play_problem(pkg, title, name):

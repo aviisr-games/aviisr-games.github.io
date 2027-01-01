@@ -778,9 +778,9 @@ def render_ninely(reg):
 
 <div class="col hubbody">
 {store_text(n, n["hubPlayLink"], "mid", "  ")}
-  <div data-lang="en" lang="en"><ul class="benefits"><li>Smart Hints explain the logic behind every move, so you learn instead of guessing.</li><li>Practice each technique in short drills and track your mastery.</li><li>A fresh daily challenge and five levels, from Easy to Master.</li></ul></div>
-  <div data-lang="he" lang="he" dir="rtl"><ul class="benefits"><li>רמזים חכמים מסבירים את ההיגיון מאחורי כל צעד, כך שלומדים במקום לנחש.</li><li>תרגול כל טכניקה בתרגילים קצרים ומעקב אחר ההתקדמות.</li><li>אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר.</li></ul></div>
-  <div data-lang="ar" lang="ar" dir="rtl"><ul class="benefits"><li>تلميحات ذكية تشرح المنطق وراء كل خطوة، فتتعلّم بدل أن تخمّن.</li><li>تدرّب على كل تقنية في تمارين قصيرة وتابع تقدّمك.</li><li>تحدٍّ يومي جديد وخمسة مستويات، من السهل إلى الخبير.</li></ul></div>
+  <div data-lang="en" lang="en"><ul class="benefits"><li>Smart Hints explain the logic behind every move, so you learn instead of guessing.</li><li>Practice each technique in short drills and track your mastery.</li><li>A fresh daily challenge and five levels, from Easy to Master.</li></ul><h2>What's new in 2.0</h2><ul class="benefits"><li>Ninely was rebuilt from the ground up. Your progress, hints and purchases are kept.</li><li>Challenge a friend: they can now play the same board in the web browser, no app needed.</li></ul></div>
+  <div data-lang="he" lang="he" dir="rtl"><ul class="benefits"><li>רמזים חכמים מסבירים את ההיגיון מאחורי כל צעד, כך שלומדים במקום לנחש.</li><li>תרגול כל טכניקה בתרגילים קצרים ומעקב אחר ההתקדמות.</li><li>אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר.</li></ul><h2>מה חדש בגרסה 2.0</h2><ul class="benefits"><li>Ninely נבנתה מחדש מהיסוד. ההתקדמות, הרמזים והרכישות שלך נשמרו.</li><li>אתגר לחבר: עכשיו אפשר לשחק את אותו לוח גם בדפדפן, בלי להתקין את האפליקציה.</li></ul></div>
+  <div data-lang="ar" lang="ar" dir="rtl"><ul class="benefits"><li>تلميحات ذكية تشرح المنطق وراء كل خطوة، فتتعلّم بدل أن تخمّن.</li><li>تدرّب على كل تقنية في تمارين قصيرة وتابع تقدّمك.</li><li>تحدٍّ يومي جديد وخمسة مستويات، من السهل إلى الخبير.</li></ul><h2>الجديد في الإصدار 2.0</h2><ul class="benefits"><li>أُعيد بناء Ninely من الصفر. تقدّمك وتلميحاتك ومشترياتك محفوظة.</li><li>تحدَّ صديقًا: يمكن لصديقك الآن لعب اللوح نفسه في المتصفح دون تثبيت التطبيق.</li></ul></div>
   <ul class="hublinks"><li><a href="play/" data-i18n="tryInBrowser">Play in your browser</a></li><li><a href="strategy/" data-i18n="w_guides">Strategy guides</a></li></ul>
   <div class="qr-handoff"><img src="/assets/qr/ninely.svg" alt="QR code that opens this page on your phone" width="112" height="112"><p data-i18n="qrText">On a computer? Point your phone camera at the code to open this page on your phone, then tap Google Play or App Store.</p></div>
 
@@ -796,7 +796,7 @@ def render_ninely(reg):
     <div data-lang="en" lang="en">
 <p>Questions, problems or ideas? Write to us:</p>
 <p class="mail"><a href="mailto:aviisr@aviisrgames.com?subject=Ninely%20support">aviisr@aviisrgames.com</a></p>
-<p>Tip: in the game, <b>Settings &gt; Send feedback</b> writes the email for you and can attach a technical log. It helps us fix problems faster.</p>
+<p>Found a problem? Settings has “Report a bug”: it opens an email to us.</p>
 <h2>Ads and privacy</h2>
 <p>Choose personalized or non-personalized ads in <b>Settings</b>. You see the same number of ads either way. Usage statistics can be turned off in <b>Settings</b>. See the <a href="privacy.html">privacy policy</a>.</p>
 <h2>Purchases</h2>
@@ -805,7 +805,7 @@ def render_ninely(reg):
     <div data-lang="he" lang="he" dir="rtl">
 <p>שאלות, תקלות או רעיונות? כתבו לנו:</p>
 <p class="mail"><a href="mailto:aviisr@aviisrgames.com?subject=Ninely%20support">aviisr@aviisrgames.com</a></p>
-<p>טיפ: במשחק, <b>הגדרות &gt; שליחת משוב</b> מכין את הדוא"ל ויכול לצרף יומן טכני. זה עוזר לנו לתקן מהר יותר.</p>
+<p>נתקלתם בבעיה? בהגדרות, "דיווח על תקלה" פותח מייל אלינו.</p>
 <h2>פרסומות ופרטיות</h2>
 <p>אפשר לבחור פרסומות מותאמות או לא מותאמות ב<b>הגדרות</b>. מספר הפרסומות זהה בכל מקרה. את סטטיסטיקת השימוש אפשר לכבות ב<b>הגדרות</b>. פרטים ב<a href="privacy.html#he">מדיניות הפרטיות</a>.</p>
 <h2>רכישות</h2>
@@ -814,7 +814,7 @@ def render_ninely(reg):
     <div data-lang="ar" lang="ar" dir="rtl">
 <p>أسئلة أو مشكلات أو أفكار؟ راسلنا:</p>
 <p class="mail"><a href="mailto:aviisr@aviisrgames.com?subject=Ninely%20support">aviisr@aviisrgames.com</a></p>
-<p>نصيحة: في اللعبة، <b>الإعدادات &gt; إرسال ملاحظات</b> يجهّز الرسالة ويمكنه إرفاق سجل تقني. يساعدنا ذلك على إصلاح المشكلات بسرعة.</p>
+<p>هل هناك مشكلة؟ في الإعدادات يفتح «الإبلاغ عن خلل» رسالة بريد إلكتروني إلينا.</p>
 <h2>الإعلانات والخصوصية</h2>
 <p>اختر إعلانات مخصصة أو غير مخصصة من <b>الإعدادات</b>. عدد الإعلانات هو نفسه في الحالتين. ويمكن إيقاف إحصائيات الاستخدام من <b>الإعدادات</b>. التفاصيل في <a href="privacy.html#ar">سياسة الخصوصية</a>.</p>
 <h2>المشتريات</h2>
@@ -2969,7 +2969,7 @@ def render_support(reg):
       <li>Whether it happens every time or only sometimes, and whether it started after a reinstall or a change of device.</li>
       <li>A screenshot, if you can attach one. Please do not send passwords or payment details: we never need them.</li>
     </ul>
-    <p>Some apps help you write the message. In Ninely (Settings, Send feedback) and Morning Paper Route (Settings, Report a bug) the game prepares the email for you. In Ninely it can also attach a technical log, which helps us fix problems faster. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
+    <p>Some apps help you write the message. In Ninely and Morning Paper Route, Settings has "Report a bug": the game prepares the email for you. Our Middle East 2030 and Mila support pages say that we usually reply within a day or two. We answer by email, so please check your spam folder if you are waiting for a reply.</p>
   </section>
 
   <section class="card">

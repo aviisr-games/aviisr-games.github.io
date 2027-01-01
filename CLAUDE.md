@@ -4,4 +4,4 @@
 > **Canonical Brand Notice (2026-11-23):** **`PageTease`** is the canonical consumer brand for `AVIISR Romance` (replacing retired `AMORUSH`, owner decision `2026-11-23`).
 
 Project context: @.agent/context.md
-Current handoff & audit checklist: @.agent/HANDOFF.md
+Past handoffs (history, read only when needed): `.agent/HANDOFF.md`

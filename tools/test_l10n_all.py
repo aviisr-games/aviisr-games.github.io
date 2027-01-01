@@ -40,6 +40,15 @@ ENGLISH_BODY_SENTINELS = [
 
 class AllLanguagesTests(unittest.TestCase):
 
+    def test_japanese_pages_never_say_sudoku(self):
+        """Sudoku is a registered trademark in Japan (owner): Japanese pages say nanpure. URLs are not text."""
+        pages = sorted((ROOT / 'ja').rglob('*.html'))
+        self.assertGreater(len(pages), 5)
+        for page in pages:
+            text = htmllib.unescape(re.sub(r'(?:href|src)="[^"]*"|https?://[^\s"<]+', '', page.read_text(encoding='utf-8')))
+            found = re.search(r'sudoku|数独|數獨|スドク|スードク', text, re.I)
+            self.assertIsNone(found, f'{page.relative_to(ROOT)}: {found and text[max(0, found.start() - 40):found.end() + 40]}')
+
     def test_rayvane_is_named_as_in_the_store_of_each_language(self):
         reg = build_site.load_registry()
         for lang in ('en',) + T.LANGS:

@@ -126,6 +126,9 @@
         ]
       },
       "storeTitle": "Ninely: Sudoku & Logic Puzzle",
+      "localizedStoreTitles": {
+        "ja": "Ninely: ナンプレ・論理パズル"
+      },
       "shortTitle": "Ninely",
       "publicVisibility": "portfolio",
       "promote": true,

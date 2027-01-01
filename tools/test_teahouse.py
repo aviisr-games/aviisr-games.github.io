@@ -31,14 +31,18 @@ class TeahouseTests(unittest.TestCase):
                     self.assertIn('Steam &amp; Petals', html)
                     self.assertIn(f'href="{APPLE}"', html)
                     self.assertNotIn('play.google.com', html)
-                for price in ('$3.99', '$2.99'):
+                for price in ('$3.99', '$2.99', '$1.99'):
                     self.assertIn(price, page)
                 live, preview = page.split('<section class="preview">')
-                self.assertIn('1.2.0', live)
+                self.assertIn(teahouse.VERSION, live)
                 self.assertIn('$3.99', live)
                 self.assertNotIn('$2.99', live)
-                self.assertNotIn('1.1.0', page)
-                self.assertNotIn('1.2.0', preview)
+                self.assertNotIn('$1.99', live)
+                self.assertEqual(preview.count('$1.99'), 2)
+                self.assertEqual(live.split('<section class="news">')[1].count('<li>'), 7)
+                for old in ('1.1.0', '1.2.0'):
+                    self.assertNotIn(old, page)
+                self.assertNotIn(teahouse.VERSION, preview)
                 self.assertIn('$2.99', preview)
                 self.assertIn('iCloud', preview)
                 self.assertNotIn('Screenshots from', page)

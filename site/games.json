@@ -1844,6 +1844,28 @@
           ],
           "languages": "Playable in English, Hebrew, Spanish, Brazilian Portuguese, German, French, Japanese and Korean.",
           "each": "Each pack",
+          "news": [
+            "New at the teahouse",
+            "Sol notices the boats you placed, and Yuri finds a surprise in a photograph",
+            "When a cup is not quite right, one tap shows what's different",
+            "The garden gate opens before Alma's first visit",
+            "Easier reading on small screens and with large text",
+            "The album shows the active filter and remembers it",
+            "New in the shop: Storm Light and a guest story",
+            "Fixes for saving and decor packs"
+          ],
+          "look": {
+            "title": "A NEW LOOK AND A GUEST STORY",
+            "storm": [
+              "Storm Light",
+              "Rain at the windows, grey-blue daylight and warm lamps in every room. You can turn it off at any time."
+            ],
+            "story": [
+              "A guest story of its own",
+              "One new guest, three short visits, one keepsake and one postcard, with its own ending. You can play it after day 7."
+            ],
+            "note": "Each one is a separate single payment and is not part of the full house."
+          },
           "now": "Now available in eight languages.",
           "preview": "Also in the game"
         },
@@ -1885,6 +1907,28 @@
           ],
           "languages": "אפשר לשחק בעברית, אנגלית, ספרדית, פורטוגזית ברזילאית, גרמנית, צרפתית, יפנית וקוריאנית.",
           "each": "לכל חבילה",
+          "news": [
+            "חדש בבית התה",
+            "סול מבחין בסירות שהנחתם, ויורי מגלה פרט מפתיע בתצלום",
+            "כשהכוס לא בדיוק מתאימה, נגיעה אחת מראה מה שונה",
+            "השער לגינה נפתח לפני הביקור הראשון של אלמה",
+            "קריאה נוחה יותר במסכים קטנים ובטקסט גדול",
+            "האלבום מראה איזה סינון פעיל וזוכר אותו",
+            "חדש בחנות: אור סערה וסיפור נפרד של אורחת",
+            "תיקונים לשמירה ולחבילות העיצוב"
+          ],
+          "look": {
+            "title": "מראה חדש וסיפור של אורחת",
+            "storm": [
+              "אור סערה",
+              "גשם על החלונות, אור יום אפור־כחלחל ומנורות חמות בכל חדר. אפשר לכבות בכל רגע."
+            ],
+            "story": [
+              "סיפור נפרד של אורחת",
+              "אורחת חדשה אחת, שלושה ביקורים קצרים, מזכרת אחת וגלויה אחת, עם סוף משלו. אפשר לשחק בו אחרי יום 7."
+            ],
+            "note": "כל אחד מהם הוא תשלום אחד נפרד ואינו חלק מהבית המלא."
+          },
           "now": "זמין עכשיו בשמונה שפות.",
           "preview": "עוד במשחק"
         },
@@ -1926,6 +1970,28 @@
           ],
           "languages": "Disponible en español, inglés, hebreo, portugués de Brasil, alemán, francés, japonés y coreano.",
           "each": "Cada paquete",
+          "news": [
+            "Novedades en la casa de té",
+            "Sol se fija en los barquitos que colocaste y Yuri descubre una sorpresa en una fotografía",
+            "Si una taza no es del todo la pedida, un toque muestra qué es distinto",
+            "La puerta del jardín se abre antes de la primera visita de Alma",
+            "Lectura más cómoda en pantallas pequeñas y con texto grande",
+            "El álbum muestra el filtro activo y lo recuerda",
+            "En la tienda: Luz de tormenta y una historia de invitado",
+            "Correcciones al guardar y en los packs de decoración"
+          ],
+          "look": {
+            "title": "UN NUEVO ASPECTO Y UNA HISTORIA",
+            "storm": [
+              "Luz de tormenta",
+              "Lluvia en las ventanas, luz gris azulada y lámparas cálidas en cada sala. Puedes desactivarla cuando quieras."
+            ],
+            "story": [
+              "Una historia de invitado aparte",
+              "Un nuevo invitado, tres visitas breves, un recuerdo y una postal, con su propio final. Puedes jugarla después del día 7."
+            ],
+            "note": "Cada uno es un pago único aparte y no forma parte de la casa completa."
+          },
           "now": "Ya disponible en ocho idiomas.",
           "preview": "También en el juego"
         },
@@ -1967,6 +2033,28 @@
           ],
           "languages": "Disponível em português do Brasil, inglês, hebraico, espanhol, alemão, francês, japonês e coreano.",
           "each": "Cada pacote",
+          "news": [
+            "Novidades na casa de chá",
+            "Sol repara nos barquinhos que você colocou, e Yuri descobre uma surpresa em uma fotografia",
+            "Quando a xícara não é bem o que pediram, um toque mostra o que está diferente",
+            "O portão do jardim se abre antes da primeira visita de Alma",
+            "Leitura mais fácil em telas pequenas e com texto grande",
+            "O álbum mostra o filtro ativo e se lembra dele",
+            "Na loja: Luz de Tempestade e uma história de visitante",
+            "Correções no salvamento e nos pacotes de decoração"
+          ],
+          "look": {
+            "title": "UM NOVO VISUAL E UMA HISTÓRIA",
+            "storm": [
+              "Luz de Tempestade",
+              "Chuva nas janelas, luz cinza-azulada e lâmpadas quentes em cada sala. Você pode desativar quando quiser."
+            ],
+            "story": [
+              "Uma história de visitante à parte",
+              "Um novo visitante, três visitas curtas, uma lembrança e um cartão-postal, com final próprio. Você pode jogá-la depois do dia 7."
+            ],
+            "note": "Cada um é um pagamento único à parte e não faz parte da casa completa."
+          },
           "now": "Já disponível em oito idiomas.",
           "preview": "Também no jogo"
         },
@@ -2008,6 +2096,28 @@
           ],
           "languages": "Spielbar auf Deutsch, Englisch, Hebräisch, Spanisch, brasilianischem Portugiesisch, Französisch, Japanisch und Koreanisch.",
           "each": "Pro Paket",
+          "news": [
+            "Neu im Teehaus",
+            "Sol bemerkt die Boote, die du aufgestellt hast, und Yuri entdeckt auf einem Foto etwas Überraschendes",
+            "Passt eine Tasse nicht ganz, zeigt ein Tippen, was anders ist",
+            "Das Gartentor öffnet sich vor Almas erstem Besuch",
+            "Besser lesbar auf kleinen Bildschirmen und mit großer Schrift",
+            "Das Album zeigt den aktiven Filter und merkt ihn sich",
+            "Neu im Shop: Sturmlicht und eine eigene Gästegeschichte",
+            "Korrekturen beim Speichern und bei den Dekopaketen"
+          ],
+          "look": {
+            "title": "EIN NEUER LOOK UND EINE GÄSTEGESCHICHTE",
+            "storm": [
+              "Sturmlicht",
+              "Regen an den Fenstern, graublaues Tageslicht und warme Lampen in jedem Raum. Du kannst es jederzeit ausschalten."
+            ],
+            "story": [
+              "Eine eigene Gästegeschichte",
+              "Ein neuer Gast, drei kurze Besuche, ein Andenken und eine Postkarte, mit eigenem Ende. Du kannst sie nach Tag 7 spielen."
+            ],
+            "note": "Beides wird einzeln mit einer Zahlung gekauft und gehört nicht zum vollständigen Haus."
+          },
           "now": "Jetzt in acht Sprachen verfügbar.",
           "preview": "Auch im Spiel"
         },
@@ -2049,6 +2159,28 @@
           ],
           "languages": "Jouable en français, anglais, hébreu, espagnol, portugais du Brésil, allemand, japonais et coréen.",
           "each": "Par pack",
+          "news": [
+            "Du nouveau au salon de thé",
+            "Sol remarque les bateaux que tu as placés, et Yuri découvre une surprise sur une photo",
+            "Quand une tasse n'est pas tout à fait la bonne, une simple pression montre ce qui est différent",
+            "Le portail du jardin s'ouvre avant la première visite d'Alma",
+            "Lecture plus facile sur les petits écrans et avec un grand texte",
+            "L'album affiche le filtre actif et s'en souvient",
+            "En boutique : Lumière d'orage, histoire d'invité",
+            "Corrections : sauvegarde et packs de décoration"
+          ],
+          "look": {
+            "title": "UNE NOUVELLE AMBIANCE ET UNE HISTOIRE",
+            "storm": [
+              "Lumière d'orage",
+              "De la pluie aux fenêtres, une lumière gris-bleu et des lampes chaudes dans chaque pièce. Tu peux la désactiver quand tu veux."
+            ],
+            "story": [
+              "Une histoire d'invité à part",
+              "Un nouvel invité, trois courtes visites, un souvenir et une carte postale, avec sa propre fin. Tu peux y jouer après le jour 7."
+            ],
+            "note": "Chacune se paie à part, en une fois, et ne fait pas partie de la maison complète."
+          },
           "now": "Disponible en huit langues.",
           "preview": "Aussi dans le jeu"
         },
@@ -2090,6 +2222,28 @@
           ],
           "languages": "日本語、英語、ヘブライ語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、韓国語で遊べます。",
           "each": "各パック",
+          "news": [
+            "茶屋の新着情報",
+            "置いた小舟にソルが気づき、ユーリは写真の中に思いがけないものを見つけます",
+            "お茶が注文と少し違うとき、タップひとつで違いがわかります",
+            "アルマの最初の訪問の前に、庭の門がひらきます",
+            "小さな画面や大きな文字でも読みやすくなりました",
+            "アルバムに選択中の絞り込みが表示され、タブを切り替えても保たれます",
+            "ショップに「嵐の光」と「別のお客様の物語」が登場",
+            "保存とインテリアパックの不具合を修正しました"
+          ],
+          "look": {
+            "title": "新しい雰囲気と、お客様の物語",
+            "storm": [
+              "嵐の光",
+              "窓に雨、青みがかった灰色の昼光、どの部屋にもあたたかいランプ。いつでもオフにできます。"
+            ],
+            "story": [
+              "別のお客様の物語",
+              "新しいお客様ひとり、三回の短い来店、思い出の品ひとつと絵はがき一枚。独自の結末があり、7日目以降に遊べます。"
+            ],
+            "note": "それぞれ別売りの買い切りで、茶屋の完全版には含まれません。"
+          },
           "now": "現在は8つの言語で遊べます。",
           "preview": "ゲームで楽しめるほかのこと"
         },
@@ -2131,6 +2285,28 @@
           ],
           "languages": "한국어, 영어, 히브리어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 일본어를 지원해요.",
           "each": "팩당",
+          "news": [
+            "찻집의 새로운 소식",
+            "놓아둔 종이배를 솔이 알아보고, 유리는 사진 속에서 뜻밖의 것을 발견해요",
+            "차가 주문과 조금 다르면 한 번 눌러 무엇이 다른지 볼 수 있어요",
+            "알마의 첫 방문 전에 정원 문이 열려요",
+            "작은 화면과 큰 글자에서도 읽기 편해졌어요",
+            "앨범이 선택한 필터를 보여 주고 기억해요",
+            "상점에 '폭풍의 빛'과 '별도의 손님 이야기'가 생겼어요",
+            "저장과 꾸미기 팩의 문제를 고쳤어요"
+          ],
+          "look": {
+            "title": "새로운 분위기와 손님 이야기",
+            "storm": [
+              "폭풍의 빛",
+              "창가의 비, 푸른 회색 낮빛, 모든 방의 따뜻한 램프. 언제든 끌 수 있어요."
+            ],
+            "story": [
+              "별도의 손님 이야기",
+              "새 손님 한 명, 세 번의 짧은 방문, 기념품 하나와 엽서 한 장, 그리고 자기만의 결말. 7일차 이후에 플레이할 수 있어요."
+            ],
+            "note": "각각 따로 한 번 결제하며, 풀 티하우스에는 포함되지 않아요."
+          },
           "now": "현재 8개 언어로 플레이할 수 있어요.",
           "preview": "게임에서 더 즐길 수 있는 것들"
         },

@@ -31,3 +31,7 @@ li {margin:.5em 0}
 .preview h3 {color:#24584b; font-size:1.1rem}
 .preview .row {border:0; padding-top:16px}
 .preview bdi {color:#94432e}
+
+.news {padding:8px 6%}
+.news bdi {font-size:1rem; color:#94432e}
+@media(max-width:740px) {.news {padding:8px 0}}

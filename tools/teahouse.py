@@ -40,7 +40,7 @@ def render(reg, game, lang):
 <html lang="{lang}" dir="{t.lang_dir(lang)}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · aviisr games</title>
@@ -94,6 +94,7 @@ def render(reg, game, lang):
 </section>
 </main>
 <footer><a href="{home}">aviisr games</a><a href="{home}support/">{support}</a><a href="/teahouse/privacy.html{'#he' if lang == 'he' else ''}">{privacy}</a></footer>
+<script src="/assets/count.js" defer></script>
 </body>
 </html>
 '''

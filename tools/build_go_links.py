@@ -32,7 +32,7 @@ ALLOWED_TARGET_PREFIXES = (
     'https://play.google.com/store/apps/details?id=com.aviisr',
     'https://apps.apple.com/',
 )
-FORBIDDEN_TARGET_TOKENS = ('com.aviisr.mila', '6827490842')
+FORBIDDEN_TARGET_TOKENS = ('com.aviisr.mila', '6827490842', 'mispar', 'com.aviisr.mispar')
 ENDPOINT = 'https://aviisrgames.goatcounter.com/count'
 GROUP_REDIRECT_SECONDS = 2
 APPLE_PT = '129578315'  # App Store Connect provider token; same value as APPLE_PT in assets/count.js
@@ -78,6 +78,9 @@ def validate_entry(entry: dict) -> tuple[str, str, str, str]:
     if 'mila' in slug.lower():
         raise ValueError(f'Forbidden Mila slug {slug!r}: Mila is isolated from /go/ redirects')
 
+    if 'mispar' in slug.lower():
+        raise ValueError(f'Forbidden Mispar slug {slug!r}: Mispar is isolated from /go/ redirects')
+
     if not isinstance(app_name, str) or not app_name.strip():
         raise ValueError(f'Slug {slug!r} requires a non-empty appName')
 
@@ -96,7 +99,7 @@ def validate_entry(entry: dict) -> tuple[str, str, str, str]:
     lowered_target = target.lower()
     for token in FORBIDDEN_TARGET_TOKENS:
         if token in lowered_target:
-            raise ValueError(f'Slug {slug!r} target references forbidden Mila identifier {token!r}')
+            raise ValueError(f'Slug {slug!r} target references forbidden identifier {token!r}')
 
     if not store_name:
         store_name = 'Google Play' if target.startswith('https://play.google.com/') else 'App Store'
@@ -274,6 +277,8 @@ def validate_groups(data: dict) -> list[tuple[str, str, str, str]]:
             raise ValueError(f'Invalid group slug {slug!r}: must match ^[a-z0-9-]+$')
         if 'mila' in slug.lower():
             raise ValueError(f'Forbidden Mila slug {slug!r}: Mila is isolated from /go/ redirects')
+        if 'mispar' in slug.lower():
+            raise ValueError(f'Forbidden Mispar slug {slug!r}: Mispar is isolated from /go/ redirects')
         if lang not in GROUP_COPY:
             raise ValueError(f'Slug {slug!r} lang {lang!r} must be one of {sorted(GROUP_COPY)}')
         if not slug.startswith(f'nfb-{lang}-'):

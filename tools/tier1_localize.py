@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 import tier1_strings as S
 
@@ -72,7 +72,11 @@ DEFERRED = {
 }
 # Links to pages outside Tier-1 that already have a better twin in the same language.
 # One-URL demos that translate themselves: a localized page opens them with ?lang= (the code assets/i18n.js knows).
-QUERY_LANG_PAGES = {'/baylight/dock/'}
+QUERY_LANG_PAGES = {
+    '/baylight/dock/': None,
+    '/ninely/play/': {'en', 'he', 'ar'},
+    '/middle-east-2030/briefing/': {'en', 'he', 'ar'},
+}
 LINK_TWINS = {'he': {'/middle-east-2030/': '/middle-east-2030/he/'}, 'ar': {'/middle-east-2030/': '/middle-east-2030/ar/'}}
 
 # Latin names that stay Latin inside Hebrew and Arabic text; the build wraps them in <bdi>.
@@ -319,17 +323,33 @@ def rewrite_urls(html, rel, lang, reg=None):
         path = full.path or '/'
         if path.endswith('/index.html'):
             path = path[:-len('index.html')]
+        def has_hreflang():
+            tag_start = html.rfind('<', 0, m.start())
+            tag_end = html.find('>', m.end())
+            if tag_start == -1 or tag_end == -1:
+                return False
+            return bool(re.search(r'\bhreflang\s*=', html[tag_start:tag_end]))
+
         extra = ''
         if path in tier1 and attr == 'href':
             target_rel = tier1[path]
             if reg is None or lang in langs_for(target_rel, reg):
                 path = '/' + lang + path
-            else:
+            elif not has_hreflang():
                 extra = ' hreflang="en"'
         elif path in twins and attr == 'href':
             path = twins[path]
-        if attr == 'href' and path in QUERY_LANG_PAGES and not full.query:
-            full = full._replace(query='lang=' + I18N_KEY.get(lang, lang))
+        if attr == 'href' and path in QUERY_LANG_PAGES:
+            params = parse_qsl(full.query, keep_blank_values=True)
+            if not any(k == 'lang' for k, _ in params):
+                supported = QUERY_LANG_PAGES[path]
+                if supported is None or lang in supported:
+                    params.append(('lang', I18N_KEY.get(lang, lang)))
+                else:
+                    params.append(('lang', 'en'))
+                    if not extra and not has_hreflang():
+                        extra = ' hreflang="en"'
+            full = full._replace(query=urlencode(params))
         new = path + ('?' + full.query if full.query else '') + ('#' + full.fragment if full.fragment else '')
         return '%s="%s"%s' % (attr, esc(new), extra)
     return re.sub(r'(?<![\w-])(?P<attr>href|src)="(?P<v>[^"]*)"', fix, html)

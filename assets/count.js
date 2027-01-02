@@ -6,15 +6,15 @@
  * cookies and no personal data; we send only the path, an event name and
  * the referrer's origin.
  *
- * Never loaded on /mila/** (children's app) or on privacy/support pages.
- * The /mila/ check below is a second guard in case the include is copied
+ * Never loaded on /mila/** or /mispar/** (children's apps) or on privacy/support pages.
+ * The /mila/ and /mispar/ check below is a second guard in case the include is copied
  * there by mistake. Visitors with Do Not Track or Global Privacy Control
  * are not counted.
  *
  * Incoming ?utm_source=&utm_medium=&utm_campaign= on a landing page are
  * forwarded onto the store links (badges and text links) and onto same-origin
  * page links, so the campaign survives moving between pages. Nothing is stored:
- * the tags only travel in the URL. Never forwarded to Mila, PageTease, privacy
+ * the tags only travel in the URL. Never forwarded to Mila, Mispar, PageTease, privacy
  * or support pages, anchors, mail links or files, and never from or to a page
  * that carries ads, so no tag reaches an ad page address.
  * Without a valid utm_campaign
@@ -32,14 +32,14 @@
   // It stays a no-op whenever the counter is disabled (see the guards below).
   window.aviisrCount = function () {};
 
-  if (/^\/mila(\/|$)/.test(location.pathname)) return;
+  if (/^\/(mila|mispar)(\/|$)/.test(location.pathname)) return;
 
-  // Product and destination exclusions (Mila is COPPA-protected and never tracked from any surface).
-  var EXCLUDED_PACKAGES = { 'com.aviisr.mila': true };
+  // Product and destination exclusions (Mila and Mispar are COPPA-protected and never tracked from any surface).
+  var EXCLUDED_PACKAGES = { 'com.aviisr.mila': true, 'com.aviisr.mispar': true };
   var EXCLUDED_APPLE_IDS = { '6827490842': true };
   function isExcludedLink(a) {
     if (!a) return false;
-    if (a.closest && a.closest('[data-world="mila"], [data-no-count]')) return true;
+    if (a.closest && a.closest('[data-world="mila"], [data-world="mispar"], [data-no-count]')) return true;
     var href = a.getAttribute('href') || a.href || '';
     var pm = /[?&]id=([\w.]+)/.exec(href);
     if (pm && EXCLUDED_PACKAGES[pm[1]]) return true;
@@ -47,7 +47,7 @@
     if (am && EXCLUDED_APPLE_IDS[am[1]]) return true;
     try {
       var u = new URL(href, location.href);
-      if (u.origin === location.origin && /^\/mila(\/|$)/.test(u.pathname)) return true;
+      if (u.origin === location.origin && /^\/(mila|mispar)(\/|$)/.test(u.pathname)) return true;
     } catch (e) { /* ignore */ }
     return false;
   }
@@ -104,7 +104,7 @@
   applyIncomingUtm();
 
   // Carry the campaign to the next page of this site, in the URL only.
-  var NO_FORWARD_RE = /(^|\/)(mila|pagetease|privacy|support)(\.html|\/|$)/i;
+  var NO_FORWARD_RE = /(^|\/)(mila|mispar|pagetease|privacy|support)(\.html|\/|$)/i;
   // The pages that carry ads (tools/test_phase2_play.py keeps this list exact).
   var AD_PAGE_RE = /^\/(ninely\/strategy\/[a-z0-9-]+|middle-east-2030\/guide)(\/(index\.html)?)?$/;
   function forwardToPage(a) {
@@ -158,7 +158,7 @@
   function count(name) {
     try {
       if (typeof name !== 'string' || name.length > 80 || !NAME_RE.test(name)) return;
-      if (/mila|6827490842/i.test(name)) return;
+      if (/mila|mispar|6827490842/i.test(name)) return;
       if (seen[name]) return;
       seen[name] = true;
       send(name, true);
@@ -248,7 +248,8 @@
     '/middle-east-2030/briefing/': ['me2030', 'play'], '/middle-east-2030/': ['me2030', 'hub'],
     '/baylight/dock/': ['baylight', 'play'], '/baylight/': ['baylight', 'hub'],
     '/paper-route/': ['paper-route', 'hub'],
-    '/rayvane/': ['rayvane', 'hub']
+    '/rayvane/': ['rayvane', 'hub'],
+    '/teahouse/': ['teahouse', 'hub']
   };
   // Home pages: "/" (English, names unchanged) and one folder per language, whose code is appended to the event.
   var HOME_LANGS = '(ar|da|de|es|fi|fr|he|it|ja|ko|nb|nl|pt-br|ru|sv|tr|zh-cn|zh-tw)';
@@ -274,7 +275,7 @@
       var u = new URL(href, location.href);
       if (u.origin !== location.origin) return;
       var path = u.pathname.replace(/index\.html$/, '');
-      if (/^\/mila(\/|$)/.test(path)) return;
+      if (/^\/(mila|mispar)(\/|$)/.test(path)) return;
       if (homeLang) path = path.replace(LANG_PREFIX, '').replace(ME2030_LANG, '/middle-east-2030/');
       var hit = CARDS.hasOwnProperty(path) ? CARDS[path] : null;
       if (hit) count('card_click/' + hit[0] + '/' + hit[1] + (homeLang ? '/' + homeLang : ''));

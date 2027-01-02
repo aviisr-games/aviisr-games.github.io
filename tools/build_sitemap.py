@@ -80,6 +80,9 @@ def alternates_for(url):
     import build_site
     reg = build_site.load_registry()
     path = url[len(BASE) - 1:]
+    if path in ('/middle-east-2030/', '/middle-east-2030/he/', '/middle-east-2030/ar/'):
+        en = BASE + 'middle-east-2030/'
+        return [('en', en), ('he', BASE + 'middle-east-2030/he/'), ('ar', BASE + 'middle-east-2030/ar/'), ('x-default', en)]
     for lang in tier1_localize.LANGS:
         if path.startswith('/' + lang + '/'):
             path = path[len(lang) + 1:]

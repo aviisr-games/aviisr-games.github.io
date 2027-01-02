@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""PageTease (18+, App Store rating 17+) adult section isolation. Owner decision D-02, 2026-12-05.
+"""PageTease (18+, App Store rating 17+) adult section isolation.
 
-The adult section lives only under /pagetease/, behind an age gate, is not indexed, carries
-no ads, counter or cross-promotion, and is never linked to or from Mila or any game page.
-Its single studio entry point is a footer link labelled "18+" on the homepage.
+The adult section lives only under /pagetease/, behind an age gate, carries no ads,
+counter or cross-promotion, and is never linked to or from Mila, Mispar, or any game page.
+Per owner decision OD-06 (2026-12-29, superseding D-02 noindex), /pagetease/ and
+/pagetease/about/ are indexed and listed in sitemap.xml. Its single studio entry point
+is a footer link labelled "18+" on the homepage.
 """
 
 from pathlib import Path
@@ -96,10 +98,11 @@ class PageTeaseIsolationTests(unittest.TestCase):
                 self.assertIn('18+', match.group(1), f'{rel}: entry link must say 18+')
 
     def test_mila_never_mentions_the_section(self):
-        for p in (ROOT / 'mila').rglob('*'):
-            if p.is_file() and p.suffix in ('.html', '.js', '.json', '.css'):
-                self.assertNotIn('pagetease', p.read_text(encoding='utf-8', errors='ignore').lower(),
-                                 str(p.relative_to(ROOT)))
+        for kids_dir in ('mila', 'mispar'):
+            for p in (ROOT / kids_dir).rglob('*'):
+                if p.is_file() and p.suffix in ('.html', '.js', '.json', '.css'):
+                    self.assertNotIn('pagetease', p.read_text(encoding='utf-8', errors='ignore').lower(),
+                                     str(p.relative_to(ROOT)))
 
     def test_gate_script_stores_nothing_but_the_local_answer(self):
         js = (SECTION / 'assets/age-gate.js').read_text(encoding='utf-8')

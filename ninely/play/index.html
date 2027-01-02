@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://aviisrgames.com/assets/og/ninely.jpg">
 <meta property="og:description" content="Solve the daily puzzle with Smart Hints that explain each move.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../strategy/strategy.css">
 <link rel="stylesheet" href="/assets/studiobar.css">
@@ -100,10 +101,11 @@
       <button type="button" id="restart-btn" class="action-btn" style="background: #475569; color:#fff;" data-i18n="restart">↺ Restart</button>
     </div>
 
-    <div id="hint-box" class="hint-box"></div>
+    <div id="hint-box" class="hint-box" role="status" aria-live="polite"></div>
     
     <div id="win-box" class="win-card" role="region" aria-labelledby="win-title" tabindex="-1">
       <h2 id="win-title">🎉 <span data-i18n="won">Board cleared in</span> <span id="win-time"></span>!</h2>
+      <p id="win-technique" style="margin: 6px 0 8px; color: #bae6fd;" hidden></p>
       <p style="margin: 8px 0 14px; color: #d1fae5;" data-i18n="practiseMore">Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.</p>
       <div class="stores" data-slot="playable-win" style="justify-content:center">
         <a class="appstore-badge" href="https://apps.apple.com/app/id6824055538?pt=129578315&amp;ct=ninely-playable-win&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Ninely on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
@@ -198,7 +200,9 @@
       copyManual: "Copy this text:",
       clearData: "Clear my data on this device",
       clearConfirm: "Remove your saved progress and streak from this device?",
-      cleared: "Saved progress and streak removed."
+      cleared: "Saved progress and streak removed.",
+      groupPrefix: "If you want company on the techniques, there is a small public group here: ",
+      winTech: "In your last hint you saw how {name} works."
     },
     he: {
       badge: "חימום סודוקו יומי",
@@ -225,7 +229,9 @@
       copyManual: "אפשר להעתיק את הטקסט:",
       clearData: "מחיקת הנתונים שלי מהמכשיר",
       clearConfirm: "למחוק מהמכשיר את ההתקדמות השמורה ואת הרצף?",
-      cleared: "ההתקדמות השמורה והרצף נמחקו."
+      cleared: "ההתקדמות השמורה והרצף נמחקו.",
+      groupPrefix: "רוצים חברה ללימוד הטכניקות? יש כאן קבוצה ציבורית קטנה: ",
+      winTech: "ברמז האחרון ראית איך פועל {name}."
     },
     ar: {
       badge: "لغز سودوكو اليومي",
@@ -252,7 +258,9 @@
       copyManual: "انسخ هذا النص:",
       clearData: "مسح بياناتي من هذا الجهاز",
       clearConfirm: "هل تريد حذف التقدم المحفوظ والتتابع من هذا الجهاز؟",
-      cleared: "تم حذف التقدم المحفوظ والتتابع."
+      cleared: "تم حذف التقدم المحفوظ والتتابع.",
+      groupPrefix: "إذا كنت تريد رفقة في تعلّم التقنيات، فهناك مجموعة عامة صغيرة هنا: ",
+      winTech: "في آخر تلميح رأيت كيف تعمل تقنية {name}."
     }
   };
 
@@ -343,6 +351,8 @@
   };
   var store = NinelyDaily.createStore(function () { return window.localStorage; });
   var hintsUsed = 0;
+  var lastHintTech = null;
+  var lastHint = null;
   var dirty = false;       // the visitor has played this board: only then is anything written
   var result = null;       // the solved daily shown on the win card
   var countdownInterval = null;
@@ -423,6 +433,70 @@
     showResult(saved);
   }
 
+  function renderGroupLine() {
+    var line = document.querySelector('#win-box .group-line');
+    if (!line) return;
+    var t = translations[getActiveLang()] || translations.en;
+    var link = document.createElement('a');
+    link.href = '/go/nfb-en-playable/';
+    link.textContent = 'Learn Sudoku Techniques';
+    line.replaceChildren(document.createTextNode(t.groupPrefix), link, document.createTextNode('.'));
+  }
+
+  function renderWinTechnique() {
+    var el = document.getElementById('win-technique');
+    if (!el) return;
+    if (!lastHintTech || !TECHNIQUE_NAMES.en[lastHintTech]) {
+      el.hidden = true;
+      el.replaceChildren();
+      return;
+    }
+    var lang = getActiveLang();
+    var t = translations[lang] || translations.en;
+    el.hidden = false;
+    el.replaceChildren(document.createTextNode(fill(t.winTech, { name: techniqueName(lastHintTech, lang) })));
+    var slug = TECHNIQUE_GUIDES[lastHintTech];
+    if (slug) {
+      el.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.className = 'hint-link';
+      a.style.marginTop = '0';
+      a.href = '../strategy/' + slug + '/';
+      a.setAttribute('data-technique', lastHintTech);
+      a.textContent = t.learnGuide;
+      el.appendChild(a);
+    }
+  }
+
+  function renderHint(hint) {
+    var hintBox = document.getElementById('hint-box');
+    if (!hintBox || !hint) return;
+    var r = hint.targetRow, c = hint.targetCol, val = hint.targetDigit;
+    var techSlug = TECHNIQUE_GUIDES[hint.technique];
+    var lang = getActiveLang();
+    var explText = (hint.explanation && (hint.explanation[lang] || hint.explanation.en)) ||
+      ('Row ' + (r + 1) + ', column ' + (c + 1) + ' is ' + val + '.');
+
+    hintBox.style.display = 'block';
+    hintBox.replaceChildren();
+    var title = document.createElement('span');
+    title.className = 'hint-tech';
+    title.textContent = '💡 ' + techniqueName(hint.technique, lang) + ' → ' + val + ' (R' + (r + 1) + 'C' + (c + 1) + ')';
+    hintBox.appendChild(title);
+
+    var desc = document.createElement('p');
+    desc.style.margin = '4px 0 6px';
+    desc.textContent = explText;
+    hintBox.appendChild(desc);
+
+    var guideLink = document.createElement('a');
+    guideLink.className = 'hint-link';
+    guideLink.href = techSlug ? '../strategy/' + techSlug + '/' : '../strategy/';
+    if (techSlug) guideLink.setAttribute('data-technique', hint.technique);
+    guideLink.textContent = (translations[lang] && translations[lang].learnGuide) || translations.en.learnGuide;
+    hintBox.appendChild(guideLink);
+  }
+
   AviisrI18n.init({
     supported: ['en', 'he', 'ar'],
     translations: translations,
@@ -431,6 +505,9 @@
       refreshBoardA11y();
       renderDateLabel();
       renderResult();
+      renderGroupLine();
+      renderWinTechnique();
+      if (lastHint) renderHint(lastHint);
       document.getElementById('clear-status').textContent = '';
     }
   });
@@ -531,8 +608,11 @@
     activeIsDaily = !!(isDaily && entry.date);
     var before = activeIsDaily ? NinelyDaily.resumable(store.load(), entry.date, entry.puzzle, entry.solution) : null;
     hintsUsed = before ? before.hints : 0;
+    lastHintTech = null;
+    lastHint = null;
     dirty = false;
     hideResult();
+    renderWinTechnique();
     renderDateLabel();
     var noticeEl = document.getElementById('daily-notice');
     if (noticeEl) noticeEl.hidden = !!isDaily;
@@ -691,6 +771,7 @@
     dirty = true;
     var saved = saveProgress();
     if (saved) showResult(saved);
+    renderWinTechnique();
     if (winBox) {
       winBox.style.display = 'block';
       showWinCard(winBox);
@@ -926,35 +1007,12 @@
 
     updateConflicts();
     hintsUsed++;
+    lastHint = hint;
+    if (hint.technique && TECHNIQUE_NAMES.en[hint.technique]) lastHintTech = hint.technique;
     dirty = true;
     saveProgress();
 
-    var techSlug = TECHNIQUE_GUIDES[hint.technique];
-
-    var lang = getActiveLang();
-    var explText = (hint.explanation && (hint.explanation[lang] || hint.explanation.en)) ||
-      ('Row ' + (r + 1) + ', column ' + (c + 1) + ' is ' + val + '.');
-
-    if (hintBox) {
-      hintBox.style.display = 'block';
-      hintBox.replaceChildren();
-      var title = document.createElement('span');
-      title.className = 'hint-tech';
-      title.textContent = '💡 ' + techniqueName(hint.technique, lang) + ' → ' + val + ' (R' + (r + 1) + 'C' + (c + 1) + ')';
-      hintBox.appendChild(title);
-
-      var desc = document.createElement('p');
-      desc.style.margin = '4px 0 6px';
-      desc.textContent = explText;
-      hintBox.appendChild(desc);
-
-      var guideLink = document.createElement('a');
-      guideLink.className = 'hint-link';
-      guideLink.href = techSlug ? '../strategy/' + techSlug + '/' : '../strategy/';
-      if (techSlug) guideLink.setAttribute('data-technique', hint.technique);
-      guideLink.textContent = (translations[lang] && translations[lang].learnGuide) || translations.en.learnGuide;
-      hintBox.appendChild(guideLink);
-    }
+    renderHint(hint);
 
     checkWin();
   });

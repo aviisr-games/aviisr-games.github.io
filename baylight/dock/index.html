@@ -220,6 +220,15 @@
     cursor: not-allowed;
     opacity: 0.75;
   }
+  .bay-cell.just-unlocked {
+    border-color: #FFD23F;
+    box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.35), 0 0 16px rgba(255, 210, 63, 0.45);
+    animation: bay-unlock-pulse 0.8s ease-out 2;
+  }
+  @keyframes bay-unlock-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.65); }
+    100% { box-shadow: 0 0 0 8px rgba(255, 210, 63, 0); }
+  }
   .bay-name {
     font-size: 0.85rem;
     font-weight: bold;
@@ -350,6 +359,10 @@
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
+    .bay-cell.just-unlocked {
+      border-color: #FFD23F;
+      box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.45);
+    }
   }
 </style>
 </head>
@@ -369,8 +382,8 @@
 <article class="dock-card">
   <div class="dock-header">
     <div class="level-picker" id="level-picker" role="group" aria-label="Select Level">
-      <button type="button" id="btn-lvl-5" class="active" data-i18n="d_lvl5">Dock 5 (Locked Lane)</button>
-      <button type="button" id="btn-lvl-6" data-i18n="d_lvl6">Dock 6 (Pallet Decision)</button>
+      <button type="button" id="btn-lvl-5" class="active" aria-pressed="true" data-i18n="d_lvl5">Dock 5 (Locked Lane)</button>
+      <button type="button" id="btn-lvl-6" aria-pressed="false" data-i18n="d_lvl6">Dock 6 (Pallet Decision)</button>
     </div>
     <div class="stats-strip">
       <span>🚚 <span data-i18n="d_shipped">Shipped:</span> <span id="stat-ships">0</span></span>
@@ -405,7 +418,7 @@
 
   <!-- End-of-dock card: shown only after a hand-played win -->
   <div id="end-card" class="end-card" role="region" aria-labelledby="end-card-text" tabindex="-1" hidden>
-    <p id="end-card-text" data-i18n="d_endText">Baylight on Google Play and the App Store is the same game: tap a bay, match the colors, ship the truck, in short rounds you can play with one thumb.</p>
+    <p id="end-card-text" data-i18n="d_endText">The full Baylight app adds more docks, 2 to 4 parcel trucks, locked bays, and pallet parking in short one-thumb rounds, free on Google Play and the App Store.</p>
     <div class="stores" data-slot="playable-win" style="justify-content:center">
       <a class="appstore-badge" href="https://apps.apple.com/app/id6826672657?pt=129578315&amp;ct=baylight-playable-win&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Baylight on the App Store"><img data-appstore-badge src="/assets/badges/app-store-en.svg" alt="" width="132" height="44"></a>
       <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.aviisrgames.baylight&amp;utm_source=aviisrgames&amp;utm_medium=playable-win&amp;utm_campaign=baylight-playable-win" target="_blank" rel="noopener noreferrer"><img data-play-badge data-app="Baylight" src="/assets/badges/google-play-en.png" alt="Get it on Google Play: Baylight" width="170" height="66"></a>
@@ -554,6 +567,8 @@
   var state = null;
   var history = [];
   var replayTimer = null;
+  var justUnlockedBay = -1;
+  var usedSolver = false;
 
   function stopReplayTimer() {
     if (replayTimer !== null) {
@@ -589,9 +604,15 @@
       pallet: []
     };
     history = [];
+    justUnlockedBay = -1;
+    usedSolver = false;
     hideEndCard();
-    document.getElementById('btn-lvl-5').classList.toggle('active', lvlId === 5);
-    document.getElementById('btn-lvl-6').classList.toggle('active', lvlId === 6);
+    var btn5 = document.getElementById('btn-lvl-5');
+    var btn6 = document.getElementById('btn-lvl-6');
+    btn5.classList.toggle('active', lvlId === 5);
+    btn6.classList.toggle('active', lvlId === 6);
+    btn5.setAttribute('aria-pressed', lvlId === 5 ? 'true' : 'false');
+    btn6.setAttribute('aria-pressed', lvlId === 6 ? 'true' : 'false');
     var palletSection = document.getElementById('pallet-section');
     palletSection.style.display = lvl.pallet > 0 ? 'flex' : 'none';
     document.getElementById('pallet-max').textContent = lvl.pallet;
@@ -706,6 +727,7 @@
     var frontColor = lvl.belt[state.i];
 
     history.push(cloneState(state));
+    var prevLocked = state.locked;
 
     if (action === 'bay') {
       var b = state.bays[target];
@@ -713,6 +735,7 @@
         history.pop();
         return;
       }
+      justUnlockedBay = -1;
       state.bays[target] = [frontColor, b[1] + 1];
       state.i++;
       shipAndPull(lvl, state);
@@ -722,16 +745,21 @@
         history.pop();
         return;
       }
+      justUnlockedBay = -1;
       state.pallet.push(frontColor);
       state.i++;
       shipAndPull(lvl, state);
       if (state.i >= lvl.belt.length) finishBelt(lvl, state);
     }
+    if (auto) usedSolver = true;
+    if (state.locked < prevLocked) {
+      justUnlockedBay = state.bays.length - 1;
+    }
     if (!auto && window.aviisrCount) {
       window.aviisrCount('play_start/baylight');
-      if (isWon()) window.aviisrCount('play_complete/baylight');
+      if (!usedSolver && isWon()) window.aviisrCount('play_complete/baylight');
     }
-    if (!auto && isWon()) showEndCard();
+    if (!auto && !usedSolver && isWon()) showEndCard();
     render();
   }
 
@@ -804,11 +832,22 @@
 
     // Render Bays
     var baysEl = document.getElementById('bays-display');
+    var focusedBayIdx = -1;
+    var activeEl = document.activeElement;
+    if (activeEl && activeEl.classList && activeEl.classList.contains('bay-cell') && baysEl.contains(activeEl)) {
+      var prevCells = baysEl.querySelectorAll('.bay-cell:not(.locked)');
+      for (var pc = 0; pc < prevCells.length; pc++) {
+        if (prevCells[pc] === activeEl) {
+          focusedBayIdx = pc;
+          break;
+        }
+      }
+    }
     baysEl.replaceChildren();
 
     state.bays.forEach(function(bay, k) {
       var cell = document.createElement('div');
-      cell.className = 'bay-cell';
+      cell.className = 'bay-cell' + (k === justUnlockedBay ? ' just-unlocked' : '');
       cell.setAttribute('role', 'button');
       cell.setAttribute('tabindex', '0');
 
@@ -860,11 +899,19 @@
       baysEl.appendChild(lockedCell);
     }
 
+    if (focusedBayIdx >= 0 && focusedBayIdx < state.bays.length) {
+      var newCells = baysEl.querySelectorAll('.bay-cell:not(.locked)');
+      if (newCells[focusedBayIdx]) newCells[focusedBayIdx].focus();
+    }
+
     // Status banner
     var banner = document.getElementById('status-banner');
     if (isWon()) {
       banner.className = 'status-banner win-banner';
       banner.textContent = '🎉 ' + t('win');
+    } else if (justUnlockedBay >= 0) {
+      banner.className = 'status-banner';
+      banner.textContent = t('bayUnlocked', { n: justUnlockedBay + 1 });
     } else {
       banner.className = 'status-banner';
       if (state.i < lvl.belt.length) {
@@ -966,6 +1013,7 @@
     stopReplayTimer();
     if (history.length > 0) {
       state = history.pop();
+      justUnlockedBay = -1;
       hideEndCard();
       render();
     }
@@ -1027,7 +1075,7 @@
       executeMove('pallet', null);
     } else if (key === 'u' || key === 'U') {
       stopReplayTimer();
-      if (history.length > 0) { state = history.pop(); hideEndCard(); render(); }
+      if (history.length > 0) { state = history.pop(); justUnlockedBay = -1; hideEndCard(); render(); }
     } else if (key === 'r' || key === 'R') {
       initLevel(currentLevelId);
     }

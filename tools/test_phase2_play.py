@@ -208,7 +208,7 @@ class AppStoreCampaignTagTests(unittest.TestCase):
                 self.assertIsNotNone(m, '%s: %s' % (page, href))
                 self.assertIn(m.group(1), campaigns, page)
                 seen += 1
-        self.assertEqual(seen, 28)
+        self.assertEqual(seen, 29)
 
     def test_guide_play_in_browser_comes_after_the_badges(self):
         guide = read('middle-east-2030/guide/index.html')

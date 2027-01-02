@@ -6,6 +6,7 @@
 <title>Middle East 2030: Crisis Briefing Teaser</title>
 <meta name="description" content="A work of fiction set in 2030: can you last 3 months as Prime Minister? Make geopolitical decisions and read tomorrow's front page.">
 <link rel="canonical" href="https://aviisrgames.com/middle-east-2030/briefing/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Middle East 2030: Crisis Briefing Teaser">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/middle-east-2030/briefing/">
@@ -32,7 +33,19 @@
   .choice-btn { display: block; width: 100%; text-align: left; background: #faf8f5; border: 1px solid #1a1a1a; border-radius: 4px; padding: 12px 16px; margin-bottom: 10px; font-family: Georgia, serif; font-size: 1rem; cursor: pointer; transition: background 0.15s; }
   [dir="rtl"] .choice-btn { text-align: right; }
   .choice-btn:hover, .choice-btn:focus-visible { background: #e8dfcf; outline: 2px solid #7f1d1d; }
-  .choice-impact { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+  .choice-impact { font-family: sans-serif; font-size: 0.88rem; color: #334155; background: #f8fafc; border-inline-start: 3px solid #7f1d1d; padding: 8px 12px; margin: 0 0 12px; border-radius: 2px; }
+  .choice-impact[hidden] { display: none; }
+  .causal-summary { background: #faf8f5; border: 1px solid #d4cbb8; border-radius: 4px; padding: 12px 14px; margin: 14px 0; }
+  .causal-summary h3 { font-family: sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: #7f1d1d; margin: 0 0 4px; }
+  .causal-intro { font-family: sans-serif; font-size: 0.84rem; color: #475569; margin: 0 0 10px; }
+  .causal-list { margin: 0; padding-inline-start: 20px; }
+  .causal-item { margin-bottom: 10px; font-size: 0.94rem; line-height: 1.45; }
+  .causal-item:last-child { margin-bottom: 0; }
+  .causal-meta { font-family: sans-serif; font-size: 0.82rem; color: #334155; margin-top: 2px; }
+  .causal-headline { font-family: 'Times New Roman', serif; font-weight: bold; font-size: 0.92rem; color: #1a1a1a; margin-top: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
   .stats-bar { display: flex; justify-content: space-around; background: #e8dfcf; border: 1px solid #c9bfa8; border-radius: 4px; padding: 10px; margin-bottom: 16px; font-family: sans-serif; font-weight: bold; font-size: 0.95rem; }
   .headline-result { font-family: 'Times New Roman', serif; font-size: 1.6rem; font-weight: bold; line-height: 1.25; margin: 12px 0; color: #1a1a1a; }
   .guide-callout { background: #faf8f5; border-inline-start: 4px solid #7f1d1d; padding: 12px 14px; margin: 14px 0; font-size: 0.95rem; }
@@ -78,7 +91,7 @@
   <strong data-i18n="fictionLabel">Work of Fiction:</strong> <span data-i18n="fictionBody">Fictional political strategy simulation set in an invented 2030. Read the</span> <a href="../guide/" data-i18n="navGuide" style="color:#7f1d1d; font-weight:bold;">Coalition Strategy &amp; Chair Guide</a>.
 </div>
 
-<div class="stats-bar">
+<div class="stats-bar" aria-live="polite">
   <div>🏛️ <span data-i18n="statCoalition">Coalition</span>: <span id="val-coalition">65%</span></div>
   <div>📈 <span data-i18n="statEconomy">Economy</span>: <span id="val-economy">60%</span></div>
   <div>🕊️ <span data-i18n="statStability">Stability</span>: <span id="val-stability">55%</span></div>
@@ -86,6 +99,7 @@
 
 <div id="game-container">
   <div id="crisis-card" class="crisis-card">
+    <div id="choice-impact" class="choice-impact" role="status" aria-live="polite" hidden></div>
     <div id="month-tag" class="month-tag">Month 1 / 3</div>
     <div id="dilemma-title" class="dilemma-title">Loading crisis...</div>
     <div id="dilemma-desc" class="dilemma-desc"></div>
@@ -97,6 +111,8 @@
   <div class="month-tag" data-i18n="termSummary">Term Result · Special Front Page</div>
   <div id="final-headline" class="headline-result" tabindex="-1">Government Holds On After Tumultuous 3 Months</div>
   <p id="final-editorial" style="font-size: 1.05rem; line-height: 1.6; color: #374151;"></p>
+
+  <div id="causal-summary" class="causal-summary"></div>
 
   <div class="guide-callout">
     <span id="path-summary-label">Decision Path: AAA</span> ·
@@ -251,7 +267,13 @@
             : "Tensions remain elevated across borders, and parliamentary observers forecast early elections unless bold reforms follow.");
       },
       pathLabel: function (code) { return 'Decision Path: ' + code; },
-      guideLink: function (code) { return 'Read Strategic Analysis for Path ' + code + ' in the Companion Guide ➔'; }
+      guideLink: function (code) { return 'Read Strategic Analysis for Path ' + code + ' in the Companion Guide ➔'; },
+      statNames: { coalition: 'Coalition', economy: 'Economy', stability: 'Stability' },
+      impactFmt: function (m, deltas) { return 'Month ' + m + ' direct shift: ' + deltas; },
+      causalTitle: '3-Month Decision Trail',
+      causalIntro: 'Each entry lists the direct shift from that choice alone, alongside that month\'s headline.',
+      monthChoiceFmt: function (m, code, label) { return 'Month ' + m + ' (' + code + '): ' + label; },
+      shiftFmt: function (deltas) { return 'Direct shift: ' + deltas; }
     },
     he: {
       pageTitle: "המזרח התיכון 2030: תדריך משבר אינטראקטיבי",
@@ -266,7 +288,13 @@
             : "המתיחות בגבולות נותרת גבוהה, ופרשנים בפרלמנט מעריכים כי יוקדמו הבחירות אם לא יינקטו רפורמות אמיצות.");
       },
       pathLabel: function (code) { return 'מסלול החלטות: ' + code; },
-      guideLink: function (code) { return 'לקריאת הניתוח האסטרטגי של מסלול ' + code + ' במדריך המלווה (באנגלית) ➔'; }
+      guideLink: function (code) { return 'לקריאת הניתוח האסטרטגי של מסלול ' + code + ' במדריך המלווה (באנגלית) ➔'; },
+      statNames: { coalition: 'קואליציה', economy: 'כלכלה', stability: 'יציבות' },
+      impactFmt: function (m, deltas) { return 'השפעה ישירה של חודש ' + m + ': ' + deltas; },
+      causalTitle: 'מהלך ההחלטות בשלושת החודשים',
+      causalIntro: 'כל שורה מציגה את השינוי הישיר של אותה בחירה בלבד לצד כותרת החודש.',
+      monthChoiceFmt: function (m, code, label) { return 'חודש ' + m + ' (' + code + '): ' + label; },
+      shiftFmt: function (deltas) { return 'שינוי ישיר: ' + deltas; }
     },
     ar: {
       pageTitle: "الشرق الأوسط 2030: إحاطة الأزمة التفاعلية",
@@ -281,7 +309,13 @@
             : "تبقى التوترات مرتفعة عبر الحدود، ويتوقع مراقبو البرلمان انتخابات مبكرة ما لم تتبعها إصلاحات جريئة.");
       },
       pathLabel: function (code) { return 'مسار القرارات: ' + code; },
-      guideLink: function (code) { return 'اقرأ التحليل الاستراتيجي للمسار ' + code + ' في الدليل المرافق ➔'; }
+      guideLink: function (code) { return 'اقرأ التحليل الاستراتيجي للمسار ' + code + ' في الدليل المرافق ➔'; },
+      statNames: { coalition: 'الائتلاف', economy: 'الاقتصاد', stability: 'الاستقرار' },
+      impactFmt: function (m, deltas) { return 'الأثر المباشر للشهر ' + m + ': ' + deltas; },
+      causalTitle: 'مسار القرارات خلال 3 أشهر',
+      causalIntro: 'يعرض كل بند التغيير المباشر من ذلك القرار وحده إلى جانب عنوان ذلك الشهر.',
+      monthChoiceFmt: function (m, code, label) { return 'الشهر ' + m + ' (' + code + '): ' + label; },
+      shiftFmt: function (deltas) { return 'تغيير مباشر: ' + deltas; }
     }
   };
 
@@ -426,6 +460,76 @@
   var stats = { coalition: 65, economy: 60, stability: 55 };
   var history = [];
   var choiceCodes = [];
+  var choiceLog = [];
+  var startedThisPage = false;
+  var completedThisPage = false;
+
+  function formatSigned(val) {
+    return (val > 0 ? '+' : '') + val + '%';
+  }
+
+  function formatDeltas(entry, lang) {
+    var names = BRIEFING_TEXT[lang].statNames;
+    return names.coalition + ' ' + formatSigned(entry.dC) + ', ' +
+      names.economy + ' ' + formatSigned(entry.dE) + ', ' +
+      names.stability + ' ' + formatSigned(entry.dS);
+  }
+
+  function renderImpactNotice() {
+    var el = document.getElementById('choice-impact');
+    if (!el) return;
+    if (choiceLog.length === 0 || currentMonth >= crises.length) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    var lang = activeLang();
+    var ui = BRIEFING_TEXT[lang];
+    var latest = choiceLog[choiceLog.length - 1];
+    el.textContent = ui.impactFmt(latest.month, formatDeltas(latest, lang));
+    el.hidden = false;
+  }
+
+  function renderCausalSummary() {
+    var el = document.getElementById('causal-summary');
+    if (!el) return;
+    el.replaceChildren();
+    var lang = activeLang();
+    var ui = BRIEFING_TEXT[lang];
+
+    var heading = document.createElement('h3');
+    heading.textContent = ui.causalTitle;
+    el.appendChild(heading);
+
+    var intro = document.createElement('p');
+    intro.className = 'causal-intro';
+    intro.textContent = ui.causalIntro;
+    el.appendChild(intro);
+
+    var list = document.createElement('ol');
+    list.className = 'causal-list';
+    choiceLog.forEach(function (entry) {
+      var item = document.createElement('li');
+      item.className = 'causal-item';
+
+      var labelEl = document.createElement('div');
+      labelEl.textContent = ui.monthChoiceFmt(entry.month, entry.code, entry.label[lang] || entry.label.en);
+      item.appendChild(labelEl);
+
+      var metaEl = document.createElement('div');
+      metaEl.className = 'causal-meta';
+      metaEl.textContent = ui.shiftFmt(formatDeltas(entry, lang));
+      item.appendChild(metaEl);
+
+      var hlEl = document.createElement('div');
+      hlEl.className = 'causal-headline';
+      hlEl.textContent = entry.headline[lang] || entry.headline.en;
+      item.appendChild(hlEl);
+
+      list.appendChild(item);
+    });
+    el.appendChild(list);
+  }
 
   function updateStatsUI() {
     document.getElementById('val-coalition').textContent = stats.coalition + '%';
@@ -442,6 +546,7 @@
     var lang = activeLang();
     var ui = BRIEFING_TEXT[lang];
     var c = crises[currentMonth];
+    renderImpactNotice();
     document.getElementById('month-tag').textContent = ui.monthFmt(currentMonth + 1, crises.length);
     document.getElementById('dilemma-title').textContent = c.title[lang] || c.title.en;
     document.getElementById('dilemma-desc').textContent = c.desc[lang] || c.desc.en;
@@ -456,7 +561,16 @@
       btn.textContent = choice.text[lang] || choice.text.en;
 
       btn.addEventListener('click', function () {
-        if (window.aviisrCount) window.aviisrCount('play_start/me2030');
+        if (!startedThisPage && window.aviisrCount) { startedThisPage = true; window.aviisrCount('play_start/me2030'); }
+        choiceLog.push({
+          month: c.month,
+          code: choice.code,
+          label: choice.text,
+          headline: choice.headline,
+          dC: choice.dC,
+          dE: choice.dE,
+          dS: choice.dS
+        });
         stats.coalition = Math.max(10, Math.min(100, stats.coalition + choice.dC));
         stats.economy = Math.max(10, Math.min(100, stats.economy + choice.dE));
         stats.stability = Math.max(10, Math.min(100, stats.stability + choice.dS));
@@ -483,9 +597,13 @@
     document.getElementById('final-headline').textContent = finalHeadline;
 
     document.getElementById('final-editorial').textContent = ui.editorial(stats);
+    renderCausalSummary();
 
     var pathCode = choiceCodes.join('') || 'AAA';
-    if (!skipCount && /^[A-Z0-9_]{1,16}$/.test(pathCode) && window.aviisrCount) window.aviisrCount('play_complete/me2030/' + pathCode);
+    if (!skipCount && !completedThisPage && /^[A-Z0-9_]{1,16}$/.test(pathCode) && window.aviisrCount) {
+      completedThisPage = true;
+      window.aviisrCount('play_complete/me2030/' + pathCode);
+    }
     var labelEl = document.getElementById('path-summary-label');
     var linkEl = document.getElementById('guide-outcome-link');
     if (labelEl) labelEl.textContent = ui.pathLabel(pathCode);
@@ -520,6 +638,10 @@
     stats = { coalition: 65, economy: 60, stability: 55 };
     history = [];
     choiceCodes = [];
+    choiceLog = [];
+    renderImpactNotice();
+    var summaryEl = document.getElementById('causal-summary');
+    if (summaryEl) summaryEl.replaceChildren();
     updateStatsUI();
     document.getElementById('game-container').style.display = 'block';
     document.getElementById('result-container').style.display = 'none';

@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://aviisrgames.com/assets/og/ninely.jpg">
 <meta property="og:description" content="A friend sent you a Ninely Sudoku challenge. Play their exact board in the app, or try a practice board of the same difficulty here.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="A friend sent you a Ninely Sudoku challenge. Play their exact board in the app, or try a practice board of the same difficulty here.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; object-src 'none'; base-uri 'self';">
@@ -24,6 +25,7 @@
   .sudoku-board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; background: #334155; border: 3px solid #0f172a; border-radius: 8px; margin: 16px auto; max-width: 360px; aspect-ratio: 1; padding: 2px; direction: ltr; }
   .sudoku-cell { background: #1e293b; color: #f8fafc; font-size: 1.25rem; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: background 0.15s; }
   .sudoku-cell:hover { background: #334155; }
+  .sudoku-cell:focus-visible { outline: 3px solid #facc15; outline-offset: -3px; z-index: 2; }
   .sudoku-cell.selected { background: #0369a1; color: #fff; }
   .sudoku-cell.fixed { background: #0f172a; color: #94a3b8; cursor: default; }
   .sudoku-cell.hinted { background: #f59e0b; color: #000; }
@@ -33,8 +35,14 @@
   .sudoku-cell:nth-child(n+19):nth-child(-n+27),
   .sudoku-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #64748b; }
   .numpad { display: flex; justify-content: center; gap: 6px; margin: 14px auto; flex-wrap: wrap; max-width: 360px; direction: ltr; }
-  .num-btn { background: #334155; color: #fff; border: 1px solid #475569; border-radius: 6px; font-size: 1.15rem; font-weight: bold; padding: 10px 14px; cursor: pointer; min-width: 34px; }
+  .num-btn { background: #334155; color: #fff; border: 1px solid #475569; border-radius: 6px; font-size: 1.15rem; font-weight: bold; padding: 10px 14px; cursor: pointer; min-width: 34px; min-height: 44px; }
   .num-btn:hover { background: #0369a1; }
+  .win-card { display: none; margin-top: 14px; padding: 18px; background: rgba(242, 201, 76, 0.14); border: 1px solid #F2C94C; color: #fff; border-radius: 10px; font-size: 1rem; }
+  .win-card:focus { outline: 2px solid #38bdf8; outline-offset: 3px; }
+  .win-card h2 { color: #F2C94C; margin: 0 0 8px; font-size: 1.35rem; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
   .action-btn { background: #f59e0b; color: #0f172a; border: none; border-radius: 8px; font-weight: bold; padding: 10px 18px; cursor: pointer; margin: 6px 4px; }
   .action-btn:hover { opacity: 0.9; }
   .hint-box { background: rgba(15, 23, 42, 0.7); border: 1px solid #38bdf8; border-radius: 8px; padding: 12px; margin: 14px 0; font-size: 0.95rem; text-align: left; display: none; }
@@ -80,7 +88,7 @@
     <div style="font-size: 0.95rem; color: var(--dim); margin-bottom: 8px;" data-i18n="browserPractice">Your friend's exact board:</div>
     <div class="timer-box">⏱️ <span id="game-timer">00:00</span></div>
     <div id="board-note" role="status" style="display:none; margin: 12px 0;"></div>
-    <div id="board" class="sudoku-board"></div>
+    <div id="board" class="sudoku-board" role="grid" aria-label="Sudoku board"></div>
     
     <div class="numpad">
       <button type="button" class="num-btn" data-val="1">1</button>
@@ -100,9 +108,18 @@
       <button type="button" id="restart-btn" class="action-btn" style="background: #475569; color:#fff;" data-i18n="restart">↺ Restart</button>
     </div>
 
-    <div id="hint-box" class="hint-box"></div>
-    <div id="win-box" style="display: none; margin-top: 14px; padding: 14px; background: rgba(242, 201, 76, 0.14); border: 1px solid #F2C94C; color: #fff; border-radius: 8px; font-weight: bold;">
-      🎉 <span data-i18n="won">Board Cleared!</span> <span id="win-time" style="display:block; font-weight:normal;"></span>
+    <div id="hint-box" class="hint-box" role="status" aria-live="polite"></div>
+    <div id="win-box" class="win-card" role="region" aria-labelledby="win-title" tabindex="-1">
+      <h2 id="win-title">🎉 <span data-i18n="won">Board Cleared!</span></h2>
+      <p id="win-time" style="margin: 6px 0 8px;"></p>
+      <p style="margin: 8px 0 14px; color: #d1fae5;" data-i18n="winAppLine">Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.</p>
+      <div class="store-text" data-slot="playable-win" style="justify-content:center">
+        <a class="store-link" href="https://apps.apple.com/app/id6824055538?pt=129578315&amp;ct=ninely-duel-win&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.aviisrgames.ninely&amp;utm_source=aviisrgames&amp;utm_medium=playable-win&amp;utm_campaign=ninely-duel-win" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+      <div style="margin-top: 12px;">
+        <button type="button" id="replay-btn" class="action-btn" data-i18n="playAgain">↺ Play again</button>
+      </div>
     </div>
   </div>
 
@@ -145,7 +162,9 @@
       practiceSub: "This link has no challenge in it, so here is a practice board.",
       practiceLabel: "Practice board:",
       loading: "Preparing the board…",
-      newerLink: "This board comes from a newer version. Open the challenge in the app to play it."
+      newerLink: "This board comes from a newer version. Open the challenge in the app to play it.",
+      winAppLine: "Keep going in Ninely: hints that explain every move, short drills for each technique, a new daily challenge and five levels from Easy to Master. Free on Google Play and the App Store.",
+      playAgain: "↺ Play again"
     },
     he: {
       badge: "אתגר חברים Ninely",
@@ -173,7 +192,9 @@
       practiceSub: "אין בקישור הזה אתגר, ולכן הנה לוח לתרגול.",
       practiceLabel: "לוח תרגול:",
       loading: "מכינים את הלוח…",
-      newerLink: "הלוח הזה נוצר בגרסה חדשה יותר. פתחו את האתגר באפליקציה כדי לשחק בו."
+      newerLink: "הלוח הזה נוצר בגרסה חדשה יותר. פתחו את האתגר באפליקציה כדי לשחק בו.",
+      winAppLine: "ממשיכים ב-Ninely: רמזים שמסבירים כל צעד, תרגילים קצרים לכל טכניקה, אתגר יומי חדש וחמש רמות קושי, מקל ועד מאסטר. בחינם ב-Google Play וב-App Store.",
+      playAgain: "↺ שחקו שוב"
     },
     ar: {
       badge: "تحدي الأصدقاء Ninely",
@@ -201,7 +222,9 @@
       practiceSub: "لا يوجد تحدٍّ في هذا الرابط، لذلك إليك لوحًا للتدريب.",
       practiceLabel: "لوح تدريب:",
       loading: "جارٍ تجهيز اللوح…",
-      newerLink: "هذا اللوح من إصدار أحدث. افتح التحدي في التطبيق لتلعبه."
+      newerLink: "هذا اللوح من إصدار أحدث. افتح التحدي في التطبيق لتلعبه.",
+      winAppLine: "تابع في Ninely: تلميحات تشرح كل خطوة، تمارين قصيرة لكل تقنية، تحدٍّ يومي جديد وخمسة مستويات من السهل إلى الخبير. مجاني على Google Play وApp Store.",
+      playAgain: "↺ العب مجددًا"
     }
   };
 
@@ -223,6 +246,8 @@
   var targetSecs = parseInt(t, 10);
   var infoEl = document.getElementById('info');
   var solvedSecs = null;
+  var playStarted = false;
+  var activeCell = 0;
   var lastHint = null;
   var hintsUsed = 0;
   var boardNote = '';
@@ -244,6 +269,45 @@
     var gap = Math.abs(targetSecs - solvedSecs);
     return text + ' ' + (gap === 0 ? dict.winTie : fill(solvedSecs < targetSecs ? dict.winFaster : dict.winSlower, { gap: isolated(gap) }));
   }
+  var CELL_I18N = {
+    en: { board: 'Sudoku board', row: 'Row', col: 'Column', empty: 'empty', given: 'given', hint: 'hint', conflict: 'conflict', erase: 'Erase' },
+    he: { board: 'לוח סודוקו', row: 'שורה', col: 'עמודה', empty: 'ריק', given: 'קבוע', hint: 'רמז', conflict: 'התנגשות', erase: 'מחק' },
+    ar: { board: 'لوح سودوكو', row: 'الصف', col: 'العمود', empty: 'فارغ', given: 'ثابت', hint: 'تلميح', conflict: 'تعارض', erase: 'مسح' }
+  };
+
+  function cellLabel(idx) {
+    var lang = document.documentElement.getAttribute('lang') || 'en';
+    var ci = CELL_I18N[lang] || CELL_I18N.en;
+    var r = Math.floor(idx / 9) + 1;
+    var c = (idx % 9) + 1;
+    var val = (typeof currentBoard !== 'undefined' && currentBoard[idx]) || 0;
+    var parts = [ci.row + ' ' + r, ci.col + ' ' + c, val ? String(val) : ci.empty];
+    if (typeof puzzle !== 'undefined' && puzzle[idx] !== 0) parts.push(ci.given);
+    else if (typeof cells !== 'undefined' && cells[idx] && cells[idx].classList.contains('hinted')) parts.push(ci.hint);
+    if (typeof cells !== 'undefined' && cells[idx] && cells[idx].classList.contains('conflict')) parts.push(ci.conflict);
+    return parts.join(', ');
+  }
+
+  function updateCellA11y(idx) {
+    if (typeof cells === 'undefined' || !cells[idx]) return;
+    cells[idx].setAttribute('aria-label', cellLabel(idx));
+    cells[idx].setAttribute('aria-selected', idx === selectedCell ? 'true' : 'false');
+    cells[idx].setAttribute('aria-readonly', puzzle[idx] !== 0 ? 'true' : 'false');
+    cells[idx].setAttribute('tabindex', idx === activeCell ? '0' : '-1');
+  }
+
+  function refreshBoardA11y() {
+    var lang = document.documentElement.getAttribute('lang') || 'en';
+    var ci = CELL_I18N[lang] || CELL_I18N.en;
+    var bEl = document.getElementById('board');
+    if (bEl) bEl.setAttribute('aria-label', ci.board);
+    var eraseBtn = document.querySelector('.num-btn[data-val="0"]');
+    if (eraseBtn) eraseBtn.setAttribute('aria-label', ci.erase);
+    if (typeof cells !== 'undefined') {
+      for (var i = 0; i < cells.length; i++) updateCellA11y(i);
+    }
+  }
+
   function renderText() {
     var dict = getDict();
     var line = fill(dict.boardInfo, { diff: dict.diffs[+d] });
@@ -257,6 +321,7 @@
     if (boardNote) noteEl.textContent = dict[boardNote];
     noteEl.style.display = boardNote ? 'block' : 'none';
     if (lastHint) document.getElementById('hint-box').textContent = fill(dict.hintText, lastHint);
+    refreshBoardA11y();
   }
 
   var appUrl = 'ninely://duel?s=' + encodeURIComponent(s) + '&d=' + encodeURIComponent(d) + '&t=' + encodeURIComponent(t) + (p ? '&p=' + p : '');
@@ -387,33 +452,62 @@
   var boardEl = document.getElementById('board');
   var cells = [];
 
+  function setActiveCell(idx, shouldFocus) {
+    if (idx < 0 || idx > 80 || !cells[idx]) return;
+    var prevActive = activeCell;
+    activeCell = idx;
+    if (prevActive >= 0 && prevActive < cells.length && cells[prevActive]) {
+      cells[prevActive].setAttribute('tabindex', '-1');
+    }
+    if (selectedCell !== -1 && cells[selectedCell]) {
+      cells[selectedCell].classList.remove('selected');
+      cells[selectedCell].setAttribute('aria-selected', 'false');
+    }
+    if (puzzle[idx] === 0) {
+      selectedCell = idx;
+      cells[idx].classList.add('selected');
+      cells[idx].setAttribute('aria-selected', 'true');
+    } else {
+      selectedCell = -1;
+    }
+    cells[idx].setAttribute('tabindex', '0');
+    if (shouldFocus) cells[idx].focus();
+  }
+
   function renderBoard() {
+    var hadFocus = boardEl && boardEl.contains(document.activeElement);
     boardEl.replaceChildren();
     cells = [];
+    if (activeCell < 0 || activeCell > 80) activeCell = 0;
     for (var idx = 0; idx < 81; idx++) {
       var cell = document.createElement('div');
       cell.className = 'sudoku-cell';
+      cell.setAttribute('role', 'gridcell');
       if (puzzle[idx] !== 0) {
         cell.classList.add('fixed');
         cell.textContent = String(puzzle[idx]);
       } else if (currentBoard[idx] !== 0) {
         cell.textContent = String(currentBoard[idx]);
       }
+      if (idx === selectedCell && puzzle[idx] === 0) cell.classList.add('selected');
       cell.setAttribute('data-idx', idx);
       cell.addEventListener('click', onCellClick);
+      cell.addEventListener('focus', onCellFocus);
       boardEl.appendChild(cell);
       cells.push(cell);
     }
+    refreshBoardA11y();
+    if (hadFocus && cells[activeCell]) cells[activeCell].focus();
+  }
+
+  function onCellFocus() {
+    var idx = parseInt(this.getAttribute('data-idx'), 10);
+    setActiveCell(idx, false);
   }
 
   function onCellClick() {
     var idx = parseInt(this.getAttribute('data-idx'), 10);
-    if (puzzle[idx] !== 0) return;
-    if (selectedCell !== -1 && cells[selectedCell]) {
-      cells[selectedCell].classList.remove('selected');
-    }
-    selectedCell = idx;
-    this.classList.add('selected');
+    setActiveCell(idx, true);
   }
 
   function updateConflicts() {
@@ -443,10 +537,15 @@
       }
       if (hasConflict) cells[idx].classList.add('conflict');
     }
+    for (var j = 0; j < 81; j++) updateCellA11y(j);
   }
 
   function handleNumInput(val) {
     if (!ready || solvedSecs !== null || selectedCell === -1 || puzzle[selectedCell] !== 0) return;
+    if (val > 0 && !playStarted) {
+      playStarted = true;
+      if (window.aviisrCount) window.aviisrCount('play_start/ninely-duel');
+    }
     currentBoard[selectedCell] = val;
     cells[selectedCell].textContent = val === 0 ? '' : String(val);
     cells[selectedCell].classList.remove('hinted');
@@ -461,7 +560,41 @@
     });
   });
 
+  boardEl.addEventListener('keydown', function (e) {
+    var cell = e.target && e.target.closest ? e.target.closest('.sudoku-cell') : null;
+    if (!cell) return;
+    var idx = parseInt(cell.getAttribute('data-idx'), 10);
+    var r = Math.floor(idx / 9), c = idx % 9;
+    var next = -1;
+    if (e.key === 'ArrowRight') next = c < 8 ? idx + 1 : idx;
+    else if (e.key === 'ArrowLeft') next = c > 0 ? idx - 1 : idx;
+    else if (e.key === 'ArrowDown') next = r < 8 ? idx + 9 : idx;
+    else if (e.key === 'ArrowUp') next = r > 0 ? idx - 9 : idx;
+    else if (e.key === 'Home') next = e.ctrlKey ? 0 : r * 9;
+    else if (e.key === 'End') next = e.ctrlKey ? 80 : r * 9 + 8;
+
+    if (next !== -1) {
+      e.preventDefault();
+      setActiveCell(next, true);
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setActiveCell(idx, false);
+      return;
+    }
+    if (e.key >= '1' && e.key <= '9') {
+      e.preventDefault();
+      handleNumInput(parseInt(e.key, 10));
+    } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+      e.preventDefault();
+      handleNumInput(0);
+    }
+  });
+
   window.addEventListener('keydown', function (e) {
+    if (boardEl && boardEl.contains(e.target)) return;
+    if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.key >= '1' && e.key <= '9') {
       handleNumInput(parseInt(e.key, 10));
     } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
@@ -511,10 +644,21 @@
       }
     }
 
+    if (solvedSecs !== null) return;
     var winBox = document.getElementById('win-box');
     solvedSecs = secondsElapsed;
+    if (window.aviisrCount) window.aviisrCount('play_complete/ninely-duel');
     renderText();
-    if (winBox) winBox.style.display = 'block';
+    if (winBox) {
+      winBox.style.display = 'block';
+      showWinCard(winBox);
+    }
+  }
+
+  function showWinCard(card) {
+    card.focus({ preventScroll: true });
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: card.offsetHeight > window.innerHeight ? 'start' : 'center' });
   }
 
   document.getElementById('hint-btn').addEventListener('click', function () {
@@ -541,20 +685,26 @@
     }
   });
 
-  document.getElementById('restart-btn').addEventListener('click', function () {
+  function resetGame() {
     currentBoard = puzzle.slice();
     solvedSecs = null;
+    playStarted = false;
     lastHint = null;
     hintsUsed = 0;
     secondsElapsed = 0;
     selectedCell = -1;
+    activeCell = 0;
     document.getElementById('game-timer').textContent = '00:00';
     if (ready) renderBoard();
     var hintBox = document.getElementById('hint-box');
     if (hintBox) hintBox.style.display = 'none';
     var winBox = document.getElementById('win-box');
     if (winBox) winBox.style.display = 'none';
-  });
+  }
+
+  document.getElementById('restart-btn').addEventListener('click', resetGame);
+  var replayBtn = document.getElementById('replay-btn');
+  if (replayBtn) replayBtn.addEventListener('click', resetGame);
 
   // The friend's exact board, built by the app's own generator compiled for the browser (ninely/duel/engine.js).
   function start(board) {

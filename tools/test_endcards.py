@@ -78,8 +78,8 @@ class EndCardTests(unittest.TestCase):
         text = read('baylight/dock/index.html')
         self.assertIn('id="btn-play-again"', text)
         self.assertIn('hidden', card_open_tag(text))
-        # shown only for hand-played wins, same rule as the counter
-        self.assertIn('if (!auto && isWon()) showEndCard();', text)
+        # shown only for hand-played wins without solver assistance, same rule as the counter
+        self.assertIn('if (!auto && !usedSolver && isWon()) showEndCard();', text)
 
     def test_no_emoji_or_timers_in_cards(self):
         text = read('baylight/dock/index.html')

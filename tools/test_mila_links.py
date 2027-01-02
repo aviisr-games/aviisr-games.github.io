@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 MILA_PAGES = sorted((ROOT / 'mila').rglob('*.html'))
-OTHER_PRODUCTS = ('ninely', 'middle-east-2030', 'redline-2030', 'baylight', 'paper-route', 'morning-route')
+OTHER_PRODUCTS = ('ninely', 'middle-east-2030', 'redline-2030', 'baylight', 'paper-route', 'morning-route', 'mispar')
 # Stylesheets Mila pages load from outside mila/ today (the worksheets pages use the shared root style.css).
 # Resolved from the repo root. Add a path here only by deliberate decision.
 ALLOWED_OUTSIDE = {'style.css'}

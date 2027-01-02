@@ -63,7 +63,12 @@ class StoreLinksAndCounterTests(unittest.TestCase):
             self.assertIn('appstore-badge', text, rel)
 
     def test_counter_never_on_mila_privacy_or_support_pages(self):
-        excluded = list((ROOT / 'mila').rglob('*.html'))
+        excluded = (
+            list((ROOT / 'mila').rglob('*.html'))
+            + list((ROOT / 'mispar').rglob('*.html'))
+            + list((ROOT / 'privacy').rglob('*.html'))
+            + list((ROOT / 'support').rglob('*.html'))
+        )
         excluded += [p for d in links.ALLOWLIST_DIRS for p in (ROOT / d).rglob('*.html')
                      if 'privacy' in str(p.relative_to(ROOT)) or '/support' in str(p.relative_to(ROOT))]
         self.assertTrue(excluded)
@@ -108,7 +113,7 @@ class StoreLinksAndCounterTests(unittest.TestCase):
         # Enabled by the founder on 2026-11-09. Only this GoatCounter site (or off) is allowed.
         endpoint = re.search(r"var ENDPOINT = '([^']*)';", js).group(1)
         self.assertIn(endpoint, ('', 'https://aviisrgames.goatcounter.com/count'))
-        self.assertIn(r"/^\/mila(\/|$)/.test(location.pathname)", js)
+        self.assertIn(r"/^\/(mila|mispar)(\/|$)/.test(location.pathname)", js)
         self.assertIn("navigator.doNotTrack === '1'", js)
         self.assertIn('navigator.globalPrivacyControl === true', js)
         self.assertNotIn('document.cookie', js)

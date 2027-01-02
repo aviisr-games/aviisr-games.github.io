@@ -38,7 +38,7 @@ class StoreUtmStaticTests(unittest.TestCase):
         apply_at = COUNT.index('applyIncomingUtm();')
         dnt_at = COUNT.index("navigator.doNotTrack === '1'")
         self.assertLess(apply_at, dnt_at)
-        self.assertIn(r"/^\/mila(\/|$)/.test(location.pathname)", COUNT)
+        self.assertIn(r"/^\/(mila|mispar)(\/|$)/.test(location.pathname)", COUNT)
         self.assertIn("'6827490842'", COUNT)
         # Existing Play no-campaign event shape is preserved.
         self.assertIn("store_click/' + id + location.pathname", COUNT)

@@ -14,7 +14,7 @@ Past handoffs are history in `.agent/HANDOFF.md`. To verify, run `python3 -m uni
 - Publishing: GitHub Actions deploys only what `tools/pages_manifest.py` lists as PUBLISHED. Add every new top-level folder to PUBLISHED or INTERNAL.
 - Allowlist: studio pages, homepage and sitemap list only the allowlisted titles (`tools/test_allowlist.py`).
 - `/mila/**`: no counter, ads, cross-promotion or third-party requests, and no script from outside `/mila/`.
-- `/pagetease/` is a noindex 18+ age gate, kept away from Mila, games, ads and the sitemap.
+- `/pagetease/` is an 18+ age-gated section (indexed in the sitemap per OD-06), kept away from Mila, Mispar, game cards, ads, and visit counters.
 - No casino wording on served pages. Ad network domains are allowed only on the AdSense pages; turning ads on needs the owner.
 - App Store badges only for apps that are public. Store names match the store listings (`tools/check_store_listings.py`).
 - No social profile links without the exact URL from the owner.

@@ -47,18 +47,31 @@ def platform_lines(games):
     def join_list(items, sep, last):
         return items[0] if len(items) == 1 else sep.join(items[:-1]) + last + items[-1]
 
+    both_live = [g for g in games if g.get('googlePlay', {}).get('status') == 'live' and g in ios_apps]
+    ios_only = [g for g in ios_apps if g.get('googlePlay', {}).get('status') != 'live']
+
     if android_only == 0:
-        # Count apps available in both stores. iOS exclusives show their platform on their cards.
+        # Count apps available in both stores, plus any iOS-only titles.
         only = [g for g in ios_apps if g['appStore'].get('markets') == ['IL']]
         note = {'en': '', 'he': '', 'ar': ''}
         if only:
             note['en'] = f" ({join_list([g['shortTitle'] for g in only], ', ', ' and ')}: App Store in Israel only)"
             note['he'] = f" ({join_list([g['storeTitle'].split(' · ')[0] for g in only], ', ', ' ו-')}: ב-App Store בישראל בלבד)"
             note['ar'] = f" ({join_list([g['shortTitle'] for g in only], '، ', ' و')}: على App Store في إسرائيل فقط)"
+        if ios_only:
+            n_ios = len(ios_only)
+            ios_extra = {
+                'en': f" and {n_ios} on the App Store",
+                'he': f" ו-{n_ios} ב-App Store",
+                'ar': f" و{n_ios} على App Store",
+            }
+        else:
+            ios_extra = {'en': '', 'he': '', 'ar': ''}
+        n_both = len(both_live)
         return {
-            'en': f"{gp_live} apps on Google Play and the App Store{note['en']}, with browser previews below.",
-            'he': f"{gp_live} אפליקציות ב-Google Play וב-App Store{note['he']}, עם גרסאות דפדפן להלן.",
-            'ar': f"{gp_live} تطبيقات على Google Play وApp Store{note['ar']}، مع نسخ متصفح أدناه.",
+            'en': f"{n_both} apps on Google Play and the App Store{ios_extra['en']}{note['en']}, with browser previews below.",
+            'he': f"{n_both} אפליקציות ב-Google Play וב-App Store{ios_extra['he']}{note['he']}, עם גרסאות דפדפן להלן.",
+            'ar': f"{n_both} تطبيقات على Google Play وApp Store{ios_extra['ar']}{note['ar']}، مع نسخ متصفح أدناه.",
         }
 
     ios_en = join_list([fmt_ios(g, 'en') for g in ios_apps], ', ', ' and ')
@@ -466,7 +479,7 @@ def render_home(reg):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aviisr games · Small mobile games, made with care</title>
-<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane and Mila. Six games on Google Play now, all on iPhone too.">
+<meta name="description" content="aviisr games makes Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane, Steam &amp; Petals and Mila. Six games on Google Play now, all on iPhone too, plus Steam &amp; Petals on the App Store.">
 <meta name="google-site-verification" content="oh0yHwl6YiX3dvIZYH5wIyc5pM6vJMYK3q-frBAYXlY">
 <meta name="google-site-verification" content="oOOd1kEtVYr2Y1KLxcsYjZZEJLcLkjKQKhZO3RPxahU">
 <meta name="facebook-domain-verification" content="ujlw9q4t20ufpcquni2zjk27ozhi6c">
@@ -478,7 +491,7 @@ def render_home(reg):
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aviisrgames.com/">
 <meta property="og:image" content="https://aviisrgames.com/assets/og/studio.jpg">
-<meta property="og:description" content="Ninely, Middle East 2030, Morning Paper Route, Baylight and Mila.">
+<meta property="og:description" content="Ninely, Middle East 2030, Morning Paper Route, Baylight, RayVane, Steam &amp; Petals and Mila.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -490,7 +503,7 @@ def render_home(reg):
   "@type": "Organization",
   "name": "aviisr games",
   "url": "https://aviisrgames.com/",
-  "logo": "https://aviisrgames.com/favicon.svg",
+  "logo": "https://aviisrgames.com/apple-touch-icon.png",
   "email": "aviisr@aviisrgames.com",
   "sameAs": [
     "https://www.youtube.com/@aviisrgames"
@@ -572,6 +585,7 @@ def render_home(reg):
     <p><strong>Baylight</strong> is a one-thumb sorting puzzle: tap a bay, match the colors and ship the truck. The browser docks are checked by a solver before they ship, which the <a href="notes/baylight-dock-solver/">dock solver note</a> walks through.</p>
     <p><strong>Morning Paper Route</strong> is a bike arcade game. You steer with one thumb, throw with the other, and a ride lasts a minute or two over seven authored days that get faster. See <a href="notes/morning-paper-route-design/">how it was designed</a>.</p>
     <p><strong>RayVane</strong> is a light puzzle. You turn arrows on roofs so the beam of light bounces off the arrows and the walls, and you light every lamp in few turns. It has 100 puzzles in four districts, each one checked by a solver, a new Daily puzzle every day, and 14 languages. The <a href="notes/rayvane-light-puzzles/">design note</a> describes how the version 1 levels were built and checked.</p>
+    <p><strong>Steam &amp; Petals</strong> is a cozy teahouse game on the App Store. You listen to guests on a misty pier, brew the tea that fits their story, and watch each memory draw itself in steam.</p>
     <p><strong>Mila</strong> helps Hebrew-speaking children in grades 1 to 6 practise English through words, sounds and short stories, with printable worksheets for use away from the screen.</p>
     <p>New here? Start with the <a href="about/">About page</a> to see how we work, or read the <a href="notes/">studio notes</a> for the engineering behind the puzzles.</p>
   </div>
@@ -2467,7 +2481,7 @@ def render_me2030_he(reg):
 {store_pair(me, me["hubPlayLink"], "        ", play_lang="iw", apple_lang="he", aria="הורדת Middle East 2030 מ-App Store")}
         <p class="note">{FREE_LINE["he"]}</p>
         <div class="acts">
-          <a class="btn" href="/middle-east-2030/briefing/">שחקו בתדרוך המשברים</a>
+          <a class="btn" href="/middle-east-2030/briefing/?lang=he">שחקו בתדרוך המשברים</a>
         </div>
         <p class="lead">בחרו אחת משמונה בירות, שבו בכיסא המנהיג והובילו את המדינה חודש אחר חודש לאורך קדנציה מלאה. בכל חודש מספיקה החלטה אחת (השנייה רשות), ואז הקשה אחת מדפיסה את עיתון הבוקר, והכותרת של מחר מראה את ההשפעה של ההחלטות שלכם.</p>
         <p class="lead">שחקנים חדשים מקבלים קדנציה ראשונה קצרה של שלושה חודשים, עם הדרכה שמסתיימת בעיתון הראשון, וכל קדנציה שמסתיימת בונה קריירה: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי.</p>
@@ -2523,7 +2537,7 @@ def render_me2030_he(reg):
     <p>כל קדנציה שמסתיימת בונה קריירה בת חמש דרגות, השמורות בארכיון שלכם: כוכב עולה, מגשר, אסטרטג, ותיק, מדינאי. את הדרגה הראשונה מקבלים על סיום קדנציה ראשונה, בין שניצחתם ובין שהפסדתם, כך שגם הפסד נחשב.</p>
     <h3>טיפים למשחק טוב</h3>
     <p>אל תרדפו אחרי מדד אחד. בדקו את כל המדדים לפני שאתם מחליטים, שימו לב לבעיה שגדלה הכי מהר וטפלו בה מוקדם, ושמרו את ההחלטה השנייה לחודש שבו אתם יכולים להרשות אותה לעצמכם. הפסד של קדנציה הוא שימושי, כי העיתון מסביר למה זה קרה.</p>
-    <p>אפשר לנסות קודם את <a href="/middle-east-2030/briefing/">תדרוך המשברים של שלושה חודשים</a> בדפדפן. בו שלוש החלטות חודשיות, שתי אפשרויות בכל אחת, ושמונה מסלולים אפשריים. <a href="/middle-east-2030/guide/">מדריך הכיסאות</a> (באנגלית) מתאר כל נקודת פתיחה. שאלות? כתבו אלינו דרך עמוד <a href="/middle-east-2030/support/#he">התמיכה</a>.</p>
+    <p>אפשר לנסות קודם את <a href="/middle-east-2030/briefing/?lang=he">תדרוך המשברים של שלושה חודשים</a> בדפדפן. בו שלוש החלטות חודשיות, שתי אפשרויות בכל אחת, ושמונה מסלולים אפשריים. <a href="/middle-east-2030/guide/">מדריך הכיסאות</a> (באנגלית) מתאר כל נקודת פתיחה. שאלות? כתבו אלינו דרך עמוד <a href="/middle-east-2030/support/#he">התמיכה</a>.</p>
   </section>
 {store_text(me, me["hubPlayLink"], "end", "  ")}
 </div>
@@ -2635,7 +2649,7 @@ def render_me2030_ar(reg):
 {store_pair(me, me["hubPlayLink"], "        ", play_lang="ar", apple_lang="en", aria="نزّل Middle East 2030 من App Store")}
         <p class="note">{FREE_LINE["ar"]}</p>
         <div class="acts">
-          <a class="btn" href="/middle-east-2030/briefing/">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
+          <a class="btn" href="/middle-east-2030/briefing/?lang=ar">{esc(me["copy"]["ar"]["ctaBrowser"])}</a>
         </div>
         <p class="lead">اختر إحدى العواصم الثماني، واجلس على كرسي القائد، وقُد البلد شهرًا بعد شهر طوال ولاية كاملة. يكفي قرار واحد كل شهر (والثاني اختياري)، ثم تطبع نقرة واحدة صحيفة الصباح، ويُظهر عنوان الغد أثر قراراتك.</p>
         <p class="lead">يحصل اللاعبون الجدد على ولاية أولى قصيرة مدتها ثلاثة أشهر، تبدأ بإرشاد ينتهي عند الصحيفة الأولى، وكل ولاية تُكملها تبني مسيرة: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة.</p>
@@ -2691,7 +2705,7 @@ def render_me2030_ar(reg):
     <p>كل ولاية تُكملها تبني مسيرة من خمس رتب تُحفظ في أرشيفك: نجم صاعد، وسيط، استراتيجي، مخضرم، رجل دولة. تنال الرتبة الأولى عند إكمال ولايتك الأولى، سواء فزت أو خسرت، فحتى الخسارة تُحتسب.</p>
     <h3>نصائح للعب الجيد</h3>
     <p>لا تطارد مؤشرًا واحدًا. راجع كل المؤشرات قبل أن تقرر، وانتبه إلى المشكلة التي تكبر بأسرع وتيرة وعالجها مبكرًا، واحتفظ بالقرار الثاني للشهر الذي تستطيع فيه تحمّله. خسارة الولاية مفيدة، لأن الصحيفة تشرح سبب حدوثها.</p>
-    <p>يمكنك أن تجرّب أولًا <a href="/middle-east-2030/briefing/">إحاطة الأزمات لثلاثة أشهر</a> في المتصفح. فيها ثلاثة قرارات شهرية، وخياران في كل قرار، وثمانية مسارات ممكنة. ويصف <a href="/middle-east-2030/guide/">دليل الكراسي</a> (بالإنجليزية) كل نقطة بداية. لديك أسئلة؟ اكتب إلينا عبر صفحة <a href="/middle-east-2030/support/">الدعم</a>.</p>
+    <p>يمكنك أن تجرّب أولًا <a href="/middle-east-2030/briefing/?lang=ar">إحاطة الأزمات لثلاثة أشهر</a> في المتصفح. فيها ثلاثة قرارات شهرية، وخياران في كل قرار، وثمانية مسارات ممكنة. ويصف <a href="/middle-east-2030/guide/">دليل الكراسي</a> (بالإنجليزية) كل نقطة بداية. لديك أسئلة؟ اكتب إلينا عبر صفحة <a href="/middle-east-2030/support/">الدعم</a>.</p>
   </section>
 {store_text(me, me["hubPlayLink"], "end", "  ")}
 </div>
@@ -2738,7 +2752,7 @@ def render_about(reg):
             'h1': 'About aviisr games',
             'sub': 'An independent studio making small mobile games, and writing about how they work.',
             'whoH': 'Who we are',
-            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish all six titles on Google Play and the App Store: Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families).',
+            'who1': 'aviisr games is a one-person studio run by Avi Israeli. We publish six titles on both Google Play and the App Store — Ninely (a sudoku game that explains every move), Middle East 2030 (a political strategy simulation set in an invented 2030), Baylight (a one-thumb truck-sorting puzzle), Morning Paper Route (a bike arcade game), RayVane (a light-reflection puzzle) and Mila (an English-learning app for children in Hebrew-speaking families) — plus Steam & Petals (a cozy teahouse game) on the App Store.',
             'who2': 'The games are small on purpose. Each one tries to do one thing well, to start fast and to respect the player\'s time and privacy. This website follows the same rule: static pages, no accounts, no sign-up forms, and an aggregate visit counter that excludes children\'s and policy pages.',
             'whatH': 'What you will find here',
             'what1': 'Game pages: each public title has its own hub with verified store links, real screenshots and, where available, a browser version you can try without installing anything.',
@@ -2757,7 +2771,7 @@ def render_about(reg):
             'h1': 'אודות aviisr games',
             'sub': 'סטודיו עצמאי שיוצר משחקי מובייל קטנים וכותב בשקיפות על אופן הפיתוח שלהם.',
             'whoH': 'מי אנחנו',
-            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. ששת הכותרים הפומביים שלנו זמינים ב-Google Play וב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית).',
+            'who1': 'aviisr games הוא סטודיו עצמאי של אבי ישראלי. שישה מהכותרים שלנו זמינים ב-Google Play וב-App Store: Ninely (סודוקו שמסביר כל צעד), Middle East 2030 (סימולציית אסטרטגיה בדיונית), Baylight (פאזל מיון משלוחים), Morning Paper Route (ארקייד אופניים), RayVane (פאזל החזרי אור) ומילה (לימוד אנגלית לילדים דוברי עברית) — ו-Steam & Petals זמין ב-App Store.',
             'who2': 'המשחקים קצרים וממוקדים בכוונה. גם האתר בנוי באותה גישה: דפים סטטיים, בלי חשבונות משתמש, בלי טפסי הרשמה ועם מונה כללי שמחריג לחלוטין דפי ילדים, תמיכה ופרטיות.',
             'whatH': 'מה תמצאו באתר',
             'what1': 'דפי משחקים: דף ייעודי לכל כותר עם קישורי חנויות מאומתים, צילומי מסך אמיתיים וגרסאות דפדפן להתנסות מיידית.',
@@ -2776,7 +2790,7 @@ def render_about(reg):
             'h1': 'عن aviisr games',
             'sub': 'استوديو مستقل يصنع ألعاب هاتف صغيرة ويشرح آلية عملها بوضوح.',
             'whoH': 'من نحن',
-            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر عناويننا الستة على Google Play وApp Store: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا.',
+            'who1': 'aviisr games استوديو مستقل يديره آفي إسرائيلي. تتوفر ستة من عناويننا على Google Play وApp Store: Ninely وMiddle East 2030 وBaylight وMorning Paper Route وRayVane وميلا، كما يتوفر Steam & Petals على App Store.',
             'who2': 'صُممت الألعاب لتكون خفيفة وسريعة وتحترم وقت اللاعب وخصوصيته. وهذا الموقع يتبع المبدأ نفسه: صفحات ثابتة بلا حسابات وبلا تتبع شخصي.',
             'whatH': 'ماذا ستجد هنا',
             'what1': 'صفحات الألعاب: صفحة لكل عنوان مع روابط متاجر موثقة ولقطات حقيقية وتجارب متصفح.',
@@ -2980,7 +2994,8 @@ def render_support(reg):
       <li><a href="../middle-east-2030/support/"><b>Middle East 2030</b></a>: its own support page covers restoring purchases and offline play. The <a href="../middle-east-2030/guide/">strategy guide</a> explains the monthly decisions, and the <a href="../middle-east-2030/briefing/">3-month briefing</a> is a short sample you can play in your browser.</li>
       <li><a href="../paper-route/"><b>Morning Paper Route</b></a>: the game page answers questions about ads, Remove ads, restoring purchases, personalized ads and offline play, and shows where to use Report an ad in Settings.</li>
       <li><a href="../baylight/"><b>Baylight</b></a>: the game page covers jammed bays, ads, turning off usage data and deleting your data. The <a href="../baylight/tips/">Baylight tips</a> page has strategy help.</li>
-      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): on Google Play, and on the App Store in some countries. For a problem, write to us with your device model and what happened.</li>
+      <li><a href="../rayvane/"><b>RayVane</b></a> (formerly Beamwise): on Google Play and the App Store. For a problem, write to us with your device model and what happened.</li>
+      <li><a href="../teahouse/"><b>Steam &amp; Petals</b></a>: on the App Store. For a problem, write to us with your device model and what happened.</li>
       <li><a href="../mila/support/" lang="he" dir="rtl"><b>מילה · Mila</b></a>: the Mila support page is in Hebrew and covers the full version, restoring purchases and moving progress to a new phone.</li>
     </ul>
   </section>
@@ -2994,7 +3009,7 @@ def render_support(reg):
   <section class="card">
     <h2>Frequently asked questions</h2>
     <h3>Where can I get your games?</h3>
-    <p>All six titles are on Google Play, and several are also on the App Store. Each game page shows its current store links, so check there for your device.</p>
+    <p>Six titles are on both Google Play and the App Store, and Steam &amp; Petals is on the App Store. Each game page shows its current store links, so check there for your device.</p>
     <h3>Do I need an account to play?</h3>
     <p>No account is needed on this website, and the browser games and guides work without signing in. Purchases in the apps are made through your Google Play or App Store account, so restoring them means signing in to the same store account.</p>
     <h3>Can I play without an internet connection?</h3>
@@ -3051,7 +3066,8 @@ def render_privacy(reg):
       <li><a href="../middle-east-2030/privacy/">Middle East 2030: Politics Sim</a></li>
       <li><a href="../paper-route/privacy/">Morning Paper Route: Bike Game</a></li>
       <li><a href="../baylight/privacy.html">Baylight: Parcel Sort Puzzle</a></li>
-      <li><a href="../beamwise/privacy.html">RayVane (formerly Beamwise)</a></li>
+      <li><a href="../rayvane/privacy.html">RayVane (formerly Beamwise)</a></li>
+      <li><a href="../teahouse/privacy.html">Steam &amp; Petals</a></li>
       <li><a href="../mila/privacy/" lang="he" dir="rtl">מילה · Mila (מדיניות פרטיות בעברית)</a></li>
     </ul>
   </section>
@@ -3063,7 +3079,7 @@ def render_privacy(reg):
       <li><b>Visit counting.</b> Selected studio, game and guide pages, including the Ninely Facebook-group redirect pages under /go/nfb-*, include an aggregate counter (GoatCounter) that adds up totals only. The group redirect pages count visits to each redirect path, not Facebook group joins. They send no cookies or personal identifiers to GoatCounter. After the redirect, Facebook processes the visit under its own privacy policy. The counter records page paths, referring origin, browser/OS family (from headers without saving raw headers), outbound store clicks to Google Play and the App Store, which position on the page was clicked, home game-card clicks, QR/YouTube entry tags, first browser move/hint/completion events, language switcher picks, and contact email clicks. If the link you arrived from carries a campaign tag, it may be carried in the address to the next page and to the store link, and counted with the store click. The tag is not stored in your browser and we add no identifiers to it. Nothing links events together or identifies visitors. It never loads on any Mila page, support page or privacy page, ignores visitors with Do Not Track or Global Privacy Control, and excludes Mila links on shared pages.</li>
       <li><b>Advertising on 13 reviewed guide pages.</b> Only the 12 Sudoku strategy guides (<code>/ninely/strategy/how-to-solve-sudoku/</code>, <code>glossary/</code>, and the 10 technique guides) and the Middle East 2030 strategy guide (<code>/middle-east-2030/guide/</code>) load Google AdSense and Google Funding Choices. Where loaded and permitted, Google and its partners may use cookies, beacons or IP addresses to serve and measure ads. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses partner-site data</a>, manage ad personalization at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>, or opt out via <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Ads are never loaded on home, game hubs, playables, privacy or support pages, or any Mila page.</li>
       <li><b>Your choice in the EEA, the UK and Switzerland, and Global Privacy Control.</b> Visitors with Global Privacy Control enabled never load ad code. In consent-required regions, Google's TCF consent dialog asks before personalized/cookie-based ads load, and an on-page <b>Privacy settings</b> link lets you revisit or withdraw consent at any time.</li>
-      <li><b>PageTease (18+) section.</b> Pages under <code>/pagetease/</code> are for adults aged 18 and over. The age question there is a self-declaration; we do not verify age or collect anything. If you confirm, that answer is stored only in your browser (<code>localStorage</code>) and never leaves your device. These pages load no ads and no visit counter, and they ask search engines not to index them.</li>
+      <li><b>PageTease (18+) section.</b> Pages under <code>/pagetease/</code> are for adults aged 18 and over. The age question there is a self-declaration; we do not verify age or collect anything. If you confirm, that answer is stored only in your browser (<code>localStorage</code>) and never leaves your device. These pages load no ads and no visit counter.</li>
       <li><b>Language choice.</b> Your selected display language is stored locally in your browser (<code>localStorage</code>) and never leaves your device.</li>
       <li><b>Ninely daily puzzle.</b> The <a href="../ninely/play/">daily puzzle page</a> saves today's progress (the digits you entered, your time and the number of hints used) and your streak (current, best and the last day solved) in your browser (<code>localStorage</code>). This saved data stays on your device and is not sent to us; a result leaves your device only if you share it yourself. The <b>Clear my data on this device</b> button on that page removes it.</li>
       <li><b>Hosting.</b> Hosted on GitHub Pages, which keeps standard edge/server access logs under GitHub's privacy statement.</li>

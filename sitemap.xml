@@ -139,11 +139,29 @@
   <url><loc>https://aviisrgames.com/ninely/strategy/swordfish/</loc></url>
   <url><loc>https://aviisrgames.com/ninely/strategy/x-wing/</loc></url>
   <url><loc>https://aviisrgames.com/ninely/strategy/y-wing/</loc></url>
-  <url><loc>https://aviisrgames.com/middle-east-2030/</loc></url>
-  <url><loc>https://aviisrgames.com/middle-east-2030/ar/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/middle-east-2030/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/"/>
+  </url>
+  <url>
+    <loc>https://aviisrgames.com/middle-east-2030/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/"/>
+  </url>
   <url><loc>https://aviisrgames.com/middle-east-2030/briefing/</loc></url>
   <url><loc>https://aviisrgames.com/middle-east-2030/guide/</loc></url>
-  <url><loc>https://aviisrgames.com/middle-east-2030/he/</loc></url>
+  <url>
+    <loc>https://aviisrgames.com/middle-east-2030/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aviisrgames.com/middle-east-2030/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://aviisrgames.com/middle-east-2030/he/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aviisrgames.com/middle-east-2030/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aviisrgames.com/middle-east-2030/"/>
+  </url>
   <url><loc>https://aviisrgames.com/middle-east-2030/privacy/</loc></url>
   <url><loc>https://aviisrgames.com/middle-east-2030/support/</loc></url>
   <url>

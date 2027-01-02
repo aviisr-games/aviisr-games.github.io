@@ -89,7 +89,7 @@ class SiteDataTests(unittest.TestCase):
     def test_store_availability_claims_consistent_without_blanket_denial(self):
         self.assertNotIn('Our games are not on the App Store yet', HOME)
         self.assertNotIn('המשחקים שלנו עדיין לא ב-App Store', HOME)
-        self.assertIn('6 apps on Google Play and the App Store, with browser previews below.', HOME)
+        self.assertIn('6 apps on Google Play and the App Store and 1 on the App Store, with browser previews below.', HOME)
         self.assertNotIn('Israel only', HOME)
         self.assertNotIn('Android-only', HOME)
         self.assertNotIn('Not on the App Store yet.</p>', HOME)
@@ -103,6 +103,24 @@ class SiteDataTests(unittest.TestCase):
         self.assertNotIn('beamwise', about.lower())
         self.assertTrue((ROOT / 'beamwise/index.html').is_file())
         self.assertTrue((ROOT / 'beamwise/privacy.html').is_file())
+
+    def test_platform_lines_handles_single_store_titles(self):
+        import build_site
+        sample = [
+            {'shortTitle': 'Both', 'storeTitle': 'Both',
+             'googlePlay': {'status': 'live'}, 'appStore': {'status': 'live', 'markets': []}},
+            {'shortTitle': 'IOSOnly', 'storeTitle': 'IOSOnly',
+             'googlePlay': {'status': 'closed'}, 'appStore': {'status': 'live', 'markets': ['IL', 'US']}},
+        ]
+        lines = build_site.platform_lines(sample)
+        self.assertIn('1 apps on Google Play and the App Store and 1 on the App Store', lines['en'])
+        self.assertIn('1 אפליקציות ב-Google Play וב-App Store ו-1 ב-App Store', lines['he'])
+        sample_android = sample + [
+            {'shortTitle': 'AndroidOnly', 'storeTitle': 'AndroidOnly',
+             'googlePlay': {'status': 'live'}, 'appStore': {'status': 'none', 'markets': []}},
+        ]
+        lines_a = build_site.platform_lines(sample_android)
+        self.assertIn('Android-only', lines_a['en'])
 
     def test_mila_is_isolated(self):
         g = next(x for x in GAMES if x['id'] == 'mila')

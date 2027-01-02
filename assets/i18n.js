@@ -46,7 +46,9 @@
   if (!document.body) {
     try {
       var mPre = /[?&]lang=([a-z]{2}(?:-[A-Z]{2})?)(?:&|$)/.exec(window.location.search || '');
-      var earlyLang = mPre ? mPre[1] : window.localStorage.getItem('aviisr_lang');
+      var isPinned = document.documentElement.hasAttribute('data-lang-pinned')
+        || !!document.querySelector('link[rel="alternate"][hreflang]');
+      var earlyLang = mPre ? mPre[1] : (isPinned ? null : window.localStorage.getItem('aviisr_lang'));
       if (earlyLang && earlyLang !== 'en' && AVIISR_LANGS[earlyLang]) {
         document.documentElement.lang = earlyLang;
         document.documentElement.dir = AVIISR_LANGS[earlyLang].dir;

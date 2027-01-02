@@ -275,6 +275,33 @@ class SitemapAndManifestTests(unittest.TestCase):
             for lang in ('he', 'ar'):
                 self.assertIn(served(rel, lang), deployed)
 
+    def test_query_lang_links_and_no_duplicate_hreflang(self):
+        reg = build_site.load_registry()
+        for rel, html in T.targets(dict(build_site.TARGETS), reg):
+            parts = rel.split('/')
+            if parts[0] not in T.LANGS:
+                continue
+            lang = parts[0]
+            # Zero duplicate hreflang= attributes inside any single HTML tag.
+            for tag in re.findall(r'<a\b[^>]*>', html):
+                self.assertLessEqual(len(re.findall(r'\bhreflang=', tag)), 1, f'{rel}: duplicate hreflang in {tag}')
+            # All links to QUERY_LANG_PAGES carry the right lang= parameter.
+            for href in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>', html):
+                for target, supported in T.QUERY_LANG_PAGES.items():
+                    if href == target or href.startswith(target + '?') or href.startswith(target + '#'):
+                        expected = T.I18N_KEY.get(lang, lang) if (supported is None or lang in supported) else 'en'
+                        self.assertIn(f'lang={expected}', href, f'{rel}: expected lang={expected} in {href}')
+        # Verify rewrite_urls preserves existing query params and fragment without duplicating lang=.
+        sample = '<a href="/ninely/play/?utm_source=test#board">Play</a><a href="/ninely/play/?lang=en&amp;foo=1">Play</a>'
+        out = T.rewrite_urls(sample, 'support/index.html', 'he', reg)
+        self.assertIn('href="/ninely/play/?utm_source=test&amp;lang=he#board"', out)
+        self.assertIn('href="/ninely/play/?lang=en&amp;foo=1"', out)
+        # Unsupported language gets lang=en and hreflang="en" without duplicating existing hreflang.
+        de_sample = '<a href="/ninely/play/">Play</a><a href="/paper-route/" hreflang="en">MPR</a>'
+        de_out = T.rewrite_urls(de_sample, 'support/index.html', 'de', reg)
+        self.assertIn('href="/ninely/play/?lang=en" hreflang="en"', de_out)
+        self.assertEqual(de_out.count('hreflang="en"'), 2, de_out)
+
     def test_new_strings_report_covers_every_new_fragment(self):
         reg = build_site.load_registry()
         text, rows = T.report(dict(build_site.TARGETS), reg)

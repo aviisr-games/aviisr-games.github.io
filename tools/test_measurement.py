@@ -47,15 +47,20 @@ class MeasurementTests(unittest.TestCase):
 
     def test_counter_guards_remain(self):
         js = read('assets/count.js')
-        self.assertIn(r"/^\/mila(\/|$)/.test(location.pathname)", js)
+        self.assertIn(r"/^\/(mila|mispar)(\/|$)/.test(location.pathname)", js)
         self.assertIn("'com.aviisr.mila'", js)
+        self.assertIn("'com.aviisr.mispar'", js)
         self.assertIn("'6827490842'", js)
+        self.assertIn('data-world="mispar"', js)
+        self.assertIn("mila|mispar|pagetease|privacy|support", js)
+        self.assertIn("/mila|mispar|6827490842/i.test(name)", js)
         self.assertIn('isExcludedLink(a)', js)
         self.assertIn("navigator.doNotTrack === '1'", js)
         self.assertIn('navigator.globalPrivacyControl === true', js)
         self.assertIn(r"/^[a-z_]+(\/[A-Za-z0-9_-][A-Za-z0-9_.-]*){1,3}$/", js)
+        self.assertIn("'/teahouse/': ['teahouse', 'hub']", js)
         card = js[js.index('card_click/<game>'):]
-        self.assertRegex(card, r"/\^\\/mila\(\\/\|\$\)/\.test\(path\)")
+        self.assertRegex(card, r"/\^\\/\(mila\|mispar\)\(\\/\|\$\)/\.test\(path\)")
 
     def test_youtube_landing_uses_src_yt(self):
         js = read('assets/count.js')
